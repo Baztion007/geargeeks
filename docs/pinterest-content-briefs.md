@@ -18,32 +18,32 @@ Destination hostname: https://geargeekz.ridgepix.workers.dev
 ### 1. Home office setup
 
 - Article: `/blog/how-to-build-perfect-home-office`
-- Pin headline: **Build a Home Office That Works**
-- Supporting line: **Desk, chair, monitor position and the details that make a workspace more comfortable.**
+- Pin headline: **Plan a Home Office That Works for You**
+- Supporting line: **Desk layout, adjustable seating, screen setup and practical workspace details.**
 - Visual direction: bright, uncluttered desk scene with monitor, adjustable chair, desk lamp, and restrained labels for the four setup zones.
-- Description: Practical home-office setup considerations, from desk depth and chair adjustability to monitor position and cable management. Use the guide to plan a workspace around your room, equipment, and work habits.
+- Description: Plan a practical home office around your available space, equipment, and daily tasks. This guide covers desk layout, chair adjustments, screen placement, lighting, and simple organization ideas—without assuming one setup suits everyone.
 - Alt text: A tidy home office with a desk, monitor, ergonomic chair, lamp, and organized accessories.
-- Editorial gate: verify ergonomic guidance and avoid promising that a particular setup prevents or treats pain.
+- Editorial gate: Article copy revised to remove medical promises and one-size-fits-all ergonomic claims; continue to avoid pain-prevention or treatment claims.
 
 ### 2. Earbuds versus headphones
 
 - Article: `/blog/wireless-earbuds-vs-headphones`
-- Pin headline: **Earbuds or Headphones?**
-- Supporting line: **Compare comfort, portability, noise isolation and everyday use.**
+- Pin headline: **Earbuds or Over-Ear Headphones?**
+- Supporting line: **Compare fit, portability, noise control, battery and everyday use.**
 - Visual direction: balanced split composition showing wireless earbuds on one side and over-ear headphones on the other; use neutral, unbranded product silhouettes unless image rights are confirmed.
-- Description: Choosing between wireless earbuds and over-ear headphones depends on fit, portability, listening habits, and where you use them. This comparison explains the trade-offs to consider before buying.
+- Description: Choosing between wireless earbuds and over-ear headphones comes down to fit, portability, noise control, battery needs, and listening habits. Compare the practical trade-offs before choosing a specific model.
 - Alt text: Wireless earbuds and over-ear headphones shown side by side for a product-format comparison.
-- Editorial gate: source-check all model-specific and technical claims; present trade-offs rather than unsupported winners.
+- Editorial gate: Article copy now compares general product-format trade-offs and avoids unsupported model-specific performance claims.
 
 ### 3. Travel tech checklist
 
 - Article: `/blog/ultimate-travel-tech-packing-list-2026`
-- Pin headline: **The Practical Travel Tech Checklist**
+- Pin headline: **Travel Tech Packing Checklist**
 - Supporting line: **Power, adapters, audio and tracking — pack what your trip actually needs.**
 - Visual direction: overhead flat-lay of a compact travel tech kit with charger, power bank, adapter, earbuds, tracker, and organizer; no visible logos unless usage rights are confirmed.
 - Description: Build a travel tech kit around your devices and destination. Review the essentials for charging, connectivity, audio, and item tracking, then check airline rules before packing batteries.
 - Alt text: Travel tech essentials arranged on a packing surface, including a charger, portable battery, adapter, earbuds, and organizer.
-- Editorial gate: verify current product details, battery capacities, and airline guidance before publication.
+- Editorial gate: Article copy now avoids unverified product-output claims; verify current airline battery rules and manufacturer specifications before adding named products.
 
 ## Suggested 30-day test cadence
 
