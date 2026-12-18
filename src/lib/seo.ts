@@ -255,7 +255,6 @@ export function generateGuidePageJsonLd(guide: BuyingGuide): object {
     headline: guide.title,
     description: guide.excerpt,
     image: guide.image,
-    datePublished: guide.updatedAt,
     dateModified: guide.updatedAt,
     author: {
       '@type': 'Organization',
