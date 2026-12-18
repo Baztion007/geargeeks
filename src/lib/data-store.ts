@@ -409,16 +409,18 @@ export const useDataStore = create<DataState>((set, get) => ({
 // ─── Derived data helpers (match the old static data function signatures) ───
 
 export function getEditorPicks(products: Product[]): Product[] {
-  return [...products].sort((a, b) => b.rating - a.rating).slice(0, 8);
+  // Curated catalogue order; no unverified numerical score is used.
+  return [...products].slice(0, 8);
 }
 
 export function getBestSellers(products: Product[]): Product[] {
-  return [...products].sort((a, b) => b.rating - a.rating);
+  // Sales-volume data is not available, so this returns the catalogue in editorial order.
+  return [...products];
 }
 
 export function getTrending(products: Product[]): Product[] {
+  // Engagement data is not available; use recency rather than implying live popularity.
   return [...products]
-    .filter((p) => p.rating >= 4.3)
     .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
     .slice(0, 10);
 }
