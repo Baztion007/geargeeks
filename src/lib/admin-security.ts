@@ -34,7 +34,7 @@ function getTextEncoder(): TextEncoder {
 }
 
 async function deriveKey(): Promise<CryptoKey> {
-  // Derive a 256-bit AES-CBC key from the session secret using SHA-256
+  // Derive a 256-bit AES-GCM key from the configured session secret using SHA-256
   const encoder = getTextEncoder();
   const keyMaterial = await crypto.subtle.digest('SHA-256', encoder.encode(SESSION_SECRET));
   return crypto.subtle.importKey('raw', keyMaterial, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
