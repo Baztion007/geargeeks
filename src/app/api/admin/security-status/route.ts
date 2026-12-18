@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { adminSecurity } from '@/lib/admin-security';
+import { requireAdminSession } from '@/lib/require-admin-session';
 
 function getClientIP(request: NextRequest): string {
   const forwarded = request.headers.get('x-forwarded-for');
@@ -10,6 +11,9 @@ function getClientIP(request: NextRequest): string {
 }
 
 export async function GET(request: NextRequest) {
+  const unauthorized = await requireAdminSession(request);
+  if (unauthorized) return unauthorized;
+
   try {
     const ip = getClientIP(request);
     const loginStatus = adminSecurity.getLoginStatus(ip);
