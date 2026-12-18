@@ -148,7 +148,7 @@ const dealTips: {
   {
     icon: AlertCircle,
     title: 'Beware of Fake Reviews',
-    description: 'Cross-reference reviews across multiple sources. GearGeekz\'s expert-tested reviews are independent and verified — we never accept payment for positive ratings.',
+    description: 'Compare retailer information and published product details. GearGeekz uses desk research and does not claim hands-on testing unless a specific test is documented.',
   },
 ];
 
