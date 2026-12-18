@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default function CategoryRoute({ params }: { params: Promise<{ slug: string }> }) {
-  if (!getCategoryBySlug(params.slug)) notFound();
-  return <ContentPageShell><CategoryPage categorySlug={params.slug} /></ContentPageShell>;
+export default async function CategoryRoute({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!getCategoryBySlug(slug)) notFound();
+  return <ContentPageShell><CategoryPage categorySlug={slug} /></ContentPageShell>;
 }
