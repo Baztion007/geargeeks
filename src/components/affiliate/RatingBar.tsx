@@ -12,6 +12,7 @@ interface StarRatingProps {
 }
 
 export function StarRating({ rating, size = 'md', showValue = true, count }: StarRatingProps) {
+  if (!Number.isFinite(rating) || rating <= 0) return null;
   const sizeMap = { xs: 10, sm: 14, md: 18, lg: 24 };
   const iconSize = sizeMap[size];
 
@@ -79,6 +80,7 @@ interface RatingBreakdownDisplayProps {
 }
 
 export function RatingBreakdownDisplay({ breakdown }: RatingBreakdownDisplayProps) {
+  if (!Object.values(breakdown).some((value) => value > 0)) return null;
   return (
     <div className="space-y-2">
       <RatingBreakdownBar label="Overall" value={breakdown.overall} />
