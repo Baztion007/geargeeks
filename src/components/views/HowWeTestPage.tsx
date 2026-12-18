@@ -399,16 +399,16 @@ export function HowWeTestPage() {
           <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
               {
-                number: 'Multiple',
-                label: 'Research Sources',
+                number: 'Source-led',
+                label: 'Research Method',
               },
               {
                 number: '6',
                 label: 'Rating Categories',
               },
               {
-                number: '100%',
-                label: 'Editorial Independence',
+                number: 'Clear',
+                label: 'Affiliate Disclosures',
               },
             ].map((item) => (
               <div
