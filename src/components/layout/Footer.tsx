@@ -143,8 +143,8 @@ export function Footer() {
       {/* Bottom bar with social links */}
       <div className="bg-[#131921] py-5">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <button onClick={goHome} className="text-white font-bold text-lg hover:opacity-80 transition-opacity">
-            Gear<span className="gradient-text">Geekz</span>
+          <button onClick={goHome} className="hover:opacity-80 transition-opacity" aria-label="Go to GearGeekz homepage">
+            <img src={assetUrl('/brand-logo.svg')} alt="GearGeekz" className="h-9 w-auto max-w-[170px]" />
           </button>
           {/* Social media icons */}
           <div className="flex items-center gap-3">
