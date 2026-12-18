@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { assetUrl } from "@/lib/utils";
+import { generateOrganizationJsonLd, siteData } from "@/lib/affiliate";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -92,6 +93,23 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#eaeded] text-foreground`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                generateOrganizationJsonLd(),
+                {
+                  '@type': 'WebSite',
+                  name: siteData.name,
+                  url: siteData.url,
+                  description: siteData.description,
+                },
+              ],
+            }),
+          }}
+        />
         {children}
         <Toaster />
       </body>

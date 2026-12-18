@@ -71,14 +71,8 @@ export const siteData = {
   name: 'GearGeekz',
   url: 'https://geargeekz.ridgepix.workers.dev',
   logo: assetUrl('/logo.svg'),
-  tagline: 'Gear Up Smart',
-  description: 'Premium product reviews and buying guides to help you discover the right gear for your life.',
-  contactEmail: 'hello@geargeekz.com',
-  socialProfiles: [
-    'https://twitter.com/geargeekz',
-    'https://facebook.com/geargeekz',
-    'https://instagram.com/geargeekz',
-  ],
+  tagline: 'Product Comparisons & Buying Guides',
+  description: 'Research-led product comparisons and practical buying guides for everyday gear across home, work, technology, fitness, and the outdoors.',
 };
 
 export function generateOrganizationJsonLd() {
@@ -87,55 +81,26 @@ export function generateOrganizationJsonLd() {
     '@type': 'Organization',
     name: siteData.name,
     url: siteData.url,
-    logo: `${siteData.url}${siteData.logo}`,
-    email: siteData.contactEmail,
-    sameAs: siteData.socialProfiles,
+    logo: new URL(siteData.logo, siteData.url).toString(),
     description: siteData.description,
   };
 }
 
 export function generateProductJsonLd(product: import('@/lib/types').Product) {
-  const affiliateUrl = getAffiliateUrl({ merchant: product.merchant, productId: product.asin });
+  const absoluteImage = (image: string) => new URL(image, siteData.url).toString();
+
+  // Product markup intentionally excludes price, stock, and rating data because
+  // those values are not verified third-party merchant facts in this catalogue.
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.title,
-    image: product.image,
+    image: (product.gallery.length > 0 ? product.gallery : [product.image]).map(absoluteImage),
     description: product.excerpt,
+    category: product.category,
     brand: { '@type': 'Brand', name: product.brand },
-    offers: {
-      '@type': 'Offer',
-      url: affiliateUrl,
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      seller: { '@type': 'Organization', name: getMerchantName(product.merchant) },
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: product.rating,
-      bestRating: 5,
-      worstRating: 1,
-      ratingCount: hashSlugToCount(product.slug),
-    },
-    review: {
-      '@type': 'Review',
-      reviewRating: { '@type': 'Rating', ratingValue: product.rating },
-      author: { '@type': 'Organization', name: siteData.name },
-      datePublished: product.publishedAt,
-      description: product.summary,
-    },
+    url: `${siteData.url}/products/${product.slug}`,
   };
-}
-
-// Deterministic hash for ratingCount (same as seo.ts)
-function hashSlugToCount(slug: string): number {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    const char = slug.charCodeAt(i);
-    hash = ((hash << 5) - hash) + char;
-    hash = hash & hash;
-  }
-  return Math.abs(hash % 500) + 100;
 }
 
 export function generateBreadcrumbJsonLd(items: { name: string; url: string }[]) {

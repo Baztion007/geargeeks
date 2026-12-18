@@ -7,7 +7,6 @@ import { useRouterStore, hashToRoute } from '@/lib/router';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 
-import { generateOrganizationJsonLd } from '@/lib/affiliate';
 import { useSeoMeta } from '@/lib/use-seo-meta';
 
 // View imports
@@ -155,14 +154,6 @@ export default function Home() {
 
   return (
     <div className={`min-h-screen flex flex-col ${isAdminPage ? 'bg-gray-950' : 'bg-gray-50 dark:bg-gray-950'}`}>
-      {/* JSON-LD Organization Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(generateOrganizationJsonLd()),
-        }}
-      />
-
       {!isAdminPage && <ReadingProgressBar />}
       {!isAdminPage && <Header />}
 

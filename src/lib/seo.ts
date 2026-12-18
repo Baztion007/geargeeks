@@ -1,5 +1,5 @@
 import type { Product, Category, Brand, BuyingGuide, BlogPost, Author } from '@/lib/types';
-import { getAffiliateUrl, getMerchantName, siteData } from '@/lib/affiliate';
+import { siteData } from '@/lib/affiliate';
 
 const SITE_URL = siteData.url;
 
@@ -25,7 +25,7 @@ export function generateProductMeta(product: Product): {
       'rating',
       ...product.tags,
     ],
-    canonical: `${SITE_URL}/product/${product.slug}`,
+    canonical: `${SITE_URL}/products/${product.slug}`,
     ogType: 'product',
     ogImage: product.image,
   };
@@ -43,7 +43,7 @@ export function generateCategoryMeta(category: Category): {
     title: `Best ${category.name} — Reviews & Buying Guides | ${siteData.name}`,
     description: `${category.description} Explore ${category.productCount} ${category.name.toLowerCase()} with research notes and product recommendations.`,
     keywords: [category.name, 'reviews', 'buying guide', 'best', 'ratings', category.slug],
-    canonical: `${SITE_URL}/category/${category.slug}`,
+    canonical: `${SITE_URL}/categories/${category.slug}`,
     ogType: 'website',
     ogImage: category.image,
   };
@@ -61,7 +61,7 @@ export function generateBrandMeta(brand: Brand): {
     title: `${brand.name} Products — Reviews & Ratings | ${siteData.name}`,
     description: `${brand.description} Browse ${brand.productCount} ${brand.name} products with research notes and product comparisons.`,
     keywords: [brand.name, 'brand review', 'product ratings', ...brand.categories],
-    canonical: `${SITE_URL}/brand/${brand.slug}`,
+    canonical: `${SITE_URL}/brands/${brand.slug}`,
     ogType: 'website',
     ogImage: brand.logo,
   };
@@ -79,7 +79,7 @@ export function generateGuideMeta(guide: BuyingGuide): {
     title: `${guide.title} | ${siteData.name}`,
     description: `${guide.excerpt} Read our comprehensive ${guide.guideType.replace('-', ' ')} guide — ${guide.readingTime} min read.`,
     keywords: [guide.title, guide.category, guide.guideType, 'buying guide', 'recommendations'],
-    canonical: `${SITE_URL}/guide/${guide.slug}`,
+    canonical: `${SITE_URL}/guides/${guide.slug}`,
     ogType: 'article',
     ogImage: guide.image,
   };
@@ -106,29 +106,23 @@ export function generateBlogMeta(post: BlogPost): {
 // ─── JSON-LD generators ───────────────────────────────────────────────────
 
 export function generateProductPageJsonLd(product: Product): object {
-  const affiliateUrl = getAffiliateUrl({ merchant: product.merchant, productId: product.asin });
+  const productUrl = `${SITE_URL}/products/${product.slug}`;
+  const absoluteImage = (image: string) => new URL(image, SITE_URL).toString();
 
-  const productSchema: Record<string, unknown> = {
+  // Only publish facts that are present in the editorial product record.
+  // Do not emit fabricated prices, stock status, or third-party review counts.
+  const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.title,
-    image: product.gallery.length > 0 ? product.gallery : product.image,
+    image: (product.gallery.length > 0 ? product.gallery : [product.image]).map(absoluteImage),
     description: product.excerpt,
+    category: product.category,
     brand: {
       '@type': 'Brand',
       name: product.brand,
     },
-    offers: {
-      '@type': 'Offer',
-      url: affiliateUrl,
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      seller: {
-        '@type': 'Organization',
-        name: getMerchantName(product.merchant),
-      },
-    },
-
+    url: productUrl,
   };
 
   const breadcrumbSchema = {
@@ -145,13 +139,13 @@ export function generateProductPageJsonLd(product: Product): object {
         '@type': 'ListItem',
         position: 2,
         name: product.category,
-        item: `${SITE_URL}/category/${product.categorySlug}`,
+        item: `${SITE_URL}/categories/${product.categorySlug}`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: product.title,
-        item: `${SITE_URL}/product/${product.slug}`,
+        item: productUrl,
       },
     ],
   };
@@ -167,7 +161,7 @@ export function generateCategoryPageJsonLd(category: Category, products: Product
     '@type': 'CollectionPage',
     name: category.name,
     description: category.description,
-    url: `${SITE_URL}/category/${category.slug}`,
+    url: `${SITE_URL}/categories/${category.slug}`,
     image: category.image,
     mainEntity: {
       '@type': 'ItemList',
@@ -176,7 +170,7 @@ export function generateCategoryPageJsonLd(category: Category, products: Product
         '@type': 'ListItem',
         position: index + 1,
         name: product.title,
-        url: `${SITE_URL}/product/${product.slug}`,
+        url: `${SITE_URL}/products/${product.slug}`,
       })),
     },
   };
@@ -195,7 +189,7 @@ export function generateCategoryPageJsonLd(category: Category, products: Product
         '@type': 'ListItem',
         position: 2,
         name: category.name,
-        item: `${SITE_URL}/category/${category.slug}`,
+        item: `${SITE_URL}/categories/${category.slug}`,
       },
     ],
   };
@@ -211,7 +205,7 @@ export function generateBrandPageJsonLd(brand: Brand, products: Product[]): obje
     '@type': 'Organization',
     name: brand.name,
     description: brand.description,
-    url: brand.website || `${SITE_URL}/brand/${brand.slug}`,
+    url: brand.website || `${SITE_URL}/brands/${brand.slug}`,
     logo: brand.logo.startsWith('http') ? brand.logo : `${SITE_URL}${brand.logo}`,
     ...(brand.founded ? { foundingDate: brand.founded } : {}),
     ...(brand.headquarters ? { address: { '@type': 'PostalAddress', addressLocality: brand.headquarters } } : {}),
@@ -226,7 +220,7 @@ export function generateBrandPageJsonLd(brand: Brand, products: Product[]): obje
       '@type': 'ListItem',
       position: index + 1,
       name: product.title,
-      url: `${SITE_URL}/product/${product.slug}`,
+      url: `${SITE_URL}/products/${product.slug}`,
     })),
   };
 
@@ -244,7 +238,7 @@ export function generateBrandPageJsonLd(brand: Brand, products: Product[]): obje
         '@type': 'ListItem',
         position: 2,
         name: brand.name,
-        item: `${SITE_URL}/brand/${brand.slug}`,
+        item: `${SITE_URL}/brands/${brand.slug}`,
       },
     ],
   };
@@ -261,7 +255,6 @@ export function generateGuidePageJsonLd(guide: BuyingGuide): object {
     headline: guide.title,
     description: guide.excerpt,
     image: guide.image,
-    datePublished: guide.updatedAt,
     dateModified: guide.updatedAt,
     author: {
       '@type': 'Organization',
@@ -279,7 +272,7 @@ export function generateGuidePageJsonLd(guide: BuyingGuide): object {
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${SITE_URL}/guide/${guide.slug}`,
+      '@id': `${SITE_URL}/guides/${guide.slug}`,
     },
   };
 
@@ -317,13 +310,13 @@ export function generateGuidePageJsonLd(guide: BuyingGuide): object {
         '@type': 'ListItem',
         position: 2,
         name: guide.category,
-        item: `${SITE_URL}/category/${guide.categorySlug}`,
+        item: `${SITE_URL}/categories/${guide.categorySlug}`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: guide.title,
-        item: `${SITE_URL}/guide/${guide.slug}`,
+        item: `${SITE_URL}/guides/${guide.slug}`,
       },
     ],
   };
