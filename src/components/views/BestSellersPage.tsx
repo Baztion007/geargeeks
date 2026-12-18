@@ -14,7 +14,6 @@ import {
   Trophy,
   TrendingUp,
   Filter,
-  ExternalLink,
 } from 'lucide-react';
 
 export function BestSellersPage() {
