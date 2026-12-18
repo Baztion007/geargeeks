@@ -23,26 +23,23 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "GearGeekz — Gear Up Smart",
+    default: "GearGeekz — Product Comparisons & Buying Guides",
     template: "%s | GearGeekz",
   },
   description:
-    "Research-led product comparisons and practical buying guides for travel gear, electronics, home office, fitness, and more.",
+    "Research-led product comparisons and practical buying guides for everyday gear across home, work, technology, fitness, and the outdoors.",
   keywords: [
-    "product reviews",
-    "travel gear reviews",
-    "best travel gadgets",
-    "electronics reviews",
-    "headphone reviews",
-    "standing desk reviews",
-    "fitness tracker reviews",
+    "product comparisons",
+    "product research",
     "buying guides",
-    "gear recommendations",
+    "gear comparisons",
+    "product features",
+    "product pros and cons",
+    "home essentials",
+    "technology",
+    "fitness gear",
+    "outdoor gear",
     "GearGeekz",
-    "best travel gear 2026",
-    "gear comparison",
-    "research-based product comparisons",
-    "unbiased reviews",
   ],
   authors: [{ name: "GearGeekz", url: "https://geargeekz.ridgepix.workers.dev" }],
   creator: "GearGeekz",
@@ -56,28 +53,20 @@ export const metadata: Metadata = {
     apple: assetUrl("/apple-touch-icon.svg"),
   },
   openGraph: {
-    title: "GearGeekz — Gear Up Smart",
+    title: "GearGeekz — Product Comparisons & Buying Guides",
     description:
-      "Premium product reviews and buying guides to help you discover the right gear for your life.",
+      "Research-led product comparisons and practical buying guides for choosing useful gear with confidence.",
     siteName: "GearGeekz",
     type: "website",
     url: "https://geargeekz.ridgepix.workers.dev",
     locale: "en_US",
-    images: [
-      {
-        url: assetUrl("/logo.svg"),
-        width: 1200,
-        height: 630,
-        alt: "GearGeekz — Gear Up Smart",
-      },
-    ],
+
   },
   twitter: {
-    card: "summary_large_image",
-    title: "GearGeekz — Gear Up Smart",
+    card: "summary",
+    title: "GearGeekz — Product Comparisons & Buying Guides",
     description:
-      "Premium product reviews and buying guides to help you discover the right gear for your life.",
-    creator: "@geargeekz",
+      "Research-led product comparisons and practical buying guides for choosing useful gear with confidence.",
   },
   robots: {
     index: true,
@@ -90,7 +79,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  category: "Product Reviews & Buying Guides",
+  category: "Product Comparisons & Buying Guides",
 };
 
 export default function RootLayout({
