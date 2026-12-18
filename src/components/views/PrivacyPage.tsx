@@ -22,7 +22,7 @@ export function PrivacyPage() {
               Your privacy is important to us. This policy explains how GearGeekz collects,
               uses, and protects your information.
             </p>
-            <p className="text-sm text-gray-400 mt-3">Last updated: March 1, 2026</p>
+            <p className="text-sm text-gray-400 mt-3">Last updated: December 18, 2026</p>
           </div>
         </div>
 
@@ -31,7 +31,7 @@ export function PrivacyPage() {
           <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
             GearGeekz (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy.
             This Privacy Policy explains how we collect, use, disclose, and safeguard your information
-            when you visit our website geargeekz.com (the &quot;Site&quot;). Please read this policy
+            when you visit GearGeekz at its current production address, https://geargeekz.ridgepix.workers.dev (the &quot;Site&quot;). Please read this policy
             carefully. If you do not agree with the terms of this privacy policy, please do not
             access the Site.
           </p>
@@ -231,14 +231,7 @@ export function PrivacyPage() {
               <li>The right to object to processing</li>
             </ul>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              To exercise any of these rights, please contact us at{' '}
-              <a
-                href="mailto:privacy@geargeekz.com"
-                className="text-[#007185] hover:text-[#c7511f] hover:underline"
-              >
-                privacy@geargeekz.com
-              </a>
-              .
+              To exercise any of these rights, please use the Contact Us form on the Site and include “Privacy Request” in your subject line.
             </p>
           </section>
 
@@ -263,13 +256,7 @@ export function PrivacyPage() {
 
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8. Contact Us</h2>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              If you have any questions or concerns about this Privacy Policy, please contact us at:{' '}
-              <a
-                href="mailto:privacy@geargeekz.com"
-                className="text-[#007185] hover:text-[#c7511f] hover:underline"
-              >
-                privacy@geargeekz.com
-              </a>
+              If you have any questions or concerns about this Privacy Policy, please use the Contact Us form on the Site and select or enter “Privacy Request” as the subject.
             </p>
           </section>
         </div>
