@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import { testConnection, db } from '@/lib/db';
-import { getLastAutoSeedError } from '@/lib/auto-seed';
 
 /**
  * GET /api/db-status — Lightweight database connection status check.
@@ -64,7 +63,7 @@ export async function GET() {
       status['action'] = 'seed';
       status['instructions'] = 'Database is connected but empty. The auto-seed should populate it on the next request, or visit /api/seed to seed manually.';
     }
-  } catch (e) {
+  } catch {
     status['hasData'] = false;
     status['action'] = 'seed';
     status['message'] = 'Database service is temporarily unavailable.';
