@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
+import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useDataStore, useEnsureData, getRelatedPosts } from '@/lib/data-store';
 import { getAuthorBySlug } from '@/data/authors';
 import { useRouterStore } from '@/lib/router';
@@ -200,6 +201,7 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
             { label: post.title },
           ]}
         />
+        <Disclosure />
 
         <article itemScope itemType="https://schema.org/BlogPosting">
           <meta itemProp="image" content={post.image} />
