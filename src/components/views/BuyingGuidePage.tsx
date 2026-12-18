@@ -65,7 +65,7 @@ const guideTypeConfig: Record<string, { label: string; icon: React.ElementType; 
 // Social Share Buttons Component
 function SocialShareButtons({ title, slug }: { title: string; slug: string }) {
   const [copied, setCopied] = useState(false);
-  const url = typeof window !== 'undefined' ? `${window.location.origin}/#guide/${slug}` : '';
+  const url = typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : '';
   const encodedTitle = encodeURIComponent(title);
   const encodedUrl = encodeURIComponent(url);
 
