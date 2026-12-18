@@ -26,7 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default function ProductRoute({ params }: { params: Promise<{ slug: string }> }) {
-  if (!getProductBySlug(params.slug)) notFound();
-  return <ContentPageShell><ProductDetailPage productSlug={params.slug} /></ContentPageShell>;
+export default async function ProductRoute({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!getProductBySlug(slug)) notFound();
+  return <ContentPageShell><ProductDetailPage productSlug={slug} /></ContentPageShell>;
 }
