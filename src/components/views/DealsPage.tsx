@@ -272,7 +272,7 @@ export function DealsPage() {
                   </div>
                   {/* Score badge */}
                   <div className="absolute bottom-3 right-3">
-                    <ScoreBadge rating={dealOfTheWeek.rating} size="md" />
+                    
                   </div>
                 </div>
 
