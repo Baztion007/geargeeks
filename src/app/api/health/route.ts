@@ -5,23 +5,8 @@ import { db, testConnection } from '@/lib/db';
 export async function GET() {
   const checks: Record<string, { status: string; details?: string; count?: number; latencyMs?: number }> = {};
 
-  // Check environment variables
-  const dbUrl = process.env.DATABASE_URL || 'NOT SET';
-  const hasAuthToken = !!process.env.DATABASE_AUTH_TOKEN;
-  const nodeEnv = process.env.NODE_ENV || 'NOT SET';
-  const isFileDb = dbUrl.startsWith('file:');
-  const isTurso = !isFileDb && dbUrl !== 'NOT SET';
-
-  // Mask the URL for security
-  const maskedUrl = isFileDb
-    ? dbUrl
-    : dbUrl === 'NOT SET'
-      ? 'NOT SET'
-      : dbUrl.substring(0, 35) + '...';
-
   checks['env'] = {
-    status: dbUrl === 'NOT SET' ? 'error' : 'ok',
-
+    status: process.env.DATABASE_URL ? 'ok' : 'error',
   };
 
   // Test actual database connection
@@ -39,7 +24,7 @@ export async function GET() {
     try {
       const productCount = await db.product.count();
       checks['products'] = { status: productCount > 0 ? 'ok' : 'warning', count: productCount, details: productCount === 0 ? 'No products — database may need seeding' : undefined };
-    } catch (error) {
+    } catch {
       checks['products'] = {
         status: 'error',
         details: 'Product data check unavailable',
