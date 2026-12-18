@@ -161,7 +161,7 @@ function HeroSection() {
   const featuredGuide = buyingGuides[0]; // "Best Travel Gadgets of 2026"
 
   return (
-    <section className="relative overflow-hidden hero-mesh-bg min-h-[70vh] flex flex-col justify-center noise-overlay">
+    <section className="relative overflow-hidden hero-mesh-bg min-h-[62vh] flex flex-col justify-center noise-overlay">
       {/* Dot grid particle animation layer */}
       <div className="absolute inset-0 hero-dot-grid pointer-events-none z-0" />
 
@@ -185,14 +185,14 @@ function HeroSection() {
           <div className="flex-1 text-center lg:text-left">
             <Badge className="bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 text-sm font-semibold mb-6 px-4 py-1.5 border border-amber-500/20 backdrop-blur-sm">
               <Compass className="w-3.5 h-3.5 mr-1.5" />
-              Featured Guide
+              Independent Gear Research
             </Badge>
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.05] mb-6 tracking-tight">
-              Discover the
-              <span className="block text-shimmer">Right Gear</span>
+              Make a
+              <span className="block text-shimmer">Smarter Gear Choice</span>
             </h1>
             <p className="text-base sm:text-lg lg:text-2xl text-gray-300/90 mb-6 sm:mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
-              Research-led product comparisons and practical buying guides to help you choose gear for everyday life, work, and travel.
+              Clear product comparisons and practical buying guides for the things you use every day — at home, at work, outdoors, and on the move.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
@@ -207,7 +207,7 @@ function HeroSection() {
                     className="relative bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-[#0f172a] font-bold text-lg px-8 py-5 rounded-xl shadow-lg shadow-amber-500/25 hover:shadow-xl hover:shadow-amber-500/30 transition-all active:scale-[0.98] h-auto"
                   >
                     <BookOpen className="w-5 h-5 mr-2" />
-                    Read Guide
+                    Explore Guide
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </div>
@@ -216,21 +216,21 @@ function HeroSection() {
                 variant="outline"
                 className="border-gray-500/50 text-gray-300 hover:text-white hover:border-white/80 bg-white/5 backdrop-blur-sm rounded-xl px-6 py-5"
                 onClick={() => {
-                  const el = document.getElementById('editors-picks');
+                  const el = document.getElementById('all-categories');
                   el?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                Browse Reviews
+                Explore Categories
               </Button>
             </div>
 
-            <p className="mt-8 sm:mt-10 text-sm sm:text-base text-gray-300">Research-led buying guides · Product comparisons · Clear affiliate disclosures</p>
+            <p className="mt-8 sm:mt-10 text-sm sm:text-base text-gray-300">Practical research · Clear pros and cons · Transparent affiliate disclosures</p>
 
             {/* Trust indicator pills */}
             <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-sm text-gray-400">
               <span className="flex items-center gap-1.5 bg-white/[0.06] backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/[0.08]">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                Independent
+                Editorial Focus
               </span>
               <span className="flex items-center gap-1.5 bg-white/[0.06] backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/[0.08]">
                 <Microscope className="w-4 h-4 text-emerald-400" />
@@ -238,7 +238,7 @@ function HeroSection() {
               </span>
               <span className="flex items-center gap-1.5 bg-white/[0.06] backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/[0.08]">
                 <Award className="w-4 h-4 text-amber-400" />
-                Trusted
+                Clear Comparisons
               </span>
             </div>
           </div>
@@ -252,7 +252,7 @@ function HeroSection() {
                     {getGuideTypeBadge(featuredGuide.guideType)}
                     <Badge className="bg-amber-500 text-[#0f172a] text-xs font-bold">
                       <TrendingUp className="w-3 h-3 mr-1" />
-                      Featured
+                      Editor's Pick
                     </Badge>
                   </div>
                   {/* Guide image */}
@@ -305,7 +305,7 @@ function HeroSection() {
       <div
         className="absolute bottom-6 left-1/2 scroll-indicator z-10 flex flex-col items-center gap-1 opacity-60 hover:opacity-100 transition-opacity duration-300 cursor-pointer"
         onClick={() => {
-          const el = document.getElementById('editors-picks');
+          const el = document.getElementById('all-categories');
           el?.scrollIntoView({ behavior: 'smooth' });
         }}
       >
@@ -339,7 +339,7 @@ function CategoriesSection() {
         <div className="flex items-center justify-between mb-10">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight accent-underline">Popular Categories</h2>
-            <p className="text-gray-500 dark:text-gray-400 mt-4 text-sm font-medium">Find the right gear for your lifestyle</p>
+            <p className="text-gray-500 dark:text-gray-400 mt-4 text-sm font-medium">Browse by the way you live, work, travel, and spend your time</p>
           </div>
           <Button
             variant="ghost"
@@ -421,7 +421,7 @@ function EditorsPicksSection() {
               <Award className="w-7 h-7 inline-block text-amber-500 mr-2 -mt-1" />
               Editor&apos;s Picks
             </h2>
-            <p className="text-gray-500 dark:text-gray-400 mt-4 text-sm font-medium">Our top-rated gear, handpicked by the editorial team</p>
+            <p className="text-gray-500 dark:text-gray-400 mt-4 text-sm font-medium">A curated starting point for comparing useful gear and everyday essentials</p>
           </div>
         </div>
 
@@ -569,10 +569,13 @@ function BuyingGuidesSection() {
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight accent-underline">
               <Compass className="w-7 h-7 inline-block text-amber-500 mr-2 -mt-1" />
-              Best Product Roundups
+              Buying Guides & Comparisons
             </h2>
-            <p className="text-gray-500 dark:text-gray-400 mt-4 text-sm font-medium">In-depth guides to help you choose the right gear</p>
+            <p className="text-gray-500 dark:text-gray-400 mt-4 text-sm font-medium">Practical explainers to help narrow your options and compare key features</p>
           </div>
+          <Button variant="ghost" className="hidden sm:flex text-amber-600 hover:text-amber-700" onClick={() => useRouterStore.getState().goToPage('guides')}>
+            All Guides <ChevronRight className="w-4 h-4 ml-1" />
+          </Button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
@@ -656,7 +659,7 @@ function FeaturedBrandsSection() {
               <Users className="w-7 h-7 inline-block text-amber-500 mr-2 -mt-1" />
               Featured Brands
             </h2>
-            <p className="text-gray-500 dark:text-gray-400 mt-4 text-sm font-medium">Trusted names we review and recommend</p>
+            <p className="text-gray-500 dark:text-gray-400 mt-4 text-sm font-medium">Explore the brands represented in our product research</p>
           </div>
         </div>
 
@@ -768,9 +771,7 @@ function TrustBlock() {
             <div>
               <h3 className="font-bold text-gray-900 dark:text-white text-base mb-1.5">Our Editorial Pledge</h3>
               <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
-                GearGeekz operates with complete editorial independence. While we earn commissions through
-                affiliate programs, this never affects which products we recommend or how we rate them.
-                Our product coverage is based on published information and research. We aim to explain both advantages and limitations, identify the basis for important claims, and disclose affiliate relationships.
+                GearGeekz may earn a commission when readers buy through qualifying links. That does not change the price paid by the reader. Our comparisons are based on published product information, manufacturer materials, and available independent coverage. We aim to explain both advantages and limitations, distinguish research from hands-on testing, and disclose affiliate relationships clearly.
               </p>
             </div>
           </div>
