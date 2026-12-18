@@ -29,7 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const brandPages: MetadataRoute.Sitemap = brands.map((brand) => ({
     url: `${SITE_URL}/brands/${brand.slug}`,
-    lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.7,
   }));
