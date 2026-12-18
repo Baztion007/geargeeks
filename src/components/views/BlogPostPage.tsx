@@ -380,7 +380,7 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
                             {product.title}
                           </h4>
                           <div className="flex items-center gap-2 mt-1">
-                            <span className="text-xs text-amber-600 font-medium">★ {product.rating.toFixed(1)}</span>
+                            
                             {product.bestFor.length > 0 && (
                               <span className="text-[10px] text-gray-500 dark:text-gray-400">{product.bestFor[0]}</span>
                             )}
