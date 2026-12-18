@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { requireAdminSession } from '@/lib/require-admin-session';
 import { db, testConnection } from '@/lib/db';
 import { getLastAutoSeedError } from '@/lib/auto-seed';
 
@@ -13,7 +14,10 @@ import { getLastAutoSeedError } from '@/lib/auto-seed';
  *
  * This is intentionally verbose to help diagnose issues on Cloudflare Workers.
  */
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const unauthorized = await requireAdminSession(request);
+  if (unauthorized) return unauthorized;
+
   const info: Record<string, unknown> = {
     timestamp: new Date().toISOString(),
     runtime: typeof process !== 'undefined' ? 'node' : 'edge',

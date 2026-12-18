@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import { testConnection, db } from '@/lib/db';
-import { getLastAutoSeedError } from '@/lib/auto-seed';
 
 /**
  * GET /api/db-status — Lightweight database connection status check.
@@ -34,22 +33,18 @@ export async function GET() {
     const isNetwork = errorMsg.includes('ECONNREFUSED') || errorMsg.includes('fetch failed') ||
       errorMsg.includes('ENOTFOUND') || errorMsg.includes('timeout');
 
-    status['error'] = errorMsg;
     status['errorType'] = is401 ? 'auth' : is403 ? 'forbidden' : isNetwork ? 'network' : 'unknown';
-    status['autoSeedError'] = getLastAutoSeedError();
 
     if (is401 || is403) {
       status['action'] = 'update_token';
-      status['instructions'] = isTurso
-        ? 'The DATABASE_AUTH_TOKEN in Cloudflare Workers secrets does not match the Turso database token. Steps to fix: 1) Go to Turso dashboard → your database → Tokens → Create a new token. 2) Copy the token value. 3) Go to Cloudflare Dashboard → Workers & Pages → geargeekz → Settings → Variables and Secrets. 4) Update DATABASE_AUTH_TOKEN with the new token. 5) Redeploy the Worker.'
-        : 'Database authentication failed. Check your DATABASE_URL and DATABASE_AUTH_TOKEN environment variables.';
+      status['message'] = 'Database service is temporarily unavailable.';
       status['tokenStatus'] = hasAuthToken ? 'set_but_invalid' : 'not_set';
     } else if (isNetwork) {
       status['action'] = 'check_url';
-      status['instructions'] = 'Cannot reach the database server. Check that DATABASE_URL is correct and the database server is running.';
+      status['message'] = 'Database service is temporarily unavailable.';
     } else {
       status['action'] = 'check_config';
-      status['instructions'] = 'Database connection failed with an unexpected error. Check DATABASE_URL and DATABASE_AUTH_TOKEN in your deployment environment.';
+      status['message'] = 'Database service is temporarily unavailable.';
     }
 
     return NextResponse.json(status, {
@@ -68,11 +63,10 @@ export async function GET() {
       status['action'] = 'seed';
       status['instructions'] = 'Database is connected but empty. The auto-seed should populate it on the next request, or visit /api/seed to seed manually.';
     }
-  } catch (e) {
+  } catch {
     status['hasData'] = false;
-    status['dataError'] = e instanceof Error ? e.message : String(e);
     status['action'] = 'seed';
-    status['instructions'] = 'Database is connected but tables may not exist. Try seeding the database.';
+    status['message'] = 'Database service is temporarily unavailable.';
   }
 
   return NextResponse.json(status, {

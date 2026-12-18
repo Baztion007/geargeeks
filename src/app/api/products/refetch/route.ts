@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { requireAdminSession } from '@/lib/require-admin-session';
 
 /**
  * POST /api/products/refetch
@@ -20,6 +21,9 @@ import { db } from '@/lib/db';
  * Returns the updated product.
  */
 export async function POST(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
+
   try {
     const body = await req.json();
     const { slug, asin: asinParam, overwrite = false } = body;
@@ -51,7 +55,11 @@ export async function POST(req: NextRequest) {
     const baseUrl = req.nextUrl.origin || 'http://localhost:3000';
     const fetchRes = await fetch(`${baseUrl}/api/products/auto-fetch`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(req.headers.get('cookie') ? { cookie: req.headers.get('cookie')! } : {}),
+        ...(req.headers.get('authorization') ? { authorization: req.headers.get('authorization')! } : {}),
+      },
       body: JSON.stringify({ inputs: [`https://www.amazon.com/dp/${asin}`] }),
     });
     const fetchData = await fetchRes.json();

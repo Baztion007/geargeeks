@@ -9,6 +9,7 @@ import { blogPosts } from '@/data/blog-posts';
 
 // Import auto-seed module to reset its flag after manual seeding
 import { resetAutoSeedFlag } from '@/lib/auto-seed';
+import { requireAdminSession } from '@/lib/require-admin-session';
 
 // ─── Table creation SQL (all tables needed by the app) ────────────────────────
 // These run before any seeding to ensure the database schema exists.
@@ -205,7 +206,10 @@ const MIGRATION_SQL = [
 ];
 
 // GET /api/seed — Diagnostics: check current DB status
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
+
   const info: Record<string, unknown> = {};
 
   info.env = {
@@ -263,42 +267,20 @@ export async function GET() {
 }
 
 // POST /api/seed — Seed database from TypeScript data files
-// Query params: ?force=true to force reseed | ?reset=true to drop & recreate tables first
+// Query param: ?force=true to update existing seeded records (admin only).
 export async function POST(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
+
   const errors: string[] = [];
   const migrationResults: string[] = [];
 
   try {
     const { searchParams } = new URL(req.url);
     const force = searchParams.get('force') === 'true';
-    const reset = searchParams.get('reset') === 'true';
 
-    // ─── Step 0 (optional): Drop and recreate all tables ──────────────────────────
-    // Use ?reset=true to completely wipe the database and start fresh.
-    // This is useful when the schema is corrupted or missing columns can't be added.
-    if (reset) {
-      const DROP_TABLES_SQL = [
-        'DROP TABLE IF EXISTS Product',
-        'DROP TABLE IF EXISTS CategoryDB',
-        'DROP TABLE IF EXISTS BrandDB',
-        'DROP TABLE IF EXISTS BlogPost',
-        'DROP TABLE IF EXISTS contact_messages',
-        'DROP TABLE IF EXISTS NewsletterSubscriber',
-        'DROP TABLE IF EXISTS UserReview',
-        'DROP TABLE IF EXISTS PriceAlert',
-        'DROP TABLE IF EXISTS AffiliateMerchantConfig',
-        'DROP TABLE IF EXISTS AffiliateGlobalSettings',
-      ];
-      for (const sql of DROP_TABLES_SQL) {
-        try {
-          await db.$executeRawUnsafe(sql);
-        } catch (e) {
-          const msg = e instanceof Error ? e.message : String(e);
-          errors.push(`Drop table warning: ${msg.substring(0, 100)}`);
-        }
-      }
-      migrationResults.push('All tables dropped for full reset');
-    }
+
+    // Destructive table resets are intentionally not supported by this endpoint.
 
     // ─── Step 1: Ensure all tables exist ────────────────────────────────────────
     for (const sql of CREATE_TABLES_SQL) {
@@ -312,11 +294,7 @@ export async function POST(req: NextRequest) {
     }
 
     // ─── Step 1.5: Run migrations — add missing columns ─────────────────────────
-    // If any migrations succeed (meaning columns were missing), we do an
-    // automatic reset+reseed because ALTER TABLE alone doesn't fix existing
-    // data that was inserted without those columns, and UPDATE queries
-    // referencing new columns would fail on rows that don't have them.
-    let needsFullReset = false;
+    // Migrations add missing columns in place; existing data is preserved.
     for (const sql of MIGRATION_SQL) {
       try {
         await db.$executeRawUnsafe(sql);
@@ -324,7 +302,6 @@ export async function POST(req: NextRequest) {
         const match = sql.match(/ALTER TABLE (\w+) ADD COLUMN (\w+)/);
         if (match) {
           migrationResults.push(`Added ${match[2]} to ${match[1]}`);
-          needsFullReset = true;
         }
       } catch (e) {
         // "duplicate column name" or "already exists" is expected if column exists
@@ -335,30 +312,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // If migrations were needed, auto-reset to ensure clean data
-    if (needsFullReset && !reset) {
-      console.log('Schema was outdated (migrations applied). Auto-resetting tables for clean data...');
-      const DROP_TABLES_SQL = [
-        'DROP TABLE IF EXISTS Product',
-        'DROP TABLE IF EXISTS CategoryDB',
-        'DROP TABLE IF EXISTS BrandDB',
-        'DROP TABLE IF EXISTS BlogPost',
-        'DROP TABLE IF EXISTS contact_messages',
-        'DROP TABLE IF EXISTS NewsletterSubscriber',
-        'DROP TABLE IF EXISTS UserReview',
-        'DROP TABLE IF EXISTS PriceAlert',
-        'DROP TABLE IF EXISTS AffiliateMerchantConfig',
-        'DROP TABLE IF EXISTS AffiliateGlobalSettings',
-      ];
-      for (const sql of DROP_TABLES_SQL) {
-        try { await db.$executeRawUnsafe(sql); } catch { /* ok */ }
-      }
-      // Recreate tables with the correct schema
-      for (const sql of CREATE_TABLES_SQL) {
-        try { await db.$executeRawUnsafe(sql); } catch { /* ok */ }
-      }
-      migrationResults.push('Auto-reset: tables dropped and recreated for schema consistency');
-    }
+    // Migrations only add missing columns; existing tables and data are preserved.
 
     const result = {
       products: { seeded: 0, skipped: 0, errors: 0 },
@@ -587,14 +541,9 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error('Error seeding database:', error);
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-    const errorStack = error instanceof Error ? error.stack : undefined;
     return NextResponse.json({
       error: 'Failed to seed database',
       details: errorMessage,
-      stack: process.env.NODE_ENV === 'development' ? errorStack : undefined,
-      dbUrl: process.env.DATABASE_URL ? `${process.env.DATABASE_URL.substring(0, 30)}...` : 'NOT SET',
-      hasAuthToken: !!process.env.DATABASE_AUTH_TOKEN,
-      env: process.env.NODE_ENV,
       migrationsRun: migrationResults,
       earlierWarnings: errors.length > 0 ? errors : undefined,
     }, { status: 500 });

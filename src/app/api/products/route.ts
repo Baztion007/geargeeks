@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db, testConnection } from '@/lib/db';
 import { ensureSeeded } from '@/lib/auto-seed';
+import { requireAdminSession } from '@/lib/require-admin-session';
 
 // JSON string fields that need parsing when reading from DB
 const JSON_ARRAY_FIELDS = ['gallery', 'pros', 'cons', 'tags', 'bestFor', 'relatedProducts'] as const;
@@ -123,8 +124,6 @@ export async function GET(req: NextRequest) {
 
         // Test connection to give better diagnostics
         const connTest = await testConnection();
-        const dbUrl = process.env.DATABASE_URL || 'NOT SET';
-        const hasToken = !!process.env.DATABASE_AUTH_TOKEN;
 
         const isAuthError = !connTest.ok && (connTest.error?.includes('401') || connTest.error?.includes('403') || connTest.error?.includes('Unauthorized'));
 
@@ -134,16 +133,7 @@ export async function GET(req: NextRequest) {
           error: 'Database query failed',
           connectionFailed: !connTest.ok,
           errorType: isAuthError ? 'auth' : !connTest.ok ? 'network' : 'query',
-          diagnostics: {
-            dbUrl: dbUrl === 'NOT SET' ? 'NOT SET' : dbUrl.substring(0, 40) + '...',
-            authTokenSet: hasToken,
-            connectionOk: connTest.ok,
-            connectionError: connTest.error,
-            hint: !hasToken ? 'DATABASE_AUTH_TOKEN is not set — check Cloudflare Workers secrets' :
-                  !connTest.ok ? `Connection test failed: ${connTest.error}` :
-                   'Database connected but query failed — tables may not exist. Try /api/seed',
-          },
-        }, { status: 503, headers: { 'Cache-Control': 'no-store, max-age=0' } });
+          }, { status: 503, headers: { 'Cache-Control': 'no-store, max-age=0' } });
       }
     }
 
@@ -158,8 +148,6 @@ export async function GET(req: NextRequest) {
 
     // Test connection for better error message
     const connTest = await testConnection();
-    const dbUrl = process.env.DATABASE_URL || 'NOT SET';
-    const hasToken = !!process.env.DATABASE_AUTH_TOKEN;
 
     const isAuthError = !connTest.ok && (connTest.error?.includes('401') || connTest.error?.includes('403') || connTest.error?.includes('Unauthorized'));
 
@@ -167,21 +155,15 @@ export async function GET(req: NextRequest) {
       error: 'Failed to fetch products',
       connectionFailed: !connTest.ok,
       errorType: isAuthError ? 'auth' : !connTest.ok ? 'network' : 'unknown',
-      diagnostics: {
-        dbUrl: dbUrl === 'NOT SET' ? 'NOT SET' : dbUrl.substring(0, 40) + '...',
-        authTokenSet: hasToken,
-        connectionOk: connTest.ok,
-        connectionError: connTest.error,
-        hint: !hasToken ? 'DATABASE_AUTH_TOKEN is not set — check Cloudflare Workers secrets' :
-              !connTest.ok ? `Connection test failed: ${connTest.error}` :
-               'Unexpected error — check server logs',
-      },
-    }, { status: 500, headers: { 'Cache-Control': 'no-store, max-age=0' } });
+      }, { status: 500, headers: { 'Cache-Control': 'no-store, max-age=0' } });
   }
 }
 
 // POST /api/products — Create a new product
 export async function POST(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
+
   try {
     const body = await req.json();
 
@@ -245,6 +227,9 @@ export async function POST(req: NextRequest) {
 // PATCH /api/products — Update a product
 // Body: { slug: string, ...updates }
 export async function PATCH(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
+
   try {
     const body = await req.json();
     const { slug, ...updates } = body;
@@ -291,6 +276,9 @@ export async function PATCH(req: NextRequest) {
 // DELETE /api/products — Delete a product
 // Body: { slug: string }
 export async function DELETE(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
+
   try {
     const body = await req.json();
     const { slug } = body;

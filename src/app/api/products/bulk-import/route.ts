@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { requireAdminSession } from '@/lib/require-admin-session';
 
 const JSON_ARRAY_FIELDS = ['gallery', 'pros', 'cons', 'tags', 'bestFor', 'relatedProducts'] as const;
 const JSON_OBJECT_FIELDS = ['features', 'ratingBreakdown', 'specifications'] as const;
@@ -93,6 +94,9 @@ interface BulkImportItem {
 
 // POST /api/products/bulk-import
 export async function POST(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
+
   try {
     const body = await req.json();
     const { products, defaultCategory, defaultCategorySlug, defaultBrand, defaultBrandSlug, defaultMerchant } = body;

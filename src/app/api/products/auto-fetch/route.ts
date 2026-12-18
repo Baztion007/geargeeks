@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAdminSession } from '@/lib/require-admin-session';
 
 /**
  * POST /api/products/auto-fetch
@@ -19,6 +20,9 @@ import { NextRequest, NextResponse } from 'next/server';
  * Returns a "preview" payload (does NOT persist to DB).
  */
 export async function POST(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
+
   try {
     const body = await req.json();
     const { inputs } = body;

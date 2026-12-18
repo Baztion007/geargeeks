@@ -7,15 +7,9 @@
 
 // ─── Configuration ─────────────────────────────────────────────────────────────
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'geargeekz2026';
-const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || 'gs-default-secret-change-in-production';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || '';
 
-// Runtime password override (allows password changes without env var restart)
-let runtimePassword: string | null = null;
-
-function getActivePassword(): string {
-  return runtimePassword || ADMIN_PASSWORD;
-}
 
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOCKOUT_BASE_DURATION = 60 * 1000; // 1 minute base, grows exponentially
@@ -34,10 +28,10 @@ function getTextEncoder(): TextEncoder {
 }
 
 async function deriveKey(): Promise<CryptoKey> {
-  // Derive a 256-bit AES-CBC key from the session secret using SHA-256
+  // Derive a 256-bit AES-GCM key from the configured session secret using SHA-256
   const encoder = getTextEncoder();
   const keyMaterial = await crypto.subtle.digest('SHA-256', encoder.encode(SESSION_SECRET));
-  return crypto.subtle.importKey('raw', keyMaterial, { name: 'AES-CBC' }, false, ['encrypt', 'decrypt']);
+  return crypto.subtle.importKey('raw', keyMaterial, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
 }
 
 function arrayBufferToHex(buffer: ArrayBuffer): string {
@@ -54,9 +48,9 @@ function hexToUint8Array(hex: string): Uint8Array {
 
 async function encrypt(text: string): Promise<string> {
   const key = await deriveKey();
-  const iv = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
   const encoder = getTextEncoder();
-  const encrypted = await crypto.subtle.encrypt({ name: 'AES-CBC', iv }, key, encoder.encode(text));
+  const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoder.encode(text));
   return arrayBufferToHex(iv.buffer as ArrayBuffer) + ':' + arrayBufferToHex(encrypted);
 }
 
@@ -68,7 +62,7 @@ async function decrypt(encryptedText: string): Promise<string | null> {
     const iv = hexToUint8Array(parts[0]);
     const encrypted = hexToUint8Array(parts[1]);
     const decrypted = await crypto.subtle.decrypt(
-      { name: 'AES-CBC', iv: iv.buffer as ArrayBuffer },
+      { name: 'AES-GCM', iv: iv.buffer as ArrayBuffer },
       key,
       encrypted.buffer as ArrayBuffer,
     );
@@ -226,7 +220,7 @@ function resetAttempts(ip: string) {
 
 function verifyPassword(password: string): boolean {
   // Constant-time comparison to prevent timing attacks
-  const expected = getActivePassword();
+  const expected = ADMIN_PASSWORD;
   if (password.length !== expected.length) {
     // Perform a dummy comparison to maintain constant time
     constantTimeCompare(password, password);
@@ -261,6 +255,12 @@ export const adminSecurity = {
   // Authentication
   async login(password: string, ip: string): Promise<{ success: boolean; token?: string; error?: string; lockoutRemainingMs?: number }> {
     addAuditEntry(ip, 'LOGIN_ATTEMPT', false);
+
+    // Fail closed: never fall back to a built-in/default admin credential.
+    if (!ADMIN_PASSWORD || ADMIN_PASSWORD.length < 12 || !SESSION_SECRET || SESSION_SECRET.length < 32) {
+      addAuditEntry(ip, 'LOGIN_CONFIG_ERROR', false, 'Admin secrets are missing or too weak');
+      return { success: false, error: 'Admin authentication is not securely configured. Set ADMIN_PASSWORD (12+ characters) and ADMIN_SESSION_SECRET (32+ characters) in Cloudflare Secrets.' };
+    }
 
     // Check IP allowlist
     if (!isIPAllowed(ip)) {
@@ -317,25 +317,14 @@ export const adminSecurity = {
     // Token simply becomes invalid by not being renewed
   },
 
-  // Change password
-  changePassword(currentPassword: string, newPassword: string, ip: string): { success: boolean; error?: string } {
-    if (!verifyPassword(currentPassword)) {
-      addAuditEntry(ip, 'PASSWORD_CHANGE_FAILED', false, 'Current password incorrect');
-      return { success: false, error: 'Current password is incorrect' };
-    }
-
-    if (newPassword.length < 8) {
-      return { success: false, error: 'New password must be at least 8 characters' };
-    }
-
-    if (newPassword === currentPassword) {
-      return { success: false, error: 'New password must be different from current password' };
-    }
-
-    // Update the runtime password (persists until server restart)
-    runtimePassword = newPassword;
-    addAuditEntry(ip, 'PASSWORD_CHANGE_SUCCESS', true, 'Password changed successfully');
-    return { success: true };
+  // Password changes must be made through the deployment secret manager.
+  // Worker isolate memory is not durable across requests or deployments.
+  changePassword(_currentPassword: string, _newPassword: string, ip: string): { success: boolean; error?: string } {
+    addAuditEntry(ip, 'PASSWORD_CHANGE_REJECTED', false, 'Use Cloudflare ADMIN_PASSWORD secret');
+    return {
+      success: false,
+      error: 'Admin passwords are managed through the ADMIN_PASSWORD Cloudflare secret. Update that secret and deploy a new Worker version.',
+    };
   },
 
   // Get audit log
