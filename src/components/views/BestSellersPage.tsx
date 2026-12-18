@@ -72,7 +72,7 @@ export function BestSellersPage() {
         {/* Featured products */}
         {selectedCategory === 'all' && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            {allBestSellers.slice(0, 3).map((product, index) => {
+            {allBestSellers.slice(0, 3).map((product) => {
               return (
                 <Card
                   key={product.id}
