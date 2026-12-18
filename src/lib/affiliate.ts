@@ -71,14 +71,8 @@ export const siteData = {
   name: 'GearGeekz',
   url: 'https://geargeekz.ridgepix.workers.dev',
   logo: assetUrl('/logo.svg'),
-  tagline: 'Gear Up Smart',
-  description: 'Premium product reviews and buying guides to help you discover the right gear for your life.',
-  contactEmail: 'hello@geargeekz.com',
-  socialProfiles: [
-    'https://twitter.com/geargeekz',
-    'https://facebook.com/geargeekz',
-    'https://instagram.com/geargeekz',
-  ],
+  tagline: 'Product Comparisons & Buying Guides',
+  description: 'Research-led product comparisons and practical buying guides for everyday gear across home, work, technology, fitness, and the outdoors.',
 };
 
 export function generateOrganizationJsonLd() {
@@ -87,9 +81,7 @@ export function generateOrganizationJsonLd() {
     '@type': 'Organization',
     name: siteData.name,
     url: siteData.url,
-    logo: `${siteData.url}${siteData.logo}`,
-    email: siteData.contactEmail,
-    sameAs: siteData.socialProfiles,
+    logo: new URL(siteData.logo, siteData.url).toString(),
     description: siteData.description,
   };
 }
