@@ -10,8 +10,9 @@ export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const post = getBlogPostBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getBlogPostBySlug(slug);
   if (!post) return { title: 'Article Not Found', robots: { index: false, follow: false } };
   const title = post.title;
   const description = post.excerpt;
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function BlogPostRoute({ params }: { params: { slug: string } }) {
+export default function BlogPostRoute({ params }: { params: Promise<{ slug: string }> }) {
   if (!getBlogPostBySlug(params.slug)) notFound();
   return <ContentPageShell><BlogPostPage postSlug={params.slug} /></ContentPageShell>;
 }
