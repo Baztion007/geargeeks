@@ -10,12 +10,6 @@
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || '';
 
-// Runtime password override (allows password changes without env var restart)
-let runtimePassword: string | null = null;
-
-function getActivePassword(): string {
-  return runtimePassword || ADMIN_PASSWORD;
-}
 
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOCKOUT_BASE_DURATION = 60 * 1000; // 1 minute base, grows exponentially
@@ -226,7 +220,7 @@ function resetAttempts(ip: string) {
 
 function verifyPassword(password: string): boolean {
   // Constant-time comparison to prevent timing attacks
-  const expected = getActivePassword();
+  const expected = ADMIN_PASSWORD;
   if (password.length !== expected.length) {
     // Perform a dummy comparison to maintain constant time
     constantTimeCompare(password, password);
@@ -323,25 +317,14 @@ export const adminSecurity = {
     // Token simply becomes invalid by not being renewed
   },
 
-  // Change password
-  changePassword(currentPassword: string, newPassword: string, ip: string): { success: boolean; error?: string } {
-    if (!verifyPassword(currentPassword)) {
-      addAuditEntry(ip, 'PASSWORD_CHANGE_FAILED', false, 'Current password incorrect');
-      return { success: false, error: 'Current password is incorrect' };
-    }
-
-    if (newPassword.length < 8) {
-      return { success: false, error: 'New password must be at least 8 characters' };
-    }
-
-    if (newPassword === currentPassword) {
-      return { success: false, error: 'New password must be different from current password' };
-    }
-
-    // Update the runtime password (persists until server restart)
-    runtimePassword = newPassword;
-    addAuditEntry(ip, 'PASSWORD_CHANGE_SUCCESS', true, 'Password changed successfully');
-    return { success: true };
+  // Password changes must be made through the deployment secret manager.
+  // Worker isolate memory is not durable across requests or deployments.
+  changePassword(_currentPassword: string, _newPassword: string, ip: string): { success: boolean; error?: string } {
+    addAuditEntry(ip, 'PASSWORD_CHANGE_REJECTED', false, 'Use Cloudflare ADMIN_PASSWORD secret');
+    return {
+      success: false,
+      error: 'Admin passwords are managed through the ADMIN_PASSWORD Cloudflare secret. Update that secret and deploy a new Worker version.',
+    };
   },
 
   // Get audit log
