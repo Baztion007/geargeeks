@@ -85,15 +85,7 @@ export function BestSellersPage() {
                   onClick={() => goToProduct(product.slug)}
                 >
                   {/* Rank header */}
-                  <div
-                    className={`p-3 flex items-center justify-center gap-2 ${
-                      rank === 1
-                        ? 'bg-amber-500'
-                        : rank === 2
-                        ? 'bg-gray-400'
-                        : 'bg-amber-700'
-                    } text-white`}
-                  >
+                  <div className="p-3 flex items-center justify-center gap-2 bg-amber-600 text-white">
                     <span className="font-bold text-lg">Featured Selection</span>
                   </div>
                   <CardContent className="p-4 text-center">
