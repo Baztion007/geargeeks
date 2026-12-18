@@ -285,8 +285,7 @@ function navigateToRoute(route: RoutePath): void {
   }
 
   const hash = routeToHash(route);
-  window.history.pushState({ route }, '', hash ? `/#${hash}` : '/');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.location.assign(hash ? `/#${hash}` : '/');
 }
 
 function routeToPath(route: RoutePath): string | null {
@@ -296,6 +295,8 @@ function routeToPath(route: RoutePath): string | null {
     case 'brand': return `/brands/${encodeURIComponent(route.slug)}`;
     case 'buying-guide': return `/guides/${encodeURIComponent(route.slug)}`;
     case 'blog-post': return `/blog/${encodeURIComponent(route.slug)}`;
+    case 'blog': return '/blog';
+    case 'guides': return '/guides';
     default: return null;
   }
 }
