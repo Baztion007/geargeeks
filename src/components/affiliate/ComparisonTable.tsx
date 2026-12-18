@@ -283,7 +283,7 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
                 <td
                   key={product.id}
                   className={`p-3 ${
-                    product.rating === maxRating
+                    idx === overallWinnerIndex && prods.length > 1
                       ? 'bg-amber-50/30 dark:bg-amber-900/5'
                       : ''
                   }`}
