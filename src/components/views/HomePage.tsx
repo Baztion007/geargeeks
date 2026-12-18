@@ -457,9 +457,9 @@ function TrendingSection() {
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight accent-underline">
               <TrendingUp className="w-7 h-7 inline-block text-amber-500 mr-2 -mt-1" />
-              Trending Now
+              Recently Updated
             </h2>
-            <p className="text-gray-500 dark:text-gray-400 mt-4 text-sm font-medium">Recently updated and highly rated by our team</p>
+            <p className="text-gray-500 dark:text-gray-400 mt-4 text-sm font-medium">Catalogue entries ordered by their recorded update date</p>
           </div>
         </div>
 
@@ -476,7 +476,7 @@ function TrendingSection() {
   );
 }
 
-// ─── Recently Updated Reviews Section ───────────────────────────────────────
+// ─── Recently Updated Products Section ───────────────────────────────────────
 function RecentlyUpdatedSection() {
   const products = useDataStore((s) => s.products);
   const recentlyUpdated = getRecentlyUpdated(products);
@@ -491,7 +491,7 @@ function RecentlyUpdatedSection() {
               <Clock className="w-7 h-7 inline-block text-sky-600 mr-2 -mt-1" />
               Recently Updated Reviews
             </h2>
-            <p className="text-gray-500 dark:text-gray-400 mt-4 text-sm font-medium">Fresh reviews and re-evaluations from our team</p>
+            <p className="text-gray-500 dark:text-gray-400 mt-4 text-sm font-medium">Recent catalogue updates based on available product information</p>
           </div>
         </div>
 
