@@ -1,0 +1,29 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { buyingGuides, getBuyingGuideBySlug } from '@/data/buying-guides';
+import { BuyingGuidePage } from '@/components/views/BuyingGuidePage';
+import { ContentPageShell } from '@/components/layout/ContentPageShell';
+
+const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
+
+export function generateStaticParams() {
+  return buyingGuides.map((guide) => ({ slug: guide.slug }));
+}
+
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const guide = getBuyingGuideBySlug(params.slug);
+  if (!guide) return { title: 'Guide Not Found', robots: { index: false, follow: false } };
+  const title = guide.title;
+  const description = guide.excerpt;
+  const url = `${SITE_URL}/guides/${guide.slug}`;
+  return {
+    title, description, alternates: { canonical: url },
+    openGraph: { type: 'article', title, description, url, images: guide.image ? [guide.image] : [] },
+    twitter: { card: 'summary_large_image', title, description },
+  };
+}
+
+export default function GuideRoute({ params }: { params: { slug: string } }) {
+  if (!getBuyingGuideBySlug(params.slug)) notFound();
+  return <ContentPageShell><BuyingGuidePage guideSlug={params.slug} /></ContentPageShell>;
+}
