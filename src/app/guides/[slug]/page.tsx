@@ -10,8 +10,9 @@ export function generateStaticParams() {
   return buyingGuides.map((guide) => ({ slug: guide.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const guide = getBuyingGuideBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const guide = getBuyingGuideBySlug(slug);
   if (!guide) return { title: 'Guide Not Found', robots: { index: false, follow: false } };
   const title = guide.title;
   const description = guide.excerpt;
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function GuideRoute({ params }: { params: { slug: string } }) {
+export default function GuideRoute({ params }: { params: Promise<{ slug: string }> }) {
   if (!getBuyingGuideBySlug(params.slug)) notFound();
   return <ContentPageShell><BuyingGuidePage guideSlug={params.slug} /></ContentPageShell>;
 }
