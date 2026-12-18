@@ -39,18 +39,13 @@ export const useRouterStore = create<RouterState>((set) => ({
 
   navigate: (route: RoutePath) => {
     set({ route });
-    // Update hash for back button support
-    const hash = routeToHash(route);
-    if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', `#${hash}`);
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigateToRoute(route);
   },
 
   goHome: () => set((state) => {
     const route: RoutePath = { page: 'home' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -59,7 +54,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToProduct: (slug: string) => set((state) => {
     const route: RoutePath = { page: 'product', slug };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', `#product/${slug}`);
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -68,7 +63,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToCategory: (slug: string) => set((state) => {
     const route: RoutePath = { page: 'category', slug };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', `#category/${slug}`);
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -77,7 +72,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToBrand: (slug: string) => set((state) => {
     const route: RoutePath = { page: 'brand', slug };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', `#brand/${slug}`);
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -86,7 +81,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToSearch: (query: string) => set((state) => {
     const route: RoutePath = { page: 'search', query };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', `#search/${encodeURIComponent(query)}`);
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -95,7 +90,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToBuyingGuide: (slug: string) => set((state) => {
     const route: RoutePath = { page: 'buying-guide', slug };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', `#guide/${slug}`);
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -104,7 +99,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToAuthor: (slug: string) => set((state) => {
     const route: RoutePath = { page: 'author', slug };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', `#author/${slug}`);
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -114,7 +109,7 @@ export const useRouterStore = create<RouterState>((set) => ({
     // This is safe because SimplePage only includes pages without required slugs/queries
     const route = { page } as RoutePath;
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', `#${page}`);
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -123,7 +118,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToWishlist: () => set((state) => {
     const route: RoutePath = { page: 'wishlist' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#wishlist');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -132,7 +127,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToCompare: () => set((state) => {
     const route: RoutePath = { page: 'compare' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#compare');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -141,7 +136,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToBlogPost: (slug: string) => set((state) => {
     const route: RoutePath = { page: 'blog-post', slug };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', `#blog/${slug}`);
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -150,7 +145,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToGuides: () => set((state) => {
     const route: RoutePath = { page: 'guides' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#guides');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -159,7 +154,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToTrending: () => set((state) => {
     const route: RoutePath = { page: 'trending' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#trending');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -168,7 +163,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToBookmarks: () => set((state) => {
     const route: RoutePath = { page: 'bookmarks' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#bookmarks');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -177,7 +172,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToGearFinder: () => set((state) => {
     const route: RoutePath = { page: 'gear-finder' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#gear-finder');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -186,7 +181,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToAffiliateSettings: () => set((state) => {
     const route: RoutePath = { page: 'affiliate-settings' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#affiliate-settings');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -195,7 +190,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToAdmin: () => set((state) => {
     const route: RoutePath = { page: 'admin' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#admin');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -204,7 +199,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToAdminProducts: () => set((state) => {
     const route: RoutePath = { page: 'admin-products' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#admin-products');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -213,7 +208,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToAdminCategories: () => set((state) => {
     const route: RoutePath = { page: 'admin-categories' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#admin-categories');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -222,7 +217,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToAdminBrands: () => set((state) => {
     const route: RoutePath = { page: 'admin-brands' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#admin-brands');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -231,7 +226,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToAdminAffiliate: () => set((state) => {
     const route: RoutePath = { page: 'admin-affiliate' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#admin-affiliate');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -240,7 +235,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToAdminMessages: () => set((state) => {
     const route: RoutePath = { page: 'admin-messages' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#admin-messages');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -249,7 +244,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToAdminBlog: () => set((state) => {
     const route: RoutePath = { page: 'admin-blog' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#admin-blog');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -258,7 +253,7 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToBestSellers: () => set((state) => {
     const route: RoutePath = { page: 'best-sellers' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#best-sellers');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
@@ -267,12 +262,43 @@ export const useRouterStore = create<RouterState>((set) => ({
   goToDeals: () => set((state) => {
     const route: RoutePath = { page: 'deals' };
     if (typeof window !== 'undefined') {
-      window.history.pushState({ route }, '', '#deals');
+      navigateToRoute(route);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return { route };
   }),
 }))
+
+
+/**
+ * Use crawlable App Router URLs for editorial content. Keep utility and
+ * account-style views in the existing hash router until they have dedicated
+ * server routes.
+ */
+function navigateToRoute(route: RoutePath): void {
+  if (typeof window === 'undefined') return;
+
+  const cleanPath = routeToPath(route);
+  if (cleanPath) {
+    window.location.assign(cleanPath);
+    return;
+  }
+
+  const hash = routeToHash(route);
+  window.history.pushState({ route }, '', hash ? `/#${hash}` : '/');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function routeToPath(route: RoutePath): string | null {
+  switch (route.page) {
+    case 'product': return `/products/${encodeURIComponent(route.slug)}`;
+    case 'category': return `/categories/${encodeURIComponent(route.slug)}`;
+    case 'brand': return `/brands/${encodeURIComponent(route.slug)}`;
+    case 'buying-guide': return `/guides/${encodeURIComponent(route.slug)}`;
+    case 'blog-post': return `/blog/${encodeURIComponent(route.slug)}`;
+    default: return null;
+  }
+}
 
 function routeToHash(route: RoutePath): string {
   switch (route.page) {
