@@ -408,10 +408,10 @@ export function DealsPage() {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Flame className="w-5 h-5 text-amber-500 flame-flicker" />
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">Hot Products Right Now</h2>
+              <h2 className="text-xl font-bold text-gray-900 dark:text-white">Recently Updated Products</h2>
               <Badge className="pulse-badge-enhanced bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-bold uppercase tracking-wider border-0">
                 <Flame className="w-3 h-3 mr-1" />
-                Trending
+                Updated
               </Badge>
             </div>
             <span className="text-sm text-gray-500 dark:text-gray-400">
