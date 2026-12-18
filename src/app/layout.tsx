@@ -51,8 +51,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: assetUrl("/logo.svg"),
-    apple: assetUrl("/apple-touch-icon.svg"),
+    icon: assetUrl("/brand-icon.svg"),
+    apple: assetUrl("/brand-logo-light.svg"),
   },
   openGraph: {
     title: "GearGeekz — Product Comparisons & Buying Guides",
