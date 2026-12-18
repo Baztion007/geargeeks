@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
-import { ProductCard } from '@/components/affiliate/ProductCard';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
 import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
