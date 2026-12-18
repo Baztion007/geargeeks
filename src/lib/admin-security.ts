@@ -7,8 +7,8 @@
 
 // ─── Configuration ─────────────────────────────────────────────────────────────
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'geargeekz2026';
-const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || 'gs-default-secret-change-in-production';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || '';
 
 // Runtime password override (allows password changes without env var restart)
 let runtimePassword: string | null = null;
@@ -37,7 +37,7 @@ async function deriveKey(): Promise<CryptoKey> {
   // Derive a 256-bit AES-CBC key from the session secret using SHA-256
   const encoder = getTextEncoder();
   const keyMaterial = await crypto.subtle.digest('SHA-256', encoder.encode(SESSION_SECRET));
-  return crypto.subtle.importKey('raw', keyMaterial, { name: 'AES-CBC' }, false, ['encrypt', 'decrypt']);
+  return crypto.subtle.importKey('raw', keyMaterial, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
 }
 
 function arrayBufferToHex(buffer: ArrayBuffer): string {
@@ -54,9 +54,9 @@ function hexToUint8Array(hex: string): Uint8Array {
 
 async function encrypt(text: string): Promise<string> {
   const key = await deriveKey();
-  const iv = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
   const encoder = getTextEncoder();
-  const encrypted = await crypto.subtle.encrypt({ name: 'AES-CBC', iv }, key, encoder.encode(text));
+  const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoder.encode(text));
   return arrayBufferToHex(iv.buffer as ArrayBuffer) + ':' + arrayBufferToHex(encrypted);
 }
 
@@ -68,7 +68,7 @@ async function decrypt(encryptedText: string): Promise<string | null> {
     const iv = hexToUint8Array(parts[0]);
     const encrypted = hexToUint8Array(parts[1]);
     const decrypted = await crypto.subtle.decrypt(
-      { name: 'AES-CBC', iv: iv.buffer as ArrayBuffer },
+      { name: 'AES-GCM', iv: iv.buffer as ArrayBuffer },
       key,
       encrypted.buffer as ArrayBuffer,
     );
@@ -261,6 +261,12 @@ export const adminSecurity = {
   // Authentication
   async login(password: string, ip: string): Promise<{ success: boolean; token?: string; error?: string; lockoutRemainingMs?: number }> {
     addAuditEntry(ip, 'LOGIN_ATTEMPT', false);
+
+    // Fail closed: never fall back to a built-in/default admin credential.
+    if (!ADMIN_PASSWORD || ADMIN_PASSWORD.length < 12 || !SESSION_SECRET || SESSION_SECRET.length < 32) {
+      addAuditEntry(ip, 'LOGIN_CONFIG_ERROR', false, 'Admin secrets are missing or too weak');
+      return { success: false, error: 'Admin authentication is not securely configured. Set ADMIN_PASSWORD (12+ characters) and ADMIN_SESSION_SECRET (32+ characters) in Cloudflare Secrets.' };
+    }
 
     // Check IP allowlist
     if (!isIPAllowed(ip)) {
