@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import type { Merchant } from '@/lib/types';
 import type { InValue } from '@libsql/client';
+import { requireAdminSession } from '@/lib/require-admin-session';
 
 // ── In-memory click tracking ───────────────────────────────────────────────
 
@@ -496,6 +497,9 @@ export async function GET(request: NextRequest) {
 // ── PATCH /api/affiliate ───────────────────────────────────────────────────
 
 export async function PATCH(request: NextRequest) {
+  const unauthorized = await requireAdminSession(request);
+  if (unauthorized) return unauthorized;
+
   try {
     const body = await request.json();
     const { type, merchantId, updates } = body;
@@ -603,6 +607,10 @@ export async function PATCH(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+    if (body.type === 'seed') {
+      const unauthorized = await requireAdminSession(request);
+      if (unauthorized) return unauthorized;
+    }
     const { merchant, productId, action: clickAction } = body;
 
     // POST /api/affiliate with { type: 'seed' } — Seed database with defaults
