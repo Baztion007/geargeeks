@@ -46,7 +46,7 @@ const categoryColors: Record<string, string> = {
 // Social Share Buttons Component
 function SocialShareButtons({ title, slug }: { title: string; slug: string }) {
   const [copied, setCopied] = useState(false);
-  const url = typeof window !== 'undefined' ? `${window.location.origin}/#blog/${slug}` : '';
+  const url = typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : '';
   const encodedTitle = encodeURIComponent(title);
   const encodedUrl = encodeURIComponent(url);
 
