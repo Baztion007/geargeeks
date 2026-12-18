@@ -9,7 +9,6 @@ import { getAffiliateLinkProps } from '@/lib/affiliate';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { LqipImage } from '@/components/ui/lqip-image';
 
-import { StarRating } from '@/components/affiliate/RatingBar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
