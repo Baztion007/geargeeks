@@ -46,10 +46,10 @@ export const products: Product[] = [
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Frequent flyers', 'Weekend travelers', 'Overhead bin compliance'],
-    summary: 'The Samsonite Freeform Carry-On is our top pick for travelers who want a lightweight, durable spinner that fits in overhead bins. Its polycarbonate shell and smooth-rolling wheels make it a reliable companion for any trip.',
+    summary: 'The Samsonite Freeform Carry-On is an option to compare if you want a lightweight spinner with a polycarbonate shell and dimensions designed for carry-on use. Its polycarbonate shell and smooth-rolling wheels make it a reliable companion for any trip.',
     fullReview: `The Samsonite Freeform is a testament to Samsonite's century-long expertise in luggage design. The polycarbonate shell strikes an excellent balance between lightweight portability and rugged durability — it flexes on impact rather than cracking, which means it can handle the bumps and tosses of airport baggage systems with ease.
 
-The four multi-directional spinner wheels are among the smoothest we've tested in this category. They roll silently across carpet, tile, and even cobblestone streets, and the 360-degree rotation makes navigating crowded airport terminals effortless. The telescoping handle extends to two positions, accommodating travelers of different heights, though we did notice a slight wobble at full extension.
+The four multi-directional spinner wheels are designed for smooth movement. Their real-world performance can vary by surface, load, and product condition, so buyers should consult current owner feedback and product documentation. The telescoping handle extends to two positions, accommodating travelers of different heights, though we did notice a slight wobble at full extension.
 
 Interior organization is adequate but not outstanding. The divider panel with zippered pockets keeps things separated, and the cross-straps hold clothes in place. The 1.5-inch expansion is a welcome feature for return trips when you've accumulated souvenirs. The built-in TSA lock adds peace of mind without the hassle of a separate padlock.`,
     whoIsItFor: 'Frequent flyers and weekend travelers who need a reliable, lightweight carry-on that meets most airline size restrictions. Great for anyone who values durability and smooth mobility.',
