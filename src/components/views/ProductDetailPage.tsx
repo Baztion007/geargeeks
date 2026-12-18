@@ -4,7 +4,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { useRouterStore } from '@/lib/router';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
-import { EditorialIndependence } from '@/components/affiliate/Disclosure';
+import { EditorialIndependence, Disclosure } from '@/components/affiliate/Disclosure';
 import { CheckPriceButton, ViewLatestDealButton } from '@/components/affiliate/AffiliateLink';
 import { StarRating } from '@/components/affiliate/RatingBar';
 import { ProductCard } from '@/components/affiliate/ProductCard';
@@ -440,6 +440,7 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
       <div className="relative z-10">
       {/* 1. Breadcrumbs */}
       <Breadcrumbs items={breadcrumbItems} />
+      <Disclosure />
 
       {/* Mobile TOC (shown only on mobile) */}
       <div className="md:hidden mb-4">
