@@ -464,8 +464,6 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
           Updated: {formatDate(product.updatedAt)}
         </span>
         <span className="text-gray-300 dark:text-gray-600">|</span>
-        <span>Status: {getReviewStatusBadge(product.reviewStatus)}</span>
-        <span className="text-gray-300 dark:text-gray-600">|</span>
         <span className="flex items-center gap-1">
           <BookOpen size={12} />
           {readingTime} min read
@@ -790,10 +788,10 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Award size={14} className="text-gray-500 dark:text-gray-400 shrink-0" />
+                    <BookOpen size={14} className="text-gray-500 dark:text-gray-400 shrink-0" />
                     <span className="text-gray-600 dark:text-gray-400">
                       Status:{' '}
-                      <span className="font-medium capitalize">{product.reviewStatus}</span>
+                      <span className="font-medium">{product.reviewStatus === 'verified' ? 'Research-based' : product.reviewStatus}</span>
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
