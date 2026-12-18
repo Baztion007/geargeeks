@@ -1576,12 +1576,13 @@ export function getProductsByBrand(brandSlug: string): Product[] {
 }
 
 export function getBestSellers(): Product[] {
-  return [...products].sort((a, b) => b.rating - a.rating);
+  // No verified sales-volume data is available; preserve the curated catalogue order.
+  return [...products];
 }
 
 export function getTrending(): Product[] {
+  // Until genuine engagement data is available, show recently updated catalogue entries.
   return [...products]
-    .filter((p) => p.rating >= 4.3)
     .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
     .slice(0, 10);
 }
@@ -1591,7 +1592,8 @@ export function getRecentlyUpdated(): Product[] {
 }
 
 export function getEditorPicks(): Product[] {
-  return [...products].sort((a, b) => b.rating - a.rating).slice(0, 8);
+  // Curated catalogue order; not a rating-based ranking.
+  return [...products].slice(0, 8);
 }
 
 export function searchProducts(query: string): Product[] {
