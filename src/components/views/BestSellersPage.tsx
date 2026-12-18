@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
+import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { useRouterStore } from '@/lib/router';
 import { Card, CardContent } from '@/components/ui/card';
@@ -69,6 +70,8 @@ export function BestSellersPage() {
           </div>
         </div>
 
+        <Disclosure />
+
         {/* Featured products */}
         {selectedCategory === 'all' && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
@@ -77,11 +80,7 @@ export function BestSellersPage() {
                 <Card
                   key={product.id}
                   className={`overflow-hidden cursor-pointer hover:shadow-xl transition-all border-2 ${
-                    rank === 1
-                      ? 'border-amber-400 md:-mt-4'
-                      : rank === 2
-                      ? 'border-gray-300'
-                      : 'border-amber-700/50'
+                    'border-amber-400/40'
                   }`}
                   onClick={() => goToProduct(product.slug)}
                 >
