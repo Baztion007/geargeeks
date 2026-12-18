@@ -12,6 +12,8 @@ Improve the accuracy and credibility of existing content before increasing publi
 - Replaced unsupported first-person product testing, personal-use, and travel-experience claims in the existing buying-guide copy with clear desk-research descriptions.
 - Removed unsupported claims that noise-cancelling headphones have been shown to reduce travel stress or improve sleep.
 - Removed unsubstantiated superlative language from selected guide descriptions and decision copy.
+- Suppressed unverified catalogue star ratings, numerical score breakdowns, and score-based sorting until a documented scoring method and source evidence exist.
+- Reworded identified first-person product-use and hands-on testing claims in catalogue copy.
 - Changed three year-specific guide titles to more durable, evergreen titles.
 - Added a visible research-method note to buying guides.
 - Added the Amazon Associate statement to the full affiliate disclosure and placed a disclosure immediately before the buying-guide multi-retailer CTA links.
