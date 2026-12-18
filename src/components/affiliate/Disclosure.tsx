@@ -16,7 +16,7 @@ export function Disclosure({ compact = false }: { compact?: boolean }) {
     <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 flex items-start gap-2 my-4">
       <Info className="text-amber-600 shrink-0 mt-0.5" size={16} />
       <p className="text-sm text-amber-800">
-        <strong>Affiliate Disclosure:</strong> GearGeekz earns commissions from qualifying purchases
+        <strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. GearGeekz may also earn commissions from qualifying purchases
         through affiliate links to Amazon, Walmart, Best Buy, and other retailers. This does not affect
         our editorial independence — our recommendations are based on research, comparison, and expert evaluation.
       </p>

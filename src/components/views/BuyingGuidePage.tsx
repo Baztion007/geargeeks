@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
+import { Disclosure } from '@/components/affiliate/Disclosure';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 
 import { StarRating } from '@/components/affiliate/RatingBar';
@@ -261,6 +262,9 @@ export function BuyingGuidePage({ guideSlug }: BuyingGuidePageProps) {
           <div className="prose prose-sm max-w-none text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-line">
             {guide.introduction}
           </div>
+          <p className="mt-5 border-l-4 border-[#febd69] bg-amber-50 dark:bg-amber-950/20 px-4 py-3 text-sm text-gray-700 dark:text-gray-300">
+            Research note: this guide is based on published product information and available sources. GearGeekz has not physically tested these products unless a specific test is clearly described.
+          </p>
         </div>
 
         {/* Recommended Products */}
@@ -375,6 +379,7 @@ export function BuyingGuidePage({ guideSlug }: BuyingGuidePageProps) {
         )}
 
         {/* CTA Block — Multi-Retailer Price Comparison */}
+        <Disclosure />
         <div className="bg-gradient-to-r from-[#131921] to-[#37475a] rounded-lg p-4 sm:p-6 md:p-8 text-white mb-6">
           <h2 className="text-2xl font-bold mb-3 text-center">Ready to Make Your Choice?</h2>
           <p className="text-gray-300 mb-6 max-w-2xl mx-auto text-center">

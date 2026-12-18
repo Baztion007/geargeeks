@@ -9,8 +9,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
 const navItems: { label: string; page: 'trending' | 'best-sellers' | 'deals' | 'guides' | 'blog' | 'about'; icon: typeof TrendingUp }[] = [
-  { label: 'Trending', page: 'trending', icon: TrendingUp },
-  { label: 'Best Sellers', page: 'best-sellers', icon: Award },
+  { label: 'Recently Updated', page: 'trending', icon: TrendingUp },
+  { label: 'Featured Gear', page: 'best-sellers', icon: Award },
   { label: 'Deals', page: 'deals', icon: Tag },
   { label: 'Guides', page: 'guides', icon: Compass },
   { label: 'Blog', page: 'blog', icon: BookOpen },

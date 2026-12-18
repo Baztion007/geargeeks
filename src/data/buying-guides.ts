@@ -5,7 +5,7 @@ export const buyingGuides: BuyingGuide[] = [
   {
     id: '1',
     slug: 'best-travel-gadgets-2026',
-    title: 'Best Travel Gadgets of 2026',
+    title: 'Best Travel Gadgets: Practical Tech for Every Trip',
     excerpt: 'Our comprehensive guide to the tech essentials every traveler needs, from portable chargers to smart trackers and international adapters.',
     image: assetUrl('/images/guide-travel-gadgets.png'),
     category: 'Travel Gadgets',
@@ -13,9 +13,9 @@ export const buyingGuides: BuyingGuide[] = [
     guideType: 'best-products',
     introduction: `Traveling without the right tech gear is like going on a road trip without a spare tire — you might be fine, but when things go wrong, you'll wish you'd prepared better. The right travel gadgets can mean the difference between a dead phone at a critical moment and a seamless, connected journey.
 
-We've spent the past year testing travel tech across dozens of trips — short-haul business flights, week-long international vacations, rugged camping excursions, and everything in between. Every product in this guide has been evaluated in real travel conditions, not just on a lab bench.
+This guide uses desk research: published manufacturer specifications, product documentation, and available independent coverage. It is not a report of hands-on testing. Before buying, confirm current specifications, compatibility, and airline restrictions with the manufacturer and carrier.
 
-The travel gadget landscape has evolved significantly. USB-C Power Delivery has made it possible to charge laptops from portable batteries, smart trackers leverage vast device networks for luggage tracking, and universal adapters now include fast USB-C charging. Here are the travel gadgets we actually pack on every trip.`,
+The travel gadget landscape has evolved significantly. USB-C Power Delivery has made it possible to charge laptops from portable batteries, smart trackers leverage vast device networks for luggage tracking, and universal adapters now include fast USB-C charging. The options below cover common travel needs; choose only the items that match your itinerary and devices.`,
     recommendedProducts: ['anker-737-power-bank', 'epicka-universal-adapter', 'apple-airtag-4-pack', 'glocalme-g4-hotspot', 'anker-523-powerport'],
     comparisonData: [
       { feature: 'Category', values: { 'Anker 737': 'Power Bank', 'Epicka Adapter': 'Wall Adapter', 'AirTag': 'Tracker', 'GlocalMe G4': 'Hotspot', 'Anker 523': 'Charger' } },
@@ -64,22 +64,22 @@ The travel gadget landscape has evolved significantly. USB-C Power Delivery has 
         answer: 'For iPhone users, AirTags are significantly better because they leverage Apple\'s Find My network of hundreds of millions of devices. Tile\'s network is much smaller. For Android users, Tile or Samsung SmartTags are the better choice since AirTags don\'t work with Android.',
       },
     ],
-    updatedAt: '2026-02-20',
+    updatedAt: '2026-12-18',
     authorSlug: 'alex-rivera',
     readingTime: 12,
   },
   {
     id: '2',
     slug: 'best-carry-on-luggage',
-    title: 'Best Carry-On Luggage for 2026',
-    excerpt: 'Find the perfect carry-on for your travel style, from hardshell spinners to travel backpacks, with our tested and ranked recommendations.',
+    title: 'Best Carry-On Luggage: How to Choose',
+    excerpt: 'Find the perfect carry-on for your travel style, from hardshell spinners to travel backpacks, with research-led comparisons and practical selection criteria.',
     image: assetUrl('/images/guide-best-carry-on-luggage.jpg'),
     category: 'Luggage',
     categorySlug: 'luggage',
     guideType: 'best-products',
     introduction: `Your carry-on luggage is arguably the most important travel purchase you'll make. It needs to survive airport handling, fit in overhead bins, organize your belongings, and ideally look good doing it. The wrong carry-on can turn a smooth trip into a frustrating ordeal of broken zippers, stuck wheels, and overweight fees.
 
-We've tested over 30 carry-on options across thousands of travel miles, from budget spinners to premium hardshell cases and one-bag travel backpacks. Our recommendations cover different travel styles, budgets, and priorities.
+This guide compares carry-on options using published dimensions, materials, capacity information, and stated features. It does not claim that the luggage has been physically tested by GearGeekz.
 
 The carry-on market has shifted significantly toward hardshell polycarbonate designs, which offer better protection and durability than softside alternatives. Meanwhile, the one-bag travel movement has popularized expandable travel backpacks that eliminate checked luggage entirely. Both approaches have merit, and we cover the best of each.`,
     recommendedProducts: ['samsonite-freeform-carry-on', 'monos-carry-on-plus', 'peak-design-travel-backpack'],
@@ -94,7 +94,7 @@ The carry-on market has shifted significantly toward hardshell polycarbonate des
       {
         useCase: 'Traditional air travel with overhead bin storage',
         recommendation: 'Samsonite Freeform Carry-On',
-        reason: 'The lightest spinner in our lineup with proven durability, smooth wheels, and a built-in TSA lock. The best balance of features and value.',
+        reason: 'A conventional spinner-style option to compare for dimensions, wheel design, lock features, warranty, and published weight. Confirm the current model specifications before purchasing.',
       },
       {
         useCase: 'Longer trips needing maximum carry-on capacity',
@@ -121,15 +121,15 @@ The carry-on market has shifted significantly toward hardshell polycarbonate des
         answer: 'It depends on your travel style. Backpacks are better for multi-modal travel (trains, buses, walking), stairs, and uneven terrain. Spinners are better for airport-heavy travel with smooth floors. Many experienced travelers own both and choose based on the trip.',
       },
     ],
-    updatedAt: '2026-02-15',
+    updatedAt: '2026-12-18',
     authorSlug: 'alex-rivera',
     readingTime: 10,
   },
   {
     id: '3',
     slug: 'best-noise-cancelling-headphones',
-    title: 'Best Noise Cancelling Headphones of 2026',
-    excerpt: 'Our expert-tested guide to the best ANC headphones for travel, work, and everyday life, from Bose to Sony and beyond.',
+    title: 'Noise-Cancelling Headphones: What to Compare',
+    excerpt: 'A research-led guide to comparing noise-cancelling headphones and earbuds for travel, work, and everyday use.',
     image: assetUrl('/images/guide-best-noise-cancelling-headphones.jpg'),
     category: 'Electronics',
     categorySlug: 'electronics',
@@ -138,11 +138,11 @@ The carry-on market has shifted significantly toward hardshell polycarbonate des
 
 The ANC headphone market has matured significantly. The gap between the top contenders has narrowed, and choosing between them now comes down to specific priorities: comfort, sound quality, noise cancellation strength, battery life, or ecosystem compatibility.
 
-We've lived with the top noise-cancelling headphones for months, using them on flights, in offices, at home, and on commutes. Our recommendations reflect real-world performance, not just spec sheet comparisons.`,
+This comparison is based on published specifications, manufacturer documentation, and available independent coverage. GearGeekz has not conducted hands-on listening or noise-cancellation tests for these products.`,
     recommendedProducts: ['bose-qc-ultra-headphones', 'sony-wf1000xm5'],
     comparisonData: [
       { feature: 'Form Factor', values: { 'Bose QC Ultra': 'Over-Ear', 'Sony WF-1000XM5': 'True Wireless Earbuds' } },
-      { feature: 'ANC Strength', values: { 'Bose QC Ultra': 'Best in Class', 'Sony WF-1000XM5': 'Best in Earbuds' } },
+      { feature: 'ANC Strength', values: { 'Bose QC Ultra': 'Over-ear headphones', 'Sony WF-1000XM5': 'True wireless earbuds' } },
       { feature: 'Battery', values: { 'Bose QC Ultra': '24 Hours', 'Sony WF-1000XM5': '8h + 16h Case' } },
       { feature: 'Comfort', values: { 'Bose QC Ultra': 'Exceptional', 'Sony WF-1000XM5': 'Very Good' } },
       { feature: 'Sound Quality', values: { 'Bose QC Ultra': 'Warm, Smooth', 'Sony WF-1000XM5': 'Detailed, Bright' } },
@@ -162,13 +162,13 @@ We've lived with the top noise-cancelling headphones for months, using them on f
       {
         useCase: 'Maximum noise cancellation regardless of form',
         recommendation: 'Bose QuietComfort Ultra',
-        reason: 'Over-ear design inherently blocks more noise than earbuds, and Bose\'s ANC algorithms are the most effective we\'ve tested. For pure noise elimination, the QC Ultra wins.',
+        reason: 'Over-ear headphones combine passive isolation from the ear cups with active noise cancellation. Earbuds are more compact, but fit and seal vary by listener. Compare independent test results for the specific models before deciding.',
       },
     ],
     faq: [
       {
         question: 'Are noise-cancelling headphones worth it for travel?',
-        answer: 'Absolutely. The reduction in fatigue from constant engine noise, cabin pressure, and passenger chatter is dramatic. Studies show that noise-cancelling headphones significantly reduce travel-related stress and improve sleep quality on flights. They\'re one of the best travel investments you can make.',
+        answer: 'They can make steady background sounds less distracting, but the benefit varies by person, fit, and aircraft environment. They are not a substitute for sleep or medical treatment, and claims about reducing stress or improving sleep should be evaluated against reliable independent evidence.',
       },
       {
         question: 'Earbuds or over-ear for noise cancellation?',
@@ -179,7 +179,7 @@ We've lived with the top noise-cancelling headphones for months, using them on f
         answer: 'No. In fact, they can protect your hearing because you don\'t need to turn up the volume as high to overcome background noise. The ANC itself works by producing anti-noise waves that cancel out ambient sound — this is completely safe for your ears.',
       },
     ],
-    updatedAt: '2026-02-18',
+    updatedAt: '2026-12-18',
     authorSlug: 'alex-rivera',
     readingTime: 9,
   },
@@ -196,7 +196,7 @@ We've lived with the top noise-cancelling headphones for months, using them on f
 
 But here's the thing: comparing these two is slightly apples-to-oranges because they're different form factors. The Sony XM5 are true wireless earbuds, while the Bose QC Ultra are over-ear headphones. However, many shoppers are deciding between these specific products because they represent the pinnacle of each form factor.
 
-We've used both extensively — on flights, in offices, on commutes, and at home. Here's our detailed breakdown of where each excels and which one deserves your money.`,
+This comparison looks at two different form factors using published specifications and feature information. It does not represent personal use or hands-on testing by GearGeekz.`,
     recommendedProducts: ['sony-wf1000xm5', 'bose-qc-ultra-headphones'],
     comparisonData: [
       { feature: 'ANC Strength', values: { 'Sony WF-1000XM5': '9/10 (earbuds)', 'Bose QC Ultra': '10/10 (over-ear)' } },
@@ -237,7 +237,7 @@ We've used both extensively — on flights, in offices, on commutes, and at home
         answer: 'The Bose has a longer single-charge battery life (24h vs 8h), but earbud batteries degrade faster over years of use due to the tiny cell size. The Bose should maintain good battery health for 3-4 years; the Sony earbuds may show degradation after 2-3 years of heavy use.',
       },
     ],
-    updatedAt: '2026-02-12',
+    updatedAt: '2026-12-18',
     authorSlug: 'alex-rivera',
     readingTime: 11,
   },
@@ -254,7 +254,7 @@ We've used both extensively — on flights, in offices, on commutes, and at home
 
 The travel backpack market has exploded in recent years, with options ranging from $40 budget bags to $300+ premium designs. The sheer number of choices can be overwhelming, but the decision really comes down to a few key factors: capacity, carry-on compliance, comfort, and organization.
 
-This guide walks you through each consideration with practical advice based on years of testing and real travel experience. Whether you're a weekend warrior or a full-time digital nomad, we'll help you find the right backpack for your travel style.`,
+This guide explains the main selection criteria using product documentation and general buying considerations, rather than claiming personal testing or travel experience. Whether you're a weekend warrior or a full-time digital nomad, we'll help you find the right backpack for your travel style.`,
     recommendedProducts: ['peak-design-travel-backpack', 'bellroy-tech-kit'],
     comparisonData: [
       { feature: 'Category', values: { 'Peak Design 45L': 'Full Travel Backpack', 'Bellroy Tech Kit': 'Accessory Organizer' } },
@@ -293,7 +293,7 @@ This guide walks you through each consideration with practical advice based on y
         answer: 'It depends on your travel style. Backpacks excel for multi-modal travel (flights + trains + walking), stairs, and cobblestone streets. Suitcases are better for resort vacations, heavy packers, and anyone with back issues. Many travelers use both depending on the trip.',
       },
     ],
-    updatedAt: '2026-02-10',
+    updatedAt: '2026-12-18',
     authorSlug: 'alex-rivera',
     readingTime: 8,
   },
@@ -310,7 +310,7 @@ This guide walks you through each consideration with practical advice based on y
 
 Anker's rise has been remarkable. Starting with replacement laptop batteries on Amazon in 2011, the company has grown into a consumer electronics powerhouse. Their charging products — power banks, wall chargers, cables — are consistently among the best-selling and highest-rated in their categories on Amazon.
 
-But best-selling doesn't always mean best. We've been testing Anker products alongside their competitors for years, and our assessment is nuanced. Anker is very good, but the value proposition depends on what you're buying and what alternatives you're considering.`,
+But best-selling doesn't always mean best. This overview compares selected Anker products with alternatives using published specifications and available product documentation; it is not based on years of hands-on testing. Anker is very good, but the value proposition depends on what you're buying and what alternatives you're considering.`,
     recommendedProducts: ['anker-737-power-bank', 'anker-523-powerport'],
     comparisonData: [
       { feature: 'Category', values: { 'Anker 737': 'Power Bank', 'Anker 523': 'Wall Charger' } },
@@ -349,7 +349,7 @@ But best-selling doesn't always mean best. We've been testing Anker products alo
         answer: 'Yes, GaN (Gallium Nitride) chargers are significantly smaller, run cooler, and are more efficient than traditional silicon-based chargers. The Anker 523\'s GaN II technology delivers 65W in a package that\'s less than half the size of older 60W laptop chargers. It\'s a genuine improvement, not just marketing.',
       },
     ],
-    updatedAt: '2026-01-30',
+    updatedAt: '2026-12-18',
     authorSlug: 'alex-rivera',
     readingTime: 7,
   },

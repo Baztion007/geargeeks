@@ -3,17 +3,16 @@
 import React, { useMemo } from 'react';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { ProductCard } from '@/components/affiliate/ProductCard';
+import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useDataStore, useEnsureData, getTrending, getBestSellers } from '@/lib/data-store';
 import { getAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
 import { useRouterStore } from '@/lib/router';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ScoreBadge } from '@/components/affiliate/ScoreBadge';
 import {
   Tag,
   Flame,
-  Star,
   ExternalLink,
   ShoppingCart,
   TrendingUp,
@@ -148,7 +147,7 @@ const dealTips: {
   {
     icon: AlertCircle,
     title: 'Beware of Fake Reviews',
-    description: 'Cross-reference reviews across multiple sources. GearGeekz\'s expert-tested reviews are independent and verified — we never accept payment for positive ratings.',
+    description: 'Compare retailer information and published product details. GearGeekz uses desk research and does not claim hands-on testing unless a specific test is documented.',
   },
 ];
 
@@ -163,7 +162,7 @@ export function DealsPage() {
   // Data
   const bestSellers = useMemo(() => getBestSellers(products), [products]);
   const trendingProducts = useMemo(() => getTrending(products), [products]);
-  const dealOfTheWeek = bestSellers[0]; // Top-rated product
+  const dealOfTheWeek = bestSellers[0]; // First item in the curated catalogue
 
   // Get some product ASINs per merchant for the "Shop Deals" CTA
   const getMerchantProductId = (merchant: Merchant): string => {
@@ -177,6 +176,7 @@ export function DealsPage() {
 
         {/* ─── Breadcrumbs ─────────────────────────────────────────── */}
         <Breadcrumbs items={[{ label: 'Deals' }]} />
+        <Disclosure />
 
         {/* ─── Hero Section ────────────────────────────────────────── */}
         <div className="relative rounded-2xl overflow-hidden mb-8 shadow-xl ring-1 ring-black/5">
@@ -271,7 +271,7 @@ export function DealsPage() {
                   </div>
                   {/* Score badge */}
                   <div className="absolute bottom-3 right-3">
-                    <ScoreBadge rating={dealOfTheWeek.rating} size="md" />
+                    
                   </div>
                 </div>
 
@@ -286,25 +286,13 @@ export function DealsPage() {
                   <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-3 leading-relaxed">
                     {dealOfTheWeek.excerpt}
                   </p>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="flex items-center gap-1">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <Star
-                          key={star}
-                          size={18}
-                          className={star <= Math.round(dealOfTheWeek.rating) ? 'fill-amber-400 text-amber-400' : 'text-gray-300 dark:text-gray-600'}
-                        />
-                      ))}
-                      <span className="text-sm font-semibold text-gray-900 dark:text-white ml-1">
-                        {dealOfTheWeek.rating.toFixed(1)}
-                      </span>
-                    </div>
-                    {dealOfTheWeek.bestFor.length > 0 && (
+                  {dealOfTheWeek.bestFor.length > 0 && (
+                    <div className="mb-4">
                       <Badge className="bg-amber-50 text-amber-800 dark:bg-amber-900/20 dark:text-amber-300 text-[10px] border border-amber-200 dark:border-amber-800/30">
                         {dealOfTheWeek.bestFor[0]}
                       </Badge>
-                    )}
-                  </div>
+                    </div>
+                  )}
                   <div className="flex flex-wrap items-center gap-3">
                     <a
                       {...getAffiliateLinkProps(getAffiliateUrl({ merchant: dealOfTheWeek.merchant, productId: dealOfTheWeek.asin }))}
@@ -420,10 +408,10 @@ export function DealsPage() {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Flame className="w-5 h-5 text-amber-500 flame-flicker" />
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">Hot Products Right Now</h2>
+              <h2 className="text-xl font-bold text-gray-900 dark:text-white">Recently Updated Products</h2>
               <Badge className="pulse-badge-enhanced bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-bold uppercase tracking-wider border-0">
                 <Flame className="w-3 h-3 mr-1" />
-                Trending
+                Updated
               </Badge>
             </div>
             <span className="text-sm text-gray-500 dark:text-gray-400">
@@ -431,7 +419,7 @@ export function DealsPage() {
             </span>
           </div>
           <p className="text-sm text-gray-600 dark:text-gray-400 mb-5 max-w-2xl">
-            These products are generating the most interest from our readers. Click &quot;Check Price&quot; to see the latest deal on each retailer&apos;s site.
+            Browse recently updated catalogue entries. Click &quot;Check Price&quot; to check current retailer pricing and availability.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -442,11 +430,11 @@ export function DealsPage() {
                   <div className="absolute top-2 right-2 z-20">
                     <Badge className="pulse-badge-enhanced bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[9px] font-bold border-0 shadow-md">
                       <Flame className="w-2.5 h-2.5 mr-0.5" />
-                      Hot Right Now
+                      Featured
                     </Badge>
                   </div>
                 )}
-                <ProductCard product={product} hideDisclosure />
+                <ProductCard product={product} />
               </div>
             ))}
           </div>

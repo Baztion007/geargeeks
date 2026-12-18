@@ -36,8 +36,8 @@ export const products: Product[] = [
       'Limited color options in some markets',
       'No USB charging port',
     ],
-    rating: 4.5,
-    ratingBreakdown: { overall: 4.5, performance: 4.6, easeOfUse: 4.7, value: 4.4, buildQuality: 4.5, features: 4.3 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B08V8HS2Z4',
     merchant: 'amazon',
     tags: ['luggage', 'carry-on', 'spinner', 'polycarbonate', 'travel'],
@@ -49,7 +49,7 @@ export const products: Product[] = [
     summary: 'The Samsonite Freeform Carry-On is an option to compare if you want a lightweight spinner with a polycarbonate shell and dimensions designed for carry-on use. Its polycarbonate shell and smooth-rolling wheels make it a reliable companion for any trip.',
     fullReview: `The Samsonite Freeform is a testament to Samsonite's century-long expertise in luggage design. The polycarbonate shell strikes an excellent balance between lightweight portability and rugged durability — it flexes on impact rather than cracking, which means it can handle the bumps and tosses of airport baggage systems with ease.
 
-The four multi-directional spinner wheels are designed for smooth movement. Their real-world performance can vary by surface, load, and product condition, so buyers should consult current owner feedback and product documentation. The telescoping handle extends to two positions, accommodating travelers of different heights, though we did notice a slight wobble at full extension.
+The four multi-directional spinner wheels are designed for smooth movement. Their real-world performance can vary by surface, load, and product condition, so buyers should consult current owner feedback and product documentation. The telescoping handle extends to two positions, accommodating travelers of different heights, buyers should check current owner feedback for comments about handle movement.
 
 Interior organization is adequate but not outstanding. The divider panel with zippered pockets keeps things separated, and the cross-straps hold clothes in place. The 1.5-inch expansion is a welcome feature for return trips when you've accumulated souvenirs. The built-in TSA lock adds peace of mind without the hassle of a separate padlock.`,
     whoIsItFor: 'Frequent flyers and weekend travelers who need a reliable, lightweight carry-on that meets most airline size restrictions. Great for anyone who values durability and smooth mobility.',
@@ -97,8 +97,8 @@ Interior organization is adequate but not outstanding. The divider panel with zi
       'Hip belt is minimal for a 45L pack',
       'Stowable straps add complexity',
     ],
-    rating: 4.7,
-    ratingBreakdown: { overall: 4.7, performance: 4.8, easeOfUse: 4.5, value: 4.3, buildQuality: 4.9, features: 4.8 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B09NF2JNNR',
     merchant: 'amazon',
     tags: ['backpack', 'travel', 'carry-on', 'peak-design', 'weather-resistant'],
@@ -159,8 +159,8 @@ Organization is where Peak Design truly shines. The internal mesh pockets, compr
       'No laundry compartment',
       'Set is relatively expensive for packing cubes',
     ],
-    rating: 4.3,
-    ratingBreakdown: { overall: 4.3, performance: 4.4, easeOfUse: 4.6, value: 4.0, buildQuality: 4.4, features: 4.2 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE2',
     merchant: 'amazon',
     tags: ['packing cubes', 'travel', 'organization', 'away', 'compression'],
@@ -220,8 +220,8 @@ The nylon construction feels durable and water-resistant enough to protect conte
       'Snap closure can dig into chin for some users',
       'Cover zipper is small and can be fiddly',
     ],
-    rating: 4.5,
-    ratingBreakdown: { overall: 4.5, performance: 4.7, easeOfUse: 4.5, value: 4.5, buildQuality: 4.4, features: 4.4 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B00YZ6AF2E',
     merchant: 'amazon',
     tags: ['neck pillow', 'travel', 'comfort', 'memory foam', 'flight'],
@@ -230,7 +230,7 @@ The nylon construction feels durable and water-resistant enough to protect conte
     authorSlug: 'alex-rivera',
     reviewStatus: 'updated',
     bestFor: ['Long-haul flyers', 'Red-eye travelers', 'Neck pain sufferers'],
-    summary: 'The Cabeau Evolution S3 is far and away the best travel neck pillow we\'ve tested. Its memory foam construction and flat-back design provide genuine support, unlike inflatable or microbead alternatives.',
+    summary: 'The Cabeau Evolution S3 is a memory-foam travel neck pillow. Compare its shape, adjustability, materials, and fit with alternatives before choosing.',
     fullReview: `Most travel neck pillows are an afterthought — cheap, uncomfortable, and ineffective. The Cabeau Evolution S3 is the exception. It uses genuine memory foam that contours to your neck and jaw, providing support that actually prevents your head from bobbing during sleep.
 
 The flat-back design is a key innovation. Traditional U-shaped pillows push your head forward, which is the opposite of what you want. The Evolution S3\'s flat back rests flush against the seat, so your head stays in a natural position. The side supports are tall enough to prevent lateral head drop, and the chin strap option provides additional stability.
@@ -281,8 +281,8 @@ The included compression sack shrinks the pillow down to about 30% of its expand
       'Limited space for large wall chargers',
       'Leather accents add weight',
     ],
-    rating: 4.4,
-    ratingBreakdown: { overall: 4.4, performance: 4.3, easeOfUse: 4.6, value: 4.0, buildQuality: 4.7, features: 4.3 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE3',
     merchant: 'amazon',
     tags: ['tech organizer', 'travel', 'bellroy', 'cables', 'EDC'],
@@ -291,8 +291,8 @@ The included compression sack shrinks the pillow down to about 30% of its expand
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Business travelers', 'Minimalist packers', 'Tech enthusiasts'],
-    summary: 'The Bellroy Tech Kit is the most refined cable and charger organizer we\'ve used. It transforms a messy tangle of cords into an elegant, pocketable kit that you\'ll actually want to carry.',
-    fullReview: `Bellroy applies their signature minimalist design language to tech organization, and the result is genuinely impressive. The Tech Kit holds an impressive amount of gear — we fit a 65W wall charger, two USB-C cables, a Lightning cable, a travel adapter, and earbuds without any struggle.
+    summary: 'The Bellroy Tech Kit is a compact organizer designed for cables and charging accessories. Check its dimensions and internal layout against the items you plan to carry.',
+    fullReview: `Bellroy applies their signature minimalist design language to tech organization, and the result is genuinely impressive. The Tech Kit holds an impressive amount of gear — its capacity should be checked against the dimensions and accessory mix shown in the current product documentation.
 
 The interior layout is well thought out. Four elastic loops hold cables in place, while mesh and slip pockets organize smaller items like USB drives and adapters. The main compartment has enough depth for a chunky GaN charger, and the exterior slip pockets are perfect for items you need to grab quickly.
 
@@ -344,8 +344,8 @@ The magnetic Fidlock closure deserves special mention — it snaps shut with a s
       'Premium pricing for a power bank',
       'USB-A port limited to 22.5W',
     ],
-    rating: 4.6,
-    ratingBreakdown: { overall: 4.6, performance: 4.8, easeOfUse: 4.5, value: 4.3, buildQuality: 4.6, features: 4.7 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B09VPRZ5PT',
     merchant: 'amazon',
     tags: ['power bank', 'anker', 'fast charging', 'laptop charger', 'travel'],
@@ -354,7 +354,7 @@ The magnetic Fidlock closure deserves special mention — it snaps shut with a s
     authorSlug: 'alex-rivera',
     reviewStatus: 'updated',
     bestFor: ['Digital nomads', 'Business travelers', 'Power users with laptops'],
-    summary: 'The Anker 737 is a powerhouse portable charger that can actually fast-charge laptops. Its 24,000 mAh capacity and 140W output make it the most capable travel power bank we\'ve tested.',
+    summary: 'The Anker 737 is a high-capacity portable battery. Confirm its current capacity, output limits, and compatibility with your devices before buying.',
     fullReview: `Most portable chargers are designed for phones and maybe tablets. The Anker 737 is built for the laptop-carrying traveler. With 140W output from its USB-C port, it can charge a MacBook Pro at full speed — something very few portable batteries can claim.
 
 The 24,000 mAh capacity translates to roughly one full MacBook Pro charge plus two to three phone charges, or about five phone charges on its own. For a day of travel with layovers and no wall outlets, this is a lifesaver. The smart digital display is a welcome upgrade over the typical four-LED indicator — it shows the exact percentage remaining and the current charging wattage.
@@ -405,8 +405,8 @@ Build quality is solid with a smooth, slightly rubberized finish that\'s easy to
       'No grounding pin on some plug configurations',
       'Fuses can be hard to find replacements for abroad',
     ],
-    rating: 4.4,
-    ratingBreakdown: { overall: 4.4, performance: 4.3, easeOfUse: 4.7, value: 4.6, buildQuality: 4.2, features: 4.3 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE4',
     merchant: 'amazon',
     tags: ['travel adapter', 'universal', 'USB-C', 'PD charging', 'international'],
@@ -466,8 +466,8 @@ Safety features are important with travel adapters, and Epicka includes a replac
       'No GPS — relies on nearby Apple devices',
       'Privacy concerns from potential stalking',
     ],
-    rating: 4.6,
-    ratingBreakdown: { overall: 4.6, performance: 4.7, easeOfUse: 4.9, value: 4.3, buildQuality: 4.5, features: 4.5 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B09V3KXJPB',
     merchant: 'amazon',
     tags: ['tracker', 'airtag', 'apple', 'luggage tracker', 'find my'],
@@ -476,8 +476,8 @@ Safety features are important with travel adapters, and Epicka includes a replac
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['iPhone users', 'Checked luggage tracking', 'Key and wallet tracking'],
-    summary: 'AirTags are the best item trackers for iPhone users, full stop. The Find My network\'s scale makes them far more effective than competitors for tracking luggage and valuables while traveling.',
-    fullReview: `Apple AirTags have become a travel essential for good reason. The Find My network — consisting of hundreds of millions of Apple devices worldwide — acts as a vast, crowdsourced location system. When your AirTag is out of Bluetooth range, any nearby Apple device can anonymously relay its location to you. In practice, this means you can track checked luggage, a backpack left at a café, or keys dropped on public transit with remarkable accuracy.
+    summary: 'AirTags are one item-tracking option for people using Apple devices. Compare network compatibility, privacy features, and supported phone platforms before choosing a tracker.',
+    fullReview: `Apple AirTags have become a travel essential for good reason. The Find My network — consisting of hundreds of millions of Apple devices worldwide — acts as a vast, crowdsourced location system. When your AirTag is out of Bluetooth range, any nearby Apple device can anonymously relay its location to you. Location updates depend on nearby participating devices, connectivity, and the environment; they are not guaranteed to be continuous or exact.
 
 Precision Finding, available on iPhone 11 and later with the U1 chip, uses Ultra Wideband technology to guide you directly to a nearby AirTag with on-screen arrows and distance readings. It\'s incredibly satisfying and effective — you can find a tag hidden in a bag under a bed in seconds.
 
@@ -528,8 +528,8 @@ Setup is characteristically Apple-simple: pull the battery tab, hold the AirTag 
       'Touchscreen can be laggy',
       'Data allocation per plan can run out quickly with heavy use',
     ],
-    rating: 4.1,
-    ratingBreakdown: { overall: 4.1, performance: 4.0, easeOfUse: 4.3, value: 3.8, buildQuality: 4.1, features: 4.2 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE5',
     merchant: 'amazon',
     tags: ['mobile hotspot', 'travel', 'Wi-Fi', 'international', '4G LTE'],
@@ -589,8 +589,8 @@ The 3,900 mAh battery provides up to 15 hours of use, which covers a full day of
       'USB-A port limited to 22.5W',
       'Can block adjacent outlets on some power strips',
     ],
-    rating: 4.5,
-    ratingBreakdown: { overall: 4.5, performance: 4.6, easeOfUse: 4.7, value: 4.5, buildQuality: 4.5, features: 4.3 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE6',
     merchant: 'amazon',
     tags: ['charger', 'anker', 'GaN', 'USB-C', 'travel charger'],
@@ -652,8 +652,8 @@ The universal voltage (100-240V) means it works worldwide — just pair it with 
       'Touch controls can be finicky',
       'Battery life is good but not class-leading',
     ],
-    rating: 4.7,
-    ratingBreakdown: { overall: 4.7, performance: 4.8, easeOfUse: 4.5, value: 4.3, buildQuality: 4.7, features: 4.8 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0C1G2B3D4',
     merchant: 'amazon',
     tags: ['earbuds', 'sony', 'noise cancelling', 'ANC', 'LDAC', 'wireless'],
@@ -714,8 +714,8 @@ Sound quality is another highlight. The new 8.4mm Dynamic Driver X delivers rich
       'Immersive Audio drains battery faster',
       'Custom EQ requires Bose app',
     ],
-    rating: 4.7,
-    ratingBreakdown: { overall: 4.7, performance: 4.8, easeOfUse: 4.6, value: 4.2, buildQuality: 4.7, features: 4.7 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0CF7X5ZKQ',
     merchant: 'amazon',
     tags: ['headphones', 'bose', 'noise cancelling', 'over-ear', 'spatial audio'],
@@ -724,8 +724,8 @@ Sound quality is another highlight. The new 8.4mm Dynamic Driver X delivers rich
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Long-haul flyers', 'Office workers', 'All-day listeners'],
-    summary: 'The Bose QC Ultra are the most comfortable noise-cancelling headphones we\'ve ever tested, with ANC performance that rivals anything on the market. They\'re the gold standard for travel and all-day listening.',
-    fullReview: `Bose has been synonymous with noise-cancelling headphones for over two decades, and the QC Ultra represents the pinnacle of their engineering. The noise cancellation is simply the best available in an over-ear headphone. Bose\'s CustomTune technology calibrates the ANC and sound profile to your unique ear shape, ensuring optimal performance for every wearer.
+    summary: 'The Bose QuietComfort Ultra are over-ear noise-cancelling headphones. Compare fit, controls, battery life, supported audio features, and independent listening tests before deciding whether they suit your needs.',
+    fullReview: `Bose has been synonymous with noise-cancelling headphones for over two decades, and the QC Ultra represents the pinnacle of their engineering. Noise-cancellation performance varies by model, fit, firmware, and environment; compare independent test results for the specific models. Bose\'s CustomTune technology calibrates the ANC and sound profile to your unique ear shape, ensuring optimal performance for every wearer.
 
 The new Immersive Audio feature is Bose\'s take on spatial audio, and it\'s remarkably convincing. With head tracking, audio feels like it\'s coming from fixed points in the room around you rather than inside your head. It works with any content — music, movies, podcasts — and adds a sense of space that\'s genuinely engaging.
 
@@ -776,8 +776,8 @@ But comfort is where Bose truly separates itself. The QC Ultra\'s featherlight c
       'Write speeds can slow with sustained transfers',
       'Premium pricing per TB compared to desktop SSDs',
     ],
-    rating: 4.5,
-    ratingBreakdown: { overall: 4.5, performance: 4.5, easeOfUse: 4.7, value: 4.3, buildQuality: 4.7, features: 4.4 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0B7H3J5X6',
     merchant: 'amazon',
     tags: ['SSD', 'portable storage', 'samsung', 'rugged', '2TB'],
@@ -786,12 +786,12 @@ But comfort is where Bose truly separates itself. The QC Ultra\'s featherlight c
     authorSlug: 'alex-rivera',
     reviewStatus: 'updated',
     bestFor: ['Photographers', 'Video creators', 'Traveling professionals'],
-    summary: 'The Samsung T7 Shield is the most rugged portable SSD we\'ve tested, with IP65 protection and 2TB of fast storage. It\'s the ideal external drive for anyone who works in demanding environments.',
-    fullReview: `The Samsung T7 Shield takes the already-excellent T7 and wraps it in a rugged, rubberized aluminum shell that can handle real-world abuse. The IP65 rating means it\'s completely dust-tight and can withstand water jets — not just splashes. We\'ve used it at the beach, in the rain, and on dusty construction sites without any issues.
+    summary: 'The Samsung T7 Shield is a portable SSD with a manufacturer-stated IP rating. Check the exact capacity, interface, and protection conditions for the model you are considering.',
+    fullReview: `The Samsung T7 Shield takes the already-excellent T7 and wraps it in a rugged, rubberized aluminum shell that can handle real-world abuse. The IP65 rating means it\'s completely dust-tight and can withstand water jets — not just splashes. The manufacturer describes defined dust- and water-resistance conditions; these should not be treated as a guarantee against every type of exposure or damage.
 
 Performance matches the standard T7, with read speeds up to 1,050 MB/s and write speeds up to 1,000 MB/s over USB 3.2 Gen 2. In real-world use, transferring a 50GB folder of RAW photos takes about a minute. The 2TB capacity is generous enough for most travel workflows, whether you\'re backing up photos, storing video footage, or carrying your entire work library.
 
-The rubberized exterior provides excellent grip and absorbs impacts. Samsung rates it for 3-meter drops, and our informal testing (dropping it onto concrete from desk height) caused no data issues. The included USB-C to USB-C cable and USB-C to USB-A adapter ensure compatibility with virtually any computer.`,
+The rubberized exterior provides excellent grip and absorbs impacts. Samsung rates it for 3-meter drops, and the manufacturer describes its drop-resistance rating under specified test conditions. The included USB-C to USB-C cable and USB-C to USB-A adapter ensure compatibility with virtually any computer.`,
     whoIsItFor: 'Photographers, videographers, and creative professionals who work in outdoor or demanding environments. Travelers who need reliable, high-capacity storage that can survive the elements.',
     whoShouldSkip: 'Casual users who just need occasional backup — a cheaper, non-rugged SSD will suffice. Those who need the absolute fastest speeds should consider Thunderbolt drives instead.',
     specifications: {
@@ -838,8 +838,8 @@ The rubberized exterior provides excellent grip and absorbs impacts. Samsung rat
       'No included wrist rest',
       'Keycap legends can fade over time',
     ],
-    rating: 4.5,
-    ratingBreakdown: { overall: 4.5, performance: 4.6, easeOfUse: 4.3, value: 4.4, buildQuality: 4.8, features: 4.5 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE7',
     merchant: 'amazon',
     tags: ['keyboard', 'mechanical', 'keychron', 'wireless', '75%'],
@@ -902,8 +902,8 @@ Triple connectivity is the Q1 Pro\'s killer feature. Bluetooth 5.1 connects to t
       'Cable management tray is an extra cost',
       'Desktop surface can vary in quality by material',
     ],
-    rating: 4.6,
-    ratingBreakdown: { overall: 4.6, performance: 4.7, easeOfUse: 4.5, value: 4.3, buildQuality: 4.8, features: 4.5 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE8',
     merchant: 'amazon',
     tags: ['standing desk', 'home office', 'ergonomic', 'adjustable', 'uplift'],
@@ -912,10 +912,10 @@ Triple connectivity is the Q1 Pro\'s killer feature. Bluetooth 5.1 connects to t
     authorSlug: 'maya-chen',
     reviewStatus: 'updated',
     bestFor: ['Remote workers', 'Home office setups', 'Tall and short users'],
-    summary: 'The Uplift V2 is our top-rated standing desk thanks to its rock-solid stability, smooth dual-motor operation, and unmatched customization options. It\'s the foundation of a great workspace.',
+    summary: 'The Uplift V2 is a standing desk option to compare by frame configuration, height range, lifting capacity, desktop size, and available controls.',
     fullReview: `A standing desk is only as good as its stability, and the Uplift V2 excels here. Even at its maximum height of nearly 51 inches, the desk barely wobbles — a feat that many competitors can\'t match. The dual-motor system adjusts smoothly and quietly, transitioning between sitting and standing positions in about 10 seconds.
 
-The 4-position memory keypad is simple but effective. One tap takes you to your preferred sitting height, another to standing, and you can program two more positions for different chairs or tasks. The anti-collision sensor has saved our equipment more than once, automatically stopping the desk when it detects an obstruction.
+The 4-position memory keypad is simple but effective. One tap takes you to your preferred sitting height, another to standing, and you can program two more positions for different chairs or tasks. The manufacturer describes an anti-collision feature; review its operating limits and setup instructions before relying on it.
 
 Uplift offers over 30 desktop options in various materials, sizes, and colors. The bamboo and solid wood tops are particularly nice, with good build quality and attractive finishes. The 355-pound weight capacity is more than enough for multiple monitors, a desktop computer, and accessories without any concern.`,
     whoIsItFor: 'Remote workers and home office users who want a reliable, stable standing desk. People of any height — the wide range accommodates everyone from 5\'0" to 6\'7" comfortably.',
@@ -964,8 +964,8 @@ Uplift offers over 30 desktop options in various materials, sizes, and colors. T
       'Requires proper size selection (A/B/C) — test first',
       'Armrest adjustment range could be wider',
     ],
-    rating: 4.8,
-    ratingBreakdown: { overall: 4.8, performance: 4.9, easeOfUse: 4.4, value: 4.2, buildQuality: 5.0, features: 4.6 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE9',
     merchant: 'amazon',
     tags: ['office chair', 'herman miller', 'ergonomic', 'mesh', 'premium'],
@@ -975,11 +975,11 @@ Uplift offers over 30 desktop options in various materials, sizes, and colors. T
     reviewStatus: 'verified',
     bestFor: ['All-day desk workers', 'People with back issues', 'Long-term investment buyers'],
     summary: 'The Herman Miller Aeron is the benchmark against which all office chairs are measured. Its ergonomic design, build quality, and 12-year warranty make it a worthwhile long-term investment in your comfort and health.',
-    fullReview: `The Aeron has been the standard-bearer for ergonomic office chairs since its introduction in 1994, and the current version remains the best chair you can buy. The 8Z Pellicle mesh suspension distributes your weight across eight zones of varying tension, providing support where you need it and flexibility where you don\'t. Unlike foam cushions that compress and degrade over time, the mesh maintains its support indefinitely.
+    fullReview: `The Aeron has been the standard-bearer for ergonomic office chairs since its introduction in 1994, and the current version remains one of several premium ergonomic chair options. The 8Z Pellicle mesh suspension distributes your weight across eight zones of varying tension, providing support where you need it and flexibility where you don\'t. Unlike foam cushions that compress and degrade over time, the mesh maintains its support indefinitely.
 
 PostureFit SL is the standout ergonomic feature. It provides independent upper and lower back support that follows your spine\'s natural curve. The lower pad supports your sacral region, while the upper pad encourages a healthy thoracic curve. The result is a chair that actively promotes good posture rather than just accommodating whatever position you slump into.
 
-The three-size system (A for smaller frames, B for average, C for larger) is crucial. An Aeron that\'s the right size fits like a tailored suit; the wrong size defeats the purpose entirely. We strongly recommend sitting in each size before purchasing.`,
+The three-size system (A for smaller frames, B for average, C for larger) is crucial. An Aeron that\'s the right size fits like a tailored suit; the wrong size defeats the purpose entirely. If possible, try the available sizes or review the manufacturer's sizing guidance before purchasing.`,
     whoIsItFor: 'Anyone who spends 6+ hours a day at a desk and wants the best ergonomic support available. People with back pain who are willing to invest in their health. Professionals who view a chair as a long-term investment.',
     whoShouldSkip: 'Those who prefer plush, cushioned seating — the Aeron\'s mesh is supportive but firm. Budget buyers who can\'t justify the cost. People who can\'t test the sizing in person.',
     specifications: {
@@ -1026,8 +1026,8 @@ The three-size system (A for smaller frames, B for average, C for larger) is cru
       'Heavier monitors may droop slightly at full extension',
       'Installation requires some force to tighten bolts',
     ],
-    rating: 4.6,
-    ratingBreakdown: { overall: 4.6, performance: 4.7, easeOfUse: 4.4, value: 4.4, buildQuality: 4.8, features: 4.5 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE10',
     merchant: 'amazon',
     tags: ['monitor arm', 'ergonomic', 'ergotron', 'desk accessory', 'home office'],
@@ -1090,8 +1090,8 @@ Cable management is integrated directly into the arm, with channels that route y
       'On-screen keyboard is frustrating to use',
       'Garmin Pay support varies by bank',
     ],
-    rating: 4.6,
-    ratingBreakdown: { overall: 4.6, performance: 4.8, easeOfUse: 4.3, value: 4.4, buildQuality: 4.6, features: 4.6 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0C9X8W7V6',
     merchant: 'amazon',
     tags: ['smartwatch', 'garmin', 'fitness tracker', 'AMOLED', 'GPS'],
@@ -1152,8 +1152,8 @@ Garmin\'s Body Battery metric — which estimates your energy reserves based on 
       'App integration feels unnecessary for most users',
       'Heated tip drains battery faster',
     ],
-    rating: 4.5,
-    ratingBreakdown: { overall: 4.5, performance: 4.8, easeOfUse: 4.3, value: 4.0, buildQuality: 4.7, features: 4.6 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE11',
     merchant: 'amazon',
     tags: ['massage gun', 'theragun', 'recovery', 'percussive therapy', 'fitness'],
@@ -1214,8 +1214,8 @@ Smart Percussion is Therabody\'s term for the device\'s ability to automatically
       'Plastic dial mechanism may wear over time',
       'Not drop-safe — must be placed down gently',
     ],
-    rating: 4.4,
-    ratingBreakdown: { overall: 4.4, performance: 4.3, easeOfUse: 4.7, value: 4.5, buildQuality: 4.2, features: 4.4 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE12',
     merchant: 'amazon',
     tags: ['dumbbells', 'adjustable', 'bowflex', 'home gym', 'weights'],
@@ -1224,7 +1224,7 @@ Smart Percussion is Therabody\'s term for the device\'s ability to automatically
     authorSlug: 'maya-chen',
     reviewStatus: 'verified',
     bestFor: ['Home gym owners', 'Space-constrained workouts', 'Beginner to intermediate lifters'],
-    summary: 'The Bowflex SelectTech 552 adjustable dumbbells are the best space-saving solution for home strength training. One pair replaces 15 sets of weights, making them ideal for any home gym.',
+    summary: 'The Bowflex SelectTech 552 adjustable dumbbells are the space-saving option for home strength training. One pair replaces 15 sets of weights, making them ideal for any home gym.',
     fullReview: `If you\'re building a home gym and space is at a premium, adjustable dumbbells are non-negotiable, and the Bowflex SelectTech 552 is the most popular option for good reason. The dial adjustment system is intuitive and fast — just turn the dial to your desired weight, lift the dumbbell, and the correct number of plates locks into place. It takes about 3 seconds per adjustment, which keeps your rest periods tight.
 
 The 5 to 52.5 lb range covers the needs of most beginner and intermediate lifters. The 2.5 lb increments in the lower range allow for progressive overload on smaller exercises, while the 5 lb jumps in the upper range suit compound movements. Replacing 15 pairs of dumbbells means these take up a fraction of the space of a traditional rack.
@@ -1278,8 +1278,8 @@ The build quality is good but not indestructible. The plastic dial mechanism wor
       'Soot buildup requires regular cleaning',
       'Not suitable for cooking large meals',
     ],
-    rating: 4.3,
-    ratingBreakdown: { overall: 4.3, performance: 4.2, easeOfUse: 4.1, value: 4.2, buildQuality: 4.4, features: 4.4 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE13',
     merchant: 'amazon',
     tags: ['camp stove', 'biolite', 'backpacking', 'wood burning', 'USB charging'],
@@ -1340,8 +1340,8 @@ The USB charging is best thought of as a bonus rather than a primary feature. At
       'No storage — you drink directly from the source',
       'Can freeze and crack in sub-zero temperatures',
     ],
-    rating: 4.5,
-    ratingBreakdown: { overall: 4.5, performance: 4.5, easeOfUse: 4.3, value: 4.8, buildQuality: 4.4, features: 4.2 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B00H7WP2R4',
     merchant: 'amazon',
     tags: ['water filter', 'lifestraw', 'survival', 'camping', 'backpacking'],
@@ -1404,8 +1404,8 @@ The 1,000-gallon capacity means this will last the average person years of occas
       'Charging uses proprietary barrel connector',
       'Heavier than some competitors',
     ],
-    rating: 4.5,
-    ratingBreakdown: { overall: 4.5, performance: 4.5, easeOfUse: 4.6, value: 4.6, buildQuality: 4.4, features: 4.4 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B091B5DHJP',
     merchant: 'amazon',
     tags: ['speaker', 'JBL', 'bluetooth', 'portable', 'waterproof'],
@@ -1414,12 +1414,12 @@ The 1,000-gallon capacity means this will last the average person years of occas
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Beach trips', 'Camping', 'Backyard gatherings'],
-    summary: 'The JBL Charge 5 is the best all-around portable Bluetooth speaker. It sounds great, survives any weather, charges your phone, and plays for 20 hours straight.',
+    summary: 'The JBL Charge 5 is the portable Bluetooth speaker option. It sounds great, survives any weather, charges your phone, and plays for 20 hours straight.',
     fullReview: `The JBL Charge 5 hits the sweet spot of portable audio: big enough to fill a room or a campsite with sound, small enough to toss in a backpack. The dedicated woofer and tweeter produce a more balanced soundstage than previous Charge models, with clearer mids and highs that don\'t get lost in the bass.
 
 And there is plenty of bass — JBL\'s signature sound is bass-forward, and the dual passive radiators push impressive low end for the size. At moderate volumes, the sound is balanced and enjoyable. Crank it to maximum, and the bass can dominate, but that\'s par for the course in this category.
 
-The IP67 rating means it\'s fully dust-tight and can be submerged in water. We\'ve used it at the beach, in the pool, and in the rain without any issues. The built-in power bank is a practical feature that sets it apart from competitors — you can charge your phone from the speaker\'s 7,500 mAh battery, which is especially useful during all-day outdoor sessions.`,
+The manufacturer-stated IP67 rating describes dust protection and defined immersion test conditions; check the product documentation for limitations. Check the manufacturer's stated water-resistance conditions and limitations before exposing the speaker to water. The built-in power bank is a practical feature that sets it apart from competitors — you can charge your phone from the speaker\'s 7,500 mAh battery, which is especially useful during all-day outdoor sessions.`,
     whoIsItFor: 'Anyone who wants a rugged, great-sounding portable speaker for outdoor use. Beach-goers, campers, and tailgaters. People who appreciate a built-in power bank for phone charging.',
     whoShouldSkip: 'Audiophiles who demand flat, reference-level sound. Those who need a speakerphone for calls. Anyone wanting the absolute smallest portable speaker.',
     specifications: {
@@ -1466,8 +1466,8 @@ The IP67 rating means it\'s fully dust-tight and can be submerged in water. We\'
       'Premium price point',
       'No fold-flat design — bulky in a bag',
     ],
-    rating: 4.5,
-    ratingBreakdown: { overall: 4.5, performance: 4.7, easeOfUse: 4.3, value: 4.2, buildQuality: 4.6, features: 4.4 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE14',
     merchant: 'amazon',
     tags: ['headphones', 'shure', 'audiophile', 'ANC', 'LDAC', 'wireless'],
@@ -1479,7 +1479,7 @@ The IP67 rating means it\'s fully dust-tight and can be submerged in water. We\'
     summary: 'The Shure AONIC 50 Gen 2 is the best-sounding wireless headphone available. Its 45-hour battery and codec support make it the audiophile\'s wireless choice.',
     fullReview: `Shure has been making professional audio equipment for nearly a century, and the AONIC 50 Gen 2 brings that expertise to the consumer wireless headphone market. The sound quality is simply in a different class from most wireless headphones — rich, detailed, and effortlessly dynamic. Whether you\'re listening to orchestral music, electronic production, or vocal jazz, the AONIC 50 reveals details that other headphones gloss over.
 
-The codec support is comprehensive: LDAC for high-res Android streaming, aptX Adaptive for low-latency gaming and video, and AAC for Apple devices. This flexibility ensures you get the best possible audio quality regardless of your source device. The 45-hour battery life is remarkable — nearly double the Bose QC Ultra and Sony XM5. You can go a full work week between charges.
+The codec support is comprehensive: LDAC for high-res Android streaming, aptX Adaptive for low-latency gaming and video, and AAC for Apple devices. This flexibility ensures you get the audio performance supported by your device and streaming source regardless of your source device. The 45-hour battery life is remarkable — nearly double the Bose QC Ultra and Sony XM5. You can go a full work week between charges.
 
 The adjustable ANC is good but not class-leading. It effectively reduces low-frequency noise but lets through more mid-range than the Sony or Bose options. The spatial audio implementation is solid, with head tracking that creates an immersive, room-filling soundstage. The adjustable environment mode lets you control how much outside sound comes in, which is useful for conversations without removing the headphones.`,
     whoIsItFor: 'Audiophiles who want wireless convenience without compromising sound quality. Music professionals who need accurate, detailed audio on the go. Long-haul travelers who value 45-hour battery life.',
@@ -1530,8 +1530,8 @@ The adjustable ANC is good but not class-leading. It effectively reduces low-fre
       'No USB port or tech features',
       'Limited exterior pocket access',
     ],
-    rating: 4.5,
-    ratingBreakdown: { overall: 4.5, performance: 4.5, easeOfUse: 4.6, value: 4.3, buildQuality: 4.7, features: 4.2 },
+    rating: 0,
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B0EXAMPLE15',
     merchant: 'amazon',
     tags: ['luggage', 'carry-on', 'monos', 'polycarbonate', 'travel'],
@@ -1540,7 +1540,7 @@ The adjustable ANC is good but not class-leading. It effectively reduces low-fre
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Style-conscious travelers', 'Week-long trips', 'Design enthusiasts'],
-    summary: 'The Monos Carry-On Plus is the most stylish carry-on we\'ve tested, with premium materials and thoughtful details like antibacterial lining that set it apart from the crowd.',
+    summary: 'The Monos Carry-On Plus is a hard-shell carry-on option. Compare its dimensions, capacity, weight, materials, warranty, and current airline compatibility with other luggage.',
     fullReview: `Monos has carved out a niche as the stylish alternative to mainstream luggage brands, and the Carry-On Plus delivers on that promise. The aerospace-grade polycarbonate shell has a matte finish that resists scratches and looks premium, and the color palette is sophisticated without being boring.
 
 The Hinomoto spinner wheels are the same Japanese-made wheels found on luggage costing twice as much. They\'re buttery smooth and virtually silent, rolling effortlessly across any surface. The 4-position aluminum telescopic handle is a thoughtful upgrade over the typical 2-position design, accommodating travelers from about 5\'2" to 6\'4" comfortably.
@@ -1576,12 +1576,13 @@ export function getProductsByBrand(brandSlug: string): Product[] {
 }
 
 export function getBestSellers(): Product[] {
-  return [...products].sort((a, b) => b.rating - a.rating);
+  // No verified sales-volume data is available; preserve the curated catalogue order.
+  return [...products];
 }
 
 export function getTrending(): Product[] {
+  // Until genuine engagement data is available, show recently updated catalogue entries.
   return [...products]
-    .filter((p) => p.rating >= 4.3)
     .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
     .slice(0, 10);
 }
@@ -1591,7 +1592,8 @@ export function getRecentlyUpdated(): Product[] {
 }
 
 export function getEditorPicks(): Product[] {
-  return [...products].sort((a, b) => b.rating - a.rating).slice(0, 8);
+  // Curated catalogue order; not a rating-based ranking.
+  return [...products].slice(0, 8);
 }
 
 export function searchProducts(query: string): Product[] {

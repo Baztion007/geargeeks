@@ -9,15 +9,15 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'From portable chargers to noise-cancelling earbuds, here\'s everything you need to stay powered, connected, and entertained on any trip.',
     image: assetUrl('/images/blog-ultimate-travel-tech-packing-list.jpg'),
     category: 'Travel Gear',
-    content: `Packing the right tech can make or break a trip. Too little and you're scrambling for outlets and adapters in foreign airports; too much and you're lugging unnecessary weight through cobblestone streets. After years of trial and error — and some painful lessons learned the hard way — we've distilled the ultimate travel tech packing list down to the essentials.
+    content: `Packing the right tech can make or break a trip. Too little and you're scrambling for outlets and adapters in foreign airports; too much and you're lugging unnecessary weight through cobblestone streets. This checklist focuses on practical categories to consider before a trip: charging, connectivity, audio, and item tracking. The right mix depends on your devices, destination, airline rules, and how much you want to carry.
 
 The foundation of any travel tech kit is power. Start with the Anker 523 PowerPort Cube — its 65W output charges a laptop, phone, and accessories simultaneously through three ports, and the foldable prongs pack flat. Add the Epicka Universal Travel Adapter for international trips, and you've replaced a tangle of chargers and adapters with just two devices that work everywhere.
 
-Next is portable power. The Anker 737 Power Bank (24,000 mAh) is our go-to for trips longer than a day. It can fast-charge a MacBook Pro and still have enough juice for several phone charges. For shorter trips, a smaller 10,000 mAh bank suffices, but the 737 ensures you never run out regardless of the situation.
+Next is portable power. The Anker 737 Power Bank is one option for travelers who need a higher-capacity portable battery. Check its current output and compatibility against your laptop and phone; actual charging results vary by device, cable, and workload. For lighter setups, a smaller-capacity bank may be easier to carry.
 
 Audio is essential for travel sanity. Noise-cancelling earbuds like the Sony WF-1000XM5 are perfect for flights and commutes, while a portable speaker like the JBL Charge 5 is great for hotel rooms and beach days. You don't need both — choose based on your priorities.
 
-Finally, consider tracking and connectivity. Apple AirTags in your checked luggage provide peace of mind, and the GlocalMe G4 Pro hotspot ensures you have internet anywhere. The total kit weighs about 3 pounds and fits in a small tech organizer, but it covers every scenario from a weekend road trip to a month abroad.`,
+Finally, consider tracking and connectivity. Apple AirTags in your checked luggage provide peace of mind, and the GlocalMe G4 Pro hotspot ensures you have internet anywhere. The total weight and space required will depend on the models you choose. Build the kit around the devices you actually use, and check airline rules for batteries and wireless equipment before departure.`,
     publishedAt: '2026-02-15',
     updatedAt: '2026-02-28',
     authorSlug: 'alex-rivera',

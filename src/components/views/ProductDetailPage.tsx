@@ -4,9 +4,9 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { useRouterStore } from '@/lib/router';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
-import { EditorialIndependence } from '@/components/affiliate/Disclosure';
+import { EditorialIndependence, Disclosure } from '@/components/affiliate/Disclosure';
 import { CheckPriceButton, ViewLatestDealButton } from '@/components/affiliate/AffiliateLink';
-import { StarRating, RatingBreakdownDisplay } from '@/components/affiliate/RatingBar';
+import { StarRating } from '@/components/affiliate/RatingBar';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { UserReviewsSection } from '@/components/affiliate/UserReviewsSection';
 import { getAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
@@ -44,7 +44,7 @@ import { ImageLightbox } from '@/components/affiliate/ImageLightbox';
 import { useRecentlyViewedStore } from '@/lib/recently-viewed';
 import { ProductQuickStats } from '@/components/affiliate/ProductQuickStats';
 import { RecentlyViewedWidget } from '@/components/affiliate/RecentlyViewedWidget';
-import { ScoreBadge } from '@/components/affiliate/ScoreBadge';
+
 import { toast } from '@/hooks/use-toast';
 import { useCompareStore } from '@/lib/compare';
 import { GitCompare, Plus, X as XIcon, ArrowRight } from 'lucide-react';
@@ -194,7 +194,6 @@ function TableOfContents() {
     { id: 'features', label: 'Key Features', icon: '⭐' },
     { id: 'full-review', label: 'Full Review', icon: '📖' },
     { id: 'pros-cons', label: 'Pros & Cons', icon: '✓✗' },
-    { id: 'rating', label: 'Rating Breakdown', icon: '📊' },
     { id: 'specifications', label: 'Specifications', icon: '📋' },
     { id: 'who-is-it-for', label: 'Is This Right for You?', icon: '🎯' },
   ];
@@ -441,6 +440,7 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
       <div className="relative z-10">
       {/* 1. Breadcrumbs */}
       <Breadcrumbs items={breadcrumbItems} />
+      <Disclosure />
 
       {/* Mobile TOC (shown only on mobile) */}
       <div className="md:hidden mb-4">
@@ -492,14 +492,7 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
             </button>
           </p>
 
-          {/* Score Badge + Star Rating */}
-          <div className="mb-3 flex items-center gap-3">
-            <ScoreBadge rating={product.rating} size="md" />
-            <div>
-              <StarRating rating={product.rating} size="lg" showValue={false} />
-              <span className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{product.rating.toFixed(1)} out of 5</span>
-            </div>
-          </div>
+          {/* Unverified catalogue scores are intentionally not displayed. */}
 
           {/* Best For Tags */}
           {product.bestFor && product.bestFor.length > 0 && (
@@ -672,26 +665,7 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
 
           <Separator className="my-8" />
 
-          {/* Rating Breakdown */}
-          <section id="rating" className="mb-8 section-entrance">
-            <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-4">Rating Breakdown</h2>
-            <Card>
-              <CardContent className="p-6">
-                <div className="flex flex-col md:flex-row items-start gap-6">
-                  <div className="flex flex-col items-center justify-center shrink-0">
-                    <div className="text-5xl font-bold text-amber-600 dark:text-amber-400 mb-1">
-                      {product.rating.toFixed(1)}
-                    </div>
-                    <StarRating rating={product.rating} size="md" showValue={false} />
-                    <span className="text-sm text-gray-500 dark:text-gray-400 mt-1">Overall Score</span>
-                  </div>
-                  <div className="flex-1 w-full">
-                    <RatingBreakdownDisplay breakdown={product.ratingBreakdown} />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </section>
+          {/* Rating scores are omitted until a documented scoring method and evidence exist. */}
 
           <Separator className="my-8" />
 
