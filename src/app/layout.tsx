@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { assetUrl } from "@/lib/utils";
 import { generateOrganizationJsonLd, siteData } from "@/lib/affiliate";
+import { CloudflareWebAnalytics } from "@/components/analytics/CloudflareWebAnalytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -81,6 +82,9 @@ export const metadata: Metadata = {
     },
   },
   category: "Product Comparisons & Buying Guides",
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export default function RootLayout({
@@ -111,6 +115,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <CloudflareWebAnalytics />
         <Toaster />
       </body>
     </html>
