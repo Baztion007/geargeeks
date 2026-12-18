@@ -69,7 +69,7 @@ export function getAffiliateLinkProps(url: string) {
 
 export const siteData = {
   name: 'GearGeekz',
-  url: 'https://geargeekz.com',
+  url: 'https://geargeekz.ridgepix.workers.dev',
   logo: assetUrl('/logo.svg'),
   tagline: 'Gear Up Smart',
   description: 'Premium product reviews and buying guides to help you discover the right gear for your life.',

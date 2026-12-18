@@ -36,8 +36,7 @@ export function EditorialPolicyPage() {
               <h1 className="text-3xl md:text-4xl font-bold">Editorial Policy</h1>
             </div>
             <p className="text-lg text-gray-300 max-w-3xl">
-              Our commitment to honest, unbiased reviews. Learn how we select, test, and recommend
-              products across travel, tech, fitness, and outdoor categories.
+              Our commitment to transparent, research-led product coverage. Learn how we select products, assess available information, and explain recommendations.
             </p>
           </div>
         </div>
@@ -103,8 +102,7 @@ export function EditorialPolicyPage() {
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Review Methodology</h2>
           </div>
           <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
-            Every product we review goes through a rigorous, standardized testing process designed
-            to evaluate real-world performance, not just specifications on paper.
+            Our product coverage is based on desk research. We assess published specifications, manufacturer documentation, independent reporting, and customer feedback; we do not represent this process as hands-on testing.
           </p>
 
           <div className="space-y-6">
@@ -112,7 +110,7 @@ export function EditorialPolicyPage() {
               {
                 step: '1',
                 title: 'Product Acquisition',
-                desc: 'We purchase products at retail price whenever possible. If a manufacturer provides a sample, we clearly disclose this in the review. Free samples do not influence our ratings.',
+                desc: 'We review publicly available product information. If we ever receive a product or other benefit, we will disclose that clearly in the relevant article.',
               },
               {
                 step: '2',
@@ -121,13 +119,13 @@ export function EditorialPolicyPage() {
               },
               {
                 step: '3',
-                title: 'Extended Testing Period',
-                desc: 'We use each product daily for a minimum of two weeks — often longer for complex products like standing desks or fitness equipment. This ensures we evaluate performance over time, not just out of the box.',
+                title: 'Published Evidence',
+                desc: 'We distinguish manufacturer claims, published specifications, independent reporting, and customer opinions. We do not claim firsthand experience unless an article documents it.',
               },
               {
                 step: '4',
-                title: 'Comparative Testing',
-                desc: 'Where possible, we test products side-by-side with direct competitors under the same conditions. This gives us the most meaningful performance comparisons.',
+                title: 'Product Comparisons',
+                desc: 'We compare products using consistent criteria such as features, specifications, price positioning, warranty information, and reported customer experiences.',
               },
               {
                 step: '5',
@@ -137,7 +135,7 @@ export function EditorialPolicyPage() {
               {
                 step: '6',
                 title: 'Review & Publication',
-                desc: 'Our reviews are peer-reviewed by at least one other team member before publication. We fact-check specifications and verify all claims before publishing.',
+                desc: 'We aim to check important product claims against available source material and correct errors when identified. We do not claim a multi-person peer-review process.',
               },
             ].map((item) => (
               <div key={item.step} className="flex gap-4">
@@ -198,7 +196,7 @@ export function EditorialPolicyPage() {
                 icon: Hammer,
                 label: 'Build Quality',
                 weight: '20%',
-                desc: 'How well is the product constructed? We evaluate materials, fit and finish, durability, and long-term reliability based on our testing.',
+                desc: 'What do published materials, specifications, warranty details, and customer feedback indicate about construction, durability, and reliability? These are research assessments, not firsthand findings.',
                 color: 'bg-purple-100 text-purple-700',
               },
               {
@@ -244,7 +242,7 @@ export function EditorialPolicyPage() {
 
           <div className="space-y-4">
             {[
-              'We only recommend products we have personally tested and would use ourselves.',
+              'We explain the basis for each recommendation and do not imply personal use or hands-on testing unless it actually occurred.',
               'Recommendations are based on how well a product serves its intended audience, not its absolute score.',
               'A mid-range product that excels in its category can be a better recommendation than a premium product with minor advantages.',
               'We always explain who a product is best for and who should look elsewhere, so you can make the right decision for your situation.',
@@ -312,8 +310,8 @@ export function EditorialPolicyPage() {
           <div className="space-y-4">
             {[
               {
-                title: 'Separation of Teams',
-                desc: 'Our editorial team operates independently from any business or partnerships team. Reviewers do not have access to affiliate revenue data and cannot see which products or retailers generate the most commission.',
+                title: 'Editorial Transparency',
+                desc: 'Affiliate relationships should be disclosed clearly. Recommendations should be based on reader relevance and the available product evidence, not on commission rates.',
               },
               {
                 title: 'No Paid Placements',

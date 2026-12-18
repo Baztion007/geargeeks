@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: '/api/',
       },
     ],
-    sitemap: 'https://geargeekz.com/sitemap.xml',
+    sitemap: 'https://geargeekz.ridgepix.workers.dev/sitemap.xml',
   };
 }

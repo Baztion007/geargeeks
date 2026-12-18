@@ -1,5 +1,5 @@
-const { spawn } = require('child_process');
-const path = require('path');
+import { spawn } from 'node:child_process';
+import path from 'node:path';
 
 function startServer() {
   console.log('[keep-alive] Starting Next.js dev server...');

@@ -3,18 +3,6 @@ import { getAffiliateUrl, getMerchantName, siteData } from '@/lib/affiliate';
 
 const SITE_URL = siteData.url;
 
-// ─── Deterministic hash for ratingCount ────────────────────────────────────
-function hashSlugToCount(slug: string): number {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    const char = slug.charCodeAt(i);
-    hash = ((hash << 5) - hash) + char;
-    hash = hash & hash; // Convert to 32-bit integer
-  }
-  // Map to range 100–600
-  return Math.abs(hash % 500) + 100;
-}
-
 // ─── Per-page meta tag generators ──────────────────────────────────────────
 
 export function generateProductMeta(product: Product): {
@@ -27,7 +15,7 @@ export function generateProductMeta(product: Product): {
 } {
   return {
     title: `${product.title} Review — ${siteData.name}`,
-    description: `${product.summary} Read our hands-on ${product.brand} ${product.title} review with ratings, pros/cons, and expert analysis.`,
+    description: `${product.summary} Explore our research-based ${product.brand} ${product.title} product overview, including features, pros, cons, and available product information.`,
     keywords: [
       product.title,
       product.brand,
@@ -53,7 +41,7 @@ export function generateCategoryMeta(category: Category): {
 } {
   return {
     title: `Best ${category.name} — Reviews & Buying Guides | ${siteData.name}`,
-    description: `${category.description} Explore ${category.productCount} expert-reviewed ${category.name.toLowerCase()} with ratings and recommendations.`,
+    description: `${category.description} Explore ${category.productCount} ${category.name.toLowerCase()} with research notes and product recommendations.`,
     keywords: [category.name, 'reviews', 'buying guide', 'best', 'ratings', category.slug],
     canonical: `${SITE_URL}/category/${category.slug}`,
     ogType: 'website',
@@ -71,7 +59,7 @@ export function generateBrandMeta(brand: Brand): {
 } {
   return {
     title: `${brand.name} Products — Reviews & Ratings | ${siteData.name}`,
-    description: `${brand.description} Browse ${brand.productCount} reviewed ${brand.name} products with expert ratings and analysis.`,
+    description: `${brand.description} Browse ${brand.productCount} ${brand.name} products with research notes and product comparisons.`,
     keywords: [brand.name, 'brand review', 'product ratings', ...brand.categories],
     canonical: `${SITE_URL}/brand/${brand.slug}`,
     ogType: 'website',
@@ -140,28 +128,7 @@ export function generateProductPageJsonLd(product: Product): object {
         name: getMerchantName(product.merchant),
       },
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: product.rating,
-      bestRating: 5,
-      worstRating: 1,
-      ratingCount: hashSlugToCount(product.slug),
-    },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: product.rating,
-        bestRating: 5,
-        worstRating: 1,
-      },
-      author: {
-        '@type': 'Organization',
-        name: siteData.name,
-      },
-      datePublished: product.publishedAt,
-      description: product.summary,
-    },
+
   };
 
   const breadcrumbSchema = {

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
-import { getAuthorBySlug } from '@/data/authors';
 import { useRouterStore } from '@/lib/router';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { EditorialIndependence } from '@/components/affiliate/Disclosure';
@@ -72,13 +71,6 @@ function formatDate(dateStr: string): string {
 
 function getReviewStatusBadge(status: string) {
   switch (status) {
-    case 'verified':
-      return (
-        <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 text-xs font-semibold">
-          <Award size={12} className="mr-1" />
-          Verified Review
-        </Badge>
-      );
     case 'updated':
       return (
         <Badge className="bg-sky-100 text-sky-700 hover:bg-sky-200 dark:bg-sky-900/30 dark:text-sky-300 text-xs font-semibold">
@@ -360,7 +352,6 @@ function ImageGallery({ gallery, title }: { gallery: string[]; title: string }) 
 export default function ProductDetailPage({ productSlug }: ProductDetailPageProps) {
   const goToProduct = useRouterStore((s) => s.goToProduct);
   const goToCategory = useRouterStore((s) => s.goToCategory);
-  const goToAuthor = useRouterStore((s) => s.goToAuthor);
   const goToBrand = useRouterStore((s) => s.goToBrand);
   const goToCompare = useRouterStore((s) => s.goToCompare);
   const addRecentlyViewed = useRecentlyViewedStore((s) => s.addRecentlyViewed);
@@ -413,7 +404,6 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
     );
   }
 
-  const author = getAuthorBySlug(product.authorSlug);
   const category = categories.find((c) => c.slug === product.categorySlug);
   const brand = brands.find((b) => b.slug === product.brandSlug);
 
@@ -473,8 +463,6 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
           <Clock size={12} />
           Updated: {formatDate(product.updatedAt)}
         </span>
-        <span className="text-gray-300 dark:text-gray-600">|</span>
-        <span>Status: {getReviewStatusBadge(product.reviewStatus)}</span>
         <span className="text-gray-300 dark:text-gray-600">|</span>
         <span className="flex items-center gap-1">
           <BookOpen size={12} />
@@ -782,19 +770,9 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
                 <h3 className="font-bold text-gray-900 dark:text-white mb-3">Review Transparency</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                   <div className="flex items-center gap-2">
-                    <User size={14} className="text-gray-500 dark:text-gray-400 shrink-0" />
+                    <BookOpen size={14} className="text-gray-500 dark:text-gray-400 shrink-0" />
                     <span className="text-gray-600 dark:text-gray-400">
-                      Reviewed by:{' '}
-                      {author ? (
-                        <button
-                          onClick={() => goToAuthor(author.slug)}
-                          className="text-[#007185] dark:text-[#5cc7d4] hover:underline font-medium"
-                        >
-                          {author.name}
-                        </button>
-                      ) : (
-                        <span className="font-medium">Unknown</span>
-                      )}
+                      Content basis: <span className="font-medium">Research-led product information</span>
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -810,10 +788,10 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Award size={14} className="text-gray-500 dark:text-gray-400 shrink-0" />
+                    <BookOpen size={14} className="text-gray-500 dark:text-gray-400 shrink-0" />
                     <span className="text-gray-600 dark:text-gray-400">
                       Status:{' '}
-                      <span className="font-medium capitalize">{product.reviewStatus}</span>
+                      <span className="font-medium">{product.reviewStatus === 'verified' ? 'Research-based' : product.reviewStatus}</span>
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -831,9 +809,7 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
                 </div>
                 <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
                   <p className="text-xs text-gray-500 dark:text-gray-400">
-                    Our reviews are based on hands-on testing, manufacturer specifications, and
-                    comparison with competing products. We research user feedback, expert opinions,
-                    and independent test results to provide comprehensive and unbiased evaluations.
+                    This product overview is based on desk research, including published manufacturer specifications, product documentation, independent coverage, and customer feedback where available. GearGeekz has not physically tested this product unless explicitly stated in the article.
                   </p>
                 </div>
                 <div className="mt-3">

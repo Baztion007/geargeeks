@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | GearGeekz",
   },
   description:
-    "Premium product reviews and buying guides to help you discover the right gear. We research, test, and compare travel gear, electronics, home office, fitness, and more.",
+    "Research-led product comparisons and practical buying guides for travel gear, electronics, home office, fitness, and more.",
   keywords: [
     "product reviews",
     "travel gear reviews",
@@ -41,13 +41,13 @@ export const metadata: Metadata = {
     "GearGeekz",
     "best travel gear 2026",
     "gear comparison",
-    "expert product testing",
+    "research-based product comparisons",
     "unbiased reviews",
   ],
-  authors: [{ name: "GearGeekz", url: "https://geargeekz.com" }],
+  authors: [{ name: "GearGeekz", url: "https://geargeekz.ridgepix.workers.dev" }],
   creator: "GearGeekz",
   publisher: "GearGeekz",
-  metadataBase: new URL("https://geargeekz.com"),
+  metadataBase: new URL("https://geargeekz.ridgepix.workers.dev"),
   alternates: {
     canonical: "/",
   },
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
       "Premium product reviews and buying guides to help you discover the right gear for your life.",
     siteName: "GearGeekz",
     type: "website",
-    url: "https://geargeekz.com",
+    url: "https://geargeekz.ridgepix.workers.dev",
     locale: "en_US",
     images: [
       {

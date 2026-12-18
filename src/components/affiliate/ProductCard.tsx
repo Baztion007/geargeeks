@@ -79,13 +79,6 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
           <ScoreBadge rating={product.rating} size="sm" />
         </div>
 
-        {/* Verified Review Badge — top-left below score, more prominent with pulse */}
-        {product.reviewStatus === 'verified' && (
-          <div className="absolute top-14 left-2 verified-badge verified-badge-pulse z-10">
-            <CheckCircle size={10} />
-            Verified
-          </div>
-        )}
 
         {/* Heart/Wishlist button — top-right */}
         <div className="absolute top-2 right-2 flex items-center gap-1 z-10">
@@ -255,12 +248,6 @@ export function ProductCardHorizontal({ product }: ProductCardHorizontalProps) {
           <h3 className="font-semibold text-gray-900 dark:text-white text-sm leading-tight hover:text-amber-600 dark:hover:text-amber-400 transition-colors duration-200 line-clamp-2">
             {product.title}
           </h3>
-          {product.reviewStatus === 'verified' && (
-            <div className="verified-badge shrink-0">
-              <CheckCircle size={10} />
-              Verified
-            </div>
-          )}
         </div>
         <StarRating rating={product.rating} size="sm" />
         <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-2 leading-relaxed">{product.excerpt}</p>

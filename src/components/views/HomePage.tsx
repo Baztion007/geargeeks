@@ -86,107 +86,6 @@ function getGuideTypeBadge(type: GuideType) {
   }
 }
 
-// ─── Animated Counter Component ──────────────────────────────────────────────
-function AnimatedCounter({ end, label, suffix = '' }: { end: number; label: string; suffix?: string }) {
-  const [count, setCount] = useState(0);
-  const [visible, setVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !visible) {
-          setVisible(true);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [visible]);
-
-  useEffect(() => {
-    if (!visible) return;
-    const duration = 1500;
-    const steps = 40;
-    const stepDuration = duration / steps;
-    let current = 0;
-    const increment = end / steps;
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= end) {
-        setCount(end);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(current));
-      }
-    }, stepDuration);
-    return () => clearInterval(timer);
-  }, [visible, end]);
-
-  return (
-    <div ref={ref} className="text-center counter-animate">
-      <div className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white text-shimmer">
-        {count}{suffix}
-      </div>
-      <div className="text-[10px] sm:text-xs text-gray-400 mt-1 font-medium uppercase tracking-wider">{label}</div>
-    </div>
-  );
-}
-
-// ─── Stats Counter Bar Section ──────────────────────────────────────────────
-function StatsCounterBar() {
-  const [visible, setVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !visible) {
-          setVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [visible]);
-
-  const stats = [
-    { end: 25, suffix: '+', label: 'Products Reviewed', icon: <Eye className="w-5 h-5 text-amber-400" /> },
-    { end: 8, suffix: '', label: 'Categories', icon: <Compass className="w-5 h-5 text-amber-400" /> },
-    { end: 6, suffix: '', label: 'Buying Guides', icon: <BookOpen className="w-5 h-5 text-amber-400" /> },
-    { end: 12, suffix: '', label: 'Brands', icon: <UsersRound className="w-5 h-5 text-amber-400" /> },
-    { end: 2, suffix: '', label: 'Expert Reviewers', icon: <Star className="w-5 h-5 text-amber-400" /> },
-  ];
-
-  return (
-    <section ref={ref} className="py-8 bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
-          {stats.map((stat, idx) => (
-            <div key={idx} className="flex items-center gap-3 justify-center">
-              <div className="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center shrink-0">
-                {stat.icon}
-              </div>
-              <div>
-                {visible ? (
-                  <AnimatedCounter end={stat.end} label={stat.label} suffix={stat.suffix} />
-                ) : (
-                  <div className="text-center">
-                    <div className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">0{stat.suffix}</div>
-                    <div className="text-[10px] sm:text-xs text-gray-400 mt-1 font-medium uppercase tracking-wider">{stat.label}</div>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // ─── Gear Finder CTA Banner ────────────────────────────────────────────────
 function GearFinderCTA() {
   const goToPage = useRouterStore((s) => s.goToPage);
@@ -293,7 +192,7 @@ function HeroSection() {
               <span className="block text-shimmer">Right Gear</span>
             </h1>
             <p className="text-base sm:text-lg lg:text-2xl text-gray-300/90 mb-6 sm:mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
-              Expert reviews, honest ratings, and curated buying guides to help you find the perfect gear for every adventure.
+              Research-led product comparisons and practical buying guides to help you choose gear for everyday life, work, and travel.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
@@ -325,12 +224,7 @@ function HeroSection() {
               </Button>
             </div>
 
-            {/* Animated statistics counter */}
-            <div className="mt-8 sm:mt-10 grid grid-cols-3 gap-3 sm:gap-6 sm:gap-8 max-w-md mx-auto lg:mx-0">
-              <AnimatedCounter end={25} suffix="+" label="Products Reviewed" />
-              <AnimatedCounter end={8} label="Categories" />
-              <AnimatedCounter end={6} label="Buying Guides" />
-            </div>
+            <p className="mt-8 sm:mt-10 text-sm sm:text-base text-gray-300">Research-led buying guides · Product comparisons · Clear affiliate disclosures</p>
 
             {/* Trust indicator pills */}
             <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-sm text-gray-400">
@@ -340,7 +234,7 @@ function HeroSection() {
               </span>
               <span className="flex items-center gap-1.5 bg-white/[0.06] backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/[0.08]">
                 <Microscope className="w-4 h-4 text-emerald-400" />
-                Hands-On Tested
+                Research-Led
               </span>
               <span className="flex items-center gap-1.5 bg-white/[0.06] backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/[0.08]">
                 <Award className="w-4 h-4 text-amber-400" />
@@ -638,9 +532,6 @@ function RecentlyUpdatedSection() {
                     {product.reviewStatus === 'updated' && (
                       <Badge className="bg-sky-100 text-sky-700 text-[10px] hover:bg-sky-100 dark:bg-sky-900/30 dark:text-sky-300">Updated</Badge>
                     )}
-                    {product.reviewStatus === 'verified' && (
-                      <Badge className="bg-emerald-100 text-emerald-700 text-[10px] hover:bg-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-300">Verified</Badge>
-                    )}
                     {product.reviewStatus === 'new' && (
                       <Badge className="bg-violet-100 text-violet-700 text-[10px] hover:bg-violet-100 dark:bg-violet-900/30 dark:text-violet-300">New</Badge>
                     )}
@@ -822,8 +713,8 @@ function TrustBlock() {
   const trustItems = [
     {
       icon: <Microscope className="w-8 h-8 text-emerald-600" />,
-      title: 'Hands-On Testing',
-      description: 'Every product is tested in real-world conditions for at least 2 weeks before we publish our review.',
+      title: 'Research-Led Comparisons',
+      description: 'We compare published specifications, manufacturer information, independent coverage, and customer feedback. We do not claim hands-on testing.',
     },
     {
       icon: <ShieldCheck className="w-8 h-8 text-emerald-600" />,
@@ -832,8 +723,8 @@ function TrustBlock() {
     },
     {
       icon: <Award className="w-8 h-8 text-emerald-600" />,
-      title: 'Expert Reviewers',
-      description: 'Our team includes tech journalists, travel experts, and gear specialists with decades of experience.',
+      title: 'Transparent Sources',
+      description: 'We aim to make clear whether a statement comes from a manufacturer, an independent source, or customer feedback.',
     },
     {
       icon: <HeartHandshake className="w-8 h-8 text-emerald-600" />,
@@ -879,82 +770,10 @@ function TrustBlock() {
               <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
                 GearGeekz operates with complete editorial independence. While we earn commissions through
                 affiliate programs, this never affects which products we recommend or how we rate them.
-                Our reviews are based on hands-on testing, expert evaluation, and genuine user feedback. We will
-                always publish both pros and cons, and we will never accept payment for positive coverage.
+                Our product coverage is based on published information and research. We aim to explain both advantages and limitations, identify the basis for important claims, and disclose affiliate relationships.
               </p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Testimonials Section ────────────────────────────────────────────────────
-function TestimonialsSection() {
-  const testimonials = [
-    {
-      text: "GearGeekz's travel gadget guide saved me from buying the wrong power bank. The Anker 737 has been a game-changer for my international trips.",
-      author: 'Michael R.',
-      role: 'Frequent Traveler',
-      rating: 5,
-    },
-    {
-      text: 'Finally, a review site that actually tests products instead of just listing specs. The headphone comparison was incredibly detailed and honest.',
-      author: 'Sarah K.',
-      role: 'Audio Enthusiast',
-      rating: 5,
-    },
-    {
-      text: 'The home office setup guide helped me choose the right standing desk and chair. My back pain has improved significantly since following their recommendations.',
-      author: 'David L.',
-      role: 'Remote Worker',
-      rating: 5,
-    },
-    {
-      text: "I've bought three products based on GearGeekz recommendations and they've all been spot-on. Trust this site for honest, thorough reviews!",
-      author: 'Emily T.',
-      role: 'Tech Enthusiast',
-      rating: 5,
-    },
-  ];
-
-  return (
-    <section className="py-16 sm:py-20 bg-gray-50 dark:bg-gray-800/50 section-divider-wave-gray">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-3 mb-2">
-            <Quote className="w-8 h-8 text-amber-500" />
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">What Our Readers Say</h2>
-          </div>
-          <div className="w-16 h-1 bg-gradient-to-r from-amber-400 to-orange-500 mx-auto mt-4 rounded-full" />
-          <p className="text-gray-500 dark:text-gray-400 mt-4 max-w-2xl mx-auto text-sm font-medium">
-            Join thousands of gear enthusiasts who trust our reviews
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
-          {testimonials.map((testimonial, idx) => (
-            <Card
-              key={idx}
-              className="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 p-5 sm:p-6 border border-gray-100 dark:border-gray-700 card-hover-lift relative overflow-hidden"
-            >
-              <CardContent className="p-0 relative z-10 dramatic-quote">
-                <Quote className="w-10 h-10 text-amber-400/50 mb-3 relative z-10" />
-                <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed mb-4 relative z-10">
-                  &ldquo;{testimonial.text}&rdquo;
-                </p>
-                <StarRating rating={testimonial.rating} size="sm" showValue={false} />
-                <div className="mt-3 flex items-center gap-2">
-                  <span className="font-semibold text-sm text-gray-900 dark:text-white">{testimonial.author}</span>
-                </div>
-                <div className="mt-1 flex items-center gap-1.5">
-                  <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />
-                  <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">{testimonial.role}</span>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
         </div>
       </div>
     </section>
@@ -1197,7 +1016,6 @@ export default function HomePage() {
       <BuyingGuidesSection />
       <FeaturedBrandsSection />
       <TrustBlock />
-      <TestimonialsSection />
       <BrowseAllCategoriesSection />
       <RecentlyViewedWidget />
     </div>
