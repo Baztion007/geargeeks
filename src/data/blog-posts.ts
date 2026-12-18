@@ -5,19 +5,21 @@ export const blogPosts: BlogPost[] = [
   {
     id: '1',
     slug: 'ultimate-travel-tech-packing-list-2026',
-    title: 'The Ultimate Travel Tech Packing List for 2026',
-    excerpt: 'From portable chargers to noise-cancelling earbuds, here\'s everything you need to stay powered, connected, and entertained on any trip.',
+    title: 'Travel Tech Packing Checklist: What to Bring',
+    excerpt: 'A practical checklist for choosing travel chargers, portable power, audio, adapters, and tracking essentials around your devices and destination.',
     image: assetUrl('/images/blog-ultimate-travel-tech-packing-list.jpg'),
     category: 'Travel Gear',
-    content: `Packing the right tech can make or break a trip. Too little and you're scrambling for outlets and adapters in foreign airports; too much and you're lugging unnecessary weight through cobblestone streets. This checklist focuses on practical categories to consider before a trip: charging, connectivity, audio, and item tracking. The right mix depends on your devices, destination, airline rules, and how much you want to carry.
+    content: `A useful travel tech kit is built around the devices you already own, the destination, and the kind of trip you're taking. The aim is not to pack every gadget; it is to bring the few accessories that solve a real problem without adding unnecessary weight.
 
-The foundation of any travel tech kit is power. Start with the Anker 523 PowerPort Cube — its 65W output charges a laptop, phone, and accessories simultaneously through three ports, and the foldable prongs pack flat. Add the Epicka Universal Travel Adapter for international trips, and you've replaced a tangle of chargers and adapters with just two devices that work everywhere.
+**Start with charging.** List the devices you plan to carry and check the connector type and charging requirements for each. A multi-port wall charger can reduce the number of adapters you pack, but confirm its total output and per-port limits against your devices. For international travel, check whether your destination uses a different plug type and whether your charger supports the local mains voltage. A plug adapter changes the plug shape; it does not automatically convert voltage.
 
-Next is portable power. The Anker 737 Power Bank is one option for travelers who need a higher-capacity portable battery. Check its current output and compatibility against your laptop and phone; actual charging results vary by device, cable, and workload. For lighter setups, a smaller-capacity bank may be easier to carry.
+**Choose portable power carefully.** Match a power bank's capacity, output, ports, and physical size to the devices you need to charge. Check the manufacturer's current specifications and your airline's rules before flying. Battery carriage limits can depend on watt-hours, airline policy, and whether the battery is carried in cabin baggage. Do not rely on a product name or an old listing to confirm compliance.
 
-Audio is essential for travel sanity. Noise-cancelling earbuds like the Sony WF-1000XM5 are perfect for flights and commutes, while a portable speaker like the JBL Charge 5 is great for hotel rooms and beach days. You don't need both — choose based on your priorities.
+**Pack audio for the way you travel.** Wireless earbuds are compact and easy to stow. Over-ear headphones may suit travellers who prefer a larger fit or physical ear-cup isolation. Comfort and noise cancellation vary by person, fit, and model, so check independent reviews and return policies rather than assuming one format is best for everyone. A portable speaker is optional and depends on where you will use it.
 
-Finally, consider tracking and connectivity. Apple AirTags in your checked luggage provide peace of mind, and the GlocalMe G4 Pro hotspot ensures you have internet anywhere. The total weight and space required will depend on the models you choose. Build the kit around the devices you actually use, and check airline rules for batteries and wireless equipment before departure.`,
+**Think about connectivity and tracking.** Download maps, tickets, and essential documents for offline access before departure. If you plan to use a travel router or mobile hotspot, confirm network-band compatibility, coverage, data costs, and local restrictions for your destination. A Bluetooth item tracker may help you locate personal belongings, but check the device's network requirements and privacy settings.
+
+Before you leave, do a final compatibility check: cables, charging speeds, plug type, airline battery rules, roaming or eSIM coverage, and the space available in your bag. The best kit is the smallest one that covers your actual needs.`,
     publishedAt: '2026-02-15',
     updatedAt: '2026-02-28',
     authorSlug: 'alex-rivera',
@@ -27,19 +29,21 @@ Finally, consider tracking and connectivity. Apple AirTags in your checked lugga
   {
     id: '2',
     slug: 'how-to-build-perfect-home-office',
-    title: 'How to Build the Perfect Home Office Setup',
-    excerpt: 'A step-by-step guide to creating an ergonomic, productive workspace that you\'ll actually want to spend time in — from desk to chair to accessories.',
+    title: 'A Practical Home Office Setup Guide',
+    excerpt: 'Plan a functional home workspace with practical considerations for your desk, chair, monitor, lighting, and everyday accessories.',
     image: assetUrl('/images/blog-how-to-build-perfect-home-office.jpg'),
     category: 'Home & Office',
-    content: `Your home office is more than a desk and a chair — it's the environment where you'll spend a third of your waking hours. Getting it right has an outsized impact on your productivity, comfort, and long-term health. Here's how to build a workspace that works as hard as you do.
+    content: `A useful home office does not need to be elaborate. Start by considering the room you have, the work you do, the equipment you use, and the amount of time you spend at the desk. Then choose furniture and accessories that fit those needs and can be adjusted as your routine changes.
 
-Start with the desk. A standing desk like the Uplift V2 is the foundation of a modern home office. The ability to alternate between sitting and standing throughout the day reduces back pain, improves circulation, and boosts energy levels. Look for a dual-motor model with memory presets — you'll use them more than you think. Make sure the desk is deep enough (at least 30 inches) to keep your monitor at a comfortable distance.
+**Plan the desk around your equipment.** Measure the available space and list what needs to sit on the surface: monitor or laptop, keyboard, mouse, lighting, notebooks, and any specialist equipment. Desk depth and width are personal and room-dependent; leave enough space to position your screen comfortably and keep frequently used items within reach. A sit-stand desk is one option if you want to vary your working position, but it is not essential for every workspace.
 
-The chair is where you should invest the most. The Herman Miller Aeron remains the gold standard, and for good reason — its breathable mesh, PostureFit SL lumbar support, and 12-year warranty make it a decade-plus investment in your spinal health. If the Aeron is out of reach, look for chairs with adjustable lumbar support, seat depth adjustment, and breathable materials. Avoid chairs with thick foam cushions that compress and provide no support after a few months.
+**Choose a chair you can adjust.** Look for a chair that fits your body and allows useful adjustments, such as seat height, seat depth, back support, and armrests. Materials, shape, and cushioning are subjective, so where possible try a chair or check the retailer's return policy. Compare the manufacturer's warranty and replacement-part availability, and avoid treating any single model as the right choice for everyone.
 
-Monitor positioning is critical and often overlooked. Your monitor should be at arm's length, with the top of the screen at or slightly below eye level. A monitor arm like the Ergotron LX gives you precise control over height, distance, and angle while freeing up desk space. If you use a laptop, a laptop stand plus external keyboard and mouse is non-negotiable for ergonomics.
+**Set up your screen and input devices.** Position the monitor so you can read it without repeatedly leaning forward or looking sharply up or down. The most comfortable height and distance depend on screen size, vision, posture, and desk layout. Laptop users may find a separate keyboard and mouse useful when raising the laptop screen. A monitor arm or laptop stand can help with adjustment, but check compatibility, weight limits, and mounting requirements before buying.
 
-Don't forget the details that make a workspace livable: a good desk lamp with adjustable color temperature, cable management to keep your desk clean, and a few personal items that make the space feel like yours. The goal is a workspace that you look forward to entering every morning.`,
+**Make lighting and organization practical.** Aim for enough light to read documents and see your work without distracting glare on the screen. A desk lamp, cable clips, a monitor riser, and storage trays can help if they solve a specific problem; they are not mandatory purchases. Keep walkways clear and arrange cables so they do not create a trip hazard.
+
+There is no universal perfect setup. Make one change at a time, notice what feels more workable during your normal tasks, and adjust the space to your own needs. If you have persistent pain or a medical concern, seek advice from an appropriately qualified health professional rather than relying on furniture claims.`,
     publishedAt: '2026-01-20',
     updatedAt: '2026-02-22',
     authorSlug: 'maya-chen',
@@ -49,19 +53,23 @@ Don't forget the details that make a workspace livable: a good desk lamp with ad
   {
     id: '3',
     slug: 'wireless-earbuds-vs-headphones',
-    title: 'Wireless Earbuds vs Headphones: What\'s Right for You?',
-    excerpt: 'Confused between earbuds and headphones? We break down the real differences in sound quality, noise cancellation, comfort, and use cases.',
+    title: 'Wireless Earbuds vs Over-Ear Headphones: How to Choose',
+    excerpt: 'Compare wireless earbuds and over-ear headphones by fit, portability, controls, noise cancellation, battery needs, and everyday use.',
     image: assetUrl('/images/blog-earbuds-vs-headphones.jpg'),
     category: 'Electronics',
-    content: `The earbuds versus headphones debate isn't just about form factor — it's about fundamentally different approaches to personal audio. Each has distinct advantages that make it better suited for specific situations, and understanding these differences will help you choose the right one (or both) for your lifestyle.
+    content: `Wireless earbuds and over-ear headphones both provide personal audio, but they make different trade-offs. The right choice depends on how you listen, how each style fits, where you use it, and which features matter most to you.
 
-Let's start with sound quality, because this is where the biggest misconception lives. Over-ear headphones generally produce better sound than earbuds at the same price point because they have larger drivers that can move more air and create a wider soundstage. The Bose QC Ultra and Shure AONIC 50 deliver a richness and depth that earbuds physically can't match. However, high-end earbuds like the Sony WF-1000XM5 have closed the gap significantly, and with LDAC support, they can actually surpass some mid-range headphones in detail and clarity.
+**Fit and comfort.** Earbuds sit in or at the entrance of the ear, and many models include several tip sizes. Over-ear headphones surround the ears with padded cups and use a headband for support. Neither format is automatically more comfortable: ear shape, head size, glasses, heat, clamping force, and listening duration all matter. If possible, try the fit or buy from a retailer with a clear return policy.
 
-Noise cancellation is where form factor matters most. Over-ear headphones have a natural advantage because the ear cups create a physical seal that blocks sound passively, which the active noise cancellation then enhances. The result is noticeably stronger noise blocking. Earbuds rely entirely on ANC since there's no cup seal — but the Sony XM5 proves that earbuds can achieve impressive ANC despite this limitation.
+**Portability.** Earbuds and their charging case are usually easier to carry in a pocket or small bag. Over-ear headphones take up more space, although some models fold or include a carrying case. Consider whether you will carry the audio device every day or mostly use it at a desk.
 
-Comfort is subjective but generally breaks down like this: earbuds are more comfortable for short sessions and active use (exercise, commuting, errands), while over-ear headphones are more comfortable for long sessions if they fit well. The Bose QC Ultra's light clamping force makes it comfortable for 8+ hours, while even the best earbuds can cause ear fatigue after 4-5 hours for some people.
+**Noise control.** Both formats may offer active noise cancellation (ANC), and both can also reduce some outside sound through their physical fit. Actual performance depends on the model, seal, ear tips or ear cups, firmware, and the type of noise. Compare independent measurements and real-world reviews of the exact models you are considering rather than assuming one format always blocks more sound.
 
-Our recommendation: most people benefit from owning both. Use earbuds for commuting, exercise, and quick listening sessions. Use over-ear headphones for flights, office work, and dedicated music listening. If you can only choose one, let your primary use case decide: portability = earbuds, comfort and ANC = headphones.`,
+**Sound and controls.** Sound quality is influenced by tuning, drivers, fit, codecs, source quality, and personal preference—not driver size alone. Check codec support against your phone or computer, and look for controls that are easy to use. Some earbuds offer touch controls and app-based equalizers; headphones may provide physical buttons or dials. Features differ by model.
+
+**Battery and maintenance.** Earbuds typically recharge in a case, while over-ear models have their own battery and charging arrangement. Compare the manufacturer's battery estimates, charging options, replaceable parts, water-resistance claims, and warranty. Actual battery life can vary with volume, ANC, calls, and other settings.
+
+A simple decision rule: choose earbuds if compact size and easy carrying are priorities. Consider over-ear headphones if you prefer an around-ear fit or plan to use them mainly at a desk or during travel. If comfort is decisive, test the fit before committing. There is no universal winner; compare the specific models and the features you will actually use.`,
     publishedAt: '2026-01-05',
     updatedAt: '2026-02-18',
     authorSlug: 'alex-rivera',
