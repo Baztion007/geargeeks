@@ -124,8 +124,6 @@ export async function GET(req: NextRequest) {
 
         // Test connection to give better diagnostics
         const connTest = await testConnection();
-        const dbUrl = process.env.DATABASE_URL || 'NOT SET';
-        const hasToken = !!process.env.DATABASE_AUTH_TOKEN;
 
         const isAuthError = !connTest.ok && (connTest.error?.includes('401') || connTest.error?.includes('403') || connTest.error?.includes('Unauthorized'));
 
@@ -150,8 +148,6 @@ export async function GET(req: NextRequest) {
 
     // Test connection for better error message
     const connTest = await testConnection();
-    const dbUrl = process.env.DATABASE_URL || 'NOT SET';
-    const hasToken = !!process.env.DATABASE_AUTH_TOKEN;
 
     const isAuthError = !connTest.ok && (connTest.error?.includes('401') || connTest.error?.includes('403') || connTest.error?.includes('Unauthorized'));
 
