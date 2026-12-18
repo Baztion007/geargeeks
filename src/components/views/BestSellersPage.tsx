@@ -61,10 +61,7 @@ export function BestSellersPage() {
                 <TrendingUp size={14} />
                 {allBestSellers.length} Catalogue Products
               </span>
-              <span className="flex items-center gap-1.5 text-gray-400">
-                <Star size={14} className="fill-current" />
-                Editorial Selection
-              </span>
+              <span className="text-gray-400">Editorially Curated</span>
             </div>
           </div>
         </div>
