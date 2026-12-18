@@ -49,6 +49,8 @@ export function ScoreBadge({ rating, size = 'md' }: ScoreBadgeProps) {
     return () => clearTimeout(timer);
   }, []);
 
+  if (!Number.isFinite(rating) || rating <= 0) return null;
+
   const percentage = Math.min(100, Math.max(0, (rating / 5) * 100));
 
   // Size configurations
