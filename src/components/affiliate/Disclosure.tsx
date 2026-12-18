@@ -7,7 +7,7 @@ export function Disclosure({ compact = false }: { compact?: boolean }) {
   if (compact) {
     return (
       <p className="text-xs text-gray-500 italic">
-        GearGeekz earns from qualifying purchases via affiliate links.
+        As an Amazon Associate I earn from qualifying purchases. GearGeekz may also earn commissions from qualifying purchases through other retailer links.
       </p>
     );
   }
