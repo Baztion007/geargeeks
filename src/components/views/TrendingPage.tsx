@@ -97,7 +97,7 @@ export function TrendingPage() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 py-6">
-        <Breadcrumbs items={[{ label: 'Trending' }]} />
+        <Breadcrumbs items={[{ label: 'Recently Updated' }]} />
 
         {/* ─── Dynamic Hero with Animated Gradient ─────────────────────── */}
         <div className="relative rounded-2xl overflow-hidden mb-6 shadow-xl ring-1 ring-black/5">
@@ -215,7 +215,7 @@ export function TrendingPage() {
                       onClick={(e) => { e.stopPropagation(); goToProduct(filteredProducts[0].slug); }}
                     >
                       <Eye className="w-4 h-4 mr-1.5" />
-                      View Full Review
+                      View Product Overview
                     </Button>
                   </div>
                 </CardContent>
@@ -363,14 +363,6 @@ export function TrendingPage() {
               {paginatedProducts.map((product, index) => (
                 <div key={product.id} className={`relative card-entrance card-entrance-delay-${Math.min(index + 1, 12)}`}>
                   {/* Decorative label omitted */}
-                  {index < 3 && currentPage === 1 && (
-                    <div className="absolute top-2 right-2 z-20">
-                      <Badge className="pulse-badge-enhanced bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[9px] font-bold border-0 shadow-md">
-                        <Flame className="w-2.5 h-2.5 mr-0.5" />
-                        Trending
-                      </Badge>
-                    </div>
-                  )}
                   <ProductCard product={product} />
                 </div>
               ))}
