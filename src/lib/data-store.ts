@@ -137,8 +137,8 @@ function parseProduct(raw: Record<string, unknown>): Product {
     features: parseJsonObj(raw.features),
     pros: parseJsonArray(raw.pros),
     cons: parseJsonArray(raw.cons),
-    rating: Number(raw.rating ?? 0),
-    ratingBreakdown: parseJsonObj(raw.ratingBreakdown) as unknown as Product['ratingBreakdown'],
+    rating: 0, // Scores remain hidden until a documented, evidence-backed rating method exists.
+    ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: String(raw.asin ?? ''),
     merchant: (String(raw.merchant ?? 'amazon')) as Product['merchant'],
     affiliateUrl: String(raw.affiliateUrl ?? ''),
