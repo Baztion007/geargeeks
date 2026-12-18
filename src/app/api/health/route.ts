@@ -21,7 +21,7 @@ export async function GET() {
 
   checks['env'] = {
     status: dbUrl === 'NOT SET' ? 'error' : 'ok',
-    details: `DATABASE_URL: ${maskedUrl} (${isFileDb ? 'local SQLite' : isTurso ? 'Turso remote' : 'unknown'}), AUTH_TOKEN: ${hasAuthToken ? 'set' : 'NOT SET'}, NODE_ENV: ${nodeEnv}`,
+
   };
 
   // Test actual database connection
@@ -30,7 +30,7 @@ export async function GET() {
     status: connTest.ok ? 'ok' : 'error',
     details: connTest.ok
       ? `Connected successfully${connTest.latencyMs ? ` (${connTest.latencyMs}ms)` : ''}`
-      : `Connection failed: ${connTest.error}`,
+      : 'Database connection unavailable',
     latencyMs: connTest.latencyMs,
   };
 
@@ -42,7 +42,7 @@ export async function GET() {
     } catch (error) {
       checks['products'] = {
         status: 'error',
-        details: error instanceof Error ? error.message : 'Unknown error',
+        details: 'Product data check unavailable',
       };
     }
 
@@ -52,7 +52,7 @@ export async function GET() {
     } catch (error) {
       checks['categories'] = {
         status: 'error',
-        details: error instanceof Error ? error.message : 'Unknown error',
+        details: 'Category data check unavailable',
       };
     }
 
@@ -62,7 +62,7 @@ export async function GET() {
     } catch (error) {
       checks['brands'] = {
         status: 'error',
-        details: error instanceof Error ? error.message : 'Unknown error',
+        details: 'Brand data check unavailable',
       };
     }
 
@@ -72,7 +72,7 @@ export async function GET() {
     } catch (error) {
       checks['blogPosts'] = {
         status: 'error',
-        details: error instanceof Error ? error.message : 'Unknown error',
+        details: 'Blog data check unavailable',
       };
     }
   }
