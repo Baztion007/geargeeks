@@ -725,7 +725,7 @@ Sound quality is another highlight. The new 8.4mm Dynamic Driver X delivers rich
     reviewStatus: 'verified',
     bestFor: ['Long-haul flyers', 'Office workers', 'All-day listeners'],
     summary: 'The Bose QuietComfort Ultra are over-ear noise-cancelling headphones. Compare fit, controls, battery life, supported audio features, and independent listening tests before deciding whether they suit your needs.',
-    fullReview: `Bose has been synonymous with noise-cancelling headphones for over two decades, and the QC Ultra represents the pinnacle of their engineering. The noise cancellation is simply the best available in an over-ear headphone. Bose\'s CustomTune technology calibrates the ANC and sound profile to your unique ear shape, ensuring optimal performance for every wearer.
+    fullReview: `Bose has been synonymous with noise-cancelling headphones for over two decades, and the QC Ultra represents the pinnacle of their engineering. Noise-cancellation performance varies by model, fit, firmware, and environment; compare independent test results for the specific models. Bose\'s CustomTune technology calibrates the ANC and sound profile to your unique ear shape, ensuring optimal performance for every wearer.
 
 The new Immersive Audio feature is Bose\'s take on spatial audio, and it\'s remarkably convincing. With head tracking, audio feels like it\'s coming from fixed points in the room around you rather than inside your head. It works with any content — music, movies, podcasts — and adds a sense of space that\'s genuinely engaging.
 
@@ -975,7 +975,7 @@ Uplift offers over 30 desktop options in various materials, sizes, and colors. T
     reviewStatus: 'verified',
     bestFor: ['All-day desk workers', 'People with back issues', 'Long-term investment buyers'],
     summary: 'The Herman Miller Aeron is the benchmark against which all office chairs are measured. Its ergonomic design, build quality, and 12-year warranty make it a worthwhile long-term investment in your comfort and health.',
-    fullReview: `The Aeron has been the standard-bearer for ergonomic office chairs since its introduction in 1994, and the current version remains the best chair you can buy. The 8Z Pellicle mesh suspension distributes your weight across eight zones of varying tension, providing support where you need it and flexibility where you don\'t. Unlike foam cushions that compress and degrade over time, the mesh maintains its support indefinitely.
+    fullReview: `The Aeron has been the standard-bearer for ergonomic office chairs since its introduction in 1994, and the current version remains one of several premium ergonomic chair options. The 8Z Pellicle mesh suspension distributes your weight across eight zones of varying tension, providing support where you need it and flexibility where you don\'t. Unlike foam cushions that compress and degrade over time, the mesh maintains its support indefinitely.
 
 PostureFit SL is the standout ergonomic feature. It provides independent upper and lower back support that follows your spine\'s natural curve. The lower pad supports your sacral region, while the upper pad encourages a healthy thoracic curve. The result is a chair that actively promotes good posture rather than just accommodating whatever position you slump into.
 
@@ -1224,7 +1224,7 @@ Smart Percussion is Therabody\'s term for the device\'s ability to automatically
     authorSlug: 'maya-chen',
     reviewStatus: 'verified',
     bestFor: ['Home gym owners', 'Space-constrained workouts', 'Beginner to intermediate lifters'],
-    summary: 'The Bowflex SelectTech 552 adjustable dumbbells are the best space-saving solution for home strength training. One pair replaces 15 sets of weights, making them ideal for any home gym.',
+    summary: 'The Bowflex SelectTech 552 adjustable dumbbells are the space-saving option for home strength training. One pair replaces 15 sets of weights, making them ideal for any home gym.',
     fullReview: `If you\'re building a home gym and space is at a premium, adjustable dumbbells are non-negotiable, and the Bowflex SelectTech 552 is the most popular option for good reason. The dial adjustment system is intuitive and fast — just turn the dial to your desired weight, lift the dumbbell, and the correct number of plates locks into place. It takes about 3 seconds per adjustment, which keeps your rest periods tight.
 
 The 5 to 52.5 lb range covers the needs of most beginner and intermediate lifters. The 2.5 lb increments in the lower range allow for progressive overload on smaller exercises, while the 5 lb jumps in the upper range suit compound movements. Replacing 15 pairs of dumbbells means these take up a fraction of the space of a traditional rack.
@@ -1414,12 +1414,12 @@ The 1,000-gallon capacity means this will last the average person years of occas
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Beach trips', 'Camping', 'Backyard gatherings'],
-    summary: 'The JBL Charge 5 is the best all-around portable Bluetooth speaker. It sounds great, survives any weather, charges your phone, and plays for 20 hours straight.',
+    summary: 'The JBL Charge 5 is the portable Bluetooth speaker option. It sounds great, survives any weather, charges your phone, and plays for 20 hours straight.',
     fullReview: `The JBL Charge 5 hits the sweet spot of portable audio: big enough to fill a room or a campsite with sound, small enough to toss in a backpack. The dedicated woofer and tweeter produce a more balanced soundstage than previous Charge models, with clearer mids and highs that don\'t get lost in the bass.
 
 And there is plenty of bass — JBL\'s signature sound is bass-forward, and the dual passive radiators push impressive low end for the size. At moderate volumes, the sound is balanced and enjoyable. Crank it to maximum, and the bass can dominate, but that\'s par for the course in this category.
 
-The IP67 rating means it\'s fully dust-tight and can be submerged in water. Check the manufacturer's stated water-resistance conditions and limitations before exposing the speaker to water. The built-in power bank is a practical feature that sets it apart from competitors — you can charge your phone from the speaker\'s 7,500 mAh battery, which is especially useful during all-day outdoor sessions.`,
+The manufacturer-stated IP67 rating describes dust protection and defined immersion test conditions; check the product documentation for limitations. Check the manufacturer's stated water-resistance conditions and limitations before exposing the speaker to water. The built-in power bank is a practical feature that sets it apart from competitors — you can charge your phone from the speaker\'s 7,500 mAh battery, which is especially useful during all-day outdoor sessions.`,
     whoIsItFor: 'Anyone who wants a rugged, great-sounding portable speaker for outdoor use. Beach-goers, campers, and tailgaters. People who appreciate a built-in power bank for phone charging.',
     whoShouldSkip: 'Audiophiles who demand flat, reference-level sound. Those who need a speakerphone for calls. Anyone wanting the absolute smallest portable speaker.',
     specifications: {
@@ -1479,7 +1479,7 @@ The IP67 rating means it\'s fully dust-tight and can be submerged in water. Chec
     summary: 'The Shure AONIC 50 Gen 2 is the best-sounding wireless headphone available. Its 45-hour battery and codec support make it the audiophile\'s wireless choice.',
     fullReview: `Shure has been making professional audio equipment for nearly a century, and the AONIC 50 Gen 2 brings that expertise to the consumer wireless headphone market. The sound quality is simply in a different class from most wireless headphones — rich, detailed, and effortlessly dynamic. Whether you\'re listening to orchestral music, electronic production, or vocal jazz, the AONIC 50 reveals details that other headphones gloss over.
 
-The codec support is comprehensive: LDAC for high-res Android streaming, aptX Adaptive for low-latency gaming and video, and AAC for Apple devices. This flexibility ensures you get the best possible audio quality regardless of your source device. The 45-hour battery life is remarkable — nearly double the Bose QC Ultra and Sony XM5. You can go a full work week between charges.
+The codec support is comprehensive: LDAC for high-res Android streaming, aptX Adaptive for low-latency gaming and video, and AAC for Apple devices. This flexibility ensures you get the audio performance supported by your device and streaming source regardless of your source device. The 45-hour battery life is remarkable — nearly double the Bose QC Ultra and Sony XM5. You can go a full work week between charges.
 
 The adjustable ANC is good but not class-leading. It effectively reduces low-frequency noise but lets through more mid-range than the Sony or Bose options. The spatial audio implementation is solid, with head tracking that creates an immersive, room-filling soundstage. The adjustable environment mode lets you control how much outside sound comes in, which is useful for conversations without removing the headphones.`,
     whoIsItFor: 'Audiophiles who want wireless convenience without compromising sound quality. Music professionals who need accurate, detailed audio on the go. Long-haul travelers who value 45-hour battery life.',
