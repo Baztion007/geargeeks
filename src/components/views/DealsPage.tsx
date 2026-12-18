@@ -288,25 +288,13 @@ export function DealsPage() {
                   <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-3 leading-relaxed">
                     {dealOfTheWeek.excerpt}
                   </p>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="flex items-center gap-1">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <Star
-                          key={star}
-                          size={18}
-                          className={star <= Math.round(dealOfTheWeek.rating) ? 'fill-amber-400 text-amber-400' : 'text-gray-300 dark:text-gray-600'}
-                        />
-                      ))}
-                      <span className="text-sm font-semibold text-gray-900 dark:text-white ml-1">
-                        {dealOfTheWeek.rating.toFixed(1)}
-                      </span>
-                    </div>
-                    {dealOfTheWeek.bestFor.length > 0 && (
+                  {dealOfTheWeek.bestFor.length > 0 && (
+                    <div className="mb-4">
                       <Badge className="bg-amber-50 text-amber-800 dark:bg-amber-900/20 dark:text-amber-300 text-[10px] border border-amber-200 dark:border-amber-800/30">
                         {dealOfTheWeek.bestFor[0]}
                       </Badge>
-                    )}
-                  </div>
+                    </div>
+                  )}
                   <div className="flex flex-wrap items-center gap-3">
                     <a
                       {...getAffiliateLinkProps(getAffiliateUrl({ merchant: dealOfTheWeek.merchant, productId: dealOfTheWeek.asin }))}
