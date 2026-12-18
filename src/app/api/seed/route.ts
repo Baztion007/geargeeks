@@ -267,7 +267,7 @@ export async function GET(req: NextRequest) {
 }
 
 // POST /api/seed — Seed database from TypeScript data files
-// Query params: ?force=true to force reseed | ?reset=true to drop & recreate tables first
+// Query param: ?force=true to update existing seeded records (admin only).
 export async function POST(req: NextRequest) {
   const unauthorized = await requireAdminSession(req);
   if (unauthorized) return unauthorized;
@@ -294,11 +294,7 @@ export async function POST(req: NextRequest) {
     }
 
     // ─── Step 1.5: Run migrations — add missing columns ─────────────────────────
-    // If any migrations succeed (meaning columns were missing), we do an
-    // automatic reset+reseed because ALTER TABLE alone doesn't fix existing
-    // data that was inserted without those columns, and UPDATE queries
-    // referencing new columns would fail on rows that don't have them.
-    let needsFullReset = false;
+    // Migrations add missing columns in place; existing data is preserved.
     for (const sql of MIGRATION_SQL) {
       try {
         await db.$executeRawUnsafe(sql);
@@ -306,7 +302,6 @@ export async function POST(req: NextRequest) {
         const match = sql.match(/ALTER TABLE (\w+) ADD COLUMN (\w+)/);
         if (match) {
           migrationResults.push(`Added ${match[2]} to ${match[1]}`);
-          needsFullReset = true;
         }
       } catch (e) {
         // "duplicate column name" or "already exists" is expected if column exists
