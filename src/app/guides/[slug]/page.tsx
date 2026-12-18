@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default function GuideRoute({ params }: { params: Promise<{ slug: string }> }) {
-  if (!getBuyingGuideBySlug(params.slug)) notFound();
-  return <ContentPageShell><BuyingGuidePage guideSlug={params.slug} /></ContentPageShell>;
+export default async function GuideRoute({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!getBuyingGuideBySlug(slug)) notFound();
+  return <ContentPageShell><BuyingGuidePage guideSlug={slug} /></ContentPageShell>;
 }
