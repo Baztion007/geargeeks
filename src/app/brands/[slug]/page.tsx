@@ -10,8 +10,9 @@ export function generateStaticParams() {
   return brands.map((brand) => ({ slug: brand.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const brand = getBrandBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const brand = getBrandBySlug(slug);
   if (!brand) return { title: 'Brand Not Found', robots: { index: false, follow: false } };
   const title = `${brand.name} Products & Buying Guides`;
   const description = brand.description;
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function BrandRoute({ params }: { params: { slug: string } }) {
+export default function BrandRoute({ params }: { params: Promise<{ slug: string }> }) {
   if (!getBrandBySlug(params.slug)) notFound();
   return <ContentPageShell><BrandPage brandSlug={params.slug} /></ContentPageShell>;
 }
