@@ -20,7 +20,7 @@ import {
   Zap,
 } from 'lucide-react';
 
-type SortOption = 'rating' | 'recent' | 'reviewed';
+type SortOption = 'recent';
 
 const ITEMS_PER_PAGE = 12;
 
@@ -30,7 +30,7 @@ export function TrendingPage() {
   const categories = useDataStore((s) => s.categories);
   const goToProduct = useRouterStore((s) => s.goToProduct);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [sortBy, setSortBy] = useState<SortOption>('rating');
+  const [sortBy, setSortBy] = useState<SortOption>('recent');
   const [currentPage, setCurrentPage] = useState(1);
 
   // Ref for sliding indicator
@@ -62,28 +62,15 @@ export function TrendingPage() {
       : allProducts.filter((p) => p.categorySlug === selectedCategory);
 
     switch (sortBy) {
-      case 'rating':
-        result.sort((a, b) => b.rating - a.rating);
-        break;
       case 'recent':
         result.sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
-        break;
-      case 'reviewed':
-        // Products with 'verified' status first, then by rating
-        result.sort((a, b) => {
-          if (a.reviewStatus === 'verified' && b.reviewStatus !== 'verified') return -1;
-          if (a.reviewStatus !== 'verified' && b.reviewStatus === 'verified') return 1;
-          return b.rating - a.rating;
-        });
         break;
     }
     return result;
   }, [allProducts, selectedCategory, sortBy]);
 
   const sortOptions: { key: SortOption; label: string; icon: React.ElementType }[] = [
-    { key: 'rating', label: 'Expert Rating', icon: Star },
     { key: 'recent', label: 'Recently Updated', icon: Clock },
-    { key: 'reviewed', label: 'Most Reviewed', icon: Flame },
   ];
 
   // Reset page on filter/sort change
@@ -142,24 +129,24 @@ export function TrendingPage() {
                   <TrendingUp className="w-7 h-7 text-white" />
                 </div>
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">
-                  Trending on <span className="text-gradient">GearGeekz</span>
+                  Recently Updated <span className="text-gradient">Gear</span>
                 </h1>
               </div>
               <p className="text-base sm:text-lg text-gray-300 max-w-3xl leading-relaxed">
-                The gear our editors and readers are most excited about right now. Expert-tested, honestly reviewed.
+                A browseable list of catalogue entries ordered by their recorded update date. It is not a live popularity or sales ranking.
               </p>
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-5 text-sm">
                 <span className="flex items-center gap-1.5 text-[#febd69]">
                   <Sparkles size={14} />
-                  {allProducts.length} Trending Products
+                  {allProducts.length} Products in Catalogue
                 </span>
                 <span className="flex items-center gap-1.5 text-gray-400">
                   <Star size={14} className="fill-current" />
-                  Curated by Experts
+                  Editorially Selected
                 </span>
                 <span className="flex items-center gap-1.5 text-gray-400">
                   <Clock size={14} />
-                  Updated Weekly
+                  Sorted by Update Date
                 </span>
               </div>
             </div>
@@ -167,7 +154,7 @@ export function TrendingPage() {
           <div className="h-1 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500" />
         </div>
 
-        {/* ─── "Hot Right Now" Featured Spotlight ──────────────────────── */}
+        {/* ─── "Featured Selection" Featured Spotlight ──────────────────────── */}
         {filteredProducts.length > 0 && selectedCategory === 'all' && (
           <div className="mb-6 section-entrance">
             <div className="flex items-center gap-2 mb-3">
@@ -201,7 +188,7 @@ export function TrendingPage() {
                   <div className="absolute top-3 left-3">
                     <Badge className="pulse-badge-enhanced bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold border-0 shadow-lg shadow-amber-500/30">
                       <Flame className="w-3 h-3 mr-1" />
-                      #1 Trending
+                      Featured
                     </Badge>
                   </div>
                 </div>
@@ -329,7 +316,7 @@ export function TrendingPage() {
                   >
                     {isTop && <Sparkles className="w-5 h-5 pulse-badge-enhanced" />}
                     <span className="font-bold text-lg">
-                      {isTop ? 'Most Trending' : index === 1 ? 'Rising Star' : 'Editor Pick'}
+                      Featured
                     </span>
                   </div>
                   <CardContent className="p-4 text-center">
@@ -353,16 +340,6 @@ export function TrendingPage() {
                     <h3 className="font-bold text-gray-900 dark:text-white text-sm leading-tight mb-2 line-clamp-2">
                       {product.title}
                     </h3>
-                    <div className="flex items-center justify-center gap-1">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <Star
-                          key={star}
-                          size={14}
-                          className={star <= Math.round(product.rating) ? 'fill-amber-400 text-amber-400' : 'text-gray-300 dark:text-gray-600'}
-                        />
-                      ))}
-                      <span className="text-xs text-gray-500 dark:text-gray-400 ml-1">{product.rating.toFixed(1)}</span>
-                    </div>
                     {product.bestFor.length > 0 && (
                       <div className="mt-2">
                         <Badge className="bg-[#febd69]/20 text-[#131921] dark:text-[#febd69] hover:bg-[#febd69]/20 text-[10px] px-1.5">
@@ -383,7 +360,7 @@ export function TrendingPage() {
             <h2 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-amber-500" />
               {selectedCategory === 'all'
-                ? 'All Trending Products'
+                ? 'All Products'
                 : trendingCategories.find((c) => c.slug === selectedCategory)?.name}
             </h2>
             <span className="text-sm text-gray-500 dark:text-gray-400">
@@ -395,7 +372,7 @@ export function TrendingPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {paginatedProducts.map((product, index) => (
                 <div key={product.id} className={`relative card-entrance card-entrance-delay-${Math.min(index + 1, 12)}`}>
-                  {/* Trending badge for top products */}
+                  {/* Decorative label omitted */}
                   {index < 3 && currentPage === 1 && (
                     <div className="absolute top-2 right-2 z-20">
                       <Badge className="pulse-badge-enhanced bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[9px] font-bold border-0 shadow-md">
@@ -411,7 +388,7 @@ export function TrendingPage() {
           ) : (
             <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-10 text-center">
               <Package className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-              <p className="text-gray-500 dark:text-gray-400">No trending products found in this category.</p>
+              <p className="text-gray-500 dark:text-gray-400">No products found in this category.</p>
             </div>
           )}
 
@@ -455,9 +432,7 @@ export function TrendingPage() {
         <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 section-entrance">
           <div className="text-sm text-gray-600 dark:text-gray-400">
             <p>
-              Trending products are selected based on our expert review scores, recent updates, and editorial interest.
-              These are the products our team is most excited about right now. Individual preferences and needs may vary.
-              We encourage you to read our full reviews before making a purchase decision.
+              Products are ordered by their recorded update date because live sales and engagement data are not available here. Product information is research-led; confirm current specifications with the manufacturer.
             </p>
           </div>
         </div>
