@@ -159,7 +159,7 @@ export function TrendingPage() {
           <div className="mb-6 section-entrance">
             <div className="flex items-center gap-2 mb-3">
               <Flame className="w-5 h-5 text-amber-500 trending-flame-accent flame-flicker" />
-              <h2 className="text-lg font-bold text-gray-900 dark:text-white">Hot Right Now</h2>
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white">Featured Selection</h2>
               <Badge className="pulse-badge-enhanced bg-amber-500 text-white text-[10px] font-bold uppercase tracking-wider border-0">
                 <Zap className="w-3 h-3 mr-1" />
                 Featured
@@ -201,23 +201,13 @@ export function TrendingPage() {
                   <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">
                     {filteredProducts[0].excerpt}
                   </p>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="flex items-center gap-1">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <Star
-                          key={star}
-                          size={18}
-                          className={star <= Math.round(filteredProducts[0].rating) ? 'fill-amber-400 text-amber-400' : 'text-gray-300 dark:text-gray-600'}
-                        />
-                      ))}
-                      <span className="text-sm font-semibold text-gray-900 dark:text-white ml-1">{filteredProducts[0].rating.toFixed(1)}</span>
-                    </div>
-                    {filteredProducts[0].bestFor.length > 0 && (
+                  {filteredProducts[0].bestFor.length > 0 && (
+                    <div className="mb-4">
                       <Badge className="bg-amber-50 text-amber-800 dark:bg-amber-900/20 dark:text-amber-300 text-[10px] border border-amber-200 dark:border-amber-800/30">
                         {filteredProducts[0].bestFor[0]}
                       </Badge>
-                    )}
-                  </div>
+                    </div>
+                  )}
                   <div className="flex items-center gap-2">
                     <Button
                       size="sm"
