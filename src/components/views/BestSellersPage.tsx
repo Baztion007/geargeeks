@@ -29,9 +29,9 @@ export function BestSellersPage() {
   const goToProduct = useRouterStore((s) => s.goToProduct);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
-  // Sort all products by rating (descending) for best sellers
+  // Keep the curated catalogue order; sales and review-score data are not available
   const allBestSellers = useMemo(() => {
-    return [...products].sort((a, b) => b.rating - a.rating);
+    return [...products];
   }, []);
 
   const bestSellerCategories = useMemo(() => {
@@ -78,27 +78,26 @@ export function BestSellersPage() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <div className="max-w-5xl mx-auto px-4 py-6">
-        <Breadcrumbs items={[{ label: 'Best Sellers' }]} />
+        <Breadcrumbs items={[{ label: 'Featured Gear' }]} />
 
         {/* Header */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden mb-6">
           <div className="bg-gradient-to-r from-[#131921] to-[#37475a] p-6 md:p-8 lg:p-12 text-white">
             <div className="flex items-center gap-3 mb-4">
               <Trophy className="w-10 h-10 text-[#febd69]" />
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">Best Sellers</h1>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">Featured Gear</h1>
             </div>
             <p className="text-base sm:text-lg text-gray-300 max-w-3xl">
-              Our highest-rated gear and products, ranked by expert review scores. Every product
-              on this list has been thoroughly tested and approved by our team.
+              A curated selection of products to help you compare features, specifications, and practical trade-offs. Product pages are based on desk research, not claims of hands-on testing.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm">
               <span className="flex items-center gap-1.5 text-[#febd69]">
                 <TrendingUp size={14} />
-                {allBestSellers.length} Products Ranked
+                {allBestSellers.length} Catalogue Products
               </span>
               <span className="flex items-center gap-1.5 text-gray-400">
                 <Star size={14} className="fill-current" />
-                By Expert Rating
+                Editorial Selection
               </span>
             </div>
           </div>
@@ -131,10 +130,7 @@ export function BestSellersPage() {
                         : 'bg-amber-700'
                     } text-white`}
                   >
-                    {getRankIcon(rank)}
-                    <span className="font-bold text-lg">
-                      {rank === 1 ? 'Best Overall' : rank === 2 ? 'Runner Up' : 'Best Value'}
-                    </span>
+                    <span className="font-bold text-lg">Featured Selection</span>
                   </div>
                   <CardContent className="p-4 text-center">
                     {/* Image */}
@@ -202,7 +198,7 @@ export function BestSellersPage() {
           </div>
         </div>
 
-        {/* Ranked List */}
+        {/* Catalogue List */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 md:p-8 mb-6">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
@@ -210,7 +206,7 @@ export function BestSellersPage() {
               {selectedCategory === 'all'
                 ? 'All Categories'
                 : bestSellerCategories.find((c) => c.slug === selectedCategory)?.name}{' '}
-              Rankings
+              Gear Selection
             </h2>
             <span className="text-sm text-gray-500 dark:text-gray-400">
               {filteredSellers.length} product{filteredSellers.length !== 1 ? 's' : ''}
@@ -219,19 +215,12 @@ export function BestSellersPage() {
 
           <div className="space-y-4">
             {filteredSellers.map((product, index) => {
-              const rank = index + 1;
-              // Offset rank when showing category-filtered list with top-3 podium visible
-              const displayRank = selectedCategory === 'all' ? rank : rank;
-
               return (
                 <div
                   key={product.id}
                   className="flex items-center gap-2 sm:gap-4 p-3 sm:p-4 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-[#007185]/30 hover:shadow-md transition-all cursor-pointer"
                   onClick={() => goToProduct(product.slug)}
                 >
-                  {/* Rank */}
-                  <div className="shrink-0">{getRankBadge(displayRank)}</div>
-
                   {/* Image */}
                   <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 bg-gray-50 rounded-lg overflow-hidden">
                     {product.image ? (
@@ -257,7 +246,7 @@ export function BestSellersPage() {
                       <span className="text-xs text-[#007185] dark:text-[#5bc0de]">{product.category}</span>
                       {product.reviewStatus === 'verified' && (
                         <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 text-[10px] px-1.5">
-                          ✓ Verified
+                          Research-based
                         </Badge>
                       )}
                       {product.bestFor && product.bestFor.length > 0 && (
@@ -292,9 +281,7 @@ export function BestSellersPage() {
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-6">
           <div className="text-sm text-gray-600 dark:text-gray-400">
             <p>
-              Rankings are based on our expert review scores and reflect our team&apos;s testing and
-              evaluation. Individual preferences and needs may vary. We encourage you to read our
-              full reviews before making a purchase decision.
+              This is an editorially curated catalogue, not a sales ranking or product-test result. Compare the specifications and features that matter to your needs, and confirm current details with the manufacturer or retailer.
             </p>
           </div>
         </div>
