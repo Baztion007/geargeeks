@@ -10,6 +10,10 @@
 import React, { useEffect } from 'react';
 import { create } from 'zustand';
 import type { Product, Category, Brand, BlogPost } from '@/lib/types';
+import { products as initialProducts } from '@/data/products';
+import { categories as initialCategories } from '@/data/categories';
+import { brands as initialBrands } from '@/data/brands';
+import { blogPosts as initialBlogPosts } from '@/data/blog-posts';
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -228,10 +232,13 @@ function parseJsonObj(val: unknown): Record<string, string> {
 
 export const useDataStore = create<DataState>((set, get) => ({
   // Initial data
-  products: [],
-  categories: [],
-  brands: [],
-  blogPosts: [],
+  // Seed the client store with bundled editorial data so App Router pages
+  // render their content immediately, before API hydration completes.
+  // Successful API responses still replace these arrays with live database data.
+  products: initialProducts,
+  categories: initialCategories,
+  brands: initialBrands,
+  blogPosts: initialBlogPosts,
 
   // Loading states
   productsLoading: false,
