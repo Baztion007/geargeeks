@@ -82,6 +82,9 @@ export const metadata: Metadata = {
     },
   },
   category: "Product Comparisons & Buying Guides",
+  other: {
+    "p:domain_verify": "11733d55a4cdca2ada4a311963804d1f",
+  },
   ...(process.env.GOOGLE_SITE_VERIFICATION
     ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
     : {}),
