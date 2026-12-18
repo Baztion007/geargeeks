@@ -22,9 +22,9 @@ export function Footer() {
       { label: 'Contact Us', action: () => goToPage('contact') },
     ],
     'Shop': [
-      { label: 'Best Sellers', action: () => goToBestSellers() },
+      { label: 'Featured Gear', action: () => goToBestSellers() },
       { label: 'Deals', action: () => goToDeals() },
-      { label: 'Trending', action: () => goToPage('trending') },
+      { label: 'Recently Updated', action: () => goToPage('trending') },
       { label: 'Roundups', action: () => goToPage('roundups') },
       { label: 'Buying Guides', action: () => goToPage('guides') },
     ],
