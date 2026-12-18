@@ -4,7 +4,7 @@ import React, { useMemo } from 'react';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { Disclosure } from '@/components/affiliate/Disclosure';
-import { useDataStore, useEnsureData, getTrending, getBestSellers } from '@/lib/data-store';
+import { useDataStore, useEnsureData, getRecently Updated, getBestSellers } from '@/lib/data-store';
 import { getAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
 import { useRouterStore } from '@/lib/router';
 import { Card, CardContent } from '@/components/ui/card';
