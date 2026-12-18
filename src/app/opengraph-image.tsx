@@ -30,8 +30,8 @@ export default function OpenGraphImage() {
               width: 58,
               height: 58,
               borderRadius: 14,
-              backgroundColor: '#febd69',
-              color: '#131921',
+              backgroundColor: '#2d7fc3',
+              color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -49,7 +49,7 @@ export default function OpenGraphImage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 960 }}>
           <div
             style={{
-              color: '#febd69',
+              color: '#2d7fc3',
               fontSize: 23,
               fontWeight: 700,
               letterSpacing: 4,
@@ -87,7 +87,7 @@ export default function OpenGraphImage() {
           }}
         >
           <div>Home · Work · Technology · Fitness · Outdoors</div>
-          <div style={{ color: '#febd69', fontWeight: 700 }}>geargeekz</div>
+          <div style={{ color: '#2d7fc3', fontWeight: 700 }}>geargeekz</div>
         </div>
       </div>
     ),
