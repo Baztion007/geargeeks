@@ -7,6 +7,7 @@ import { useWishlistStore } from '@/lib/wishlist';
 import { useThemeStore } from '@/lib/theme';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { assetUrl } from '@/lib/utils';
 
 const navItems: { label: string; page: 'trending' | 'best-sellers' | 'deals' | 'guides' | 'blog' | 'about'; icon: typeof TrendingUp }[] = [
   { label: 'Recently Updated', page: 'trending', icon: TrendingUp },
@@ -75,23 +76,7 @@ export function Header() {
               className="flex items-center gap-2 shrink-0 rounded-lg p-1 select-none"
               aria-label="Go to homepage"
             >
-              <div className="bg-gradient-to-br from-[#febd69] to-[#f59e0b] rounded-full flex items-center justify-center shadow-md shadow-amber-500/30 w-9 h-9">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#131921" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" />
-                  <path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
-                  <path d="M12 2v2" />
-                  <path d="M12 20v2" />
-                  <path d="m4.93 4.93 1.41 1.41" />
-                  <path d="m17.66 17.66 1.41 1.41" />
-                  <path d="M2 12h2" />
-                  <path d="M20 12h2" />
-                  <path d="m6.34 17.66-1.41 1.41" />
-                  <path d="m19.07 4.93-1.41 1.41" />
-                </svg>
-              </div>
-              <span className="font-bold tracking-tight leading-none text-xl">
-                Gear<span className="gradient-text">Geekz</span>
-              </span>
+              <img src={assetUrl('/brand-logo.svg')} alt="GearGeekz" className="h-10 w-auto max-w-[190px]" />
             </button>
 
             {/* Search Bar — premium focus animation */}
@@ -237,21 +222,7 @@ export function Header() {
             {/* Panel header */}
             <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#131921] to-[#1e293b]">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-gradient-to-br from-[#febd69] to-[#f59e0b] rounded-full flex items-center justify-center">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#131921" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" />
-                    <path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
-                    <path d="M12 2v2" />
-                    <path d="M12 20v2" />
-                    <path d="m4.93 4.93 1.41 1.41" />
-                    <path d="m17.66 17.66 1.41 1.41" />
-                    <path d="M2 12h2" />
-                    <path d="M20 12h2" />
-                    <path d="m6.34 17.66-1.41 1.41" />
-                    <path d="m19.07 4.93-1.41 1.41" />
-                  </svg>
-                </div>
-                <span className="font-bold text-lg">Gear<span className="gradient-text">Geekz</span></span>
+                <img src={assetUrl('/brand-logo.svg')} alt="GearGeekz" className="h-9 w-auto max-w-[180px]" />
               </div>
               <button
                 onClick={() => setMobileMenuOpen(false)}
