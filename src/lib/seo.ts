@@ -41,7 +41,7 @@ export function generateCategoryMeta(category: Category): {
 } {
   return {
     title: `Best ${category.name} — Reviews & Buying Guides | ${siteData.name}`,
-    description: `${category.description} Explore ${category.productCount} expert-reviewed ${category.name.toLowerCase()} with ratings and recommendations.`,
+    description: `${category.description} Explore ${category.productCount} ${category.name.toLowerCase()} with research notes and product recommendations.`,
     keywords: [category.name, 'reviews', 'buying guide', 'best', 'ratings', category.slug],
     canonical: `${SITE_URL}/category/${category.slug}`,
     ogType: 'website',
@@ -59,7 +59,7 @@ export function generateBrandMeta(brand: Brand): {
 } {
   return {
     title: `${brand.name} Products — Reviews & Ratings | ${siteData.name}`,
-    description: `${brand.description} Browse ${brand.productCount} reviewed ${brand.name} products with expert ratings and analysis.`,
+    description: `${brand.description} Browse ${brand.productCount} ${brand.name} products with research notes and product comparisons.`,
     keywords: [brand.name, 'brand review', 'product ratings', ...brand.categories],
     canonical: `${SITE_URL}/brand/${brand.slug}`,
     ogType: 'website',
