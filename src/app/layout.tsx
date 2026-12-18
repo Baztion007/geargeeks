@@ -64,9 +64,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "GearGeekz — Gear Up Smart",
+    title: "GearGeekz — Product Comparisons & Buying Guides",
     description:
-      "Premium product reviews and buying guides to help you discover the right gear for your life.",
+      "Research-led product comparisons and practical buying guides for choosing useful gear with confidence.",
   },
   robots: {
     index: true,
