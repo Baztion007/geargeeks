@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
-import { authors } from '@/data/authors';
 import { useRouterStore } from '@/lib/router';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -21,7 +20,6 @@ import {
 } from 'lucide-react';
 
 export function AboutPage() {
-  const goToAuthor = useRouterStore((s) => s.goToAuthor);
   const goToPage = useRouterStore((s) => s.goToPage);
 
   return (
@@ -37,8 +35,7 @@ export function AboutPage() {
               <h1 className="text-3xl md:text-4xl font-bold">About GearGeekz</h1>
             </div>
             <p className="text-lg text-gray-300 max-w-3xl">
-              Your trusted source for honest, in-depth product reviews. We help gear enthusiasts
-              make informed purchasing decisions through rigorous testing and expert analysis.
+              A practical resource for comparing products, understanding key features, and researching gear for everyday life, work, and travel.
             </p>
           </div>
         </div>
@@ -50,22 +47,17 @@ export function AboutPage() {
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Our Mission</h2>
           </div>
           <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-            At GearGeekz, we believe everyone deserves the right gear for their lifestyle. Our mission is to cut
-            through the marketing noise and provide honest, evidence-based reviews that help you find the
-            right products for your needs — whether you&apos;re a frequent traveler, remote worker, fitness enthusiast, or outdoor adventurer.
+            At GearGeekz, our goal is to make product research easier. We organize product information, compare published specifications, review available customer feedback, and explain practical trade-offs so readers can decide what best fits their needs.
           </p>
           <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-            We purchase and test every product we review. Our team of experienced reviewers
-            spends weeks with each product before publishing their findings. We don&apos;t
-            accept payment for positive reviews, and we never recommend products we wouldn&apos;t use
-            ourselves.
+            Our current content is research-led rather than based on hands-on product testing. We consult manufacturer information, product documentation, published comparisons, and customer feedback where available. We aim to distinguish verified specifications from opinions and to identify where readers should do their own checks.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
             {[
               {
                 icon: Search,
                 title: 'Research-Driven',
-                desc: 'Every recommendation backed by hands-on testing and expert evaluation.',
+                desc: 'Recommendations informed by product research, published specifications, and available customer feedback.',
               },
               {
                 icon: Shield,
@@ -90,93 +82,6 @@ export function AboutPage() {
           </div>
         </div>
 
-        {/* Team / Authors Section */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 md:p-8 mb-6">
-          <div className="flex items-center gap-3 mb-6">
-            <Users className="w-6 h-6 text-[#007185]" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Our Team</h2>
-          </div>
-          <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
-            Our reviews are written by experienced product reviewers who are passionate about
-            helping you find the best gear. Each reviewer brings unique expertise and years
-            of hands-on experience across travel, tech, fitness, and outdoor categories.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {authors.map((author) => (
-              <Card
-                key={author.slug}
-                className="overflow-hidden hover:shadow-lg transition-shadow cursor-pointer border border-gray-200 dark:border-gray-700"
-              >
-                <CardContent className="p-6">
-                  <div className="flex gap-4">
-                    {/* Author photo */}
-                    <div
-                      className="w-20 h-20 shrink-0 rounded-full bg-gradient-to-br from-[#131921] to-[#37475a] flex items-center justify-center text-white text-2xl font-bold overflow-hidden"
-                      onClick={() => goToAuthor(author.slug)}
-                    >
-                      {author.photo ? (
-                        <img src={author.photo} alt={author.name} className="w-full h-full object-cover" />
-                      ) : (
-                        author.name.split(' ').map((n) => n[0]).join('')
-                      )}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3
-                        className="text-lg font-bold text-gray-900 dark:text-white hover:text-[#c7511f] cursor-pointer"
-                        onClick={() => goToAuthor(author.slug)}
-                      >
-                        {author.name}
-                      </h3>
-                      <div className="flex items-center gap-2 mt-1 mb-2">
-                        <Badge variant="secondary" className="text-xs bg-[#febd69]/20 text-[#131921] dark:text-[#febd69]">
-                          <BookOpen size={10} className="mr-1" />
-                          {author.reviewCount} Reviews
-                        </Badge>
-                      </div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3 mb-3">
-                        {author.bio.substring(0, 150)}...
-                      </p>
-                      <div className="flex flex-wrap gap-1.5 mb-3">
-                        {author.expertise.map((exp) => (
-                          <Badge
-                            key={exp}
-                            variant="outline"
-                            className="text-xs text-[#007185] border-[#007185]/30"
-                          >
-                            {exp}
-                          </Badge>
-                        ))}
-                      </div>
-                      <div className="flex gap-3">
-                        {author.socialLinks?.twitter && (
-                          <a
-                            href={author.socialLinks.twitter}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-gray-400 hover:text-[#1da1f2] transition-colors"
-                          >
-                            <Twitter size={16} />
-                          </a>
-                        )}
-                        {author.socialLinks?.linkedin && (
-                          <a
-                            href={author.socialLinks.linkedin}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-gray-400 hover:text-[#0077b5] transition-colors"
-                          >
-                            <Linkedin size={16} />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-
         {/* Editorial Standards */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 md:p-8 mb-6">
           <div className="flex items-center gap-3 mb-4">
@@ -191,8 +96,8 @@ export function AboutPage() {
           <div className="space-y-4">
             {[
               {
-                title: 'Hands-On Testing',
-                desc: 'Every product we review is purchased and tested by our team. We spend at least two weeks with each product before publishing our findings.',
+                title: 'Research-Based Evaluation',
+                desc: 'We examine manufacturer specifications, product documentation, independent coverage, and customer feedback. We do not claim to have physically tested products unless a specific article says so.',
               },
               {
                 title: 'No Paid Reviews',
@@ -204,7 +109,7 @@ export function AboutPage() {
               },
               {
                 title: 'Regular Updates',
-                desc: 'Our reviews are living documents. We re-test products after firmware updates and when new competitors enter the market.',
+                desc: 'We aim to revisit articles when product details, availability, or relevant information changes. Update dates should reflect genuine editorial changes.',
               },
               {
                 title: 'Balanced Coverage',
