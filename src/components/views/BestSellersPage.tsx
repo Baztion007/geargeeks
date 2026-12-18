@@ -4,7 +4,6 @@ import React, { useState, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
-import { StarRating } from '@/components/affiliate/RatingBar';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { useRouterStore } from '@/lib/router';
 import { Card, CardContent } from '@/components/ui/card';
@@ -14,10 +13,6 @@ import { Separator } from '@/components/ui/separator';
 import {
   Trophy,
   TrendingUp,
-  Star,
-  Award,
-  Crown,
-  Medal,
   Filter,
   ExternalLink,
 } from 'lucide-react';
@@ -44,36 +39,7 @@ export function BestSellersPage() {
     return allBestSellers.filter((p) => p.categorySlug === selectedCategory);
   }, [allBestSellers, selectedCategory]);
 
-  const getRankIcon = (rank: number) => {
-    if (rank === 1) return <Crown className="w-6 h-6 text-amber-500" />;
-    if (rank === 2) return <Medal className="w-6 h-6 text-gray-400" />;
-    if (rank === 3) return <Award className="w-6 h-6 text-amber-700" />;
-    return null;
-  };
 
-  const getRankBadge = (rank: number) => {
-    if (rank <= 3) {
-      const colors = {
-        1: 'bg-amber-500 text-white',
-        2: 'bg-gray-400 text-white',
-        3: 'bg-amber-700 text-white',
-      };
-      return (
-        <div
-          className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg ${
-            colors[rank as keyof typeof colors]
-          }`}
-        >
-          #{rank}
-        </div>
-      );
-    }
-    return (
-      <div className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center font-bold text-gray-600 dark:text-gray-300 text-lg">
-        #{rank}
-      </div>
-    );
-  };
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -103,11 +69,10 @@ export function BestSellersPage() {
           </div>
         </div>
 
-        {/* Top 3 Podium */}
+        {/* Featured products */}
         {selectedCategory === 'all' && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             {allBestSellers.slice(0, 3).map((product, index) => {
-              const rank = index + 1;
               return (
                 <Card
                   key={product.id}
@@ -157,7 +122,6 @@ export function BestSellersPage() {
                     <h3 className="font-bold text-gray-900 text-sm leading-tight mb-2 line-clamp-2">
                       {product.title}
                     </h3>
-                    <StarRating rating={product.rating} size="sm" showValue />
                     <div className="mt-2">
                       <CheckPriceButton merchant={product.merchant} productId={product.asin} customUrl={product.priceUrl || product.affiliateUrl || undefined} size="sm" className="w-full" />
                     </div>
@@ -258,7 +222,6 @@ export function BestSellersPage() {
                     <h3 className="font-semibold text-gray-900 dark:text-white text-sm leading-tight mb-1 line-clamp-2 sm:line-clamp-1 hover:text-[#c7511f] dark:hover:text-[#e8753a]">
                       {product.title}
                     </h3>
-                    <StarRating rating={product.rating} size="sm" />
                   </div>
 
                   {/* CTA */}
