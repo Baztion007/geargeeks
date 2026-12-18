@@ -10,8 +10,9 @@ export function generateStaticParams() {
   return categories.map((category) => ({ slug: category.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const category = getCategoryBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const category = getCategoryBySlug(slug);
   if (!category) return { title: 'Category Not Found', robots: { index: false, follow: false } };
   const title = `${category.name} Buying Guides & Product Comparisons`;
   const description = category.description;
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function CategoryRoute({ params }: { params: { slug: string } }) {
+export default function CategoryRoute({ params }: { params: Promise<{ slug: string }> }) {
   if (!getCategoryBySlug(params.slug)) notFound();
   return <ContentPageShell><CategoryPage categorySlug={params.slug} /></ContentPageShell>;
 }
