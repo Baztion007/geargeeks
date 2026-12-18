@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="GearGeekz icon">
+  <rect x="4" y="4" width="120" height="120" rx="27" fill="#131921"/>
+  <circle cx="55" cy="53" r="36" fill="#fff" stroke="#2d7fc3" stroke-width="7"/>
+  <g transform="translate(55 53)" fill="#131921" stroke="#131921" stroke-linejoin="round">
+    <rect x="-5" y="-23" width="10" height="46" rx="2"/>
+    <rect x="-23" y="-5" width="46" height="10" rx="2"/>
+    <rect x="-5" y="-23" width="10" height="46" rx="2" transform="rotate(45)"/>
+    <rect x="-5" y="-23" width="10" height="46" rx="2" transform="rotate(90)"/>
+    <rect x="-5" y="-23" width="10" height="46" rx="2" transform="rotate(135)"/>
+    <circle r="15" fill="#fff" stroke="#131921" stroke-width="7"/>
+    <circle r="5" fill="#2d7fc3" stroke="none"/>
+  </g>
+  <path d="M82 80 L112 110" stroke="#2d7fc3" stroke-width="13" stroke-linecap="round"/>
+  <path d="M80 78 L109 107" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+</svg>
