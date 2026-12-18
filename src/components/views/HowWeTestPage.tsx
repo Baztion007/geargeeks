@@ -27,18 +27,17 @@ export function HowWeTestPage() {
   return (
     <div className="min-h-screen bg-[#eaeded] dark:bg-gray-900">
       <div className="max-w-5xl mx-auto px-4 py-6">
-        <Breadcrumbs items={[{ label: 'How We Test' }]} />
+        <Breadcrumbs items={[{ label: 'How We Research' }]} />
 
         {/* Header */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden mb-6">
           <div className="bg-gradient-to-r from-[#131921] to-[#37475a] p-8 md:p-12 text-white">
             <div className="flex items-center gap-3 mb-4">
               <Microscope className="w-10 h-10 text-[#febd69]" />
-              <h1 className="text-3xl md:text-4xl font-bold">How We Test</h1>
+              <h1 className="text-3xl md:text-4xl font-bold">How We Research Products</h1>
             </div>
             <p className="text-lg text-gray-300 max-w-3xl">
-              A detailed look at our rigorous testing methodology. Every recommendation is backed by
-              hands-on evaluation, comparative analysis, and expert judgment.
+              A transparent explanation of how we research products using published specifications, manufacturer documentation, independent coverage, and customer feedback.
             </p>
           </div>
         </div>
@@ -48,12 +47,9 @@ export function HowWeTestPage() {
           <div className="flex items-start gap-3">
             <ShieldCheck className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-bold text-gray-900 dark:text-white mb-1">Our Testing Promise</h3>
+              <h3 className="font-bold text-gray-900 dark:text-white mb-1">Our Research Approach</h3>
               <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                We purchase every product we review at retail price whenever possible. Each product
-                is tested for a minimum of two weeks of daily use before we publish our findings.
-                Our testing process is standardized across all products in a category, ensuring fair
-                and consistent comparisons.
+                GearGeekz currently uses desk research rather than hands-on product testing. We review manufacturer specifications and documentation, compare products using consistent criteria, and assess publicly available customer feedback. We do not claim to have purchased or physically tested a product unless the individual article explicitly documents that work.
               </p>
             </div>
           </div>
@@ -80,7 +76,7 @@ export function HowWeTestPage() {
               {
                 icon: UserCheck,
                 title: 'User Feedback Analysis',
-                desc: 'We analyze verified customer reviews, forum discussions, and community feedback to understand real-world experiences and common issues.',
+                desc: 'We examine publicly available customer reviews, forum discussions, and community feedback. These sources are third-party opinions and are not independently verified by GearGeekz.',
               },
               {
                 icon: Microscope,
@@ -103,7 +99,7 @@ export function HowWeTestPage() {
               'We compile a list of the most important features and performance metrics for the product category.',
               'We establish baseline expectations based on product positioning and intended audience.',
               'We identify potential design compromises or trade-offs based on the product\'s specifications.',
-              'We create a standardized testing protocol specific to the product category.',
+              'We create a consistent research checklist for each product category.',
             ].map((item, index) => (
               <div key={index} className="flex gap-3">
                 <div className="w-6 h-6 shrink-0 rounded-full bg-[#131921] text-[#febd69] flex items-center justify-center text-xs font-bold mt-0.5">
@@ -129,8 +125,8 @@ export function HowWeTestPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
               {
-                title: 'Side-by-Side Testing',
-                desc: 'Whenever possible, we test products simultaneously under the same conditions for the fairest comparison.',
+                title: 'Side-by-Side Research',
+                desc: 'We compare published specifications, features, warranties, and recurring customer feedback across competing products. This is a desk-research comparison, not a physical test.',
                 icon: GitCompare,
               },
               {
@@ -172,7 +168,7 @@ export function HowWeTestPage() {
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Evaluation Criteria</h2>
           </div>
           <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
-            Our evaluation goes beyond specs on paper. We test the things that actually matter
+            Our research goes beyond headline claims. We examine the factors that matter
             in daily use.
           </p>
 
@@ -196,17 +192,17 @@ export function HowWeTestPage() {
               {
                 icon: Wrench,
                 title: 'Maintenance & Durability',
-                desc: 'We evaluate cleaning difficulty, maintenance requirements, and look for signs of wear after extended testing periods.',
+                desc: 'We look for published information about cleaning, maintenance, durability, and recurring owner-reported issues. We do not independently verify long-term wear.',
               },
               {
                 icon: Thermometer,
                 title: 'Environmental Resilience',
-                desc: 'For outdoor and travel gear, we test water resistance, temperature tolerance, and how products handle rough conditions.',
+                desc: 'For outdoor and travel gear, we check published water-resistance ratings, temperature specifications, and documented use limitations.',
               },
               {
                 icon: UserCheck,
                 title: 'Beginner Friendliness',
-                desc: 'We have both experienced users and newcomers test each product to evaluate the learning curve and documentation quality.',
+                desc: 'We review setup instructions, product documentation, and customer feedback to identify usability strengths and common friction points.',
               },
             ].map((item) => (
               <Card key={item.title} className="border border-gray-200 dark:border-gray-700">
@@ -320,8 +316,8 @@ export function HowWeTestPage() {
                 desc: 'We assess the quality of materials used — metal vs. plastic, fabric durability, rubber quality, and overall construction heft.',
               },
               {
-                title: 'Wear & Tear Testing',
-                desc: 'During our extended testing period, we look for signs of premature wear: loose fittings, degraded components, fading markings, and mechanical issues.',
+                title: 'Durability Research',
+                desc: 'We look for warranty terms, materials information, manufacturer durability claims, and recurring customer reports about wear or mechanical issues.',
               },
               {
                 title: 'Parts Availability',
@@ -397,14 +393,14 @@ export function HowWeTestPage() {
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 md:p-8 mb-6">
           <div className="flex items-center gap-3 mb-4">
             <Award className="w-6 h-6 text-emerald-600" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Our Testing Standards</h2>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Our Research Standards</h2>
           </div>
           <EditorialIndependence />
           <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
               {
-                number: '2+',
-                label: 'Weeks of Daily Testing',
+                number: 'Multiple',
+                label: 'Research Sources',
               },
               {
                 number: '6',
