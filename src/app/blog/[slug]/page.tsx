@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default function BlogPostRoute({ params }: { params: Promise<{ slug: string }> }) {
-  if (!getBlogPostBySlug(params.slug)) notFound();
-  return <ContentPageShell><BlogPostPage postSlug={params.slug} /></ContentPageShell>;
+export default async function BlogPostRoute({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!getBlogPostBySlug(slug)) notFound();
+  return <ContentPageShell><BlogPostPage postSlug={slug} /></ContentPageShell>;
 }
