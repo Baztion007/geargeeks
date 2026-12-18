@@ -230,7 +230,7 @@ The nylon construction feels durable and water-resistant enough to protect conte
     authorSlug: 'alex-rivera',
     reviewStatus: 'updated',
     bestFor: ['Long-haul flyers', 'Red-eye travelers', 'Neck pain sufferers'],
-    summary: 'The Cabeau Evolution S3 is far and away the best travel neck pillow we\'ve tested. Its memory foam construction and flat-back design provide genuine support, unlike inflatable or microbead alternatives.',
+    summary: 'The Cabeau Evolution S3 is a memory-foam travel neck pillow. Compare its shape, adjustability, materials, and fit with alternatives before choosing.',
     fullReview: `Most travel neck pillows are an afterthought — cheap, uncomfortable, and ineffective. The Cabeau Evolution S3 is the exception. It uses genuine memory foam that contours to your neck and jaw, providing support that actually prevents your head from bobbing during sleep.
 
 The flat-back design is a key innovation. Traditional U-shaped pillows push your head forward, which is the opposite of what you want. The Evolution S3\'s flat back rests flush against the seat, so your head stays in a natural position. The side supports are tall enough to prevent lateral head drop, and the chin strap option provides additional stability.
@@ -291,7 +291,7 @@ The included compression sack shrinks the pillow down to about 30% of its expand
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Business travelers', 'Minimalist packers', 'Tech enthusiasts'],
-    summary: 'The Bellroy Tech Kit is the most refined cable and charger organizer we\'ve used. It transforms a messy tangle of cords into an elegant, pocketable kit that you\'ll actually want to carry.',
+    summary: 'The Bellroy Tech Kit is a compact organizer designed for cables and charging accessories. Check its dimensions and internal layout against the items you plan to carry.',
     fullReview: `Bellroy applies their signature minimalist design language to tech organization, and the result is genuinely impressive. The Tech Kit holds an impressive amount of gear — its capacity should be checked against the dimensions and accessory mix shown in the current product documentation.
 
 The interior layout is well thought out. Four elastic loops hold cables in place, while mesh and slip pockets organize smaller items like USB drives and adapters. The main compartment has enough depth for a chunky GaN charger, and the exterior slip pockets are perfect for items you need to grab quickly.
@@ -354,7 +354,7 @@ The magnetic Fidlock closure deserves special mention — it snaps shut with a s
     authorSlug: 'alex-rivera',
     reviewStatus: 'updated',
     bestFor: ['Digital nomads', 'Business travelers', 'Power users with laptops'],
-    summary: 'The Anker 737 is a powerhouse portable charger that can actually fast-charge laptops. Its 24,000 mAh capacity and 140W output make it the most capable travel power bank we\'ve tested.',
+    summary: 'The Anker 737 is a high-capacity portable battery. Confirm its current capacity, output limits, and compatibility with your devices before buying.',
     fullReview: `Most portable chargers are designed for phones and maybe tablets. The Anker 737 is built for the laptop-carrying traveler. With 140W output from its USB-C port, it can charge a MacBook Pro at full speed — something very few portable batteries can claim.
 
 The 24,000 mAh capacity translates to roughly one full MacBook Pro charge plus two to three phone charges, or about five phone charges on its own. For a day of travel with layovers and no wall outlets, this is a lifesaver. The smart digital display is a welcome upgrade over the typical four-LED indicator — it shows the exact percentage remaining and the current charging wattage.
@@ -476,7 +476,7 @@ Safety features are important with travel adapters, and Epicka includes a replac
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['iPhone users', 'Checked luggage tracking', 'Key and wallet tracking'],
-    summary: 'AirTags are the best item trackers for iPhone users, full stop. The Find My network\'s scale makes them far more effective than competitors for tracking luggage and valuables while traveling.',
+    summary: 'AirTags are one item-tracking option for people using Apple devices. Compare network compatibility, privacy features, and supported phone platforms before choosing a tracker.',
     fullReview: `Apple AirTags have become a travel essential for good reason. The Find My network — consisting of hundreds of millions of Apple devices worldwide — acts as a vast, crowdsourced location system. When your AirTag is out of Bluetooth range, any nearby Apple device can anonymously relay its location to you. Location updates depend on nearby participating devices, connectivity, and the environment; they are not guaranteed to be continuous or exact.
 
 Precision Finding, available on iPhone 11 and later with the U1 chip, uses Ultra Wideband technology to guide you directly to a nearby AirTag with on-screen arrows and distance readings. It\'s incredibly satisfying and effective — you can find a tag hidden in a bag under a bed in seconds.
@@ -724,7 +724,7 @@ Sound quality is another highlight. The new 8.4mm Dynamic Driver X delivers rich
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Long-haul flyers', 'Office workers', 'All-day listeners'],
-    summary: 'The Bose QC Ultra are the most comfortable noise-cancelling headphones we\'ve ever tested, with ANC performance that rivals anything on the market. They\'re the gold standard for travel and all-day listening.',
+    summary: 'The Bose QuietComfort Ultra are over-ear noise-cancelling headphones. Compare fit, controls, battery life, supported audio features, and independent listening tests before deciding whether they suit your needs.',
     fullReview: `Bose has been synonymous with noise-cancelling headphones for over two decades, and the QC Ultra represents the pinnacle of their engineering. The noise cancellation is simply the best available in an over-ear headphone. Bose\'s CustomTune technology calibrates the ANC and sound profile to your unique ear shape, ensuring optimal performance for every wearer.
 
 The new Immersive Audio feature is Bose\'s take on spatial audio, and it\'s remarkably convincing. With head tracking, audio feels like it\'s coming from fixed points in the room around you rather than inside your head. It works with any content — music, movies, podcasts — and adds a sense of space that\'s genuinely engaging.
@@ -786,8 +786,8 @@ But comfort is where Bose truly separates itself. The QC Ultra\'s featherlight c
     authorSlug: 'alex-rivera',
     reviewStatus: 'updated',
     bestFor: ['Photographers', 'Video creators', 'Traveling professionals'],
-    summary: 'The Samsung T7 Shield is the most rugged portable SSD we\'ve tested, with IP65 protection and 2TB of fast storage. It\'s the ideal external drive for anyone who works in demanding environments.',
-    fullReview: `The Samsung T7 Shield takes the already-excellent T7 and wraps it in a rugged, rubberized aluminum shell that can handle real-world abuse. The IP65 rating means it\'s completely dust-tight and can withstand water jets — not just splashes. We\'ve used it at the beach, in the rain, and on dusty construction sites without any issues.
+    summary: 'The Samsung T7 Shield is a portable SSD with a manufacturer-stated IP rating. Check the exact capacity, interface, and protection conditions for the model you are considering.',
+    fullReview: `The Samsung T7 Shield takes the already-excellent T7 and wraps it in a rugged, rubberized aluminum shell that can handle real-world abuse. The IP65 rating means it\'s completely dust-tight and can withstand water jets — not just splashes. The manufacturer describes defined dust- and water-resistance conditions; these should not be treated as a guarantee against every type of exposure or damage.
 
 Performance matches the standard T7, with read speeds up to 1,050 MB/s and write speeds up to 1,000 MB/s over USB 3.2 Gen 2. In real-world use, transferring a 50GB folder of RAW photos takes about a minute. The 2TB capacity is generous enough for most travel workflows, whether you\'re backing up photos, storing video footage, or carrying your entire work library.
 
@@ -912,7 +912,7 @@ Triple connectivity is the Q1 Pro\'s killer feature. Bluetooth 5.1 connects to t
     authorSlug: 'maya-chen',
     reviewStatus: 'updated',
     bestFor: ['Remote workers', 'Home office setups', 'Tall and short users'],
-    summary: 'The Uplift V2 is our top-rated standing desk thanks to its rock-solid stability, smooth dual-motor operation, and unmatched customization options. It\'s the foundation of a great workspace.',
+    summary: 'The Uplift V2 is a standing desk option to compare by frame configuration, height range, lifting capacity, desktop size, and available controls.',
     fullReview: `A standing desk is only as good as its stability, and the Uplift V2 excels here. Even at its maximum height of nearly 51 inches, the desk barely wobbles — a feat that many competitors can\'t match. The dual-motor system adjusts smoothly and quietly, transitioning between sitting and standing positions in about 10 seconds.
 
 The 4-position memory keypad is simple but effective. One tap takes you to your preferred sitting height, another to standing, and you can program two more positions for different chairs or tasks. The manufacturer describes an anti-collision feature; review its operating limits and setup instructions before relying on it.
@@ -1419,7 +1419,7 @@ The 1,000-gallon capacity means this will last the average person years of occas
 
 And there is plenty of bass — JBL\'s signature sound is bass-forward, and the dual passive radiators push impressive low end for the size. At moderate volumes, the sound is balanced and enjoyable. Crank it to maximum, and the bass can dominate, but that\'s par for the course in this category.
 
-The IP67 rating means it\'s fully dust-tight and can be submerged in water. We\'ve used it at the beach, in the pool, and in the rain without any issues. The built-in power bank is a practical feature that sets it apart from competitors — you can charge your phone from the speaker\'s 7,500 mAh battery, which is especially useful during all-day outdoor sessions.`,
+The IP67 rating means it\'s fully dust-tight and can be submerged in water. Check the manufacturer's stated water-resistance conditions and limitations before exposing the speaker to water. The built-in power bank is a practical feature that sets it apart from competitors — you can charge your phone from the speaker\'s 7,500 mAh battery, which is especially useful during all-day outdoor sessions.`,
     whoIsItFor: 'Anyone who wants a rugged, great-sounding portable speaker for outdoor use. Beach-goers, campers, and tailgaters. People who appreciate a built-in power bank for phone charging.',
     whoShouldSkip: 'Audiophiles who demand flat, reference-level sound. Those who need a speakerphone for calls. Anyone wanting the absolute smallest portable speaker.',
     specifications: {
@@ -1540,7 +1540,7 @@ The adjustable ANC is good but not class-leading. It effectively reduces low-fre
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Style-conscious travelers', 'Week-long trips', 'Design enthusiasts'],
-    summary: 'The Monos Carry-On Plus is the most stylish carry-on we\'ve tested, with premium materials and thoughtful details like antibacterial lining that set it apart from the crowd.',
+    summary: 'The Monos Carry-On Plus is a hard-shell carry-on option. Compare its dimensions, capacity, weight, materials, warranty, and current airline compatibility with other luggage.',
     fullReview: `Monos has carved out a niche as the stylish alternative to mainstream luggage brands, and the Carry-On Plus delivers on that promise. The aerospace-grade polycarbonate shell has a matte finish that resists scratches and looks premium, and the color palette is sophisticated without being boring.
 
 The Hinomoto spinner wheels are the same Japanese-made wheels found on luggage costing twice as much. They\'re buttery smooth and virtually silent, rolling effortlessly across any surface. The 4-position aluminum telescopic handle is a thoughtful upgrade over the typical 2-position design, accommodating travelers from about 5\'2" to 6\'4" comfortably.
