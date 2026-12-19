@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
-import { StarRating } from '@/components/affiliate/RatingBar';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
@@ -56,10 +55,6 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
     );
   }
 
-  // Find highest rated
-  const maxRating = Math.max(...prods.map((p) => p.rating));
-  const topRatedIndex = prods.findIndex((p) => p.rating === maxRating);
-
   // Count "wins" per product across all features
   const winCounts = prods.map(() => 0);
 
@@ -93,11 +88,10 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
     }
   });
 
-  // Overall winner: most wins + highest rating as tiebreaker
+  // Highlight only products with a clear lead in the supplied feature/spec comparison.
   const maxWins = Math.max(...winCounts);
   const overallWinnerIndex = winCounts.reduce((best, count, idx) => {
     if (count > winCounts[best]) return idx;
-    if (count === winCounts[best] && prods[idx].rating > prods[best].rating) return idx;
     return best;
   }, 0);
 
@@ -106,7 +100,6 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
     if (prods.length < 2) return null;
     const winner = prods[overallWinnerIndex];
     const winReasons: string[] = [];
-    if (winner.rating === maxRating) winReasons.push('highest rating');
     if (winCounts[overallWinnerIndex] > 0) winReasons.push(`wins in ${winCounts[overallWinnerIndex]} spec categor${winCounts[overallWinnerIndex] > 1 ? 'ies' : 'y'}`);
     const reasonStr = winReasons.length > 0 ? ` — ${winReasons.join(' and ')}` : '';
     return { winner, reasonStr };
@@ -165,13 +158,6 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
                       Top Pick
                     </Badge>
                   )}
-                  {product.rating === maxRating && idx !== overallWinnerIndex && prods.length > 1 && (
-                    <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 text-[10px] mb-1">
-                      <Award className="w-3 h-3 mr-1" />
-                      Top Rated
-                    </Badge>
-                  )}
-                  <StarRating rating={product.rating} size="sm" showValue />
                 </th>
               ))}
             </tr>
@@ -182,11 +168,11 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
               <td className="p-3 text-sm font-medium text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 sticky left-0 z-[5]">
                 Best For
               </td>
-              {prods.map((product) => (
+              {prods.map((product, idx) => (
                 <td
                   key={product.id}
                   className={`p-3 text-center ${
-                    product.rating === maxRating && prods.length > 1
+                    idx === overallWinnerIndex && prods.length > 1
                       ? 'bg-amber-50/50 dark:bg-amber-900/10'
                       : ''
                   }`}
@@ -261,11 +247,11 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
                   Pros
                 </span>
               </td>
-              {prods.map((product) => (
+              {prods.map((product, idx) => (
                 <td
                   key={product.id}
                   className={`p-3 ${
-                    product.rating === maxRating
+                    idx === overallWinnerIndex
                       ? 'bg-amber-50/30 dark:bg-amber-900/5'
                       : ''
                   }`}
@@ -293,11 +279,11 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
                   Cons
                 </span>
               </td>
-              {prods.map((product) => (
+              {prods.map((product, idx) => (
                 <td
                   key={product.id}
                   className={`p-3 ${
-                    product.rating === maxRating
+                    idx === overallWinnerIndex && prods.length > 1
                       ? 'bg-amber-50/30 dark:bg-amber-900/5'
                       : ''
                   }`}

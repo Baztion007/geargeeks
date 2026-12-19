@@ -3,13 +3,11 @@
 import React, { useState } from 'react';
 import { Product } from '@/lib/types';
 import { useRouterStore } from '@/lib/router';
-import { StarRating } from './RatingBar';
 import { Disclosure } from './Disclosure';
 import { CheckPriceButton } from './AffiliateLink';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tag, Package, Heart, BarChart3, Eye, CheckCircle, Bookmark } from 'lucide-react';
-import { ScoreBadge } from '@/components/affiliate/ScoreBadge';
 import { useWishlistStore } from '@/lib/wishlist';
 import { useCompareStore } from '@/lib/compare';
 import { useBookmarkStore } from '@/lib/bookmarks';
@@ -73,12 +71,6 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
 
         {/* Gradient overlay — visible on hover */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-
-        {/* Score Circle — top-left, overlapping image, circular badge */}
-        <div className="absolute top-2 left-2 z-10">
-          <ScoreBadge rating={product.rating} size="sm" />
-        </div>
-
 
         {/* Heart/Wishlist button — top-right */}
         <div className="absolute top-2 right-2 flex items-center gap-1 z-10">
@@ -145,9 +137,6 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
             ))}
           </div>
         )}
-
-        {/* Star Rating only (ScoreBadge is now in the image) */}
-        <StarRating rating={product.rating} size="sm" showValue />
 
         {/* Excerpt */}
         <p className="text-[11px] sm:text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">{product.excerpt}</p>
@@ -249,7 +238,6 @@ export function ProductCardHorizontal({ product }: ProductCardHorizontalProps) {
             {product.title}
           </h3>
         </div>
-        <StarRating rating={product.rating} size="sm" />
         <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-2 leading-relaxed">{product.excerpt}</p>
         {product.bestFor && product.bestFor.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-2">
