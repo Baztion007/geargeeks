@@ -545,7 +545,6 @@ function RecentlyUpdatedSection() {
                   <h3 className="font-semibold text-sm text-gray-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors line-clamp-2 leading-tight">
                     {product.title}
                   </h3>
-                  <StarRating rating={product.rating} size="sm" showValue />
                   <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">{product.excerpt}</p>
                 </div>
               </CardContent>
