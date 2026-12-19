@@ -168,7 +168,7 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
               <td className="p-3 text-sm font-medium text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 sticky left-0 z-[5]">
                 Best For
               </td>
-              {prods.map((product) => (
+              {prods.map((product, idx) => (
                 <td
                   key={product.id}
                   className={`p-3 text-center ${
@@ -247,7 +247,7 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
                   Pros
                 </span>
               </td>
-              {prods.map((product) => (
+              {prods.map((product, idx) => (
                 <td
                   key={product.id}
                   className={`p-3 ${
@@ -279,7 +279,7 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
                   Cons
                 </span>
               </td>
-              {prods.map((product) => (
+              {prods.map((product, idx) => (
                 <td
                   key={product.id}
                   className={`p-3 ${
