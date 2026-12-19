@@ -386,8 +386,12 @@ function AdminDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useRouterStore((s) => s.navigate);
   const goToPage = useRouterStore((s) => s.goToPage);
-  const { logout } = useAdminAuth();
+  const { logout, token } = useAdminAuth();
   const [loading, setLoading] = useState(true);
+  const [analyticsDays, setAnalyticsDays] = useState(30);
+  const [analyticsLoading, setAnalyticsLoading] = useState(true);
+  const [analyticsError, setAnalyticsError] = useState<string | null>(null);
+  const [analytics, setAnalytics] = useState<{ totalClicks: number; clicksByMerchant: Array<{ merchant: string; count: number | string }>; topProducts: Array<{ merchant: string; productId: string; count: number | string }>; topPages: Array<{ pagePath: string; count: number | string }>; campaigns: Array<{ utmSource: string; utmMedium: string; utmCampaign: string; count: number | string }>; recentClicks: Array<{ merchant: string; productId: string; pagePath: string; utmSource: string; utmCampaign: string; createdAt: string }> } | null>(null);
   const [seeding, setSeeding] = useState(false);
   const [seedResult, setSeedResult] = useState<string | null>(null);
 
@@ -455,6 +459,26 @@ function AdminDashboard() {
   }, []);
 
   useEffect(() => { fetchStats(); }, [fetchStats]);
+
+  const fetchAnalytics = useCallback(async () => {
+    if (!token) return;
+    setAnalyticsLoading(true);
+    setAnalyticsError(null);
+    try {
+      const response = await fetch(`/api/admin/affiliate-analytics?days=${analyticsDays}`, {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: 'no-store',
+      });
+      if (!response.ok) throw new Error(response.status === 401 ? 'Your admin session has expired. Please sign in again.' : 'Could not load affiliate analytics.');
+      setAnalytics(await response.json());
+    } catch (error) {
+      setAnalyticsError(error instanceof Error ? error.message : 'Could not load affiliate analytics.');
+    } finally {
+      setAnalyticsLoading(false);
+    }
+  }, [analyticsDays, token]);
+
+  useEffect(() => { fetchAnalytics(); }, [fetchAnalytics]);
 
   const handleTabChange = (tab: AdminTab) => {
     setSidebarOpen(false);
@@ -687,6 +711,113 @@ function AdminDashboard() {
                   </CardContent>
                 </Card>
               </div>
+
+              {/* Persistent affiliate click analytics */}
+              <Card className="bg-gray-900 border-gray-800">
+                <CardHeader className="pb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <CardTitle className="text-base text-white flex items-center gap-2">
+                        <TrendingUp size={16} className="text-amber-500" /> Affiliate Click Analytics
+                      </CardTitle>
+                      <p className="text-xs text-gray-400 mt-1">Outbound affiliate link clicks recorded by GearGeekz. This is not Amazon order or commission data.</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {[7, 30, 90].map((days) => (
+                        <Button key={days} size="sm" variant={analyticsDays === days ? 'default' : 'outline'}
+                          className={analyticsDays === days ? 'bg-amber-500 text-gray-950 hover:bg-amber-400' : 'border-gray-700 text-gray-300'}
+                          onClick={() => setAnalyticsDays(days)}>{days} days</Button>
+                      ))}
+                      <Button size="sm" variant="ghost" className="text-gray-300" onClick={fetchAnalytics} disabled={analyticsLoading}>
+                        <Loader2 size={14} className={analyticsLoading ? 'animate-spin' : ''} />
+                      </Button>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  {analyticsLoading ? (
+                    <div className="flex items-center justify-center py-8"><Loader2 size={20} className="text-amber-500 animate-spin" /></div>
+                  ) : analyticsError ? (
+                    <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300">{analyticsError}</div>
+                  ) : analytics ? (
+                    <div className="space-y-5">
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div className="rounded-lg bg-gray-800/70 p-3">
+                          <p className="text-2xl font-bold text-white">{Number(analytics.totalClicks || 0).toLocaleString()}</p>
+                          <p className="text-xs text-gray-400">Total outbound clicks</p>
+                        </div>
+                        <div className="rounded-lg bg-gray-800/70 p-3">
+                          <p className="text-2xl font-bold text-white">{analytics.clicksByMerchant?.length || 0}</p>
+                          <p className="text-xs text-gray-400">Merchants with clicks</p>
+                        </div>
+                        <div className="rounded-lg bg-gray-800/70 p-3">
+                          <p className="text-2xl font-bold text-white">{analytics.topProducts?.length || 0}</p>
+                          <p className="text-xs text-gray-400">Products with clicks</p>
+                        </div>
+                        <div className="rounded-lg bg-gray-800/70 p-3">
+                          <p className="text-2xl font-bold text-white">{analytics.campaigns?.length || 0}</p>
+                          <p className="text-xs text-gray-400">Tracked campaigns</p>
+                        </div>
+                      </div>
+                      <div className="grid lg:grid-cols-2 gap-4">
+                        <div>
+                          <h3 className="text-sm font-semibold text-white mb-2">Clicks by merchant</h3>
+                          {analytics.clicksByMerchant?.length ? analytics.clicksByMerchant.slice(0, 8).map((item) => (
+                            <div key={item.merchant} className="flex justify-between gap-3 border-b border-gray-800 py-2 text-sm">
+                              <span className="text-gray-300 truncate">{item.merchant || 'Unknown'}</span>
+                              <span className="text-white font-medium">{Number(item.count).toLocaleString()}</span>
+                            </div>
+                          )) : <p className="text-xs text-gray-500 py-2">No clicks recorded in this period.</p>}
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-semibold text-white mb-2">Top pages</h3>
+                          {analytics.topPages?.length ? analytics.topPages.slice(0, 8).map((item) => (
+                            <div key={item.pagePath} className="flex justify-between gap-3 border-b border-gray-800 py-2 text-sm">
+                              <span className="text-gray-300 truncate" title={item.pagePath}>{item.pagePath}</span>
+                              <span className="text-white font-medium">{Number(item.count).toLocaleString()}</span>
+                            </div>
+                          )) : <p className="text-xs text-gray-500 py-2">No page activity recorded.</p>}
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-semibold text-white mb-2">Top products</h3>
+                          {analytics.topProducts?.length ? analytics.topProducts.slice(0, 8).map((item) => (
+                            <div key={item.merchant + item.productId} className="flex justify-between gap-3 border-b border-gray-800 py-2 text-sm">
+                              <span className="text-gray-300 truncate" title={item.productId}>{item.productId || 'Product'} <span className="text-gray-500">· {item.merchant}</span></span>
+                              <span className="text-white font-medium">{Number(item.count).toLocaleString()}</span>
+                            </div>
+                          )) : <p className="text-xs text-gray-500 py-2">No product activity recorded.</p>}
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-semibold text-white mb-2">UTM campaigns</h3>
+                          {analytics.campaigns?.length ? analytics.campaigns.slice(0, 8).map((item, index) => (
+                            <div key={item.utmSource + item.utmMedium + item.utmCampaign + index} className="border-b border-gray-800 py-2 text-sm">
+                              <div className="flex justify-between gap-3"><span className="text-gray-300 truncate">{item.utmCampaign || '(no campaign name)'}</span><span className="text-white font-medium">{Number(item.count).toLocaleString()}</span></div>
+                              <p className="text-[11px] text-gray-500">{[item.utmSource, item.utmMedium].filter(Boolean).join(' / ') || 'Source not specified'}</p>
+                            </div>
+                          )) : <p className="text-xs text-gray-500 py-2">No UTM-tagged clicks recorded.</p>}
+                        </div>
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-white mb-2">Recent outbound clicks</h3>
+                        {analytics.recentClicks?.length ? (
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-xs min-w-[520px]">
+                              <thead><tr className="border-b border-gray-700 text-gray-400"><th className="text-left py-2 pr-3">Time</th><th className="text-left py-2 pr-3">Merchant / product</th><th className="text-left py-2">Page</th></tr></thead>
+                              <tbody>{analytics.recentClicks.slice(0, 12).map((item, index) => (
+                                <tr key={item.createdAt + item.productId + index} className="border-b border-gray-800/60">
+                                  <td className="py-2 pr-3 text-gray-400 whitespace-nowrap">{new Date(item.createdAt).toLocaleString()}</td>
+                                  <td className="py-2 pr-3 text-gray-300">{item.merchant} · {item.productId}</td>
+                                  <td className="py-2 text-gray-400 max-w-[220px] truncate" title={item.pagePath}>{item.pagePath}</td>
+                                </tr>
+                              ))}</tbody>
+                            </table>
+                          </div>
+                        ) : <p className="text-xs text-gray-500 py-2">No outbound clicks recorded yet. New clicks will appear here when tracking requests are successfully stored.</p>}
+                      </div>
+                    </div>
+                  ) : <p className="text-sm text-gray-400">Analytics are not available yet.</p>}
+                </CardContent>
+              </Card>
 
               {/* Review Status Breakdown */}
               <div className="grid sm:grid-cols-2 gap-4">
