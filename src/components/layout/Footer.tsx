@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useRouterStore } from '@/lib/router';
-import { Twitter, Github, Youtube, Rss } from 'lucide-react';
+import { Twitter, Youtube, Rss } from 'lucide-react';
 import { assetUrl } from '@/lib/utils';
 
 export function Footer() {
@@ -167,13 +167,14 @@ export function Footer() {
               <Youtube size={16} />
             </a>
             <a
-              href="https://github.com/geargeekz"
+              href="https://www.pinterest.com/kentee19/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full bg-[#232f3e]/80 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200 hover:scale-110"
-              aria-label="Star us on GitHub"
+              className="w-9 h-9 rounded-full bg-[#232f3e]/80 hover:bg-[#e60023]/15 flex items-center justify-center text-gray-400 hover:text-[#e60023] transition-all duration-200 hover:scale-110"
+              aria-label="Follow GearGeekz on Pinterest"
+              title="Pinterest"
             >
-              <Github size={16} />
+              <span aria-hidden="true" className="font-serif font-bold text-xl leading-none">P</span>
             </a>
             <a
               href={assetUrl("/rss.xml")}
