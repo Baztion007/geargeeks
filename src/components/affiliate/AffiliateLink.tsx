@@ -4,6 +4,7 @@ import React from 'react';
 import { getAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
 import { ExternalLink } from 'lucide-react';
 import type { Merchant } from '@/lib/types';
+import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 
 interface AffiliateLinkProps {
   merchant: Merchant;
@@ -21,6 +22,7 @@ export function AffiliateLink({ merchant, productId, children, className = '', v
     return (
       <a
         {...linkProps}
+        onClick={() => trackAffiliateClick(merchant, productId)}
         className={`inline-flex items-center justify-center gap-2 bg-[#febd69] hover:bg-[#f3a847] text-[#131921] font-bold px-6 py-3 rounded-lg transition-all hover:shadow-lg active:scale-[0.98] ${className}`}
       >
         {children}
@@ -32,6 +34,7 @@ export function AffiliateLink({ merchant, productId, children, className = '', v
   return (
     <a
       {...linkProps}
+      onClick={() => trackAffiliateClick(merchant, productId)}
       className={`text-[#007185] hover:text-[#c7511f] hover:underline inline-flex items-center gap-1 ${className}`}
     >
       {children}
