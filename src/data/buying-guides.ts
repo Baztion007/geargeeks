@@ -99,7 +99,7 @@ The carry-on market has shifted significantly toward hardshell polycarbonate des
       {
         useCase: 'Longer trips needing maximum carry-on capacity',
         recommendation: 'Monos Carry-On Plus',
-        reason: 'A larger carry-on format with listed wheel and interior features. Confirm external dimensions against your airline's current cabin-baggage rules.',
+        reason: 'A larger carry-on format with listed wheel and interior features. Confirm external dimensions against your airline\'s current cabin-baggage rules.',
       },
       {
         useCase: 'One-bag travel or multi-modal trips',
