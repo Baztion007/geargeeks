@@ -51,7 +51,6 @@ checkRequired('Buying guide', buyingGuides as unknown as Array<Record<string, un
 checkRequired('Blog post', blogPosts as unknown as Array<Record<string, unknown>>, ['title', 'excerpt', 'content', 'image']);
 
 const categorySlugs = new Set(categories.map((item) => item.slug));
-const brandSlugs = new Set(brands.map((item) => item.slug));
 const productSlugs = new Set(products.map((item) => item.slug));
 
 for (const product of products) {
