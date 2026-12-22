@@ -47,7 +47,7 @@ The travel gadget landscape has evolved significantly. USB-C Power Delivery has 
       {
         useCase: 'Minimalist carry-on only',
         recommendation: 'Anker 523 PowerPort + Epicka Adapter',
-        reason: 'A compact charger and a compatible plug adapter may cover several devices, but confirm the charger's port output and the adapter's destination compatibility before relying on this combination.',
+        reason: 'A compact charger and a compatible plug adapter may cover several devices, but confirm the charger\'s port output and the adapter\'s destination compatibility before relying on this combination.',
       },
     ],
     faq: [
@@ -114,7 +114,7 @@ Hardshell and softside carry-ons offer different trade-offs. Shell material, con
       },
       {
         question: 'Hardshell or softside carry-on?',
-        answer: 'Hardshell cases can provide a rigid outer shell, while softside cases often offer external pockets and some flexibility. Neither format is automatically more durable or suitable for every trip. Compare materials, construction, zippers, wheels, warranty coverage, and the airline's size limits for the exact model.',
+        answer: 'Hardshell cases can provide a rigid outer shell, while softside cases often offer external pockets and some flexibility. Neither format is automatically more durable or suitable for every trip. Compare materials, construction, zippers, wheels, warranty coverage, and the airline\'s size limits for the exact model.',
       },
       {
         question: 'Is a travel backpack better than a spinner suitcase?',
@@ -282,7 +282,7 @@ This guide explains the main selection criteria using product documentation and 
     faq: [
       {
         question: 'What capacity do I need for one-bag travel?',
-        answer: 'There is no universal capacity for one-bag travel. The right size depends on clothing volume, trip length, packing style, body size, and airline limits. Measure the fully packed bag, including external pockets and attachments, and check the operating airline's current dimensions and weight rules.',
+        answer: 'There is no universal capacity for one-bag travel. The right size depends on clothing volume, trip length, packing style, body size, and airline limits. Measure the fully packed bag, including external pockets and attachments, and check the operating airline\'s current dimensions and weight rules.',
       },
       {
         question: 'Should I get a front-loading or top-loading backpack?',
@@ -322,7 +322,7 @@ But best-selling doesn't always mean best. This overview compares selected Anker
       {
         useCase: 'You need to charge a laptop away from outlets',
         recommendation: 'Anker 737 Power Bank',
-        reason: 'The listed maximum output is 140W. Actual charging speed depends on the laptop's supported USB-C Power Delivery profile, cable, battery state, and the power bank's port-sharing behaviour. Check the exact laptop and power-bank specifications before relying on it.',
+        reason: 'The listed maximum output is 140W. Actual charging speed depends on the laptop\'s supported USB-C Power Delivery profile, cable, battery state, and the power bank\'s port-sharing behaviour. Check the exact laptop and power-bank specifications before relying on it.',
       },
       {
         useCase: 'You want one charger for all your devices',
@@ -342,11 +342,11 @@ But best-selling doesn't always mean best. This overview compares selected Anker
       },
       {
         question: 'How long do Anker power banks last?',
-        answer: 'Battery lifespan varies with model, temperature, storage, charging habits, and cycle count. Lithium-ion capacity declines over time, but a specific service life cannot be guaranteed from brand alone. Check the manufacturer's warranty and battery-care guidance for the exact product.',
+        answer: 'Battery lifespan varies with model, temperature, storage, charging habits, and cycle count. Lithium-ion capacity declines over time, but a specific service life cannot be guaranteed from brand alone. Check the manufacturer\'s warranty and battery-care guidance for the exact product.',
       },
       {
         question: 'Is GaN really better than traditional chargers?',
-        answer: 'GaN power electronics can enable compact charger designs, but size, heat, and efficiency depend on the full charger design and operating conditions. Compare the exact model's dimensions, output distribution, safety certifications, and independent measurements rather than assuming every GaN charger is smaller or cooler.',
+        answer: 'GaN power electronics can enable compact charger designs, but size, heat, and efficiency depend on the full charger design and operating conditions. Compare the exact model\'s dimensions, output distribution, safety certifications, and independent measurements rather than assuming every GaN charger is smaller or cooler.',
       },
     ],
     updatedAt: '2026-12-22',
