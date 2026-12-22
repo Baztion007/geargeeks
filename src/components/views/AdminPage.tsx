@@ -162,14 +162,13 @@ function AdminLoginGate() {
 }
 
 // ─── Audit Log Card ────────────────────────────────────────────────────────────
-function AuditLogCard({ token }: { token: string | null }) {
+function AuditLogCard() {
   const [logs, setLogs] = useState<Array<{ timestamp: number; ip: string; action: string; success: boolean; details?: string }>>([]);
   const [loading, setLoading] = useState(true);
 
   const fetchLogs = useCallback(async () => {
     try {
-      const url = token ? `/api/admin/audit-log?token=${encodeURIComponent(token)}&limit=20` : '/api/admin/audit-log?limit=20';
-      const res = await fetch(url);
+      const res = await fetch('/api/admin/audit-log?limit=20', { credentials: 'same-origin', cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         setLogs(data.logs || []);
@@ -179,7 +178,7 @@ function AuditLogCard({ token }: { token: string | null }) {
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, []);
 
   useEffect(() => { fetchLogs(); }, [fetchLogs]);
 
@@ -248,7 +247,7 @@ function AuditLogCard({ token }: { token: string | null }) {
 
 // ─── Change Password Card ────────────────────────────────────────────────────
 function ChangePasswordCard() {
-  const { token, logout } = useAdminAuth();
+  const { logout } = useAdminAuth();
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -279,7 +278,6 @@ function ChangePasswordCard() {
         body: JSON.stringify({
           currentPassword,
           newPassword,
-          token,
         }),
       });
 
@@ -386,7 +384,7 @@ function AdminDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useRouterStore((s) => s.navigate);
   const goToPage = useRouterStore((s) => s.goToPage);
-  const { logout, token } = useAdminAuth();
+  const { logout } = useAdminAuth();
   const [loading, setLoading] = useState(true);
   const [analyticsDays, setAnalyticsDays] = useState(30);
   const [analyticsLoading, setAnalyticsLoading] = useState(true);
@@ -461,12 +459,11 @@ function AdminDashboard() {
   useEffect(() => { fetchStats(); }, [fetchStats]);
 
   const fetchAnalytics = useCallback(async () => {
-    if (!token) return;
     setAnalyticsLoading(true);
     setAnalyticsError(null);
     try {
       const response = await fetch(`/api/admin/affiliate-analytics?days=${analyticsDays}`, {
-        headers: { Authorization: `Bearer ${token}` },
+        credentials: 'same-origin',
         cache: 'no-store',
       });
       if (!response.ok) throw new Error(response.status === 401 ? 'Your admin session has expired. Please sign in again.' : 'Could not load affiliate analytics.');
@@ -476,7 +473,7 @@ function AdminDashboard() {
     } finally {
       setAnalyticsLoading(false);
     }
-  }, [analyticsDays, token]);
+  }, [analyticsDays]);
 
   useEffect(() => { fetchAnalytics(); }, [fetchAnalytics]);
 
@@ -1048,7 +1045,7 @@ function AdminDashboard() {
                 </Card>
 
                 <ChangePasswordCard />
-                <AuditLogCard token={useAdminAuth.getState().token} />
+                <AuditLogCard />
               </div>
             </div>
           )}
