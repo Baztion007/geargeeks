@@ -15,7 +15,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import {
   Search,
   PackageOpen,
-  Explore TopicsUp,
+  TrendingUp,
   Package,
   Building2,
   BookOpen,
@@ -415,7 +415,7 @@ export function SearchPage({ query }: SearchPageProps) {
             {/* Popular Search Suggestions */}
             <div className="mb-8">
               <div className="flex items-center gap-2 mb-3">
-                <Explore TopicsUp size={16} className="text-[#febd69]" />
+                <TrendingUp size={16} className="text-[#febd69]" />
                 <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Explore Topics</h3>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -549,7 +549,7 @@ export function SearchPage({ query }: SearchPageProps) {
                   <div>
                     <div className="px-4 py-2 border-b border-gray-100 dark:border-gray-700">
                       <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400">
-                        <Explore TopicsUp size={12} />
+                        <TrendingUp size={12} />
                         Explore Topics
                       </div>
                     </div>
@@ -567,7 +567,7 @@ export function SearchPage({ query }: SearchPageProps) {
                                 : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
                             }`}
                           >
-                            <Explore TopicsUp size={14} className="text-amber-500 shrink-0" />
+                            <TrendingUp size={14} className="text-amber-500 shrink-0" />
                             <span className="truncate">{s.text}</span>
                           </button>
                         );
@@ -674,7 +674,7 @@ export function SearchPage({ query }: SearchPageProps) {
         {mounted && !query.trim() && (
           <div className="mb-6">
             <div className="flex items-center gap-2 mb-3">
-              <Explore TopicsUp size={16} className="text-[#febd69]" />
+              <TrendingUp size={16} className="text-[#febd69]" />
               <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Explore Topics</h3>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -963,7 +963,7 @@ export function SearchPage({ query }: SearchPageProps) {
         {query.trim() && suggestedTags.length > 0 && (
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 mt-6">
             <div className="flex items-center gap-2 mb-3">
-              <Explore TopicsUp size={16} className="text-[#febd69]" />
+              <TrendingUp size={16} className="text-[#febd69]" />
               <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Related Topics</h3>
             </div>
             <div className="flex flex-wrap gap-2">
