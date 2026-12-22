@@ -1,6 +1,12 @@
 import type { Merchant } from '@/lib/types';
 
-export type AffiliateClickPlacement = 'affiliate-link' | 'check-price' | 'latest-deal';
+export type AffiliateClickPlacement =
+  | 'affiliate-link'
+  | 'check-price'
+  | 'latest-deal'
+  | 'deal-of-week'
+  | 'merchant-store'
+  | 'guide-retailer';
 
 export function trackAffiliateClick(
   merchant: Merchant,

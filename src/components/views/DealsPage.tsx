@@ -6,6 +6,7 @@ import { ProductCard } from '@/components/affiliate/ProductCard';
 import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useDataStore, useEnsureData, getTrending, getBestSellers } from '@/lib/data-store';
 import { getAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
+import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 import { useRouterStore } from '@/lib/router';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -297,7 +298,10 @@ export function DealsPage() {
                     <a
                       {...getAffiliateLinkProps(getAffiliateUrl({ merchant: dealOfTheWeek.merchant, productId: dealOfTheWeek.asin }))}
                       className="inline-flex items-center justify-center gap-2 cta-primary cta-sweep rounded-lg font-bold px-6 py-3 text-sm hover:shadow-lg hover:shadow-amber-500/25"
-                      onClick={(e) => e.stopPropagation()}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        trackAffiliateClick(dealOfTheWeek.merchant, dealOfTheWeek.asin, 'deal-of-week');
+                      }}
                     >
                       <ExternalLink size={16} />
                       Check Price on {getMerchantName(dealOfTheWeek.merchant)}
@@ -386,6 +390,7 @@ export function DealsPage() {
                         backgroundColor: md.color,
                         color: '#ffffff',
                       }}
+                      onClick={() => trackAffiliateClick(md.merchant, getMerchantProductId(md.merchant), 'merchant-store')}
                       onMouseEnter={(e) => {
                         e.currentTarget.style.filter = 'brightness(1.1)';
                       }}
