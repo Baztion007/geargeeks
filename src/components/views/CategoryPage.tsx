@@ -3,7 +3,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { getBuyingGuidesByCategory } from '@/data/buying-guides';
-import { useRouterStore } from '@/lib/router';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
@@ -82,7 +81,6 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
   const brands = useDataStore((s) => s.brands);
   const blogPosts = useDataStore((s) => s.blogPosts);
   const category = categories.find((c) => c.slug === categorySlug);
-  const goToBlogPost = useRouterStore((s) => s.goToBlogPost);
 
   // Update SEO meta tags for this category
   useSeoMeta(category ? generateCategoryMeta(category) : undefined);
