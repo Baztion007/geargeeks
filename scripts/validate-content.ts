@@ -4,15 +4,16 @@ import { buyingGuides } from '../src/data/buying-guides';
 import { categories } from '../src/data/categories';
 import { products } from '../src/data/products';
 
-type ContentRecord = { slug: string; title: string };
+type SlugRecord = { slug: string; title?: string; name?: string };
 
 const errors: string[] = [];
 const warn = (message: string) => errors.push(message);
 
-function checkUniqueSlugs(label: string, records: ContentRecord[]) {
+function checkUniqueSlugs(label: string, records: SlugRecord[]) {
   const seen = new Set<string>();
   for (const record of records) {
-    if (!record.slug?.trim()) warn(`${label}: "${record.title}" has an empty slug.`);
+    const displayName = record.title ?? record.name ?? 'unknown';
+    if (!record.slug?.trim()) warn(`${label}: "${displayName}" has an empty slug.`);
     if (seen.has(record.slug)) warn(`${label}: duplicate slug "${record.slug}".`);
     seen.add(record.slug);
   }
