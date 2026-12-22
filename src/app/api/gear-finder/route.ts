@@ -109,7 +109,7 @@ export async function POST(request: NextRequest) {
       .sort((a, b) => b.score - a.score || a.product.title.localeCompare(b.product.title))
       .slice(0, 3);
 
-    const labels = ['Closest Catalogue Match', 'Another Option', 'Also in This Category'];
+    const labels = ['Best Match', 'Runner Up', 'Also Consider'];
     const recommendations: GearFinderRecommendation[] = ranked.map(({ product, score }, index) => ({
       productSlug: product.slug,
       matchScore: score,
