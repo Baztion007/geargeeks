@@ -39,19 +39,11 @@ interface CategoryPageProps {
   categorySlug: string;
 }
 
-type RatingFilter = 'all' | '4-plus' | '4.5-plus';
-type SortOption = 'featured' | 'highest-rated' | 'newest';
+type SortOption = 'featured' | 'newest';
 type BestForFilter = 'all' | string;
-
-const RATING_FILTERS: { value: RatingFilter; label: string }[] = [
-  { value: 'all', label: 'All Ratings' },
-  { value: '4-plus', label: '4+ Stars' },
-  { value: '4.5-plus', label: '4.5+ Stars' },
-];
 
 const SORT_OPTIONS: { value: SortOption; label: string }[] = [
   { value: 'featured', label: 'Featured' },
-  { value: 'highest-rated', label: 'Highest Rated' },
   { value: 'newest', label: 'Newest' },
 ];
 
@@ -97,7 +89,6 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
   useSeoMeta(category ? generateCategoryMeta(category) : undefined);
 
   const [brandFilter, setBrandFilter] = useState<string>('all');
-  const [ratingFilter, setRatingFilter] = useState<RatingFilter>('all');
   const [bestForFilter, setBestForFilter] = useState<BestForFilter>('all');
   const [sortOption, setSortOption] = useState<SortOption>('featured');
 
@@ -154,20 +145,6 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
       result = result.filter((p) => p.brandSlug === brandFilter);
     }
 
-    // Rating filter
-    if (ratingFilter !== 'all') {
-      result = result.filter((p) => {
-        switch (ratingFilter) {
-          case '4-plus':
-            return p.rating >= 4;
-          case '4.5-plus':
-            return p.rating >= 4.5;
-          default:
-            return true;
-        }
-      });
-    }
-
     // BestFor filter
     if (bestForFilter !== 'all') {
       result = result.filter((p) => p.bestFor?.includes(bestForFilter));
@@ -175,9 +152,6 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
 
     // Sort
     switch (sortOption) {
-      case 'highest-rated':
-        result.sort((a, b) => b.rating - a.rating);
-        break;
       case 'newest':
         result.sort(
           (a, b) =>
@@ -190,13 +164,12 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
     }
 
     return result;
-  }, [categoryProducts, brandFilter, ratingFilter, bestForFilter, sortOption]);
+  }, [categoryProducts, brandFilter, bestForFilter, sortOption]);
 
-  const hasActiveFilters = brandFilter !== 'all' || ratingFilter !== 'all' || bestForFilter !== 'all';
+  const hasActiveFilters = brandFilter !== 'all' || bestForFilter !== 'all';
 
   const clearFilters = () => {
     setBrandFilter('all');
-    setRatingFilter('all');
     setBestForFilter('all');
   };
 
@@ -368,12 +341,6 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
                 <button onClick={() => setBrandFilter('all')} className="ml-0.5 hover:text-amber-600"><X size={10} /></button>
               </Badge>
             )}
-            {ratingFilter !== 'all' && (
-              <Badge variant="secondary" className="text-xs gap-1 bg-amber-50 text-amber-800 dark:bg-amber-900/20 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40">
-                {ratingFilter === '4-plus' ? '4+ Stars' : '4.5+ Stars'}
-                <button onClick={() => setRatingFilter('all')} className="ml-0.5 hover:text-amber-600"><X size={10} /></button>
-              </Badge>
-            )}
             {bestForFilter !== 'all' && (
               <Badge variant="secondary" className="text-xs gap-1 bg-amber-50 text-amber-800 dark:bg-amber-900/20 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40">
                 Best for: {bestForFilter}
@@ -425,23 +392,6 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
                 {categoryBrands.map((brand) => (
                   <SelectItem key={brand.slug} value={brand.slug} className="dark:text-gray-200 dark:focus:bg-gray-700">
                     {brand.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            {/* Rating Select */}
-            <Select
-              value={ratingFilter}
-              onValueChange={(v) => setRatingFilter(v as RatingFilter)}
-            >
-              <SelectTrigger className="w-full sm:w-[150px] text-sm rounded-full dark:bg-gray-700 dark:text-gray-200 dark:border-gray-600" size="sm">
-                <SelectValue placeholder="Rating" />
-              </SelectTrigger>
-              <SelectContent className="dark:bg-gray-800 dark:border-gray-600">
-                {RATING_FILTERS.map((rf) => (
-                  <SelectItem key={rf.value} value={rf.value} className="dark:text-gray-200 dark:focus:bg-gray-700">
-                    {rf.label}
                   </SelectItem>
                 ))}
               </SelectContent>
