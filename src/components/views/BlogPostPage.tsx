@@ -7,6 +7,7 @@ import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
 import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useDataStore, useEnsureData, getRelatedPosts } from '@/lib/data-store';
 import { getAuthorBySlug } from '@/data/authors';
+import { buyingGuides } from '@/data/buying-guides';
 import { useRouterStore } from '@/lib/router';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -150,6 +151,7 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
   const goToBlog = useRouterStore((s) => s.goToPage);
   const goToAuthor = useRouterStore((s) => s.goToAuthor);
   const goToBlogPost = useRouterStore((s) => s.goToBlogPost);
+  const goToBuyingGuide = useRouterStore((s) => s.goToBuyingGuide);
   const goToProduct = useRouterStore((s) => s.goToProduct);
 
   // Update SEO meta tags for this blog post
@@ -187,6 +189,18 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
 
   const author = getAuthorBySlug(post.authorSlug);
   const relatedPosts = getRelatedPosts(blogPosts, postSlug, 3);
+  const relatedGuideSlugs: Record<string, string[]> = {
+    'ultimate-travel-tech-packing-list-2026': ['best-travel-gadgets-2026'],
+    'how-to-choose-a-travel-power-bank': ['best-travel-gadgets-2026', 'is-anker-worth-it'],
+    'travel-adapter-vs-voltage-converter': ['best-travel-gadgets-2026'],
+    'carry-on-luggage-size-guide': ['best-carry-on-luggage', 'how-to-choose-travel-backpack'],
+    'wireless-earbuds-vs-headphones': ['best-noise-cancelling-headphones', 'sony-vs-bose-headphones'],
+    'wireless-headphones-buying-checklist': ['best-noise-cancelling-headphones', 'sony-vs-bose-headphones'],
+  };
+  const relatedGuides = (relatedGuideSlugs[postSlug] || [])
+    .map((slug) => buyingGuides.find((guide) => guide.slug === slug))
+    .filter((guide): guide is (typeof buyingGuides)[number] => Boolean(guide));
+
   const readTime = post.readingTime ? `${post.readingTime} min read` : getReadTime(post.content);
 
   // Split content into paragraphs
@@ -473,6 +487,36 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
                   ))}
                 </div>
               </div>
+            )}
+
+            {/* Contextual buying guides — reciprocal internal links */}
+            {relatedGuides.length > 0 && (
+              <section aria-labelledby="related-guides-heading" className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-6">
+                <h2 id="related-guides-heading" className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
+                  Related Buying Guides
+                </h2>
+                <ul className="space-y-3">
+                  {relatedGuides.map((guide) => (
+                    <li key={guide.slug}>
+                      <a
+                        href={`/guides/${guide.slug}`}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          goToBuyingGuide(guide.slug);
+                        }}
+                        className="group block"
+                      >
+                        <span className="block text-sm font-semibold text-gray-900 dark:text-white group-hover:text-[#c7511f] transition-colors">
+                          {guide.title}
+                        </span>
+                        <span className="block text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">
+                          {guide.excerpt}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             )}
 
             {/* Back to Blog */}
