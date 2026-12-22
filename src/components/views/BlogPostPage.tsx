@@ -284,6 +284,12 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
               {/* Table of Contents */}
               <TableOfContents content={post.content} />
 
+              <aside className="rounded-lg border border-sky-200 dark:border-sky-900 bg-sky-50 dark:bg-sky-950/30 px-4 py-3 mb-5">
+                <p className="text-xs sm:text-sm text-sky-900 dark:text-sky-200 leading-relaxed">
+                  <strong>Research approach:</strong> GearGeekz articles use published product information, manufacturer documentation, and available independent coverage. We do not claim hands-on testing unless a specific test is clearly described.
+                </p>
+              </aside>
+
               {/* Article Content */}
               <div className="prose prose-gray max-w-none" itemProp="articleBody">
                 {paragraphs.map((paragraph, idx) => {
