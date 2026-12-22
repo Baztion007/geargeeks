@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { ensureSeeded } from '@/lib/auto-seed';
+import { blogPosts } from '@/data/blog-posts';
 
 // JSON array fields that need parsing for blog posts
 const BLOG_JSON_ARRAY_FIELDS = ['tags', 'sources'] as const;
@@ -62,6 +63,16 @@ async function ensureBlogTable() {
       await db.$executeRawUnsafe(`ALTER TABLE BlogPost ADD COLUMN sources TEXT DEFAULT '[]'`);
     } catch {
       // Existing databases already have the column; ignore duplicate-column errors.
+    }
+    // Backfill references for existing rows without overwriting editorial content.
+    for (const post of blogPosts) {
+      if (post.sources?.length) {
+        await db.$executeRawUnsafe(
+          "UPDATE BlogPost SET sources = ? WHERE slug = ? AND (sources IS NULL OR sources = '[]')",
+          JSON.stringify(post.sources),
+          post.slug,
+        );
+      }
     }
     _blogTableEnsured = true;
   } catch (e) {
