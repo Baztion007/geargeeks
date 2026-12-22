@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { buyingGuides } from '@/data/buying-guides';
 import { getAuthorBySlug } from '@/data/authors';
@@ -8,6 +8,7 @@ import { useRouterStore } from '@/lib/router';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import {
   BookOpen,
   Compass,
@@ -22,6 +23,7 @@ import {
   Tag,
   Sparkles,
   Eye,
+  Search,
 } from 'lucide-react';
 import type { GuideType } from '@/lib/types';
 
@@ -84,10 +86,19 @@ export function GuidesPage() {
   // Get unique categories from guides
   const guideCategories = Array.from(new Set(buyingGuides.map((g) => g.categorySlug)));
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedType, setSelectedType] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredGuides = selectedCategory === 'all'
-    ? buyingGuides
-    : buyingGuides.filter((g) => g.categorySlug === selectedCategory);
+  const filteredGuides = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return buyingGuides.filter((guide) => {
+      const matchesCategory = selectedCategory === 'all' || guide.categorySlug === selectedCategory;
+      const matchesType = selectedType === 'all' || guide.guideType === selectedType;
+      const matchesQuery = !query || [guide.title, guide.excerpt, guide.category, guide.guideType]
+        .some((value) => value.toLowerCase().includes(query));
+      return matchesCategory && matchesType && matchesQuery;
+    });
+  }, [selectedCategory, selectedType, searchQuery]);
 
   const categoryNames: Record<string, string> = {};
   buyingGuides.forEach((g) => {
@@ -163,9 +174,21 @@ export function GuidesPage() {
           </div>
         </div>
 
-        {/* Category Filter */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 mb-6">
-          <div className="flex items-center gap-2 flex-wrap">
+        {/* Search and combined category/type filters */}
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 mb-6 space-y-4">
+          <label className="relative block">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Input
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search guides by topic, product or category..."
+              aria-label="Search buying guides"
+              className="pl-9"
+            />
+          </label>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">Category</p>
+            <div className="flex items-center gap-2 flex-wrap">
             <button
               onClick={() => setSelectedCategory('all')}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
@@ -189,6 +212,32 @@ export function GuidesPage() {
                 {categoryNames[catSlug]}
               </button>
             ))}
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">Guide type</p>
+            <div className="flex items-center gap-2 flex-wrap">
+              <button
+                onClick={() => setSelectedType('all')}
+                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${selectedType === 'all' ? 'bg-amber-500 text-[#131921]' : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300'}`}
+              >All types</button>
+              {guideTypes.map((type) => (
+                <button
+                  key={type}
+                  onClick={() => setSelectedType(type)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${selectedType === type ? 'bg-amber-500 text-[#131921]' : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300'}`}
+                >{guideTypeConfig[type]?.label || type}</button>
+              ))}
+            </div>
+          </div>
+          <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
+            <span>{filteredGuides.length} of {buyingGuides.length} guides</span>
+            {(selectedCategory !== 'all' || selectedType !== 'all' || searchQuery) && (
+              <button
+                onClick={() => { setSelectedCategory('all'); setSelectedType('all'); setSearchQuery(''); }}
+                className="font-semibold text-amber-700 dark:text-amber-400 hover:underline"
+              >Clear filters</button>
+            )}
           </div>
         </div>
 
