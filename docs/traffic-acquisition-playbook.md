@@ -24,7 +24,7 @@ The token is a public site identifier, not a secret credential. Never put databa
 ### Google Search Console
 
 1. Add the current production URL-prefix property: `https://geargeekz.ridgepix.workers.dev`.
-2. Verify ownership using one of Google's offered methods. If using the HTML meta-tag method, put the verification content value in `GOOGLE_SITE_VERIFICATION` in the Cloudflare build environment.
+2. Verify ownership using one of Google's offered methods. The supplied HTML-tag verification value is included as a public fallback in the site's metadata. It can also be overridden with `GOOGLE_SITE_VERIFICATION` in the Cloudflare build environment.
 3. Deploy, then complete verification in Search Console.
 4. Submit `https://geargeekz.ridgepix.workers.dev/sitemap.xml`.
 5. Inspect the homepage, one category, one product, one guide, and one blog URL. Review indexing status and any page experience or enhancement reports.
