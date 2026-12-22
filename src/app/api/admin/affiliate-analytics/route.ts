@@ -31,9 +31,15 @@ export async function GET(request: NextRequest) {
     ] as const;
     for (const [name, definition] of additions) {
       if (!existing.has(name)) {
-        await db.$executeRawUnsafe(`ALTER TABLE AffiliateClickEvent ADD COLUMN ${name} ${definition}`);
+        try {
+          await db.$executeRawUnsafe(`ALTER TABLE AffiliateClickEvent ADD COLUMN ${name} ${definition}`);
+        } catch (error) {
+          const refreshed = await db.$queryRaw<Array<{ name: string }>>('PRAGMA table_info(AffiliateClickEvent)');
+          if (!refreshed.some((column) => column.name === name)) throw error;
+        }
       }
     }
+    await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_placement ON AffiliateClickEvent(placement)');
     const days = Math.min(90, Math.max(1, Number(request.nextUrl.searchParams.get('days')) || 30));
     const since = new Date(Date.now() - days * 86400000).toISOString();
     const total = await db.$queryRaw<Record<string, unknown>[]>('SELECT COUNT(*) AS count FROM AffiliateClickEvent WHERE createdAt >= ?', since);
