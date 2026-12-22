@@ -348,12 +348,12 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {categoryArticles.map((post) => (
-                <button key={post.slug} type="button" onClick={() => goToBlogPost(post.slug)} className="group rounded-lg border border-gray-200 dark:border-gray-700 p-4 text-left hover:border-amber-400 dark:hover:border-amber-500 transition-colors">
+                <a key={post.slug} href={`/blog/${post.slug}`} className="group block rounded-lg border border-gray-200 dark:border-gray-700 p-4 hover:border-amber-400 dark:hover:border-amber-500 transition-colors">
                   <span className="text-xs text-gray-500 dark:text-gray-400">{post.readingTime} min read</span>
                   <span className="mt-1 block font-semibold text-sm text-gray-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400">{post.title}</span>
                   <span className="mt-2 block text-xs leading-relaxed text-gray-600 dark:text-gray-400 line-clamp-2">{post.excerpt}</span>
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-400">Read article <ArrowRight className="w-3 h-3" /></span>
-                </button>
+                </a>
               ))}
             </div>
           </section>
