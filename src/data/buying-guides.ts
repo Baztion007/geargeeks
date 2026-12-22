@@ -152,7 +152,7 @@ This comparison is based on published specifications, manufacturer documentation
       {
         useCase: 'Long-haul flights and all-day office use',
         recommendation: 'Bose QuietComfort Ultra',
-        reason: 'The QC Ultra is an over-ear option with active noise cancellation. Comfort depends on fit, heat, clamping force, and wearing time; try the headphones if possible or check the retailer's return policy.',
+        reason: 'The QC Ultra is an over-ear option with active noise cancellation. Comfort depends on fit, heat, clamping force, and wearing time; try the headphones if possible or check the retailer\'s return policy.',
       },
       {
         useCase: 'Commuting and everyday portability',
