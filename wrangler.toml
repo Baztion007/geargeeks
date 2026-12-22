@@ -10,7 +10,7 @@ main = ".open-next/worker.js"
 assets = { directory = ".open-next/assets", binding = "ASSETS" }
 
 [vars]
-NEXT_PUBLIC_SITE_URL = "https://geargeekz.com"
+NEXT_PUBLIC_SITE_URL = "https://geargeekz.ridgepix.workers.dev"
 
 # ─── Cloudflare Deployment Guide ───────────────────────────────────────────
 #
@@ -44,7 +44,7 @@ NEXT_PUBLIC_SITE_URL = "https://geargeekz.com"
 #    $ DATABASE_URL=libsql://... DATABASE_AUTH_TOKEN=... bun run db:push
 #
 # 3. Seed the database (after first deploy):
-#    $ curl -X POST https://geargeekz.com/api/seed
+#    $ curl -X POST https://geargeekz.ridgepix.workers.dev/api/seed
 #
 # ─── Set these as Secrets in Cloudflare dashboard ──────────────────────────
 # Workers → geargeekz → Settings → Variables and Secrets

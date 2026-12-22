@@ -26,6 +26,6 @@
     "binding": "ASSETS"
   },
   "vars": {
-    "NEXT_PUBLIC_SITE_URL": "https://geargeekz.com"
+    "NEXT_PUBLIC_SITE_URL": "https://geargeekz.ridgepix.workers.dev"
   }
 }

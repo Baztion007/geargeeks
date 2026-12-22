@@ -4,7 +4,7 @@
 
 - Canonical site: https://geargeekz.ridgepix.workers.dev
 - Hosting: Cloudflare Workers
-- Keep this hostname canonical until the custom domain is actually purchased, connected, and verified.
+- Keep this hostname canonical until the custom domain is actually purchased, connected, and verified. The root layout emits an explicit absolute canonical URL, and Wrangler's `NEXT_PUBLIC_SITE_URL` defaults match this production hostname.
 - Do not publish a sitemap or canonical URL on a domain that is not controlled by GearGeekz.
 
 ## 1. Measurement setup
