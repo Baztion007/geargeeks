@@ -85,9 +85,11 @@ export const metadata: Metadata = {
   other: {
     "p:domain_verify": "11733d55a4cdca2ada4a311963804d1f",
   },
-  ...(process.env.GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
-    : {}),
+  verification: {
+    google:
+      process.env.GOOGLE_SITE_VERIFICATION ??
+      "zGB3_dQ-hlnvCmEGZ-6yuV6vWt4MgwccP3_md6lmB3A",
+  },
 };
 
 export default function RootLayout({
