@@ -132,6 +132,7 @@ export interface BlogPost {
   authorSlug: string;
   tags: string[];
   readingTime: number;
+  sources?: { label: string; url: string }[];
 }
 
 // Router types
