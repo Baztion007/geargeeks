@@ -32,6 +32,7 @@ import { generateBlogPostJsonLd, generateBlogMeta } from '@/lib/seo';
 import { JsonLdScript } from '@/components/affiliate/JsonLdScript';
 import { useSeoMeta } from '@/lib/use-seo-meta';
 import { LqipImage } from '@/components/ui/lqip-image';
+import { extractArticleSections } from '@/lib/editorial-utils';
 
 function formatDate(dateStr: string): string {
   const date = new Date(dateStr);
@@ -103,15 +104,7 @@ function SocialShareButtons({ title, slug }: { title: string; slug: string }) {
 
 // Table of Contents Component
 function TableOfContents({ content }: { content: string }) {
-  const paragraphs = content.split('\n\n').filter((p) => p.trim());
-  // Create TOC entries from content - use first few paragraphs as sections
-  const sections = paragraphs.slice(0, 6).map((p, i) => {
-    const firstLine = p.split('\n')[0];
-    const headingMatch = firstLine.match(/^\*\*(.+?)\*\*/);
-    const rawTitle = headingMatch ? headingMatch[1] : firstLine;
-    const title = rawTitle.length > 60 ? rawTitle.substring(0, 57) + '...' : rawTitle;
-    return { id: `section-${i}`, title };
-  });
+  const sections = extractArticleSections(content);
 
   if (sections.length < 3) return null;
 
@@ -298,6 +291,12 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
                   <Clock size={14} />
                   {readTime}
                 </span>
+                {post.updatedAt && post.updatedAt !== post.publishedAt && (
+                  <span className="flex items-center gap-1">
+                    <span aria-hidden="true">·</span>
+                    <span>Updated <time dateTime={post.updatedAt} itemProp="dateModified">{formatDate(post.updatedAt)}</time></span>
+                  </span>
+                )}
               </div>
 
               {/* Social Share */}
