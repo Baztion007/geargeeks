@@ -1503,7 +1503,7 @@ The adjustable ANC is good but not class-leading. It effectively reduces low-fre
     title: 'Monos Carry-On Plus',
     image: assetUrl('/images/monos-carry-on-plus.jpg'),
     gallery: [assetUrl('/images/monos-carry-on-plus.jpg')],
-    excerpt: 'The Monos Carry-On Plus combines Japanese-inspired design with a durable polycarbonate shell, antibacterial interior, and a slightly larger capacity for longer trips.',
+    excerpt: 'Review the Monos Carry-On Plus dimensions, polycarbonate shell, interior layout, and capacity details to assess whether this carry-on suits your travel needs.',
     category: 'Luggage',
     categorySlug: 'luggage',
     subcategory: 'Carry-Ons',

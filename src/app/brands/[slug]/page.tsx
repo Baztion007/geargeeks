@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const brand = getBrandBySlug(slug);
   if (!brand) return { title: 'Brand Not Found', robots: { index: false, follow: false } };
-  const title = `${brand.name} Products & Buying Guides`;
+  const title = `${brand.name} Products & Guides`;
   const description = brand.description;
   const url = `${SITE_URL}/brands/${brand.slug}`;
   return {

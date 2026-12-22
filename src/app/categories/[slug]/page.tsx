@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const category = getCategoryBySlug(slug);
   if (!category) return { title: 'Category Not Found', robots: { index: false, follow: false } };
-  const title = `${category.name} Buying Guides & Product Comparisons`;
+  const title = `${category.name} Buying Guides`;
   const description = category.description;
   const url = `${SITE_URL}/categories/${category.slug}`;
   return {
