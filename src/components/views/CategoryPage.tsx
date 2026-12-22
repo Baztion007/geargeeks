@@ -205,9 +205,9 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center px-4 bg-gray-50 dark:bg-gray-900">
         <PackageOpen size={64} className="text-gray-300 dark:text-gray-600 mb-4" />
-        <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
+        <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
           Category Not Found
-        </h2>
+        </h1>
         <p className="text-gray-500 dark:text-gray-400 mb-6 text-center">
           The category you&apos;re looking for doesn&apos;t exist.
         </p>
@@ -526,7 +526,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
           <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
             <p className="text-xs text-gray-400 dark:text-gray-500">
               Browse our full selection of {category.name.toLowerCase()} above. We
-              independently review and test every product we recommend.
+              focus on clear product information, practical comparisons, and transparent buying considerations.
             </p>
           </div>
         </div>
