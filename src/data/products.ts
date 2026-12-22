@@ -662,7 +662,7 @@ The universal voltage (100-240V) means it works worldwide — just pair it with 
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Commuters', 'Frequent flyers', 'Audiophiles on the go'],
-    summary: 'The Sony WF-1000XM5 combine active noise cancellation, LDAC support, and a compact true-wireless design. Fit and sound preferences vary, so compare independent reviews and check the retailer's return policy.',
+    summary: 'The Sony WF-1000XM5 combine active noise cancellation, LDAC support, and a compact true-wireless design. Fit and sound preferences vary, so compare independent reviews and check the retailer\'s return policy.',
     fullReview: `The WF-1000XM5 is a true-wireless earbud model with active noise cancellation. Sony lists a smaller body than the previous generation among its design changes. Fit and long-session comfort depend on ear shape and tip selection; try the fit or check the retailer's return policy.
 
 Sony lists its V2 integrated processor, V1 noise-cancelling chip, and adaptive ANC features for this model. Actual noise reduction depends on fit, settings, firmware, and the sounds around the listener; consult independent measurements of the exact model.
