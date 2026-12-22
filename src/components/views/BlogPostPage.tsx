@@ -426,9 +426,13 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
                 <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Related Articles</p>
                 <div className="space-y-4">
                   {relatedPosts.map((relPost) => (
-                    <button
+                    <a
                       key={relPost.id}
-                      onClick={() => goToBlogPost(relPost.slug)}
+                      href={`/blog/${relPost.slug}`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        goToBlogPost(relPost.slug);
+                      }}
                       className="block w-full text-left group"
                     >
                       <div className="flex items-start gap-3">
@@ -446,7 +450,7 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
                           </div>
                         </div>
                       </div>
-                    </button>
+                    </a>
                   ))}
                 </div>
               </div>
