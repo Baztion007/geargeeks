@@ -8,6 +8,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import { matchesSearchQuery } from '@/lib/search-utils';
 import { create } from 'zustand';
 import type { Product, Category, Brand, BlogPost } from '@/lib/types';
 import { products as initialProducts } from '@/data/products';
@@ -484,13 +485,6 @@ export function getRelatedPosts(posts: BlogPost[], currentSlug: string, limit = 
     )
     .slice(0, limit)
     .map((item) => item.post);
-}
-
-export function matchesSearchQuery(query: string, searchableText: string): boolean {
-  const tokens = query.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').match(/[a-z0-9]+/g) || [];
-  if (tokens.length === 0) return false;
-  const normalizedWords = searchableText.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
-  return tokens.every((token) => normalizedWords.includes(token));
 }
 
 export function searchProducts(products: Product[], query: string): Product[] {
