@@ -157,7 +157,7 @@ function GearFinderCTA() {
 // ─── Hero Section: Premium Editorial Hero ──────────────────────────────────────
 function HeroSection() {
   const goToBuyingGuide = useRouterStore((s) => s.goToBuyingGuide);
-  const featuredGuide = buyingGuides[0]; // "Best Travel Gadgets of 2026"
+  const featuredGuide = [...buyingGuides].sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())[0];
 
   return (
     <section className="relative overflow-hidden hero-mesh-bg min-h-[62vh] flex flex-col justify-center noise-overlay">
@@ -251,7 +251,7 @@ function HeroSection() {
                     {getGuideTypeBadge(featuredGuide.guideType)}
                     <Badge className="bg-amber-500 text-[#0f172a] text-xs font-bold">
                       <TrendingUp className="w-3 h-3 mr-1" />
-                      Editor's Pick
+                      Featured Guide
                     </Badge>
                   </div>
                   {/* Guide image */}
@@ -559,6 +559,9 @@ function RecentlyUpdatedSection() {
 // ─── Best Product Roundups Section ────────────────────────────────────────
 function BuyingGuidesSection() {
   const goToBuyingGuide = useRouterStore((s) => s.goToBuyingGuide);
+  const featuredGuides = [...buyingGuides]
+    .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
+    .slice(0, 6);
 
   return (
     <section className="py-16 sm:py-20 bg-white dark:bg-gray-900 section-divider-wave">
@@ -577,7 +580,7 @@ function BuyingGuidesSection() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
-          {buyingGuides.map((guide) => (
+          {featuredGuides.map((guide) => (
             <Card
               key={guide.id}
               className="group cursor-pointer overflow-hidden hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 card-hover-lift rounded-xl"
