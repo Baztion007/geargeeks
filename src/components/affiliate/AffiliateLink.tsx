@@ -22,7 +22,7 @@ export function AffiliateLink({ merchant, productId, children, className = '', v
     return (
       <a
         {...linkProps}
-        onClick={() => trackAffiliateClick(merchant, productId)}
+        onClick={() => trackAffiliateClick(merchant, productId, 'affiliate-link')}
         className={`inline-flex items-center justify-center gap-2 bg-[#febd69] hover:bg-[#f3a847] text-[#131921] font-bold px-6 py-3 rounded-lg transition-all hover:shadow-lg active:scale-[0.98] ${className}`}
       >
         {children}
@@ -66,6 +66,7 @@ export function CheckPriceButton({ merchant, productId, customUrl, className = '
   return (
     <a
       {...linkProps}
+      onClick={() => trackAffiliateClick(merchant, productId, 'check-price')}
       className={`inline-flex items-center justify-center gap-2 bg-[#febd69] hover:bg-[#f3a847] text-[#131921] font-bold rounded-lg transition-all hover:shadow-lg active:scale-[0.98] ${sizeClasses[size]} ${className}`}
     >
       <ExternalLink size={size === 'sm' ? 14 : 16} />
@@ -97,6 +98,7 @@ export function ViewLatestDealButton({ merchant, productId, customUrl, className
   return (
     <a
       {...linkProps}
+      onClick={() => trackAffiliateClick(merchant, productId, 'latest-deal')}
       className={`inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#febd69] via-[#f3a847] to-[#febd69] hover:shadow-md hover:shadow-[#febd69]/20 text-[#131921] font-bold rounded-lg transition-all active:scale-[0.98] ${sizeClasses[size]} ${className}`}
     >
       <ExternalLink size={size === 'sm' ? 14 : 16} />
