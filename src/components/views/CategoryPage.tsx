@@ -152,9 +152,6 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
 
     // Sort
     switch (sortOption) {
-      case 'highest-rated':
-        result.sort((a, b) => b.rating - a.rating);
-        break;
       case 'newest':
         result.sort(
           (a, b) =>
