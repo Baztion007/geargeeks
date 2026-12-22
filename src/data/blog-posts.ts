@@ -89,7 +89,7 @@ There is no universal winner. Compare the exact products, verify current manufac
       { label: 'Sennheiser — ACCENTUM True Wireless FAQ and battery guidance', url: 'https://us.sennheiser-hearing.com/pages/acc-tw-faq' },
     ],
     publishedAt: '2026-01-05',
-    updatedAt: '2026-02-18',
+    updatedAt: '2026-12-22',
     authorSlug: 'alex-rivera',
     tags: ['earbuds', 'headphones', 'comparison', 'audio', 'noise cancelling'],
     readingTime: 7,
