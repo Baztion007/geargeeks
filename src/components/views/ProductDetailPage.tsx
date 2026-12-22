@@ -228,10 +228,10 @@ function TableOfContents() {
   return (
     <Card className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
       <CardContent className="p-5">
-        <h3 className="font-bold text-sm text-gray-900 dark:text-white flex items-center gap-2 mb-4">
+        <p className="font-bold text-sm text-gray-900 dark:text-white flex items-center gap-2 mb-4">
           <List size={14} className="text-amber-500" />
           Table of Contents
-        </h3>
+        </p>
         <nav>
           <ul className="space-y-1">
             {sections.map(({ id, label }) => (
