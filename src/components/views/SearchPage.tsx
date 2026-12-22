@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
-import { useDataStore, useEnsureData, searchProducts } from '@/lib/data-store';
+import { useDataStore, useEnsureData, searchProducts, matchesSearchQuery } from '@/lib/data-store';
 import { buyingGuides } from '@/data/buying-guides';
 import { useRouterStore } from '@/lib/router';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
@@ -14,7 +14,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import {
   Search,
   PackageOpen,
-  TrendingUp,
+  Explore TopicsUp,
   Package,
   Building2,
   BookOpen,
@@ -33,30 +33,6 @@ import {
 interface SearchPageProps {
   query: string;
 }
-
-// Popular search tags for suggestions — travel/tech/gear focused
-const POPULAR_TAGS = [
-  'travel',
-  'headphones',
-  'anker',
-  'backpack',
-  'noise cancelling',
-  'charger',
-  'luggage',
-  'fitness',
-  'standing desk',
-  'earbuds',
-  'sony',
-  'speaker',
-];
-
-// Trending searches (hardcoded as specified)
-const TRENDING_SEARCHES = [
-  'travel gadgets',
-  'noise cancelling',
-  'standing desk',
-  'anker',
-];
 
 // Recent searches localStorage key
 const RECENT_SEARCHES_KEY = 'geargeekz-recent-searches';
@@ -132,6 +108,14 @@ export function SearchPage({ query }: SearchPageProps) {
     setRecentSearches(getRecentSearches());
   }, []);
 
+  // Keep the input and selected result tab in sync when navigation changes the URL query.
+  useEffect(() => {
+    setSearchInput(query);
+    setActiveTab('all');
+    setShowSuggestions(false);
+    setSuggestionIndex(-1);
+  }, [query]);
+
   // Debounce search input for suggestions (300ms)
   useEffect(() => {
     if (debounceTimerRef.current) {
@@ -166,16 +150,20 @@ export function SearchPage({ query }: SearchPageProps) {
   // Build suggestions list based on debounced input
   const suggestions = useMemo(() => {
     const q = debouncedInput.toLowerCase().trim();
-    const items: { type: 'trending' | 'recent' | 'product' | 'category'; text: string; slug?: string }[] = [];
+    const items: { type: 'topic' | 'recent' | 'product' | 'category'; text: string; slug?: string }[] = [];
 
     if (!q) {
-      // Show recent + trending when empty
+      // Show recent searches and topics that exist in the current catalogue.
       recentSearches.slice(0, 5).forEach((s) => {
         items.push({ type: 'recent', text: s });
       });
-      TRENDING_SEARCHES.forEach((s) => {
-        if (!recentSearches.some((r) => r.toLowerCase() === s.toLowerCase())) {
-          items.push({ type: 'trending', text: s });
+      const topics = [...new Set([
+        ...categories.map((category) => category.name),
+        ...products.flatMap((product) => product.tags),
+      ])].slice(0, 8);
+      topics.forEach((topic) => {
+        if (!recentSearches.some((recent) => recent.toLowerCase() === topic.toLowerCase())) {
+          items.push({ type: 'topic', text: topic });
         }
       });
     } else {
@@ -205,7 +193,7 @@ export function SearchPage({ query }: SearchPageProps) {
     }
 
     return items;
-  }, [debouncedInput, recentSearches]);
+  }, [debouncedInput, recentSearches, products, categories]);
 
   // Save search to recent when query changes
   useEffect(() => {
@@ -222,34 +210,12 @@ export function SearchPage({ query }: SearchPageProps) {
 
     return {
       products: searchProducts(products, query),
-      categories: categories.filter(
-        (c) =>
-          c.name.toLowerCase().includes(q) ||
-          c.description.toLowerCase().includes(q) ||
-          c.slug.includes(q)
-      ),
-      brands: brands.filter(
-        (b) =>
-          b.name.toLowerCase().includes(q) ||
-          b.description.toLowerCase().includes(q) ||
-          b.slug.includes(q)
-      ),
-      guides: buyingGuides.filter(
-        (g) =>
-          g.title.toLowerCase().includes(q) ||
-          g.excerpt.toLowerCase().includes(q) ||
-          g.category.toLowerCase().includes(q) ||
-          g.guideType.toLowerCase().includes(q)
-      ),
-      blogs: blogPosts.filter(
-        (b) =>
-          b.title.toLowerCase().includes(q) ||
-          b.excerpt.toLowerCase().includes(q) ||
-          b.category.toLowerCase().includes(q) ||
-          b.tags.some((t) => t.toLowerCase().includes(q))
-      ),
+      categories: categories.filter((c) => matchesSearchQuery(query, [c.name, c.description, c.slug].join(' '))),
+      brands: brands.filter((b) => matchesSearchQuery(query, [b.name, b.description, b.slug].join(' '))),
+      guides: buyingGuides.filter((g) => matchesSearchQuery(query, [g.title, g.excerpt, g.category, g.guideType].join(' '))),
+      blogs: blogPosts.filter((b) => matchesSearchQuery(query, [b.title, b.excerpt, b.category, ...b.tags].join(' '))),
     };
-  }, [query]);
+  }, [query, products, categories, brands, blogPosts]);
 
   const totalResults =
     searchResults.products.length +
@@ -318,11 +284,27 @@ export function SearchPage({ query }: SearchPageProps) {
 
   // Get suggested tags that aren't the current query
   const suggestedTags = useMemo(() => {
-    const q = query.toLowerCase();
-    return POPULAR_TAGS.filter(
-      (tag) => !tag.includes(q) && !q.includes(tag)
-    ).slice(0, 8);
-  }, [query]);
+    const q = query.toLowerCase().trim();
+    const counts = new Map<string, number>();
+    const add = (value: string) => {
+      const tag = value.trim().replace(/\\s+/g, ' ');
+      if (!tag || tag.length > 48) return;
+      const key = tag.toLowerCase();
+      if (q && (key.includes(q) || q.includes(key))) return;
+      const existing = [...counts.keys()].find((item) => item.toLowerCase() === key);
+      const label = existing || tag;
+      counts.set(label, (counts.get(label) || 0) + 1);
+    };
+    categories.forEach((category) => add(category.name));
+    brands.forEach((brand) => add(brand.name));
+    products.forEach((product) => product.tags.forEach(add));
+    blogPosts.forEach((post) => post.tags.forEach(add));
+    buyingGuides.forEach((guide) => add(guide.category));
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 8)
+      .map(([tag]) => tag);
+  }, [query, categories, brands, products, blogPosts]);
 
   // Tab config with counts
   const tabs: { key: SearchTab; label: string; count: number; icon: React.ElementType }[] = [
@@ -432,11 +414,11 @@ export function SearchPage({ query }: SearchPageProps) {
             {/* Popular Search Suggestions */}
             <div className="mb-8">
               <div className="flex items-center gap-2 mb-3">
-                <TrendingUp size={16} className="text-[#febd69]" />
-                <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Popular Searches</h3>
+                <Explore TopicsUp size={16} className="text-[#febd69]" />
+                <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Explore Topics</h3>
               </div>
               <div className="flex flex-wrap gap-2">
-                {POPULAR_TAGS.map((tag) => (
+                {suggestedTags.map((tag) => (
                   <button
                     key={tag}
                     onClick={() => handleTagClick(tag)}
@@ -562,21 +544,21 @@ export function SearchPage({ query }: SearchPageProps) {
                   </div>
                 )}
 
-                {suggestions.some((s) => s.type === 'trending') && (
+                {suggestions.some((s) => s.type === 'topic') && (
                   <div>
                     <div className="px-4 py-2 border-b border-gray-100 dark:border-gray-700">
                       <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400">
-                        <TrendingUp size={12} />
-                        Trending
+                        <Explore TopicsUp size={12} />
+                        Explore Topics
                       </div>
                     </div>
                     {suggestions
-                      .filter((s) => s.type === 'trending')
+                      .filter((s) => s.type === 'topic')
                       .map((s, idx) => {
                         const globalIdx = suggestions.indexOf(s);
                         return (
                           <button
-                            key={`trending-${idx}`}
+                            key={`topic-${idx}`}
                             onClick={() => handleSuggestionSelect(s)}
                             className={`w-full text-left px-4 py-2.5 text-sm flex items-center gap-2 transition-colors ${
                               suggestionIndex === globalIdx
@@ -584,7 +566,7 @@ export function SearchPage({ query }: SearchPageProps) {
                                 : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
                             }`}
                           >
-                            <TrendingUp size={14} className="text-amber-500 shrink-0" />
+                            <Explore TopicsUp size={14} className="text-amber-500 shrink-0" />
                             <span className="truncate">{s.text}</span>
                           </button>
                         );
@@ -687,15 +669,15 @@ export function SearchPage({ query }: SearchPageProps) {
           </div>
         )}
 
-        {/* Popular Searches - shown when no active query */}
+        {/* Explore Topics - shown when no active query */}
         {mounted && !query.trim() && (
           <div className="mb-6">
             <div className="flex items-center gap-2 mb-3">
-              <TrendingUp size={16} className="text-[#febd69]" />
-              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Popular Searches</h3>
+              <Explore TopicsUp size={16} className="text-[#febd69]" />
+              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Explore Topics</h3>
             </div>
             <div className="flex flex-wrap gap-2">
-              {POPULAR_TAGS.map((tag) => (
+              {suggestedTags.map((tag) => (
                 <button
                   key={tag}
                   onClick={() => handleTagClick(tag)}
@@ -976,12 +958,12 @@ export function SearchPage({ query }: SearchPageProps) {
           </div>
         )}
 
-        {/* Related Searches */}
+        {/* Related Topics */}
         {query.trim() && suggestedTags.length > 0 && (
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 mt-6">
             <div className="flex items-center gap-2 mb-3">
-              <TrendingUp size={16} className="text-[#febd69]" />
-              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Related Searches</h3>
+              <Explore TopicsUp size={16} className="text-[#febd69]" />
+              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Related Topics</h3>
             </div>
             <div className="flex flex-wrap gap-2">
               {suggestedTags.map((tag) => (
