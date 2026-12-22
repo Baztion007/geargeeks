@@ -5,7 +5,7 @@ export const buyingGuides: BuyingGuide[] = [
   {
     id: '1',
     slug: 'best-travel-gadgets-2026',
-    title: 'Best Travel Gadgets: Practical Tech for Every Trip',
+    title: 'Best Travel Gadgets: Practical Picks',
     excerpt: 'Our comprehensive guide to the tech essentials every traveler needs, from portable chargers to smart trackers and international adapters.',
     image: assetUrl('/images/guide-travel-gadgets.png'),
     category: 'Travel Gadgets',
