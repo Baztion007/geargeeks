@@ -8,10 +8,9 @@ Add a repeatable pre-merge check for the static editorial catalogue. The check c
 
 - Unique, non-empty slugs across products, categories, brands, buying guides, and blog posts.
 - Required editorial fields for each content type.
-- Product-to-category, product-to-brand, and product-to-author references.
+- Product-to-category and product-to-brand references.
 - Related-product links and buying-guide recommended-product references.
 - Brand-to-category and guide-to-category references.
-- Buying-guide and blog-post author references.
 - Valid publication/update date formats and blog-post update chronology.
 - HTTPS and syntactically valid external source URLs when article sources are provided.
 
