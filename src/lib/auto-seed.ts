@@ -484,6 +484,7 @@ async function seedBlogPosts(): Promise<number> {
           updatedAt: post.updatedAt || new Date().toISOString(),
           authorSlug: post.authorSlug,
           tags: JSON.stringify(post.tags || []),
+          sources: JSON.stringify(post.sources || []),
           readingTime: post.readingTime || 5,
         },
       });
