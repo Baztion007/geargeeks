@@ -2,16 +2,12 @@ import { NextRequest, NextResponse } from 'next/server';
 import { adminSecurity } from '@/lib/admin-security';
 
 /**
- * Enforce the same server-side admin session used by the admin login.
- * Prefer the HttpOnly cookie; allow Bearer tokens for trusted API clients.
- * Never accept session tokens in URL query parameters.
+ * Enforce the admin session using only the HttpOnly, same-site session cookie.
+ * Session credentials are never accepted from localStorage, request bodies,
+ * authorization headers, or URL query parameters.
  */
 export async function requireAdminSession(request: NextRequest): Promise<NextResponse | null> {
-  const cookieToken = request.cookies.get('gs_admin_token')?.value;
-  const authorization = request.headers.get('authorization');
-  const bearerToken = authorization?.match(/^Bearer\s+(.+)$/i)?.[1];
-  const token = cookieToken || bearerToken;
-
+  const token = request.cookies.get('gs_admin_token')?.value;
   if (!token) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }

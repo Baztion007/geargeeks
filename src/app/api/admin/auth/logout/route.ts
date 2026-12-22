@@ -6,10 +6,7 @@ function getClientIP(request: NextRequest): string {
 }
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json().catch(() => ({}));
-    const { token } = body;
-    const cookieToken = request.cookies.get('gs_admin_token')?.value;
-    const effectiveToken = token || cookieToken;
+    const effectiveToken = request.cookies.get('gs_admin_token')?.value;
 
     const ip = getClientIP(request);
     if (effectiveToken) {

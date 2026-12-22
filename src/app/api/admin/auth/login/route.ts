@@ -20,10 +20,7 @@ export async function POST(request: NextRequest) {
     const result = await adminSecurity.login(password, ip);
 
     if (result.success) {
-      const response = NextResponse.json({
-        success: true,
-        token: result.token,
-      });
+      const response = NextResponse.json({ success: true });
 
       // Set token as httpOnly cookie as well for defense in depth
       response.cookies.set('gs_admin_token', result.token!, {
