@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { authors, getAuthorBySlug } from '@/data/authors';
+import { categories } from '@/data/categories';
 import type { BlogPost } from '@/lib/types';
 import { useRouterStore } from '@/lib/router';
 import { Badge } from '@/components/ui/badge';
@@ -21,8 +22,6 @@ import {
   Star,
   Clock,
 } from 'lucide-react';
-
-const CATEGORIES = ['All', 'Travel Gear', 'Home & Office', 'Electronics', 'Fitness'];
 
 function formatDate(dateStr: string): string {
   const date = new Date(dateStr);
@@ -42,6 +41,7 @@ export function BlogPage() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const goToBlogPost = useRouterStore((s) => s.goToBlogPost);
+  const goToCategory = useRouterStore((s) => s.goToCategory);
 
   // Sort by publication date so the newest article is featured, independent of
   // the order in which records were originally seeded into the database.
@@ -50,6 +50,15 @@ export function BlogPage() {
     [blogPosts]
   );
   const featuredPost = sortedPosts[0] || null;
+  const articleCategories = useMemo(
+    () => [...new Set(sortedPosts.map((post) => post.category))].sort((a, b) => a.localeCompare(b)),
+    [sortedPosts]
+  );
+  const categoryHubs = useMemo(
+    () => categories.filter((category) => articleCategories.some((name) => name.toLowerCase() === category.name.toLowerCase())),
+    [articleCategories]
+  );
+  const categoryOptions = ['All', ...articleCategories];
 
   const filteredPosts = useMemo(() => {
     let posts = sortedPosts;
@@ -103,7 +112,7 @@ export function BlogPage() {
               </span>
               <span className="flex items-center gap-1.5 text-gray-400">
                 <Tag size={14} />
-                {CATEGORIES.length - 1} Categories
+                {articleCategories.length} Categories
               </span>
             </div>
           </div>
@@ -124,7 +133,7 @@ export function BlogPage() {
             {/* Category Tabs - horizontally scrollable on mobile */}
             <div className="flex items-center gap-2 overflow-x-auto flex-1 scrollbar-none snap-x snap-mandatory pb-1 -mb-1">
               <span className="text-sm font-semibold text-gray-700 dark:text-gray-300 mr-1 shrink-0">Category:</span>
-              {CATEGORIES.map((cat) => (
+              {categoryOptions.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
@@ -153,6 +162,27 @@ export function BlogPage() {
             </div>
           </div>
         </div>
+
+        {/* Direct paths from editorial topics to matching product-category hubs. */}
+        {selectedCategory === 'All' && !searchQuery.trim() && categoryHubs.length > 0 && (
+          <section className="mb-6" aria-labelledby="blog-topic-hubs-heading">
+            <div className="flex items-end justify-between gap-3 mb-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">Explore the catalogue</p>
+                <h2 id="blog-topic-hubs-heading" className="text-lg font-bold text-gray-900 dark:text-white">Browse Product Categories</h2>
+              </div>
+              <span className="text-xs text-gray-500 dark:text-gray-400">Matched to our articles</span>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {categoryHubs.map((category) => (
+                <button key={category.slug} type="button" onClick={() => goToCategory(category.slug)} className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3 text-left hover:border-amber-400 dark:hover:border-amber-500 transition-colors">
+                  <span className="block text-sm font-semibold text-gray-900 dark:text-white">{category.name}</span>
+                  <span className="mt-1 block text-xs text-gray-500 dark:text-gray-400">Explore related products <ArrowRight className="inline w-3 h-3" /></span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Blog Grid */}
         {filteredPosts.length > 0 ? (
