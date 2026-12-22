@@ -1767,9 +1767,7 @@ function MessagesContent() {
 
   const fetchMessages = useCallback(async () => {
     try {
-      const token = useAdminAuth.getState().token;
-      const url = token ? `/api/contact?token=${encodeURIComponent(token)}&limit=100` : '/api/contact?limit=100';
-      const res = await fetch(url);
+      const res = await fetch('/api/contact?limit=100', { credentials: 'same-origin', cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         setMessages(data.messages || []);
