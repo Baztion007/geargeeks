@@ -172,7 +172,7 @@ Organization is where Peak Design truly shines. The internal mesh pockets, compr
     summary: 'Away\'s Packing Cubes Set brings the same design-first philosophy as their luggage to packing organization. The compression zippers and mesh visibility make these a worthwhile upgrade from basic cubes.',
     fullReview: `Packing cubes are one of those travel accessories you don\'t realize you need until you try them. Away\'s set elevates the concept with premium materials and smart design touches that make a real difference on the road.
 
-The translucent mesh top panel is the killer feature — you can see exactly what\'s in each cube without opening it, which saves time and frustration when you\'re searching for a specific item. The compression zippers are designed to reduce packed volume; actual space savings depend on the items packed. This is particularly useful on return trips when your clothes have expanded.
+The translucent mesh top panel allows contents to be viewed without opening each cube. The compression zippers are designed to reduce packed volume; actual space savings depend on the items packed. This is particularly useful on return trips when your clothes have expanded.
 
 The product is described as using water-resistant nylon; this should not be treated as a waterproof guarantee. The four-piece set covers the right range of sizes for a week-long trip: the large cube handles pants and jackets, the medium is perfect for shirts, the small works for undergarments, and the slim cube fits flat items like documents or tablets.`,
     whoIsItFor: 'Travelers who value organization and want to maximize luggage space. Especially useful for couples sharing a single suitcase or anyone who frequently lives out of their bag.',
@@ -625,7 +625,7 @@ The universal voltage (100-240V) means it works worldwide — just pair it with 
     title: 'Sony WF-1000XM5 Wireless Earbuds',
     image: assetUrl('/images/sony-wf1000xm5.jpg'),
     gallery: [assetUrl('/images/sony-wf1000xm5.jpg')],
-    excerpt: 'Sony\'s flagship earbuds deliver industry-leading noise cancellation, exceptional sound quality, and a remarkably small, comfortable fit.',
+    excerpt: 'Sony\'s flagship earbuds include active noise cancellation, audio features, and a compact in-ear design.',
     category: 'Electronics',
     categorySlug: 'electronics',
     subcategory: 'Earbuds',
@@ -665,7 +665,7 @@ The universal voltage (100-240V) means it works worldwide — just pair it with 
     summary: 'The Sony WF-1000XM5 combine active noise cancellation, LDAC support, and a compact true-wireless design. Fit and sound preferences vary, so compare independent reviews and check the retailer's return policy.',
     fullReview: `Sony has been the king of noise-cancelling audio for years, and the WF-1000XM5 cements that position. The biggest improvement over the XM4 is size — these are noticeably smaller and lighter, which makes a huge difference in comfort during long listening sessions. Many people who found the XM4 too large or uncomfortable can wear the XM5 for hours without fatigue.
 
-The noise cancellation is, predictably, outstanding. Sony\'s V2 integrated processor and V1 noise-cancelling chip work together to eliminate a remarkable amount of ambient noise. On flights, the low-frequency engine rumble virtually disappears. In offices, chatter and keyboard clatter fade into silence. The adaptive ANC mode automatically adjusts based on your environment, which works well in practice.
+Sony lists its V2 integrated processor, V1 noise-cancelling chip, and adaptive ANC features for this model. Actual noise reduction depends on fit, settings, firmware, and the sounds around the listener; consult independent measurements of the exact model.
 
 Sound quality is another highlight. The new 8.4mm Dynamic Driver X delivers rich, detailed audio with excellent bass extension and crisp highs. LDAC support means you can stream high-resolution audio from compatible devices. Whether you\'re listening to podcasts or orchestral music, the XM5 handles it all with aplomb.`,
     whoIsItFor: 'Commuters, frequent flyers, and anyone who values top-tier noise cancellation in an earbud form factor. Audiophiles who want wireless convenience without sacrificing sound quality.',
@@ -727,9 +727,9 @@ Sound quality is another highlight. The new 8.4mm Dynamic Driver X delivers rich
     summary: 'The Bose QuietComfort Ultra are over-ear noise-cancelling headphones. Compare fit, controls, battery life, supported audio features, and independent listening tests before deciding whether they suit your needs.',
     fullReview: `Bose has been synonymous with noise-cancelling headphones for over two decades, and the QC Ultra represents the pinnacle of their engineering. Noise-cancellation performance varies by model, fit, firmware, and environment; compare independent test results for the specific models. Bose\'s CustomTune technology calibrates the ANC and sound profile to your unique ear shape, ensuring optimal performance for every wearer.
 
-The new Immersive Audio feature is Bose\'s take on spatial audio, and it\'s remarkably convincing. With head tracking, audio feels like it\'s coming from fixed points in the room around you rather than inside your head. It works with any content — music, movies, podcasts — and adds a sense of space that\'s genuinely engaging.
+Bose\'s Immersive Audio feature uses head tracking to create a spatial-audio effect. Supported content and the listening experience vary by source, settings, and user preference; check current product documentation for compatibility.
 
-But comfort is where Bose truly separates itself. The QC Ultra\'s featherlight clamping force, deep ear cushions, and balanced weight distribution mean you can wear them for 8+ hours without any pressure points. This matters more than most specs — the best headphones are the ones you actually want to wear.`,
+But comfort is where Bose truly separates itself. The QC Ultra has padded ear cushions and an over-ear design. Comfort depends on fit, heat, clamping force, and wearing time, so try the headphones if possible or check the retailer\'s return policy.`,
     whoIsItFor: 'Long-haul travelers who want the best noise cancellation and comfort. Office workers who wear headphones all day. Anyone who values comfort above all else in an over-ear headphone.',
     whoShouldSkip: 'Audiophiles who prefer a more analytical sound signature. Those who want wired audio capability. Budget-conscious buyers who can find 90% of the ANC performance for much less.',
     specifications: {
@@ -913,7 +913,7 @@ Triple connectivity is the Q1 Pro\'s killer feature. Bluetooth 5.1 connects to t
     reviewStatus: 'updated',
     bestFor: ['Remote workers', 'Home office setups', 'Tall and short users'],
     summary: 'The Uplift V2 is a standing desk option to compare by frame configuration, height range, lifting capacity, desktop size, and available controls.',
-    fullReview: `A standing desk is only as good as its stability, and the Uplift V2 excels here. Even at its maximum height of nearly 51 inches, the desk barely wobbles — a feat that many competitors can\'t match. The dual-motor system adjusts smoothly and quietly, transitioning between sitting and standing positions in about 10 seconds.
+    fullReview: `The Uplift V2 uses a dual-motor height-adjustment system. Stability, noise, and adjustment speed can vary with desktop size, load, floor surface, and setup; check current manufacturer specifications and independent owner reports.
 
 The 4-position memory keypad is simple but effective. One tap takes you to your preferred sitting height, another to standing, and you can program two more positions for different chairs or tasks. The manufacturer describes an anti-collision feature; review its operating limits and setup instructions before relying on it.
 
@@ -979,7 +979,7 @@ Uplift offers over 30 desktop options in various materials, sizes, and colors. T
 
 PostureFit SL is the standout ergonomic feature. It provides independent upper and lower back support that follows your spine\'s natural curve. The lower pad supports your sacral region, while the upper pad encourages a healthy thoracic curve. The result is a chair that actively promotes good posture rather than just accommodating whatever position you slump into.
 
-The three-size system (A for smaller frames, B for average, C for larger) is crucial. An Aeron that\'s the right size fits like a tailored suit; the wrong size defeats the purpose entirely. If possible, try the available sizes or review the manufacturer's sizing guidance before purchasing.`,
+The three-size system (A for smaller frames, B for average, C for larger) is crucial. Choosing the correct size is important for fit. Review the manufacturer\'s sizing guidance and, if possible, try the available sizes before purchasing. If possible, try the available sizes or review the manufacturer's sizing guidance before purchasing.`,
     whoIsItFor: 'Anyone who spends 6+ hours a day at a desk and wants the best ergonomic support available. People with back pain who are willing to invest in their health. Professionals who view a chair as a long-term investment.',
     whoShouldSkip: 'Those who prefer plush, cushioned seating — the Aeron\'s mesh is supportive but firm. Budget buyers who can\'t justify the cost. People who can\'t test the sizing in person.',
     specifications: {
