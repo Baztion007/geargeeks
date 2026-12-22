@@ -277,6 +277,32 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
                 ))}
               </div>
 
+              {/* Sources and further reading */}
+              {post.sources && post.sources.length > 0 && (
+                <>
+                  <Separator className="my-6" />
+                  <section aria-labelledby="article-sources-heading" className="mb-6">
+                    <h2 id="article-sources-heading" className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
+                      Sources and further reading
+                    </h2>
+                    <ul className="list-disc pl-5 space-y-2">
+                      {post.sources.map((source) => (
+                        <li key={source.url}>
+                          <a
+                            href={source.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[#007185] hover:text-[#c7511f] hover:underline"
+                          >
+                            {source.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                </>
+              )}
+
               {/* Tags */}
               <Separator className="my-6" />
               <div className="flex items-center gap-2 flex-wrap">
