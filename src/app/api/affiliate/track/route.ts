@@ -4,7 +4,15 @@ import { db } from '@/lib/db';
 export const runtime = 'nodejs';
 
 const ALLOWED_MERCHANTS = new Set(['amazon', 'walmart', 'bestbuy', 'target', 'rei', 'bhphoto']);
-const ALLOWED_PLACEMENTS = new Set(['affiliate-link', 'check-price', 'latest-deal', 'unknown']);
+const ALLOWED_PLACEMENTS = new Set([
+  'affiliate-link',
+  'check-price',
+  'latest-deal',
+  'deal-of-week',
+  'merchant-store',
+  'guide-retailer',
+  'unknown',
+]);
 
 async function ensureClickTable() {
   await db.$executeRawUnsafe(`
