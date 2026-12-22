@@ -5,7 +5,6 @@ import { useRouterStore } from '@/lib/router';
 import { useDataStore, useEnsureData, searchProducts } from '@/lib/data-store';
 import { getAffiliateUrl, getMerchantName, getAffiliateLinkProps } from '@/lib/affiliate';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
-import { StarRating } from '@/components/affiliate/RatingBar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -111,10 +110,6 @@ function calculateMatch(product: Product, answers: QuizAnswers): number {
     score += 15;
   }
 
-  // Rating bonus (up to 10 points)
-  maxScore += 10;
-  score += (product.rating / 5) * 10;
-
   return Math.round((score / maxScore) * 100);
 }
 
@@ -135,7 +130,7 @@ function getLocalRecommendations(answers: QuizAnswers, products: Product[]): Rec
 
   return top3.map((item, idx) => ({
     product: item.product,
-    matchScore: Math.min(99, Math.max(60, item.matchScore)),
+    matchScore: item.matchScore,
     explanation: '',
     label: labels[idx],
   }));
@@ -256,7 +251,6 @@ function RecommendationCard({ rec, index }: { rec: Recommendation; index: number
               </h3>
 
               <div className="flex items-center gap-2 mb-2">
-                <StarRating rating={rec.product.rating} size="sm" showValue />
                 <span className="text-xs text-gray-400">{rec.product.category}</span>
               </div>
 
@@ -462,7 +456,7 @@ export function GearFinderQuiz() {
             Gear Finder Quiz
           </h1>
           <p className="text-gray-500 dark:text-gray-400 mt-2 max-w-md mx-auto">
-            Answer a few questions and we&apos;ll recommend the perfect gear for you
+            Answer a few questions to find products that align with your category, use case, and priorities
           </p>
         </div>
 
