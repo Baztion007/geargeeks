@@ -391,7 +391,7 @@ function AdminDashboard() {
   const [analyticsDays, setAnalyticsDays] = useState(30);
   const [analyticsLoading, setAnalyticsLoading] = useState(true);
   const [analyticsError, setAnalyticsError] = useState<string | null>(null);
-  const [analytics, setAnalytics] = useState<{ totalClicks: number; clicksByMerchant: Array<{ merchant: string; count: number | string }>; topProducts: Array<{ merchant: string; productId: string; count: number | string }>; topPages: Array<{ pagePath: string; count: number | string }>; campaigns: Array<{ utmSource: string; utmMedium: string; utmCampaign: string; count: number | string }>; recentClicks: Array<{ merchant: string; productId: string; pagePath: string; utmSource: string; utmCampaign: string; createdAt: string }> } | null>(null);
+  const [analytics, setAnalytics] = useState<{ totalClicks: number; clicksByMerchant: Array<{ merchant: string; count: number | string }>; topProducts: Array<{ merchant: string; productId: string; count: number | string }>; topPages: Array<{ pagePath: string; count: number | string }>; campaigns: Array<{ utmSource: string; utmMedium: string; utmCampaign: string; utmTerm: string; utmContent: string; count: number | string }>; clicksByPlacement: Array<{ placement: string; count: number | string }>; recentClicks: Array<{ merchant: string; productId: string; pagePath: string; placement: string; utmSource: string; utmCampaign: string; createdAt: string }> } | null>(null);
   const [seeding, setSeeding] = useState(false);
   const [seedResult, setSeedResult] = useState<string | null>(null);
 
@@ -788,11 +788,21 @@ function AdminDashboard() {
                           )) : <p className="text-xs text-gray-500 py-2">No product activity recorded.</p>}
                         </div>
                         <div>
+                          <h3 className="text-sm font-semibold text-white mb-2">Clicks by CTA placement</h3>
+                          {analytics.clicksByPlacement?.length ? analytics.clicksByPlacement.map((item) => (
+                            <div key={item.placement} className="flex justify-between gap-3 border-b border-gray-800 py-2 text-sm">
+                              <span className="text-gray-300">{item.placement === 'check-price' ? 'Check price buttons' : item.placement === 'latest-deal' ? 'Latest deal buttons' : item.placement === 'affiliate-link' ? 'Text / standard links' : 'Other / legacy'}</span>
+                              <span className="text-white font-medium">{Number(item.count).toLocaleString()}</span>
+                            </div>
+                          )) : <p className="text-xs text-gray-500 py-2">No placement data recorded yet.</p>}
+                        </div>
+                        <div>
                           <h3 className="text-sm font-semibold text-white mb-2">UTM campaigns</h3>
                           {analytics.campaigns?.length ? analytics.campaigns.slice(0, 8).map((item, index) => (
                             <div key={item.utmSource + item.utmMedium + item.utmCampaign + index} className="border-b border-gray-800 py-2 text-sm">
                               <div className="flex justify-between gap-3"><span className="text-gray-300 truncate">{item.utmCampaign || '(no campaign name)'}</span><span className="text-white font-medium">{Number(item.count).toLocaleString()}</span></div>
                               <p className="text-[11px] text-gray-500">{[item.utmSource, item.utmMedium].filter(Boolean).join(' / ') || 'Source not specified'}</p>
+                              {(item.utmTerm || item.utmContent) && <p className="text-[11px] text-gray-500">Term: {item.utmTerm || '—'} · Content: {item.utmContent || '—'}</p>}
                             </div>
                           )) : <p className="text-xs text-gray-500 py-2">No UTM-tagged clicks recorded.</p>}
                         </div>
@@ -802,11 +812,12 @@ function AdminDashboard() {
                         {analytics.recentClicks?.length ? (
                           <div className="overflow-x-auto">
                             <table className="w-full text-xs min-w-[520px]">
-                              <thead><tr className="border-b border-gray-700 text-gray-400"><th className="text-left py-2 pr-3">Time</th><th className="text-left py-2 pr-3">Merchant / product</th><th className="text-left py-2">Page</th></tr></thead>
+                              <thead><tr className="border-b border-gray-700 text-gray-400"><th className="text-left py-2 pr-3">Time</th><th className="text-left py-2 pr-3">Merchant / product</th><th className="text-left py-2 pr-3">CTA</th><th className="text-left py-2">Page</th></tr></thead>
                               <tbody>{analytics.recentClicks.slice(0, 12).map((item, index) => (
                                 <tr key={item.createdAt + item.productId + index} className="border-b border-gray-800/60">
                                   <td className="py-2 pr-3 text-gray-400 whitespace-nowrap">{new Date(item.createdAt).toLocaleString()}</td>
                                   <td className="py-2 pr-3 text-gray-300">{item.merchant} · {item.productId}</td>
+                                  <td className="py-2 pr-3 text-gray-400">{item.placement || 'legacy'}</td>
                                   <td className="py-2 text-gray-400 max-w-[220px] truncate" title={item.pagePath}>{item.pagePath}</td>
                                 </tr>
                               ))}</tbody>
