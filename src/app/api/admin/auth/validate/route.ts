@@ -6,12 +6,9 @@ function getClientIP(request: NextRequest): string {
 }
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { token } = body;
-    const cookieToken = request.cookies.get('gs_admin_token')?.value;
-    const effectiveToken = token || cookieToken;
+    const effectiveToken = request.cookies.get('gs_admin_token')?.value;
 
-    if (!effectiveToken || typeof effectiveToken !== 'string') {
+    if (!effectiveToken) {
       return NextResponse.json(
         { valid: false, reason: 'No token provided' },
         { status: 401 }
@@ -22,10 +19,7 @@ export async function POST(request: NextRequest) {
     const result = await adminSecurity.validateSession(effectiveToken, ip);
 
     if (result.valid) {
-      const response = NextResponse.json({
-        valid: true,
-        refreshedToken: result.refreshedToken,
-      });
+      const response = NextResponse.json({ valid: true });
 
       // Refresh the cookie too
       if (result.refreshedToken) {
