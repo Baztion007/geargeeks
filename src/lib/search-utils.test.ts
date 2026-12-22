@@ -1,25 +1,56 @@
-import { describe, expect, test } from 'bun:test';
 import { matchesSearchQuery } from './search-utils';
 
-describe('matchesSearchQuery', () => {
-  test('matches all query terms even when they appear in different fields', () => {
-    expect(matchesSearchQuery('travel power bank', 'Travel accessories portable power bank')).toBe(true);
-  });
+function assertEqual(actual: boolean, expected: boolean, description: string): void {
+  if (actual !== expected) {
+    throw new Error(`Search test failed: ${description}. Expected ${expected}, received ${actual}.`);
+  }
+}
 
-  test('does not depend on query word order', () => {
-    expect(matchesSearchQuery('wireless headphones', 'Headphones with wireless connectivity')).toBe(true);
-  });
+const cases: Array<{ query: string; text: string; expected: boolean; description: string }> = [
+  {
+    query: 'travel power bank',
+    text: 'Travel accessories portable power bank',
+    expected: true,
+    description: 'matches all query terms across searchable text',
+  },
+  {
+    query: 'wireless headphones',
+    text: 'Headphones with wireless connectivity',
+    expected: true,
+    description: 'does not depend on query word order',
+  },
+  {
+    query: 'desk',
+    text: 'desktop accessories',
+    expected: false,
+    description: 'requires complete words rather than accidental substrings',
+  },
+  {
+    query: 'cafe',
+    text: 'Café accessories',
+    expected: true,
+    description: 'normalizes accented characters',
+  },
+  {
+    query: '   ',
+    text: 'travel gear',
+    expected: false,
+    description: 'rejects empty queries',
+  },
+  {
+    query: '---',
+    text: 'travel gear',
+    expected: false,
+    description: 'rejects punctuation-only queries',
+  },
+];
 
-  test('requires complete words instead of accidental substrings', () => {
-    expect(matchesSearchQuery('desk', 'desktop accessories')).toBe(false);
-  });
+for (const testCase of cases) {
+  assertEqual(
+    matchesSearchQuery(testCase.query, testCase.text),
+    testCase.expected,
+    testCase.description,
+  );
+}
 
-  test('normalizes accented characters', () => {
-    expect(matchesSearchQuery('cafe', 'Café accessories')).toBe(true);
-  });
-
-  test('does not match an empty or punctuation-only query', () => {
-    expect(matchesSearchQuery('   ', 'travel gear')).toBe(false);
-    expect(matchesSearchQuery('---', 'travel gear')).toBe(false);
-  });
-});
+console.log(`Passed ${cases.length} search matching checks.`);
