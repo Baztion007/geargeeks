@@ -120,10 +120,7 @@ export function BrandPage({ brandSlug }: BrandPageProps) {
   const brands = useDataStore((s) => s.brands);
   const products = useDataStore((s) => s.products);
   const brand = brands.find((b) => b.slug === brandSlug);
-  const goToBrand = useRouterStore((s) => s.goToBrand);
-  const goToCategory = useRouterStore((s) => s.goToCategory);
   const goHome = useRouterStore((s) => s.goHome);
-  const goToBuyingGuide = useRouterStore((s) => s.goToBuyingGuide);
 
   // Update SEO meta tags for this brand
   useSeoMeta(brand ? generateBrandMeta(brand) : undefined);
@@ -349,12 +346,9 @@ export function BrandPage({ brandSlug }: BrandPageProps) {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {brandGuides.map((guide) => (
-                <Card
-                  key={guide.id}
-                  className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer card-hover-lift brand-tinted-hover"
-                  style={{ '--brand-accent': `${accent.color}80`, '--brand-glow': accent.glow } as React.CSSProperties}
-                  onClick={() => goToBuyingGuide(guide.slug)}
-                >
+                <a key={guide.id} href={`/guides/${guide.slug}`} className="block">
+                  <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg card-hover-lift brand-tinted-hover" style={{ '--brand-accent': `${accent.color}80`, '--brand-glow': accent.glow } as React.CSSProperties}>
+
                   {/* Guide Image */}
                   <div className="relative h-40 overflow-hidden" style={{ background: accent.gradient }}>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
@@ -379,6 +373,7 @@ export function BrandPage({ brandSlug }: BrandPageProps) {
                     </p>
                   </CardContent>
                 </Card>
+                  </a>
               ))}
             </div>
           </section>
@@ -396,15 +391,9 @@ export function BrandPage({ brandSlug }: BrandPageProps) {
                 .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
                 .join(' ');
               return (
-                <Button
-                  key={catSlug}
-                  variant="outline"
-                  onClick={() => goToCategory(catSlug)}
-                  className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-[#febd69] hover:text-[#131921] dark:hover:text-[#febd69] brand-tinted-hover"
-                  style={{ '--brand-accent': `${accent.color}80`, '--brand-glow': accent.glow } as React.CSSProperties}
-                >
+                <a key={catSlug} href={`/categories/${catSlug}`} className="inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-[#febd69] hover:text-[#131921] dark:hover:text-[#febd69] brand-tinted-hover" style={{ '--brand-accent': `${accent.color}80`, '--brand-glow': accent.glow } as React.CSSProperties}>
                   {catName}
-                </Button>
+                </a>
               );
             })}
           </div>
@@ -420,12 +409,9 @@ export function BrandPage({ brandSlug }: BrandPageProps) {
               {relatedBrands.map((rb) => {
                 const rbAccent = getBrandAccent(rb.name);
                 return (
-                  <Card
-                    key={rb.slug}
-                    className="group cursor-pointer hover:shadow-lg transition-all duration-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 card-hover-lift brand-tinted-hover"
-                    style={{ '--brand-accent': `${rbAccent.color}80`, '--brand-glow': rbAccent.glow } as React.CSSProperties}
-                    onClick={() => goToBrand(rb.slug)}
-                  >
+                  <a key={rb.slug} href={`/brands/${rb.slug}`} className="block">
+                    <Card className="group hover:shadow-lg transition-all duration-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 card-hover-lift brand-tinted-hover" style={{ '--brand-accent': `${rbAccent.color}80`, '--brand-glow': rbAccent.glow } as React.CSSProperties}>
+
                     <CardContent className="p-4 text-center">
                       <div className="w-12 h-12 mx-auto mb-2 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform" style={{ background: rbAccent.light }}>
                         <span className="text-lg font-bold" style={{ color: rbAccent.color }}>{rb.name.charAt(0).toUpperCase()}</span>
@@ -438,6 +424,7 @@ export function BrandPage({ brandSlug }: BrandPageProps) {
                       </p>
                     </CardContent>
                   </Card>
+                  </a>
                 );
               })}
             </div>

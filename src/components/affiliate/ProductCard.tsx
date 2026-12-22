@@ -21,7 +21,6 @@ interface ProductCardProps {
 
 export function ProductCard({ product, showAffiliate = true, hideDisclosure = false }: ProductCardProps) {
   const goToProduct = useRouterStore((s) => s.goToProduct);
-  const goToCategory = useRouterStore((s) => s.goToCategory);
   const toggleWishlist = useWishlistStore((s) => s.toggleItem);
   const isInWishlist = useWishlistStore((s) => s.isInWishlist);
   const isWishlisted = isInWishlist(product.slug);
@@ -108,19 +107,13 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
       {/* Content */}
       <CardContent className="p-4 sm:p-5 flex flex-col flex-1">
         {/* Category — colored left border accent */}
-        <button
-          onClick={() => goToCategory(product.categorySlug)}
-          className="category-pill-accent mb-2"
-        >
+        <a href={`/categories/${product.categorySlug}`} className="category-pill-accent mb-2 inline-block">
           {product.category}
-        </button>
+        </a>
 
         {/* Title — bolder, slightly larger */}
-        <h3
-          className="font-bold text-gray-900 dark:text-white text-sm sm:text-base leading-tight mb-2 cursor-pointer hover:text-amber-600 dark:hover:text-amber-400 transition-colors duration-200 line-clamp-2"
-          onClick={() => goToProduct(product.slug)}
-        >
-          {product.title}
+        <h3 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base leading-tight mb-2 transition-colors duration-200 line-clamp-2">
+          <a href={`/products/${product.slug}`} className="hover:text-amber-600 dark:hover:text-amber-400">{product.title}</a>
         </h3>
 
         {/* Best For Tags — compact and elegant */}

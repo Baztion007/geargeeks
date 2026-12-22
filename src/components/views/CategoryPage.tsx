@@ -2,8 +2,8 @@
 
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
-import { getBuyingGuidesByCategory } from '@/data/buying-guides';
 import { useRouterStore } from '@/lib/router';
+import { getBuyingGuidesByCategory } from '@/data/buying-guides';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
@@ -81,11 +81,8 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
   const categories = useDataStore((s) => s.categories);
   const brands = useDataStore((s) => s.brands);
   const blogPosts = useDataStore((s) => s.blogPosts);
-  const category = categories.find((c) => c.slug === categorySlug);
   const goToCategory = useRouterStore((s) => s.goToCategory);
-  const goToBuyingGuide = useRouterStore((s) => s.goToBuyingGuide);
-  const goToBrand = useRouterStore((s) => s.goToBrand);
-  const goToBlogPost = useRouterStore((s) => s.goToBlogPost);
+  const category = categories.find((c) => c.slug === categorySlug);
 
   // Update SEO meta tags for this category
   useSeoMeta(category ? generateCategoryMeta(category) : undefined);
@@ -294,11 +291,9 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
             </h2>
             <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
               {categoryGuides.map((guide) => (
-                <Card
-                  key={guide.id}
-                  className="group cursor-pointer shrink-0 w-72 hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 card-hover-lift"
-                  onClick={() => goToBuyingGuide(guide.slug)}
-                >
+                <a key={guide.id} href={`/guides/${guide.slug}`} className="block shrink-0 w-72">
+                  <Card className="group hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 card-hover-lift">
+
                   <div className="aspect-video overflow-hidden relative">
                     <img
                       src={guide.image}
@@ -335,6 +330,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
                     </div>
                   </CardContent>
                 </Card>
+                  </a>
               ))}
             </div>
           </div>
@@ -352,12 +348,12 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {categoryArticles.map((post) => (
-                <button key={post.slug} type="button" onClick={() => goToBlogPost(post.slug)} className="group rounded-lg border border-gray-200 dark:border-gray-700 p-4 text-left hover:border-amber-400 dark:hover:border-amber-500 transition-colors">
+                <a key={post.slug} href={`/blog/${post.slug}`} className="group block rounded-lg border border-gray-200 dark:border-gray-700 p-4 hover:border-amber-400 dark:hover:border-amber-500 transition-colors">
                   <span className="text-xs text-gray-500 dark:text-gray-400">{post.readingTime} min read</span>
                   <span className="mt-1 block font-semibold text-sm text-gray-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400">{post.title}</span>
                   <span className="mt-2 block text-xs leading-relaxed text-gray-600 dark:text-gray-400 line-clamp-2">{post.excerpt}</span>
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-400">Read article <ArrowRight className="w-3 h-3" /></span>
-                </button>
+                </a>
               ))}
             </div>
           </section>
@@ -526,16 +522,10 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
             </h3>
             <div className="flex flex-wrap gap-2">
               {relatedCategories.map((cat) => (
-                <Button
-                  key={cat.slug}
-                  variant="outline"
-                  size="sm"
-                  onClick={() => goToCategory(cat.slug)}
-                  className="text-xs text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-amber-500 hover:text-amber-600 dark:hover:border-amber-400 dark:hover:text-amber-400"
-                >
+                <a key={cat.slug} href={`/categories/${cat.slug}`} className="inline-flex items-center rounded-md border px-3 py-2 text-xs text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-amber-500 hover:text-amber-600 dark:hover:border-amber-400 dark:hover:text-amber-400">
                   {cat.name}
                   <ArrowRight className="w-3 h-3 ml-1" />
-                </Button>
+                </a>
               ))}
             </div>
           </div>
@@ -549,16 +539,10 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
             </h3>
             <div className="flex flex-wrap gap-2">
               {categoryBrands.map((brand) => (
-                <Button
-                  key={brand.slug}
-                  variant="outline"
-                  size="sm"
-                  onClick={() => goToBrand(brand.slug)}
-                  className="text-xs text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-amber-500 hover:text-amber-600 dark:hover:border-amber-400 dark:hover:text-amber-400"
-                >
+                <a key={brand.slug} href={`/brands/${brand.slug}`} className="inline-flex items-center rounded-md border px-3 py-2 text-xs text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-amber-500 hover:text-amber-600 dark:hover:border-amber-400 dark:hover:text-amber-400">
                   {brand.name}
                   <ChevronRight className="w-3 h-3 ml-1" />
-                </Button>
+                </a>
               ))}
             </div>
           </div>
