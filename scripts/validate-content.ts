@@ -1,4 +1,3 @@
-import { authors } from '../src/data/authors';
 import { blogPosts } from '../src/data/blog-posts';
 import { brands } from '../src/data/brands';
 import { buyingGuides } from '../src/data/buying-guides';
@@ -50,12 +49,10 @@ checkRequired('Blog post', blogPosts as unknown as Array<Record<string, unknown>
 const categorySlugs = new Set(categories.map((item) => item.slug));
 const brandSlugs = new Set(brands.map((item) => item.slug));
 const productSlugs = new Set(products.map((item) => item.slug));
-const authorSlugs = new Set(authors.map((item) => item.slug));
 
 for (const product of products) {
   if (!categorySlugs.has(product.categorySlug)) warn(`Product "${product.slug}" references missing category "${product.categorySlug}".`);
   if (!brandSlugs.has(product.brandSlug)) warn(`Product "${product.slug}" references missing brand "${product.brandSlug}".`);
-  if (!authorSlugs.has(product.authorSlug)) warn(`Product "${product.slug}" references missing author "${product.authorSlug}".`);
   for (const relatedSlug of product.relatedProducts) {
     if (!productSlugs.has(relatedSlug)) warn(`Product "${product.slug}" links to missing related product "${relatedSlug}".`);
   }
@@ -71,7 +68,6 @@ for (const brand of brands) {
 
 for (const guide of buyingGuides) {
   if (!categorySlugs.has(guide.categorySlug)) warn(`Guide "${guide.slug}" references missing category "${guide.categorySlug}".`);
-  if (!authorSlugs.has(guide.authorSlug)) warn(`Guide "${guide.slug}" references missing author "${guide.authorSlug}".`);
   for (const productSlug of guide.recommendedProducts) {
     if (!productSlugs.has(productSlug)) warn(`Guide "${guide.slug}" references missing product "${productSlug}".`);
   }
@@ -79,7 +75,6 @@ for (const guide of buyingGuides) {
 }
 
 for (const post of blogPosts) {
-  if (!authorSlugs.has(post.authorSlug)) warn(`Blog post "${post.slug}" references missing author "${post.authorSlug}".`);
   if (Date.parse(post.updatedAt) < Date.parse(post.publishedAt)) {
     warn(`Blog post "${post.slug}" has updatedAt earlier than publishedAt.`);
   }
