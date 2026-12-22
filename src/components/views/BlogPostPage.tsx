@@ -114,10 +114,10 @@ function TableOfContents({ content }: { content: string }) {
 
   return (
     <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4 mb-6 border border-gray-200 dark:border-gray-600">
-      <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+      <p className="text-sm font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
         <List size={14} />
         Table of Contents
-      </h3>
+      </p>
       <ol className="space-y-1.5">
         {sections.map((section, i) => (
           <li key={section.id}>
