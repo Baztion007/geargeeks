@@ -486,18 +486,18 @@ export function getRelatedPosts(posts: BlogPost[], currentSlug: string, limit = 
     .map((item) => item.post);
 }
 
+export function matchesSearchQuery(query: string, searchableText: string): boolean {
+  const tokens = query.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').match(/[a-z0-9]+/g) || [];
+  if (tokens.length === 0) return false;
+  const normalizedWords = searchableText.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  return tokens.every((token) => normalizedWords.includes(token));
+}
+
 export function searchProducts(products: Product[], query: string): Product[] {
-  const q = query.toLowerCase().trim();
-  if (!q) return products;
-  return products.filter((p) => {
-    return (
-      p.title.toLowerCase().includes(q) ||
-      p.tags.some((t) => t.toLowerCase().includes(q)) ||
-      p.brand.toLowerCase().includes(q) ||
-      p.category.toLowerCase().includes(q) ||
-      p.excerpt.toLowerCase().includes(q)
-    );
-  });
+  if (!query.trim()) return products;
+  return products.filter((product) =>
+    matchesSearchQuery(query, [product.title, product.brand, product.category, product.excerpt, ...product.tags].join(' '))
+  );
 }
 
 // ─── Convenience hooks ──────────────────────────────────────────────────────
