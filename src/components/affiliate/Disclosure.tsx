@@ -18,7 +18,7 @@ export function Disclosure({ compact = false }: { compact?: boolean }) {
       <p className="text-sm text-amber-800">
         <strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. GearGeekz may also earn commissions from qualifying purchases
         through affiliate links to Amazon, Walmart, Best Buy, and other retailers. This does not affect
-        our editorial independence — our recommendations are based on research, comparison, and expert evaluation.
+        our editorial approach — our recommendations are based on published product information, manufacturer documentation, and available independent coverage.
       </p>
     </div>
   );
