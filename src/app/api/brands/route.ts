@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { ensureSeeded } from '@/lib/auto-seed';
+import { requireAdminSession } from '@/lib/require-admin-session';
 
 // JSON array fields that need parsing for brands
 const BRAND_JSON_ARRAY_FIELDS = ['categories'] as const;
@@ -82,6 +83,8 @@ export async function GET() {
 
 // POST /api/brands — Create a brand
 export async function POST(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
   try {
     const body = await req.json();
 
@@ -122,6 +125,8 @@ export async function POST(req: NextRequest) {
 // PATCH /api/brands — Update a brand
 // Body: { slug: string, ...updates }
 export async function PATCH(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
   try {
     const body = await req.json();
     const { slug, ...updates } = body;
@@ -160,6 +165,8 @@ export async function PATCH(req: NextRequest) {
 // DELETE /api/brands — Delete a brand
 // Body: { slug: string }
 export async function DELETE(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
   try {
     const body = await req.json();
     const { slug } = body;
