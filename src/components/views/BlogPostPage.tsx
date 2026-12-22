@@ -169,7 +169,7 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
           <Breadcrumbs items={[{ label: 'Blog', route: { page: 'blog' } }, { label: 'Not Found' }]} />
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-12 text-center">
             <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Article Not Found</h2>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Article Not Found</h1>
             <p className="text-gray-600 dark:text-gray-400 mb-6">The blog post you&apos;re looking for doesn&apos;t exist or has been moved.</p>
             <Button
               onClick={() => goToBlog('blog')}
@@ -302,7 +302,7 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
             {/* Author Card */}
             {author && (
               <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-6">
-                <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">About the Author</h3>
+                <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">About the Author</p>
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-14 h-14 rounded-full bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-800 dark:to-amber-700 flex items-center justify-center overflow-hidden shrink-0">
                     {author.photo ? (
@@ -333,7 +333,7 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
 
             {/* Article Info */}
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-6">
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Article Details</h3>
+              <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Article Details</p>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span className="text-gray-500 dark:text-gray-400">Published</span>
@@ -359,7 +359,7 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
             {/* Related Products Sidebar */}
             {relatedProducts.length > 0 && (
               <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-6">
-                <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Featured Products</h3>
+                <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Featured Products</p>
                 <div className="space-y-3">
                   {relatedProducts.slice(0, 3).map((product) => (
                     <button
@@ -376,9 +376,9 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
                           )}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-[#c7511f] transition-colors line-clamp-2 leading-snug">
+                          <p className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-[#c7511f] transition-colors line-clamp-2 leading-snug">
                             {product.title}
-                          </h4>
+                          </p>
                           <div className="flex items-center gap-2 mt-1">
                             
                             {product.bestFor.length > 0 && (
@@ -397,7 +397,7 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
             {/* Related Articles */}
             {relatedPosts.length > 0 && (
               <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-6">
-                <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Related Articles</h3>
+                <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Related Articles</p>
                 <div className="space-y-4">
                   {relatedPosts.map((relPost) => (
                     <button
@@ -410,9 +410,9 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
                           <Package className="w-6 h-6 text-[#febd69]/50" />
                         </div>
                         <div className="min-w-0">
-                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-[#c7511f] transition-colors line-clamp-2 leading-snug">
+                          <p className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-[#c7511f] transition-colors line-clamp-2 leading-snug">
                             {relPost.title}
-                          </h4>
+                          </p>
                           <div className="flex items-center gap-2 mt-1">
                             <p className="text-xs text-gray-500 dark:text-gray-400">{formatDate(relPost.publishedAt)}</p>
                             <span className="text-xs text-gray-400">·</span>

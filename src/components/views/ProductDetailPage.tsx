@@ -857,7 +857,7 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
         <div className="h-px bg-gradient-to-r from-transparent via-amber-500 to-transparent" />
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
           <div>
-            <h4 className="text-sm font-bold text-gray-900 dark:text-white line-clamp-1">{product.title}</h4>
+            <p className="text-sm font-bold text-gray-900 dark:text-white line-clamp-1">{product.title}</p>
             <StarRating rating={product.rating} size="sm" showValue />
           </div>
           <CheckPriceButton

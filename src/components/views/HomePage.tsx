@@ -277,7 +277,7 @@ function HeroSection() {
                       </div>
                     )}
                   </div>
-                  <h3 className="font-bold text-lg leading-tight mb-2 line-clamp-2">{featuredGuide.title}</h3>
+                  <p className="font-bold text-lg leading-tight mb-2 line-clamp-2">{featuredGuide.title}</p>
                   <p className="text-sm text-gray-600 dark:text-gray-300/80 mb-4 line-clamp-2">{featuredGuide.excerpt}</p>
                   <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mb-4">
                     <span className="flex items-center gap-1">
