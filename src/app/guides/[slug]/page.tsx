@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const guide = getBuyingGuideBySlug(slug);
   if (!guide) return { title: 'Guide Not Found', robots: { index: false, follow: false } };
-  const title = guide.title;
+  const title = guide.title.replace(/\s*\|\s*GearGeekz$/i, '');
   const description = guide.excerpt;
   const url = `${SITE_URL}/guides/${guide.slug}`;
   return {
