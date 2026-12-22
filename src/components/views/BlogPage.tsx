@@ -43,34 +43,40 @@ export function BlogPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const goToBlogPost = useRouterStore((s) => s.goToBlogPost);
 
-  const featuredPost = blogPosts.length > 0 ? blogPosts[0] : null;
+  // Sort by publication date so the newest article is featured, independent of
+  // the order in which records were originally seeded into the database.
+  const sortedPosts = useMemo(
+    () => [...blogPosts].sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()),
+    [blogPosts]
+  );
+  const featuredPost = sortedPosts[0] || null;
 
   const filteredPosts = useMemo(() => {
-    let posts = blogPosts;
+    let posts = sortedPosts;
 
-    // Filter out the featured post from the grid
+    // Keep the featured article out of the default grid only.
     if (featuredPost && selectedCategory === 'All' && !searchQuery.trim()) {
       posts = posts.filter((p) => p.id !== featuredPost.id);
     }
 
-    // Filter by category
+    // Apply category and text filters together so selecting a category does
+    // not get silently discarded when a search term is entered.
     if (selectedCategory !== 'All') {
       posts = posts.filter((p) => p.category === selectedCategory);
     }
 
-    // Filter by search query
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      posts = blogPosts.filter(
-        (p) =>
-          p.title.toLowerCase().includes(q) ||
-          p.excerpt.toLowerCase().includes(q) ||
-          p.tags.some((t) => t.toLowerCase().includes(q))
+    const q = searchQuery.trim().toLowerCase();
+    if (q) {
+      posts = posts.filter((p) =>
+        p.title.toLowerCase().includes(q) ||
+        p.excerpt.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q)) ||
+        p.category.toLowerCase().includes(q)
       );
     }
 
     return posts;
-  }, [selectedCategory, searchQuery, featuredPost]);
+  }, [sortedPosts, selectedCategory, searchQuery, featuredPost]);
 
   // Determine whether to show the featured hero (only when no filters are active)
   const showFeatured = featuredPost && selectedCategory === 'All' && !searchQuery.trim();
@@ -331,11 +337,17 @@ function BlogCard({ post, author, onReadMore }: BlogCardProps) {
       {/* Content */}
       <div className="p-4 sm:p-5 flex flex-col flex-1">
         {/* Title */}
-        <h2
-          className="font-bold text-gray-900 dark:text-white text-base sm:text-lg leading-snug mb-2 cursor-pointer hover:text-[#c7511f] transition-colors line-clamp-2"
-          onClick={onReadMore}
-        >
-          {post.title}
+        <h2 className="font-bold text-gray-900 dark:text-white text-base sm:text-lg leading-snug mb-2 line-clamp-2">
+          <a
+            href={`/blog/${post.slug}`}
+            onClick={(event) => {
+              event.preventDefault();
+              onReadMore();
+            }}
+            className="hover:text-[#c7511f] transition-colors"
+          >
+            {post.title}
+          </a>
         </h2>
 
         {/* Excerpt */}
@@ -378,13 +390,17 @@ function BlogCard({ post, author, onReadMore }: BlogCardProps) {
         </div>
 
         {/* Read More */}
-        <button
-          onClick={onReadMore}
+        <a
+          href={`/blog/${post.slug}`}
+          onClick={(event) => {
+            event.preventDefault();
+            onReadMore();
+          }}
           className="flex items-center gap-1.5 text-sm font-semibold text-[#007185] hover:text-[#c7511f] transition-colors group/btn"
         >
           Read More
           <ArrowRight size={14} className="group-hover/btn:translate-x-0.5 transition-transform" />
-        </button>
+        </a>
       </div>
     </article>
   );
