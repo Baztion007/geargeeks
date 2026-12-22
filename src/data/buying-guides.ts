@@ -6,7 +6,7 @@ export const buyingGuides: BuyingGuide[] = [
     id: '1',
     slug: 'best-travel-gadgets-2026',
     title: 'Best Travel Gadgets: Practical Picks',
-    excerpt: 'Our comprehensive guide to the tech essentials every traveler needs, from portable chargers to smart trackers and international adapters.',
+    excerpt: 'A guide to travel technology options, including portable chargers, item trackers, and international adapters.',
     image: assetUrl('/images/guide-travel-gadgets.png'),
     category: 'Travel Gadgets',
     categorySlug: 'travel-gadgets',
@@ -27,7 +27,7 @@ The travel gadget landscape has evolved significantly. USB-C Power Delivery has 
       {
         useCase: 'Long-haul flights with laptop work',
         recommendation: 'Anker 737 Power Bank',
-        reason: 'The 24,000 mAh capacity and 140W output can fast-charge your laptop through an entire international flight, plus top off your phone afterward.',
+        reason: 'Its stated 24,000 mAh capacity and 140W maximum output may suit some compatible laptops and devices. Actual charging depends on device requirements, battery capacity, and usage.',
       },
       {
         useCase: 'International multi-country trip',
@@ -42,7 +42,7 @@ The travel gadget landscape has evolved significantly. USB-C Power Delivery has 
       {
         useCase: 'Working remotely abroad',
         recommendation: 'GlocalMe G4 Pro + Anker 737',
-        reason: 'Reliable internet anywhere plus enough battery to keep your laptop running through a full workday without wall power.',
+        reason: 'Mobile data access in supported countries, with a separate power bank for compatible devices.',
       },
       {
         useCase: 'Minimalist carry-on only',
@@ -72,7 +72,7 @@ The travel gadget landscape has evolved significantly. USB-C Power Delivery has 
     id: '2',
     slug: 'best-carry-on-luggage',
     title: 'Best Carry-On Luggage: How to Choose',
-    excerpt: 'Find the perfect carry-on for your travel style, from hardshell spinners to travel backpacks, with research-led comparisons and practical selection criteria.',
+    excerpt: 'Compare carry-on options for your travel style, from hardshell spinners to travel backpacks, with research-led comparisons and practical selection criteria.',
     image: assetUrl('/images/guide-best-carry-on-luggage.jpg'),
     category: 'Luggage',
     categorySlug: 'luggage',
@@ -134,7 +134,7 @@ The carry-on market has shifted significantly toward hardshell polycarbonate des
     category: 'Electronics',
     categorySlug: 'electronics',
     guideType: 'best-products',
-    introduction: `Noise-cancelling headphones have become essential travel and work companions. Whether you're trying to sleep on a red-eye flight, focus in an open office, or simply enjoy your music without the world intruding, the right pair of ANC headphones can transform your daily experience.
+    introduction: `Noise-cancelling headphones are one option for travel and work. They may make some background sounds less distracting, but results depend on the model, fit, environment, and individual preference.
 
 The ANC headphone market has matured significantly. The gap between the top contenders has narrowed, and choosing between them now comes down to specific priorities: comfort, sound quality, noise cancellation strength, battery life, or ecosystem compatibility.
 
@@ -144,7 +144,7 @@ This comparison is based on published specifications, manufacturer documentation
       { feature: 'Form Factor', values: { 'Bose QC Ultra': 'Over-Ear', 'Sony WF-1000XM5': 'True Wireless Earbuds' } },
       { feature: 'ANC Strength', values: { 'Bose QC Ultra': 'Over-ear headphones', 'Sony WF-1000XM5': 'True wireless earbuds' } },
       { feature: 'Battery', values: { 'Bose QC Ultra': '24 Hours', 'Sony WF-1000XM5': '8h + 16h Case' } },
-      { feature: 'Comfort', values: { 'Bose QC Ultra': 'Exceptional', 'Sony WF-1000XM5': 'Very Good' } },
+      { feature: 'Form factor', values: { 'Bose QC Ultra': 'Over-ear headphones', 'Sony WF-1000XM5': 'True wireless earbuds' } }, 
       { feature: 'Sound Quality', values: { 'Bose QC Ultra': 'Warm, Smooth', 'Sony WF-1000XM5': 'Detailed, Bright' } },
       { feature: 'Portability', values: { 'Bose QC Ultra': 'Moderate (Folds)', 'Sony WF-1000XM5': 'Excellent (Pocket)' } },
     ],
@@ -187,7 +187,7 @@ This comparison is based on published specifications, manufacturer documentation
     id: '4',
     slug: 'sony-vs-bose-headphones',
     title: 'Sony vs Bose: Which Headphones Are Better?',
-    excerpt: 'The ultimate showdown between the two giants of noise-cancelling audio. We compare the Sony WF-1000XM5 and Bose QC Ultra across every metric.',
+    excerpt: 'A feature comparison of the Sony WF-1000XM5 earbuds and Bose QuietComfort Ultra headphones.',
     image: assetUrl('/images/guide-sony-vs-bose-headphones.jpg'),
     category: 'Electronics',
     categorySlug: 'electronics',
