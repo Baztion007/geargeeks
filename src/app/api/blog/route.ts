@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { ensureSeeded } from '@/lib/auto-seed';
+import { requireAdminSession } from '@/lib/require-admin-session';
 import { blogPosts } from '@/data/blog-posts';
 
 // JSON array fields that need parsing for blog posts
@@ -134,6 +135,8 @@ export async function GET(req: NextRequest) {
 
 // POST /api/blog — Create a blog post
 export async function POST(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
   try {
     await ensureBlogTable();
     const body = await req.json();
@@ -174,6 +177,8 @@ export async function POST(req: NextRequest) {
 
 // PATCH /api/blog — Update a blog post
 export async function PATCH(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
   try {
     await ensureBlogTable();
     const body = await req.json();
@@ -219,6 +224,8 @@ export async function PATCH(req: NextRequest) {
 
 // DELETE /api/blog — Delete a blog post
 export async function DELETE(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
   try {
     await ensureBlogTable();
     const body = await req.json();

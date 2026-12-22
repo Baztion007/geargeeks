@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { adminSecurity } from '@/lib/admin-security';
+import { requireAdminSession } from '@/lib/require-admin-session';
 
 // Rate limiting: max 3 messages per IP per hour (kept in-memory for perf)
 const contactRateLimit = new Map<string, { count: number; resetAt: number }>();
@@ -100,24 +100,9 @@ export async function POST(request: NextRequest) {
 // GET endpoint for admin to retrieve messages (protected by admin session)
 export async function GET(request: NextRequest) {
   try {
-    // Validate admin session
-    const cookieToken = request.cookies.get('gs_admin_token')?.value;
+    const unauthorized = await requireAdminSession(request);
+    if (unauthorized) return unauthorized;
     const url = new URL(request.url);
-    const queryToken = url.searchParams.get('token');
-    const effectiveToken = queryToken || cookieToken;
-
-    if (!effectiveToken) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
-    const forwarded = request.headers.get('x-forwarded-for');
-    const realIP = request.headers.get('x-real-ip');
-    const ip = (forwarded ? forwarded.split(',')[0].trim() : realIP?.trim()) || 'unknown';
-    const result = await adminSecurity.validateSession(effectiveToken, ip);
-
-    if (!result.valid) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
 
     const limit = parseInt(url.searchParams.get('limit') || '50');
 
@@ -144,18 +129,8 @@ export async function GET(request: NextRequest) {
 // PATCH endpoint to mark a message as read/unread
 export async function PATCH(request: NextRequest) {
   try {
-    // Validate admin session
-    const cookieToken = request.cookies.get('gs_admin_token')?.value;
-    if (!cookieToken) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-    const forwarded = request.headers.get('x-forwarded-for');
-    const realIP = request.headers.get('x-real-ip');
-    const ip = (forwarded ? forwarded.split(',')[0].trim() : realIP?.trim()) || 'unknown';
-    const authResult = await adminSecurity.validateSession(cookieToken, ip);
-    if (!authResult.valid) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const unauthorized = await requireAdminSession(request);
+    if (unauthorized) return unauthorized;
 
     const body = await request.json();
     const { id, isRead } = body;
@@ -178,18 +153,8 @@ export async function PATCH(request: NextRequest) {
 // DELETE endpoint to remove a message
 export async function DELETE(request: NextRequest) {
   try {
-    // Validate admin session
-    const cookieToken = request.cookies.get('gs_admin_token')?.value;
-    if (!cookieToken) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-    const forwarded = request.headers.get('x-forwarded-for');
-    const realIP = request.headers.get('x-real-ip');
-    const ip = (forwarded ? forwarded.split(',')[0].trim() : realIP?.trim()) || 'unknown';
-    const authResult = await adminSecurity.validateSession(cookieToken, ip);
-    if (!authResult.valid) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const unauthorized = await requireAdminSession(request);
+    if (unauthorized) return unauthorized;
 
     const url = new URL(request.url);
     const id = url.searchParams.get('id');
