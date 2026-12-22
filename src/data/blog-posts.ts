@@ -119,7 +119,7 @@ A simple decision rule: choose earbuds if compact size and easy carrying are pri
 
 **Balance capacity, output, and portability.** Consider whether you need USB-C, USB-A, multiple-device charging, a built-in cable, or a display. Extra ports and higher capacity can add bulk and weight. Check the product's dimensions and weight against how you plan to carry it, and confirm that the Wh marking is visible and legible.
 
-**Before buying.** Compare current manufacturer specifications, warranty terms, safety information, and return conditions. Verify the exact model's output by port, total output when ports are used together, and compatibility with your devices. Choose a capacity that meets your needs while remaining within the rules of the airlines you will actually fly. Recheck those rules shortly before departure because airline policies can change.`,,
+**Before buying.** Compare current manufacturer specifications, warranty terms, safety information, and return conditions. Verify the exact model's output by port, total output when ports are used together, and compatibility with your devices. Choose a capacity that meets your needs while remaining within the rules of the airlines you will actually fly. Recheck those rules shortly before departure because airline policies can change.`,
     publishedAt: '2026-12-22',
     updatedAt: '2026-12-22',
     authorSlug: 'alex-rivera',
