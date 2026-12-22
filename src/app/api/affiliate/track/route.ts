@@ -31,11 +31,17 @@ async function ensureClickTable() {
   ] as const;
   for (const [name, definition] of additions) {
     if (!existing.has(name)) {
-      await db.$executeRawUnsafe(`ALTER TABLE AffiliateClickEvent ADD COLUMN ${name} ${definition}`);
+      try {
+        await db.$executeRawUnsafe(`ALTER TABLE AffiliateClickEvent ADD COLUMN ${name} ${definition}`);
+      } catch (error) {
+        const refreshed = await db.$queryRaw<Array<{ name: string }>>('PRAGMA table_info(AffiliateClickEvent)');
+        if (!refreshed.some((column) => column.name === name)) throw error;
+      }
     }
   }
   await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_created ON AffiliateClickEvent(createdAt)');
   await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_product ON AffiliateClickEvent(merchant, productId)');
+  await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_placement ON AffiliateClickEvent(placement)');
 }
 
 export async function POST(request: NextRequest) {
