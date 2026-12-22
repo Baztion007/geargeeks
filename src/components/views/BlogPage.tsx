@@ -94,7 +94,7 @@ export function BlogPage() {
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">GearGeekz Blog</h1>
             </div>
             <p className="text-base sm:text-lg text-gray-300 max-w-3xl">
-              Expert guides, comparisons, and insights for gear enthusiasts and savvy shoppers
+              Practical buying guides, product comparisons, and research-led insights to help you choose everyday gear with confidence.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm">
               <span className="flex items-center gap-1.5 text-[#febd69]">
@@ -272,17 +272,19 @@ function FeaturedArticleHero({ post, author, onReadMore }: FeaturedArticleHeroPr
             {post.excerpt}
           </p>
 
-          {/* CTA Button */}
-          <Button
-            onClick={(e) => {
-              e.stopPropagation();
+          {/* Crawlable featured-article link */}
+          <a
+            href={`/blog/${post.slug}`}
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
               onReadMore();
             }}
-            className="bg-[#febd69] hover:bg-[#f3a847] text-[#131921] font-bold"
+            className="inline-flex items-center rounded-md bg-[#febd69] hover:bg-[#f3a847] text-[#131921] font-bold px-4 py-2 text-sm"
           >
             Read Featured Article
             <ArrowRight className="w-4 h-4 ml-2" />
-          </Button>
+          </a>
         </div>
       </div>
     </div>
