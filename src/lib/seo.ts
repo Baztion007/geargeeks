@@ -21,7 +21,6 @@ export function generateProductMeta(product: Product): {
       product.brand,
       product.category,
       ...product.bestFor,
-      'review',
       ...product.tags,
     ],
     canonical: `${SITE_URL}/products/${product.slug}`,
