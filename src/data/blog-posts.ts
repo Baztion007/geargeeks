@@ -107,21 +107,28 @@ A simple decision rule: choose earbuds if compact size and easy carrying are pri
     excerpt: 'Compare power-bank capacity, output, ports, size, charging needs, and airline rules before choosing a portable battery for travel.',
     image: assetUrl('/images/blog-ultimate-travel-tech-packing-list.jpg'),
     category: 'Travel Gear',
-    content: `A travel power bank should match the devices you carry, the length of your days away from an outlet, and the rules that apply to your journey. A larger capacity is not automatically the best choice: weight, output, ports, and airline restrictions matter too.
+    content: `A travel power bank should match the devices you carry, the time you expect to spend away from an outlet, and the rules that apply to your flights. Capacity is only one part of the decision. Check energy capacity in watt-hours (Wh), output by port, total output when several devices are connected, size, weight, and airline restrictions.
 
-**Start with your devices.** List what you may need to charge, such as a phone, earbuds, tablet, or laptop. Check each device's charging connector and input requirements. Then compare power-bank output with what your devices can accept. A battery may have a high advertised total output but distribute that output differently when several ports are used at once.
+**Start with your devices.** List the phone, earbuds, tablet, or laptop you may need to charge. Check each device's charging connector and input requirements, then compare those with the power bank's supported output and charging standards. A high maximum output does not mean every port can deliver that amount at the same time; consult the manufacturer's port-sharing table.
 
-**Understand capacity and watt-hours.** Capacity is commonly advertised in milliamp-hours (mAh), but the voltage used for that rating matters. Watt-hours (Wh) provide a more useful way to compare stored energy for travel rules. Check the manufacturer's label and documentation rather than estimating from a product title. Do not assume that two power banks with the same mAh figure have identical usable output.
+**Compare watt-hours, not just milliamp-hours.** Power banks are commonly marketed in milliamp-hours (mAh), but the voltage used for that rating matters. Watt-hours provide a more useful measure for airline battery limits. If the Wh rating is not printed clearly, check the manufacturer's documentation. Where calculation is needed, Wh = volts (V) × amp-hours (Ah); convert mAh to Ah by dividing by 1,000. For example, 20,000 mAh at a nominal 3.7 V is 74 Wh. This is the battery's rated energy, not a promise of the amount delivered to a device after conversion losses.
 
-**Check airline requirements before departure.** Rules can vary by airline, route, battery size, and whether approval is required. Confirm the current policy directly with every airline on your itinerary. Portable lithium batteries are generally subject to cabin-baggage restrictions; never rely on an old blog post or retailer listing as your final authority. Keep the battery's capacity marking readable.
+**Understand the airline rules before you buy.** For flights governed by US rules, the FAA says spare lithium batteries and power banks must travel in carry-on baggage, not checked baggage. Its current passenger guidance allows batteries up to 100 Wh; batteries from 101–160 Wh require airline approval, and those over 160 Wh are not allowed on passenger aircraft. The FAA also warns that individual airlines can impose stricter limits. The 2026 IATA passenger guidance describes a stricter approach for power banks: a maximum of two, each not exceeding 100 Wh, and additional restrictions on charging or using them during parts of a flight. These are not interchangeable blanket rules. Check the operating airline's latest policy for every leg, including connections, before departure.
 
-**Balance ports, size, and convenience.** Consider whether you need USB-C, USB-A, pass-through charging, a built-in cable, or a display. Extra features can add bulk. Check the dimensions and weight, and think about whether the battery will fit your personal item or day bag.
+**Pack and handle the battery carefully.** Keep the power bank with you in the cabin. If your carry-on is taken at the gate, remove the power bank and keep it in the cabin with you. Protect it from damage and prevent its terminals from contacting metal; use its original packaging, a protective pouch, or another suitable method recommended by the airline. Do not travel with a damaged or recalled battery. If a battery becomes hot, swells, smokes, or burns, alert the cabin crew immediately.
 
-**Before buying.** Compare the manufacturer's specifications, warranty, safety information, and return policy. Look for clear details about output by port and total output when multiple devices are connected. Choose the smallest, lightest option that meets your actual charging needs, and recheck airline rules shortly before travel.`,
+**Balance capacity, output, and portability.** Consider whether you need USB-C, USB-A, multiple-device charging, a built-in cable, or a display. Extra ports and higher capacity can add bulk and weight. Check the product's dimensions and weight against how you plan to carry it, and confirm that the Wh marking is visible and legible.
+
+**Before buying.** Compare current manufacturer specifications, warranty terms, safety information, and return conditions. Verify the exact model's output by port, total output when ports are used together, and compatibility with your devices. Choose a capacity that meets your needs while remaining within the rules of the airlines you will actually fly. Recheck those rules shortly before departure because airline policies can change.`,,
     publishedAt: '2026-12-22',
     updatedAt: '2026-12-22',
     authorSlug: 'alex-rivera',
     tags: ['travel', 'power bank', 'portable charger', 'charging', 'travel tech'],
+    sources: [
+      { label: 'FAA — Airline Passengers and Batteries', url: 'https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries' },
+      { label: 'FAA — PackSafe: Lithium Batteries and Power Banks', url: 'https://www.faa.gov/hazmat/packsafe/lithium-batteries' },
+      { label: 'IATA — Passengers Travelling with Lithium Batteries (2026 guidance)', url: 'https://www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/passengers_travelling_with_lithium_batteries.pdf' },
+    ],
     readingTime: 6,
   },
   {
