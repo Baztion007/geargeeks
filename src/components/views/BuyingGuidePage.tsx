@@ -7,6 +7,7 @@ import { ProductCard } from '@/components/affiliate/ProductCard';
 
 import { StarRating } from '@/components/affiliate/RatingBar';
 import { getBuyingGuideBySlug } from '@/data/buying-guides';
+import { blogPosts } from '@/data/blog-posts';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { getAuthorBySlug } from '@/data/authors';
 import { useRouterStore } from '@/lib/router';
@@ -174,6 +175,7 @@ export function BuyingGuidePage({ guideSlug }: BuyingGuidePageProps) {
   const goHome = useRouterStore((s) => s.goHome);
   const goToAuthor = useRouterStore((s) => s.goToAuthor);
   const goToCategory = useRouterStore((s) => s.goToCategory);
+  const goToBlogPost = useRouterStore((s) => s.goToBlogPost);
 
   const guide = getBuyingGuideBySlug(guideSlug);
 
@@ -198,6 +200,37 @@ export function BuyingGuidePage({ guideSlug }: BuyingGuidePageProps) {
   const recommendedProducts = guide.recommendedProducts
     .map((slug) => products.find((p) => p.slug === slug))
     .filter(Boolean) as Product[];
+
+  const relatedArticleSlugs: Record<string, string[]> = {
+    'best-travel-gadgets-2026': [
+      'ultimate-travel-tech-packing-list-2026',
+      'how-to-choose-a-travel-power-bank',
+      'travel-adapter-vs-voltage-converter',
+    ],
+    'best-carry-on-luggage': [
+      'carry-on-luggage-size-guide',
+      'ultimate-travel-tech-packing-list-2026',
+    ],
+    'best-noise-cancelling-headphones': [
+      'wireless-earbuds-vs-headphones',
+      'wireless-headphones-buying-checklist',
+    ],
+    'sony-vs-bose-headphones': [
+      'wireless-earbuds-vs-headphones',
+      'wireless-headphones-buying-checklist',
+    ],
+    'how-to-choose-travel-backpack': [
+      'carry-on-luggage-size-guide',
+      'ultimate-travel-tech-packing-list-2026',
+    ],
+    'is-anker-worth-it': [
+      'how-to-choose-a-travel-power-bank',
+      'ultimate-travel-tech-packing-list-2026',
+    ],
+  };
+  const relatedArticles = (relatedArticleSlugs[guide.slug] || [])
+    .map((slug) => blogPosts.find((post) => post.slug === slug))
+    .filter((post): post is (typeof blogPosts)[number] => Boolean(post));
 
   const typeConfig = guideTypeConfig[guide.guideType];
   const TypeIcon = typeConfig?.icon || BookOpen;
@@ -376,6 +409,44 @@ export function BuyingGuidePage({ guideSlug }: BuyingGuidePageProps) {
               ))}
             </Accordion>
           </div>
+        )}
+
+        {/* Related editorial reading — contextual internal links */}
+        {relatedArticles.length > 0 && (
+          <section aria-labelledby="related-reading-heading" className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 md:p-8 mb-6">
+            <h2 id="related-reading-heading" className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+              Related Reading
+            </h2>
+            <p className="text-sm text-gray-600 dark:text-gray-400 mb-5">
+              Explore these practical articles for more detail before making your decision.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {relatedArticles.map((post) => (
+                <a
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    goToBlogPost(post.slug);
+                  }}
+                  className="group rounded-lg border border-gray-200 dark:border-gray-700 p-4 hover:border-[#c7511f] dark:hover:border-[#c7511f] transition-colors"
+                >
+                  <span className="text-xs font-semibold uppercase tracking-wide text-[#c7511f]">
+                    {post.category}
+                  </span>
+                  <h3 className="font-semibold text-gray-900 dark:text-white mt-2 mb-2 group-hover:text-[#c7511f] transition-colors">
+                    {post.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3">
+                    {post.excerpt}
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-sm font-medium text-[#007185] mt-3">
+                    Read article <ArrowRight size={14} />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
         )}
 
         {/* CTA Block — Multi-Retailer Price Comparison */}
