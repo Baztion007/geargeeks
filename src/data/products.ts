@@ -51,7 +51,7 @@ export const products: Product[] = [
 
 The four multi-directional spinner wheels are designed for smooth movement. Their real-world performance can vary by surface, load, and product condition, so buyers should consult current owner feedback and product documentation. The telescoping handle extends to two positions, accommodating travelers of different heights, buyers should check current owner feedback for comments about handle movement.
 
-Interior organization is adequate but not outstanding. The divider panel with zippered pockets keeps things separated, and the cross-straps hold clothes in place. The 1.5-inch expansion is a welcome feature for return trips when you've accumulated souvenirs. The built-in TSA lock adds peace of mind without the hassle of a separate padlock.`,
+Interior organization includes a divider panel with zippered pockets and cross-straps. The case also has a stated 1.5-inch expansion feature and a built-in TSA lock. Check the current product listing for the exact configuration.`,
     whoIsItFor: 'Frequent flyers and weekend travelers who need a reliable, lightweight carry-on that meets most airline size restrictions. Great for anyone who values durability and smooth mobility.',
     whoShouldSkip: 'Travelers who need maximum interior organization or built-in tech features like USB charging. Also, those who prefer softside luggage with exterior pockets.',
     specifications: {
@@ -108,11 +108,11 @@ Interior organization is adequate but not outstanding. The divider panel with zi
     reviewStatus: 'verified',
     bestFor: ['Digital nomads', 'One-bag travelers', 'Photographers on the move'],
     summary: 'The Peak Design Travel Backpack 45L offers expandable capacity, multiple access points, and compatibility with selected accessories. Whether it suits a one-bag trip depends on packing needs, airline limits, and budget.',
-    fullReview: `Peak Design has built a reputation for thoughtful, photographer-friendly gear, and the Travel Backpack 45L extends that philosophy to general travel. The standout feature is the expandable design — at 35L it fits under most airline seats, and expanded to 45L it maximizes carry-on allowance. This flexibility means one bag for weekend trips and longer journeys alike.
+    fullReview: `Peak Design has built a reputation for thoughtful, photographer-friendly gear, and the Travel Backpack 45L extends that philosophy to general travel. The backpack has an expandable design with stated 35L and 45L configurations. Check its packed dimensions against the airline's personal-item and carry-on limits; allowances vary by carrier and fare.
 
 Manufacturer materials describe a nylon canvas with a durable water-repellent (DWR) coating and weather-resistant zippers. These features can help resist moisture, but they do not make the bag waterproof; follow the care instructions and check current specifications. The multiple access points — full clamshell, side access for a camera or laptop, and rear panel — make it easy to grab what you need without unpacking everything.
 
-Organization is where Peak Design truly shines. The internal mesh pockets, compression straps, and compatibility with the brand's packing cubes and camera inserts let you configure the interior for any type of trip. The stowable shoulder straps and hip belt convert it from a comfortable backpack to a sleek duffel for bag-check scenarios.`,
+Interior features include mesh pockets, compression straps, and compatibility with selected Peak Design packing cubes and camera inserts. The shoulder straps and hip belt can be stowed for checking the bag. Confirm current accessory compatibility and airline requirements before travel.`,
     whoIsItFor: 'One-bag travelers, digital nomads, and photographers who need a versatile, weather-resistant backpack that adapts to different trip lengths and carrying styles.',
     whoShouldSkip: 'Budget-conscious travelers who don\'t need the premium build quality or modular ecosystem. Also, those who prefer traditional hiking backpacks with robust hip belts for heavy loads.',
     specifications: {
@@ -292,7 +292,7 @@ The included compression sack shrinks the pillow down to about 30% of its expand
     reviewStatus: 'verified',
     bestFor: ['Business travelers', 'Minimalist packers', 'Tech enthusiasts'],
     summary: 'The Bellroy Tech Kit is a compact organizer designed for cables and charging accessories. Check its dimensions and internal layout against the items you plan to carry.',
-    fullReview: `Bellroy applies their signature minimalist design language to tech organization, and the result is genuinely impressive. The Tech Kit holds an impressive amount of gear — its capacity should be checked against the dimensions and accessory mix shown in the current product documentation.
+    fullReview: `The Bellroy Tech Kit is an organiser for cables, chargers, and small electronics. Compare its dimensions and pocket layout with the accessories you plan to carry.
 
 The interior layout includes Four elastic loops hold cables in place, while mesh and slip pockets organize smaller items like USB drives and adapters. The main compartment has enough depth for a chunky GaN charger, and the exterior slip pockets are for items you may want to access quickly.
 
@@ -600,9 +600,9 @@ The 3,900 mAh battery provides up to 15 hours of use, which covers a full day of
     reviewStatus: 'verified',
     bestFor: ['One-charger travelers', 'Laptop users', 'Minimalist packers'],
     summary: 'The Anker 523 PowerPort Cube is a multi-port wall charger option for travelers with compatible devices. Its 65W output and three ports can handle a laptop, phone, and accessories simultaneously in a remarkably compact package.',
-    fullReview: `GaN (Gallium Nitride) technology has revolutionized travel chargers, and the Anker 523 PowerPort Cube is one of the best examples. At 65W with GaN II, it delivers enough power for most laptops while being smaller than the brick charger that came with your computer. The foldable prongs mean it packs flat, and the cube shape is easy to slot into any bag or tech organizer.
+    fullReview: `The Anker 523 PowerPort Cube is a GaN wall charger with a stated maximum output of 65W and foldable prongs. Whether it can replace a laptop's supplied charger depends on that laptop's power requirements and the charger's port allocation.
 
-With two USB-C ports and one USB-A port, you can charge three devices at once. The primary USB-C port delivers up to 65W for laptops, while the secondary USB-C and USB-A share the remaining power. In practice, charging a MacBook Air alongside an iPhone and AirPods works perfectly, though a power-hungry MacBook Pro might need the full 65W dedicated.
+The charger has two USB-C ports and one USB-A port. Maximum output and port-sharing behaviour depend on which ports are used together; check the current manufacturer's power-distribution table for your device combination.
 
 The universal voltage (100-240V) means it works worldwide — just pair it with a plug adapter for the country you\'re visiting. The GaN II chip runs significantly cooler than traditional silicon chargers, which matters when you\'re charging at full capacity in a hotel room with limited ventilation.`,
     whoIsItFor: 'Travelers who want to carry just one charger for all their devices. MacBook Air and other USB-C laptop owners. Minimalist packers who count every item in their bag.',
@@ -663,7 +663,7 @@ The universal voltage (100-240V) means it works worldwide — just pair it with 
     reviewStatus: 'verified',
     bestFor: ['Commuters', 'Frequent flyers', 'Audiophiles on the go'],
     summary: 'The Sony WF-1000XM5 combine active noise cancellation, LDAC support, and a compact true-wireless design. Fit and sound preferences vary, so compare independent reviews and check the retailer's return policy.',
-    fullReview: `Sony has been the king of noise-cancelling audio for years, and the WF-1000XM5 cements that position. The biggest improvement over the XM4 is size — these are noticeably smaller and lighter, which makes a huge difference in comfort during long listening sessions. Many people who found the XM4 too large or uncomfortable can wear the XM5 for hours without fatigue.
+    fullReview: `The WF-1000XM5 is a true-wireless earbud model with active noise cancellation. Sony lists a smaller body than the previous generation among its design changes. Fit and long-session comfort depend on ear shape and tip selection; try the fit or check the retailer's return policy.
 
 Sony lists its V2 integrated processor, V1 noise-cancelling chip, and adaptive ANC features for this model. Actual noise reduction depends on fit, settings, firmware, and the sounds around the listener; consult independent measurements of the exact model.
 
@@ -1103,7 +1103,7 @@ Cable management is integrated directly into the arm, with channels that route y
     summary: 'The Garmin Venu 3 is the best fitness smartwatch for people who prioritize health tracking and battery life over smartwatch features. Its AMOLED display and 14-day battery make it the complete package.',
     fullReview: `Garmin has always led in fitness tracking, but the Venu 3 finally pairs that expertise with a display that rivals the Apple Watch. The 1.4" AMOLED screen is vibrant and crisp, with an always-on mode that doesn\'t destroy battery life. In fact, the 14-day battery life in smartwatch mode (26 hours with GPS) puts every other smartwatch to shame.
 
-The fitness tracking is where Garmin truly shines. The optical heart rate sensor is accurate enough for most training purposes, the multi-band GPS with SatIQ technology locks on quickly and produces precise route maps, and the 30+ built-in sport modes cover everything from running and cycling to pickleball and breathwork. The new Sleep Coach provides actionable insights rather than just raw data, and the nap detection is a clever addition.
+Garmin lists an optical heart-rate sensor, GPS features, multiple activity profiles, Sleep Coach, and nap detection for the Venu 3. Sensor readings and GPS results can vary by wearer, activity, settings, and environment; they are not a substitute for medical-grade measurements.
 
 Garmin\'s Body Battery metric — which estimates your energy reserves based on sleep, stress, and activity — remains one of the most useful wellness features on any wearable. It\'s remarkably accurate at predicting when you should push hard and when you should rest.`,
     whoIsItFor: 'Fitness enthusiasts comparing health and activity tracking features. Runners, cyclists, and swimmers who need reliable GPS and multi-sport support. Anyone who values long battery life over third-party apps.',
@@ -1414,7 +1414,7 @@ The 1,000-gallon capacity means this will last the average person years of occas
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Beach trips', 'Camping', 'Backyard gatherings'],
-    summary: 'The JBL Charge 5 is the portable Bluetooth speaker option. It sounds great, survives any weather, charges your phone, and plays for 20 hours straight.',
+    summary: 'The JBL Charge 5 is a portable Bluetooth speaker with a stated battery estimate, water- and dust-resistance rating, and power-bank feature. Actual battery life and durability depend on volume, settings, exposure, and use.',
     fullReview: `The JBL Charge 5 hits the sweet spot of portable audio: big enough to fill a room or a campsite with sound, small enough to toss in a backpack. The dedicated woofer and tweeter produce a more balanced soundstage than previous Charge models, with clearer mids and highs that don\'t get lost in the bass.
 
 And there is plenty of bass — JBL\'s signature sound is bass-forward, and the dual passive radiators push impressive low end for the size. At moderate volumes, the sound is balanced and enjoyable. Crank it to maximum, and the bass can dominate, but that\'s par for the course in this category.
