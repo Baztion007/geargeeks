@@ -46,6 +46,9 @@ jobs:
       - name: Test search matching
         run: bun test src/lib/search-utils.test.ts
 
+      - name: Test editorial section extraction
+        run: bun test src/lib/editorial-utils.test.ts
+
       - name: Run ESLint
         run: bun run lint
 
