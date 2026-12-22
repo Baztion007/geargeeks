@@ -14,15 +14,14 @@ export function generateProductMeta(product: Product): {
   ogImage: string;
 } {
   return {
-    title: `${product.title} Review — ${siteData.name}`,
-    description: `${product.summary} Explore our research-based ${product.brand} ${product.title} product overview, including features, pros, cons, and available product information.`,
+    title: `${product.title} Product Overview — ${siteData.name}`, 
+    description: `${product.summary} Explore our research-based ${product.brand} ${product.title} overview, including published features, practical considerations, and available product information.`, 
     keywords: [
       product.title,
       product.brand,
       product.category,
       ...product.bestFor,
       'review',
-      'rating',
       ...product.tags,
     ],
     canonical: `${SITE_URL}/products/${product.slug}`,
@@ -40,9 +39,9 @@ export function generateCategoryMeta(category: Category): {
   ogImage: string;
 } {
   return {
-    title: `Best ${category.name} — Reviews & Buying Guides | ${siteData.name}`,
-    description: `${category.description} Explore ${category.productCount} ${category.name.toLowerCase()} with research notes and product recommendations.`,
-    keywords: [category.name, 'reviews', 'buying guide', 'best', 'ratings', category.slug],
+    title: `${category.name} Products & Buying Guides | ${siteData.name}`, 
+    description: `${category.description} Explore ${category.productCount} ${category.name.toLowerCase()} with research notes, product information, and practical buying guidance.`, 
+    keywords: [category.name, 'product information', 'buying guide', 'product comparison', category.slug],
     canonical: `${SITE_URL}/categories/${category.slug}`,
     ogType: 'website',
     ogImage: category.image,
@@ -58,9 +57,9 @@ export function generateBrandMeta(brand: Brand): {
   ogImage: string;
 } {
   return {
-    title: `${brand.name} Products — Reviews & Ratings | ${siteData.name}`,
-    description: `${brand.description} Browse ${brand.productCount} ${brand.name} products with research notes and product comparisons.`,
-    keywords: [brand.name, 'brand review', 'product ratings', ...brand.categories],
+    title: `${brand.name} Products & Buying Information | ${siteData.name}`, 
+    description: `${brand.description} Browse ${brand.productCount} ${brand.name} products with published product information, research notes, and comparisons.`, 
+    keywords: [brand.name, 'brand overview', 'product information', 'product comparison', ...brand.categories],
     canonical: `${SITE_URL}/brands/${brand.slug}`,
     ogType: 'website',
     ogImage: brand.logo,
