@@ -7,7 +7,8 @@ function getClientIP(request: NextRequest): string {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { currentPassword, newPassword, token } = body;
+    const { currentPassword, newPassword } = body;
+    const token = request.cookies.get('gs_admin_token')?.value;
 
     if (!currentPassword || !newPassword || !token) {
       return NextResponse.json(
