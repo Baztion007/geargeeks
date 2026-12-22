@@ -53,6 +53,7 @@ checkRequired('Blog post', blogPosts as unknown as Array<Record<string, unknown>
 
 const categorySlugs = new Set(categories.map((item) => item.slug));
 const productSlugs = new Set(products.map((item) => item.slug));
+const categoryNames = new Set(categories.map((item) => item.name.toLowerCase()));
 
 for (const product of products) {
   if (!categorySlugs.has(product.categorySlug)) warn(`Product "${product.slug}" references missing category "${product.categorySlug}".`);
@@ -70,6 +71,9 @@ for (const brand of brands) {
 }
 
 for (const guide of buyingGuides) {
+  if (new Set(guide.recommendedProducts).size !== guide.recommendedProducts.length) {
+    warn(`Guide "${guide.slug}" contains duplicate recommended product links.`);
+  }
   if (!categorySlugs.has(guide.categorySlug)) warn(`Guide "${guide.slug}" references missing category "${guide.categorySlug}".`);
   for (const productSlug of guide.recommendedProducts) {
     if (!productSlugs.has(productSlug)) warn(`Guide "${guide.slug}" references missing product "${productSlug}".`);
@@ -78,6 +82,12 @@ for (const guide of buyingGuides) {
 }
 
 for (const post of blogPosts) {
+  if (!categoryNames.has(post.category.toLowerCase())) {
+    warn(`Blog post "${post.slug}" uses category "${post.category}" without a matching category hub.`);
+  }
+  if (new Set(post.tags.map((tag) => tag.toLowerCase())).size !== post.tags.length) {
+    warn(`Blog post "${post.slug}" contains duplicate tags (case-insensitive).`);
+  }
   if (Date.parse(post.updatedAt) < Date.parse(post.publishedAt)) {
     warn(`Blog post "${post.slug}" has updatedAt earlier than publishedAt.`);
   }

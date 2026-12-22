@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { buyingGuides } from '@/data/buying-guides';
+import { categories } from '@/data/categories';
 import { getAuthorBySlug } from '@/data/authors';
 import { useRouterStore } from '@/lib/router';
 import { Badge } from '@/components/ui/badge';
@@ -82,6 +83,7 @@ function isRecentlyAdded(updatedAt: string): boolean {
 
 export function GuidesPage() {
   const goToBuyingGuide = useRouterStore((s) => s.goToBuyingGuide);
+  const goToCategory = useRouterStore((s) => s.goToCategory);
 
   // Get unique categories from guides
   const guideCategories = Array.from(new Set(buyingGuides.map((g) => g.categorySlug)));
@@ -134,7 +136,7 @@ export function GuidesPage() {
               <div>
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 tracking-tight">Buying Guides</h1>
                 <p className="text-base sm:text-lg text-gray-300 max-w-3xl">
-                  Expert-curated guides to help you find the perfect gear for your needs. From travel essentials to home office setups, we&apos;ve got you covered.
+                  Research-led guides to help you compare gear and understand which features matter for your needs. From travel essentials to home office setups, we&apos;ve got you covered.
                 </p>
                 <div className="flex items-center gap-4 mt-4 text-sm">
                   <span className="flex items-center gap-1.5 text-[#febd69]">
@@ -155,6 +157,30 @@ export function GuidesPage() {
           </div>
           <div className="h-1 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500" />
         </div>
+
+        {/* Topic hubs connect the guide library to browsable product categories. */}
+        <section className="mb-6" aria-labelledby="guide-topics-heading">
+          <div className="flex items-end justify-between gap-3 mb-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400">Explore by topic</p>
+              <h2 id="guide-topics-heading" className="text-lg font-bold text-gray-900 dark:text-white">Browse Gear Categories</h2>
+            </div>
+            <span className="text-xs text-gray-500 dark:text-gray-400">{guideCategories.length} guide topics</span>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {guideCategories.map((slug) => {
+              const category = categories.find((item) => item.slug === slug);
+              const count = buyingGuides.filter((guide) => guide.categorySlug === slug).length;
+              if (!category) return null;
+              return (
+                <button key={slug} type="button" onClick={() => goToCategory(slug)} className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3 text-left hover:border-amber-400 dark:hover:border-amber-500 transition-colors">
+                  <span className="block text-sm font-semibold text-gray-900 dark:text-white">{category.name}</span>
+                  <span className="mt-1 block text-xs text-gray-500 dark:text-gray-400">{count} {count === 1 ? 'guide' : 'guides'} · Browse products</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
         {/* ─── Guide Type Badges with Color Coding ─────────────────────── */}
         <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 mb-4">

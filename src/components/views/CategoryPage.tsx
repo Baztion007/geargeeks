@@ -80,10 +80,12 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
   const products = useDataStore((s) => s.products);
   const categories = useDataStore((s) => s.categories);
   const brands = useDataStore((s) => s.brands);
+  const blogPosts = useDataStore((s) => s.blogPosts);
   const category = categories.find((c) => c.slug === categorySlug);
   const goToCategory = useRouterStore((s) => s.goToCategory);
   const goToBuyingGuide = useRouterStore((s) => s.goToBuyingGuide);
   const goToBrand = useRouterStore((s) => s.goToBrand);
+  const goToBlogPost = useRouterStore((s) => s.goToBlogPost);
 
   // Update SEO meta tags for this category
   useSeoMeta(category ? generateCategoryMeta(category) : undefined);
@@ -131,6 +133,14 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
     () => getBuyingGuidesByCategory(categorySlug),
     [categorySlug]
   );
+
+  // Match editorial articles to this category without arbitrary fallback links.
+  const categoryArticles = useMemo(() => {
+    return blogPosts
+      .filter((post) => post.category.toLowerCase() === category?.name.toLowerCase())
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+      .slice(0, 3);
+  }, [blogPosts, category?.name]);
 
   // Get related categories (share brands or are in the same parent category)
   const relatedCategories = useMemo(() => {
@@ -328,6 +338,29 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
               ))}
             </div>
           </div>
+        )}
+
+        {/* Editorial reading path: only articles in the same category are surfaced. */}
+        {categoryArticles.length > 0 && (
+          <section className="mb-6 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 section-entrance" aria-labelledby="category-reading-heading">
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400">Keep researching</p>
+                <h2 id="category-reading-heading" className="text-lg font-bold text-gray-900 dark:text-white">Latest {category.name} Articles</h2>
+              </div>
+              <span className="text-xs text-gray-500 dark:text-gray-400">Editorial reading</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {categoryArticles.map((post) => (
+                <button key={post.slug} type="button" onClick={() => goToBlogPost(post.slug)} className="group rounded-lg border border-gray-200 dark:border-gray-700 p-4 text-left hover:border-amber-400 dark:hover:border-amber-500 transition-colors">
+                  <span className="text-xs text-gray-500 dark:text-gray-400">{post.readingTime} min read</span>
+                  <span className="mt-1 block font-semibold text-sm text-gray-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400">{post.title}</span>
+                  <span className="mt-2 block text-xs leading-relaxed text-gray-600 dark:text-gray-400 line-clamp-2">{post.excerpt}</span>
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-400">Read article <ArrowRight className="w-3 h-3" /></span>
+                </button>
+              ))}
+            </div>
+          </section>
         )}
 
         {/* ─── Active Filters Breadcrumb Trail ──────────────────────────── */}
