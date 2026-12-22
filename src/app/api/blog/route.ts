@@ -3,7 +3,7 @@ import { db } from '@/lib/db';
 import { ensureSeeded } from '@/lib/auto-seed';
 
 // JSON array fields that need parsing for blog posts
-const BLOG_JSON_ARRAY_FIELDS = ['tags'] as const;
+const BLOG_JSON_ARRAY_FIELDS = ['tags', 'sources'] as const;
 
 function parseBlogPost(raw: Record<string, unknown>) {
   const parsed = { ...raw };
@@ -54,9 +54,15 @@ async function ensureBlogTable() {
         updatedAt TEXT DEFAULT '',
         authorSlug TEXT DEFAULT '',
         tags TEXT DEFAULT '[]',
+        sources TEXT DEFAULT '[]',
         readingTime INTEGER DEFAULT 5
       )
     `);
+    try {
+      await db.$executeRawUnsafe(`ALTER TABLE BlogPost ADD COLUMN sources TEXT DEFAULT '[]'`);
+    } catch {
+      // Existing databases already have the column; ignore duplicate-column errors.
+    }
     _blogTableEnsured = true;
   } catch (e) {
     console.error('Error creating BlogPost table:', e);
@@ -142,6 +148,7 @@ export async function POST(req: NextRequest) {
       content: body.content,
       authorSlug: body.authorSlug || 'alex-rivera',
       tags: body.tags || [],
+      sources: body.sources || [],
       readingTime: body.readingTime || estimateReadingTime(body.content),
     });
 
@@ -179,7 +186,7 @@ export async function PATCH(req: NextRequest) {
       data.readingTime = estimateReadingTime(updates.content);
     }
 
-    const allowedFields = ['title', 'excerpt', 'image', 'category', 'content', 'publishedAt', 'authorSlug', 'tags', 'readingTime', 'updatedAt'];
+    const allowedFields = ['title', 'excerpt', 'image', 'category', 'content', 'publishedAt', 'authorSlug', 'tags', 'sources', 'readingTime', 'updatedAt'];
     const updateData: Record<string, unknown> = {};
     for (const field of allowedFields) {
       if (data[field] !== undefined) {
