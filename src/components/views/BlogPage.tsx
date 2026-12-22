@@ -239,8 +239,17 @@ function FeaturedArticleHero({ post, author, onReadMore }: FeaturedArticleHeroPr
           </Badge>
 
           {/* Title */}
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold leading-tight mb-3 group-hover:text-[#febd69] transition-colors line-clamp-2">
-            {post.title}
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold leading-tight mb-3 line-clamp-2">
+            <a
+              href={`/blog/${post.slug}`}
+              onClick={(event) => {
+                event.preventDefault();
+                onReadMore();
+              }}
+              className="group-hover:text-[#febd69] transition-colors"
+            >
+              {post.title}
+            </a>
           </h2>
 
           {/* Author, date, reading time */}
