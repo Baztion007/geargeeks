@@ -106,7 +106,9 @@ function TableOfContents({ content }: { content: string }) {
   // Create TOC entries from content - use first few paragraphs as sections
   const sections = paragraphs.slice(0, 6).map((p, i) => {
     const firstLine = p.split('\n')[0];
-    const title = firstLine.length > 60 ? firstLine.substring(0, 57) + '...' : firstLine;
+    const headingMatch = firstLine.match(/^\*\*(.+?)\*\*/);
+    const rawTitle = headingMatch ? headingMatch[1] : firstLine;
+    const title = rawTitle.length > 60 ? rawTitle.substring(0, 57) + '...' : rawTitle;
     return { id: `section-${i}`, title };
   });
 
@@ -270,11 +272,28 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
 
               {/* Article Content */}
               <div className="prose prose-gray max-w-none" itemProp="articleBody">
-                {paragraphs.map((paragraph, idx) => (
-                  <p key={idx} id={`section-${idx}`} className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4 scroll-mt-4">
-                    {paragraph}
-                  </p>
-                ))}
+                {paragraphs.map((paragraph, idx) => {
+                  const headingMatch = paragraph.match(/^\*\*(.+?)\*\*\s*([\s\S]*)$/);
+                  if (headingMatch) {
+                    return (
+                      <section key={idx} id={`section-${idx}`} className="mb-5 scroll-mt-4">
+                        <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-2">
+                          {headingMatch[1]}
+                        </h2>
+                        {headingMatch[2] && (
+                          <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+                            {headingMatch[2]}
+                          </p>
+                        )}
+                      </section>
+                    );
+                  }
+                  return (
+                    <p key={idx} id={`section-${idx}`} className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4 scroll-mt-4">
+                      {paragraph}
+                    </p>
+                  );
+                })}
               </div>
 
               {/* Sources and further reading */}
