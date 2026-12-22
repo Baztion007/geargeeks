@@ -8,6 +8,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import { matchesSearchQuery } from '@/lib/search-utils';
 import { create } from 'zustand';
 import type { Product, Category, Brand, BlogPost } from '@/lib/types';
 import { products as initialProducts } from '@/data/products';
@@ -487,17 +488,10 @@ export function getRelatedPosts(posts: BlogPost[], currentSlug: string, limit = 
 }
 
 export function searchProducts(products: Product[], query: string): Product[] {
-  const q = query.toLowerCase().trim();
-  if (!q) return products;
-  return products.filter((p) => {
-    return (
-      p.title.toLowerCase().includes(q) ||
-      p.tags.some((t) => t.toLowerCase().includes(q)) ||
-      p.brand.toLowerCase().includes(q) ||
-      p.category.toLowerCase().includes(q) ||
-      p.excerpt.toLowerCase().includes(q)
-    );
-  });
+  if (!query.trim()) return products;
+  return products.filter((product) =>
+    matchesSearchQuery(query, [product.title, product.brand, product.category, product.excerpt, ...product.tags].join(' '))
+  );
 }
 
 // ─── Convenience hooks ──────────────────────────────────────────────────────

@@ -43,6 +43,9 @@ jobs:
       - name: Validate editorial content relationships
         run: bun run validate:content
 
+      - name: Test search matching
+        run: bun test src/lib/search-utils.test.ts
+
       - name: Run ESLint
         run: bun run lint
 
