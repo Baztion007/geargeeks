@@ -720,7 +720,7 @@ function TrustBlock() {
     {
       icon: <ShieldCheck className="w-8 h-8 text-emerald-600" />,
       title: 'Editorial Independence',
-      description: 'Affiliate commissions never influence our ratings or rankings. Our opinions are our own.',
+      description: 'We disclose affiliate relationships and explain the published product information used in our comparisons.',
     },
     {
       icon: <Award className="w-8 h-8 text-emerald-600" />,
@@ -738,10 +738,10 @@ function TrustBlock() {
     <section className="py-10 sm:py-14 bg-white dark:bg-gray-900 section-divider-wave">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Why Trust GearGeekz?</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">How GearGeekz Researches Products</h2>
           <div className="w-16 h-1 bg-gradient-to-r from-emerald-400 to-emerald-500 mx-auto mt-4 rounded-full" />
           <p className="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto text-sm font-medium">
-            We take our reviews seriously. Here&apos;s what sets GearGeekz apart from other review sites.
+            Our product pages and buying guides use published specifications, manufacturer information, and available independent coverage. We do not claim hands-on testing.
           </p>
         </div>
 

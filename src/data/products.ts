@@ -24,7 +24,7 @@ export const products: Product[] = [
       'Weight': '6.5 lbs',
     },
     pros: [
-      'Lightweight yet incredibly durable polycarbonate shell',
+      'Polycarbonate shell with a textured finish',
       'Silent, smooth-rolling spinner wheels',
       'Built-in TSA lock for secure travel',
       'Expands 1.5" for extra packing room',
@@ -46,12 +46,12 @@ export const products: Product[] = [
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Frequent flyers', 'Weekend travelers', 'Overhead bin compliance'],
-    summary: 'The Samsonite Freeform Carry-On is an option to compare if you want a lightweight spinner with a polycarbonate shell and dimensions designed for carry-on use. Its polycarbonate shell and smooth-rolling wheels make it a reliable companion for any trip.',
-    fullReview: `The Samsonite Freeform is a testament to Samsonite's century-long expertise in luggage design. The polycarbonate shell strikes an excellent balance between lightweight portability and rugged durability — it flexes on impact rather than cracking, which means it can handle the bumps and tosses of airport baggage systems with ease.
+    summary: 'The Samsonite Freeform Carry-On is an option to compare if you want a lightweight spinner with a polycarbonate shell and dimensions designed for carry-on use. The listed features include a polycarbonate shell and four multi-directional spinner wheels.',
+    fullReview: `The Samsonite Freeform is a testament to Samsonite's century-long expertise in luggage design. The product listing identifies a polycarbonate shell and a lightweight design. Actual durability depends on handling, load, and product condition; consult current manufacturer documentation and owner feedback.
 
 The four multi-directional spinner wheels are designed for smooth movement. Their real-world performance can vary by surface, load, and product condition, so buyers should consult current owner feedback and product documentation. The telescoping handle extends to two positions, accommodating travelers of different heights, buyers should check current owner feedback for comments about handle movement.
 
-Interior organization is adequate but not outstanding. The divider panel with zippered pockets keeps things separated, and the cross-straps hold clothes in place. The 1.5-inch expansion is a welcome feature for return trips when you've accumulated souvenirs. The built-in TSA lock adds peace of mind without the hassle of a separate padlock.`,
+Interior organization includes a divider panel with zippered pockets and cross-straps. The case also has a stated 1.5-inch expansion feature and a built-in TSA lock. Check the current product listing for the exact configuration.`,
     whoIsItFor: 'Frequent flyers and weekend travelers who need a reliable, lightweight carry-on that meets most airline size restrictions. Great for anyone who values durability and smooth mobility.',
     whoShouldSkip: 'Travelers who need maximum interior organization or built-in tech features like USB charging. Also, those who prefer softside luggage with exterior pockets.',
     specifications: {
@@ -70,7 +70,7 @@ Interior organization is adequate but not outstanding. The divider panel with zi
     title: 'Peak Design Travel Backpack 45L',
     image: assetUrl('/images/peak-design-travel-backpack.jpg'),
     gallery: [assetUrl('/images/peak-design-travel-backpack.jpg')],
-    excerpt: 'The Peak Design Travel Backpack 45L is a versatile, weather-resistant travel backpack with a clever expandable design and unmatched organization.',
+    excerpt: 'The Peak Design Travel Backpack 45L is a versatile, weather-resistant travel backpack with a clever expandable design and multiple organization options.',
     category: 'Travel Gear',
     categorySlug: 'travel-gear',
     subcategory: 'Backpacks',
@@ -107,12 +107,12 @@ Interior organization is adequate but not outstanding. The divider panel with zi
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Digital nomads', 'One-bag travelers', 'Photographers on the move'],
-    summary: 'The Peak Design Travel Backpack 45L is the ultimate one-bag travel solution. Its expandable design, weather resistance, and brilliant organization make it worth the investment for serious travelers.',
-    fullReview: `Peak Design has built a reputation for thoughtful, photographer-friendly gear, and the Travel Backpack 45L extends that philosophy to general travel. The standout feature is the expandable design — at 35L it fits under most airline seats, and expanded to 45L it maximizes carry-on allowance. This flexibility means one bag for weekend trips and longer journeys alike.
+    summary: 'The Peak Design Travel Backpack 45L offers expandable capacity, multiple access points, and compatibility with selected accessories. Whether it suits a one-bag trip depends on packing needs, airline limits, and budget.',
+    fullReview: `Peak Design has built a reputation for thoughtful, photographer-friendly gear, and the Travel Backpack 45L extends that philosophy to general travel. The backpack has an expandable design with stated 35L and 45L configurations. Check its packed dimensions against the airline's personal-item and carry-on limits; allowances vary by carrier and fare.
 
-The build quality is exceptional. The nylon canvas with DWR coating shrugs off rain, and the YKK weather-resistant zippers add another layer of protection. Every stitch and seam feels deliberate, and the hardware (buckles, clips, magnets) has a premium tactile quality. The multiple access points — full clamshell, side access for a camera or laptop, and rear panel — make it easy to grab what you need without unpacking everything.
+Manufacturer materials describe a nylon canvas with a durable water-repellent (DWR) coating and weather-resistant zippers. These features can help resist moisture, but they do not make the bag waterproof; follow the care instructions and check current specifications. The multiple access points — full clamshell, side access for a camera or laptop, and rear panel — make it easy to grab what you need without unpacking everything.
 
-Organization is where Peak Design truly shines. The internal mesh pockets, compression straps, and compatibility with the brand's packing cubes and camera inserts let you configure the interior for any type of trip. The stowable shoulder straps and hip belt convert it from a comfortable backpack to a sleek duffel for bag-check scenarios.`,
+Interior features include mesh pockets, compression straps, and compatibility with selected Peak Design packing cubes and camera inserts. The shoulder straps and hip belt can be stowed for checking the bag. Confirm current accessory compatibility and airline requirements before travel.`,
     whoIsItFor: 'One-bag travelers, digital nomads, and photographers who need a versatile, weather-resistant backpack that adapts to different trip lengths and carrying styles.',
     whoShouldSkip: 'Budget-conscious travelers who don\'t need the premium build quality or modular ecosystem. Also, those who prefer traditional hiking backpacks with robust hip belts for heavy loads.',
     specifications: {
@@ -172,9 +172,9 @@ Organization is where Peak Design truly shines. The internal mesh pockets, compr
     summary: 'Away\'s Packing Cubes Set brings the same design-first philosophy as their luggage to packing organization. The compression zippers and mesh visibility make these a worthwhile upgrade from basic cubes.',
     fullReview: `Packing cubes are one of those travel accessories you don\'t realize you need until you try them. Away\'s set elevates the concept with premium materials and smart design touches that make a real difference on the road.
 
-The translucent mesh top panel is the killer feature — you can see exactly what\'s in each cube without opening it, which saves time and frustration when you\'re searching for a specific item. The compression zippers work well, squeezing out air and reducing bulk by roughly 30%. This is particularly useful on return trips when your clothes have expanded.
+The translucent mesh top panel allows contents to be viewed without opening each cube. The compression zippers are designed to reduce packed volume; actual space savings depend on the items packed. This is particularly useful on return trips when your clothes have expanded.
 
-The nylon construction feels durable and water-resistant enough to protect contents from minor spills or damp environments. The four-piece set covers the right range of sizes for a week-long trip: the large cube handles pants and jackets, the medium is perfect for shirts, the small works for undergarments, and the slim cube fits flat items like documents or tablets.`,
+The product is described as using water-resistant nylon; this should not be treated as a waterproof guarantee. The four-piece set covers the right range of sizes for a week-long trip: the large cube handles pants and jackets, the medium is perfect for shirts, the small works for undergarments, and the slim cube fits flat items like documents or tablets.`,
     whoIsItFor: 'Travelers who value organization and want to maximize luggage space. Especially useful for couples sharing a single suitcase or anyone who frequently lives out of their bag.',
     whoShouldSkip: 'Minimalist packers who travel with very little, or those who find packing cubes unnecessary. The slim cube may feel redundant for some users.',
     specifications: {
@@ -193,7 +193,7 @@ The nylon construction feels durable and water-resistant enough to protect conte
     title: 'Cabeau Evolution S3 Neck Pillow',
     image: assetUrl('/images/cabeau-evolution-neck-pillow.jpg'),
     gallery: [assetUrl('/images/cabeau-evolution-neck-pillow.jpg')],
-    excerpt: 'The Cabeau Evolution S3 is the gold standard for travel neck pillows, with memory foam support, a washable cover, and a compact stuff sack.',
+    excerpt: 'The Cabeau Evolution S3 is a travel neck pillow option, with memory foam support, a washable cover, and a compact stuff sack.',
     category: 'Travel Gear',
     categorySlug: 'travel-gear',
     subcategory: 'Travel Accessories',
@@ -292,9 +292,9 @@ The included compression sack shrinks the pillow down to about 30% of its expand
     reviewStatus: 'verified',
     bestFor: ['Business travelers', 'Minimalist packers', 'Tech enthusiasts'],
     summary: 'The Bellroy Tech Kit is a compact organizer designed for cables and charging accessories. Check its dimensions and internal layout against the items you plan to carry.',
-    fullReview: `Bellroy applies their signature minimalist design language to tech organization, and the result is genuinely impressive. The Tech Kit holds an impressive amount of gear — its capacity should be checked against the dimensions and accessory mix shown in the current product documentation.
+    fullReview: `The Bellroy Tech Kit is an organiser for cables, chargers, and small electronics. Compare its dimensions and pocket layout with the accessories you plan to carry.
 
-The interior layout is well thought out. Four elastic loops hold cables in place, while mesh and slip pockets organize smaller items like USB drives and adapters. The main compartment has enough depth for a chunky GaN charger, and the exterior slip pockets are perfect for items you need to grab quickly.
+The interior layout includes Four elastic loops hold cables in place, while mesh and slip pockets organize smaller items like USB drives and adapters. The main compartment has enough depth for a chunky GaN charger, and the exterior slip pockets are for items you may want to access quickly.
 
 The magnetic Fidlock closure deserves special mention — it snaps shut with a satisfying click and pulls open with a simple slide motion. It\'s more secure than a zipper for quick access, and it\'s much more pleasant to use. The eco-tanned leather pull tab adds a touch of luxury without being ostentatious.`,
     whoIsItFor: 'Business travelers, minimalists, and anyone tired of tangled cables at the bottom of their bag. Also great for anyone who carries a consistent tech kit daily.',
@@ -539,9 +539,9 @@ Setup is characteristically Apple-simple: pull the battery tab, hold the AirTag 
     reviewStatus: 'verified',
     bestFor: ['International travelers', 'Remote workers abroad', 'Families needing group Wi-Fi'],
     summary: 'The GlocalMe G4 Pro solves the headache of finding Wi-Fi abroad with its SIM-free cloud SIM technology and 150+ country coverage. It\'s the most convenient way to stay connected internationally.',
-    fullReview: `Finding reliable internet while traveling internationally is a constant challenge. Local SIM cards require research and store visits, roaming charges are exorbitant, and public Wi-Fi is often unreliable and insecure. The GlocalMe G4 Pro offers a compelling alternative: a pocket-sized hotspot that works in 150+ countries without a physical SIM card.
+    fullReview: `Internet access while travelling depends on local coverage, data costs, device compatibility, and destination. The GlocalMe G4 Pro is a portable hotspot marketed for use in multiple countries without a physical SIM card. Check the current supported-country list, network compatibility, and data plans before buying.
 
-The cloud SIM technology automatically connects to the best local network in each country, which means you land, turn it on, and you have internet. No store visits, no SIM swaps, no language barriers. The pay-as-you-go model means you only pay for the data you need, and you can purchase packages directly through the GlocalMe app or the device\'s touchscreen.
+Its cloud SIM service is designed to connect through supported local networks. Availability, speeds, and connection setup depend on destination coverage and the selected data plan. The pay-as-you-go model means you only pay for the data you need, and you can purchase packages directly through the GlocalMe app or the device\'s touchscreen.
 
 The 3,900 mAh battery provides up to 15 hours of use, which covers a full day of sightseeing or remote work. Connecting up to 10 devices is generous — enough for a family or small team. The touchscreen is a nice upgrade from the LED indicators on older models, though it can be laggy at times.`,
     whoIsItFor: 'International travelers who want hassle-free internet without dealing with local SIMs. Remote workers who need reliable connectivity in multiple countries. Families who want to share one data connection.',
@@ -562,7 +562,7 @@ The 3,900 mAh battery provides up to 15 hours of use, which covers a full day of
     title: 'Anker 523 PowerPort Cube',
     image: assetUrl('/images/anker-523-powerport.jpg'),
     gallery: [assetUrl('/images/anker-523-powerport.jpg')],
-    excerpt: 'The Anker 523 PowerPort Cube is a compact, foldable 65W charger with 2 USB-C and 1 USB-A port — the only wall charger you need for travel.',
+    excerpt: 'The Anker 523 PowerPort Cube is a compact, foldable 65W charger with 2 USB-C and 1 USB-A port — a multi-port wall charger option for travel.',
     category: 'Travel Gadgets',
     categorySlug: 'travel-gadgets',
     subcategory: 'Chargers',
@@ -599,10 +599,10 @@ The 3,900 mAh battery provides up to 15 hours of use, which covers a full day of
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['One-charger travelers', 'Laptop users', 'Minimalist packers'],
-    summary: 'The Anker 523 PowerPort Cube is the only wall charger most travelers need. Its 65W output and three ports can handle a laptop, phone, and accessories simultaneously in a remarkably compact package.',
-    fullReview: `GaN (Gallium Nitride) technology has revolutionized travel chargers, and the Anker 523 PowerPort Cube is one of the best examples. At 65W with GaN II, it delivers enough power for most laptops while being smaller than the brick charger that came with your computer. The foldable prongs mean it packs flat, and the cube shape is easy to slot into any bag or tech organizer.
+    summary: 'The Anker 523 PowerPort Cube is a multi-port wall charger option for travelers with compatible devices. Its 65W output and three ports can handle a laptop, phone, and accessories simultaneously in a remarkably compact package.',
+    fullReview: `The Anker 523 PowerPort Cube is a GaN wall charger with a stated maximum output of 65W and foldable prongs. Whether it can replace a laptop's supplied charger depends on that laptop's power requirements and the charger's port allocation.
 
-With two USB-C ports and one USB-A port, you can charge three devices at once. The primary USB-C port delivers up to 65W for laptops, while the secondary USB-C and USB-A share the remaining power. In practice, charging a MacBook Air alongside an iPhone and AirPods works perfectly, though a power-hungry MacBook Pro might need the full 65W dedicated.
+The charger has two USB-C ports and one USB-A port. Maximum output and port-sharing behaviour depend on which ports are used together; check the current manufacturer's power-distribution table for your device combination.
 
 The universal voltage (100-240V) means it works worldwide — just pair it with a plug adapter for the country you\'re visiting. The GaN II chip runs significantly cooler than traditional silicon chargers, which matters when you\'re charging at full capacity in a hotel room with limited ventilation.`,
     whoIsItFor: 'Travelers who want to carry just one charger for all their devices. MacBook Air and other USB-C laptop owners. Minimalist packers who count every item in their bag.',
@@ -625,7 +625,7 @@ The universal voltage (100-240V) means it works worldwide — just pair it with 
     title: 'Sony WF-1000XM5 Wireless Earbuds',
     image: assetUrl('/images/sony-wf1000xm5.jpg'),
     gallery: [assetUrl('/images/sony-wf1000xm5.jpg')],
-    excerpt: 'Sony\'s flagship earbuds deliver industry-leading noise cancellation, exceptional sound quality, and a remarkably small, comfortable fit.',
+    excerpt: 'Sony\'s flagship earbuds include active noise cancellation, audio features, and a compact in-ear design.',
     category: 'Electronics',
     categorySlug: 'electronics',
     subcategory: 'Earbuds',
@@ -640,8 +640,8 @@ The universal voltage (100-240V) means it works worldwide — just pair it with 
       'Multipoint': 'Yes — 2 Devices',
     },
     pros: [
-      'Best-in-class active noise cancellation',
-      'Exceptional sound quality with LDAC support',
+      'Active noise cancellation',
+      'LDAC audio codec support',
       'Noticeably smaller and more comfortable than XM4',
       'Multipoint connection for seamless device switching',
       'Great call quality with beamforming microphones',
@@ -662,12 +662,12 @@ The universal voltage (100-240V) means it works worldwide — just pair it with 
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Commuters', 'Frequent flyers', 'Audiophiles on the go'],
-    summary: 'The Sony WF-1000XM5 are the best noise-cancelling earbuds you can buy. They combine industry-leading ANC with audiophile-grade sound in a package that finally gets the fit right.',
-    fullReview: `Sony has been the king of noise-cancelling audio for years, and the WF-1000XM5 cements that position. The biggest improvement over the XM4 is size — these are noticeably smaller and lighter, which makes a huge difference in comfort during long listening sessions. Many people who found the XM4 too large or uncomfortable can wear the XM5 for hours without fatigue.
+    summary: 'The Sony WF-1000XM5 combine active noise cancellation, LDAC support, and a compact true-wireless design. Fit and sound preferences vary, so compare independent reviews and check the retailer\'s return policy.',
+    fullReview: `The WF-1000XM5 is a true-wireless earbud model with active noise cancellation. Sony lists a smaller body than the previous generation among its design changes. Fit and long-session comfort depend on ear shape and tip selection; try the fit or check the retailer's return policy.
 
-The noise cancellation is, predictably, outstanding. Sony\'s V2 integrated processor and V1 noise-cancelling chip work together to eliminate a remarkable amount of ambient noise. On flights, the low-frequency engine rumble virtually disappears. In offices, chatter and keyboard clatter fade into silence. The adaptive ANC mode automatically adjusts based on your environment, which works well in practice.
+Sony lists its V2 integrated processor, V1 noise-cancelling chip, and adaptive ANC features for this model. Actual noise reduction depends on fit, settings, firmware, and the sounds around the listener; consult independent measurements of the exact model.
 
-Sound quality is another highlight. The new 8.4mm Dynamic Driver X delivers rich, detailed audio with excellent bass extension and crisp highs. LDAC support means you can stream high-resolution audio from compatible devices. Whether you\'re listening to podcasts or orchestral music, the XM5 handles it all with aplomb.`,
+Sony lists an 8.4mm Dynamic Driver X and LDAC support for compatible devices. The perceived sound depends on fit, source quality, codec, equalizer settings, and personal preference. Whether you\'re listening to podcasts or orchestral music, the XM5 handles it all with aplomb.`,
     whoIsItFor: 'Commuters, frequent flyers, and anyone who values top-tier noise cancellation in an earbud form factor. Audiophiles who want wireless convenience without sacrificing sound quality.',
     whoShouldSkip: 'Android users who rely on aptX (Sony only supports LDAC, AAC, and SBC). Those on a tight budget — there are excellent alternatives at lower price points. People who prefer over-ear headphones for longer sessions.',
     specifications: {
@@ -702,9 +702,9 @@ Sound quality is another highlight. The new 8.4mm Dynamic Driver X delivers rich
       'Foldable': 'Yes — Flat-Fold Design',
     },
     pros: [
-      'Best-in-class over-ear noise cancellation',
+      'Active noise cancellation',
       'Immersive Audio with head tracking is impressive',
-      'Unmatched long-term comfort — light clamping force',
+      'Over-ear design with padded ear cups',
       '24-hour battery life',
       'Foldable design for travel',
     ],
@@ -727,9 +727,9 @@ Sound quality is another highlight. The new 8.4mm Dynamic Driver X delivers rich
     summary: 'The Bose QuietComfort Ultra are over-ear noise-cancelling headphones. Compare fit, controls, battery life, supported audio features, and independent listening tests before deciding whether they suit your needs.',
     fullReview: `Bose has been synonymous with noise-cancelling headphones for over two decades, and the QC Ultra represents the pinnacle of their engineering. Noise-cancellation performance varies by model, fit, firmware, and environment; compare independent test results for the specific models. Bose\'s CustomTune technology calibrates the ANC and sound profile to your unique ear shape, ensuring optimal performance for every wearer.
 
-The new Immersive Audio feature is Bose\'s take on spatial audio, and it\'s remarkably convincing. With head tracking, audio feels like it\'s coming from fixed points in the room around you rather than inside your head. It works with any content — music, movies, podcasts — and adds a sense of space that\'s genuinely engaging.
+Bose\'s Immersive Audio feature uses head tracking to create a spatial-audio effect. Supported content and the listening experience vary by source, settings, and user preference; check current product documentation for compatibility.
 
-But comfort is where Bose truly separates itself. The QC Ultra\'s featherlight clamping force, deep ear cushions, and balanced weight distribution mean you can wear them for 8+ hours without any pressure points. This matters more than most specs — the best headphones are the ones you actually want to wear.`,
+But comfort is where Bose truly separates itself. The QC Ultra has padded ear cushions and an over-ear design. Comfort depends on fit, heat, clamping force, and wearing time, so try the headphones if possible or check the retailer\'s return policy.`,
     whoIsItFor: 'Long-haul travelers who want the best noise cancellation and comfort. Office workers who wear headphones all day. Anyone who values comfort above all else in an over-ear headphone.',
     whoShouldSkip: 'Audiophiles who prefer a more analytical sound signature. Those who want wired audio capability. Budget-conscious buyers who can find 90% of the ANC performance for much less.',
     specifications: {
@@ -787,9 +787,9 @@ But comfort is where Bose truly separates itself. The QC Ultra\'s featherlight c
     reviewStatus: 'updated',
     bestFor: ['Photographers', 'Video creators', 'Traveling professionals'],
     summary: 'The Samsung T7 Shield is a portable SSD with a manufacturer-stated IP rating. Check the exact capacity, interface, and protection conditions for the model you are considering.',
-    fullReview: `The Samsung T7 Shield takes the already-excellent T7 and wraps it in a rugged, rubberized aluminum shell that can handle real-world abuse. The IP65 rating means it\'s completely dust-tight and can withstand water jets — not just splashes. The manufacturer describes defined dust- and water-resistance conditions; these should not be treated as a guarantee against every type of exposure or damage.
+    fullReview: `The Samsung T7 Shield has a rubberized exterior and an IP65 rating. That rating describes performance under specified dust and water exposure tests; it is not a guarantee against all damage or every type of exposure. The IP65 rating means it\'s completely dust-tight and can withstand water jets — not just splashes. The manufacturer describes defined dust- and water-resistance conditions; these should not be treated as a guarantee against every type of exposure or damage.
 
-Performance matches the standard T7, with read speeds up to 1,050 MB/s and write speeds up to 1,000 MB/s over USB 3.2 Gen 2. In real-world use, transferring a 50GB folder of RAW photos takes about a minute. The 2TB capacity is generous enough for most travel workflows, whether you\'re backing up photos, storing video footage, or carrying your entire work library.
+Performance matches the standard T7, with read speeds up to 1,050 MB/s and write speeds up to 1,000 MB/s over USB 3.2 Gen 2. Actual transfer times depend on the host device, connection standard, file sizes, and other system conditions; published maximum speeds are not guaranteed in everyday use. The 2TB capacity is generous enough for most travel workflows, whether you\'re backing up photos, storing video footage, or carrying your entire work library.
 
 The rubberized exterior provides excellent grip and absorbs impacts. Samsung rates it for 3-meter drops, and the manufacturer describes its drop-resistance rating under specified test conditions. The included USB-C to USB-C cable and USB-C to USB-A adapter ensure compatibility with virtually any computer.`,
     whoIsItFor: 'Photographers, videographers, and creative professionals who work in outdoor or demanding environments. Travelers who need reliable, high-capacity storage that can survive the elements.',
@@ -849,11 +849,11 @@ The rubberized exterior provides excellent grip and absorbs impacts. Samsung rat
     reviewStatus: 'verified',
     bestFor: ['Writers', 'Programmers', 'Mechanical keyboard enthusiasts'],
     summary: 'The Keychron Q1 Pro is a no-compromise wireless mechanical keyboard with an aluminum body, gasket mount, and hot-swappable switches. It\'s the keyboard enthusiasts\' wireless dream come true.',
-    fullReview: `The Keychron Q1 Pro represents the maturation of the mechanical keyboard market — a premium, fully-featured wireless keyboard that doesn\'t ask you to choose between build quality and connectivity. The CNC-machined aluminum body is a solid, heavy slab that stays planted on any desk, and the gasket mount provides a softer, more comfortable typing feel than traditional tray-mount designs.
+    fullReview: `The Keychron Q1 Pro represents the maturation of the mechanical keyboard market — a premium, fully-featured wireless keyboard that doesn\'t ask you to choose between build quality and connectivity. The CNC-machined aluminum body adds weight, while the gasket mount is designed to alter the keyboard's typing feel compared with traditional tray-mount designs. Switch preference and perceived comfort are subjective.
 
-The hot-swappable switch sockets mean you can change the typing feel without any soldering. Prefer a clicky blue switch for typing and a linear red for gaming? Swap them in seconds. The included Gateron G Pro switches are a solid starting point — smooth and consistent with a pleasant sound profile.
+The hot-swappable switch sockets mean you can change the typing feel without any soldering. Prefer a clicky blue switch for typing and a linear red for gaming? Swap them in seconds. The included Gateron G Pro switches provide a starting configuration; typing feel and sound vary with switch type, keycaps, desk surface, and personal preference.
 
-Triple connectivity is the Q1 Pro\'s killer feature. Bluetooth 5.1 connects to three devices with easy switching, the 2.4GHz dongle provides low-latency gaming performance, and USB-C offers wired reliability. The 4,000 mAh battery lasts weeks between charges with backlighting, or months without. QMK and VIA support means you can remap every key and create custom layers for different workflows.`,
+The Q1 Pro supports Bluetooth, 2.4GHz wireless, and USB-C connectivity, plus QMK and VIA customisation. Battery life depends on backlighting, connection mode, and use; check the current manufacturer's estimate and configuration.`,
     whoIsItFor: 'Writers and programmers who spend hours typing every day. Mechanical keyboard enthusiasts who want wireless freedom without sacrificing build quality. Multi-device users who switch between computers regularly.',
     whoShouldSkip: 'Casual typers who don\'t notice the difference between mechanical and membrane. Those who need a numpad for data entry. People who want a lightweight, portable keyboard.',
     specifications: {
@@ -913,7 +913,7 @@ Triple connectivity is the Q1 Pro\'s killer feature. Bluetooth 5.1 connects to t
     reviewStatus: 'updated',
     bestFor: ['Remote workers', 'Home office setups', 'Tall and short users'],
     summary: 'The Uplift V2 is a standing desk option to compare by frame configuration, height range, lifting capacity, desktop size, and available controls.',
-    fullReview: `A standing desk is only as good as its stability, and the Uplift V2 excels here. Even at its maximum height of nearly 51 inches, the desk barely wobbles — a feat that many competitors can\'t match. The dual-motor system adjusts smoothly and quietly, transitioning between sitting and standing positions in about 10 seconds.
+    fullReview: `The Uplift V2 uses a dual-motor height-adjustment system. Stability, noise, and adjustment speed can vary with desktop size, load, floor surface, and setup; check current manufacturer specifications and independent owner reports.
 
 The 4-position memory keypad is simple but effective. One tap takes you to your preferred sitting height, another to standing, and you can program two more positions for different chairs or tasks. The manufacturer describes an anti-collision feature; review its operating limits and setup instructions before relying on it.
 
@@ -937,7 +937,7 @@ Uplift offers over 30 desktop options in various materials, sizes, and colors. T
     title: 'Herman Miller Aeron Chair',
     image: assetUrl('/images/herman-miller-aeron.jpg'),
     gallery: [assetUrl('/images/herman-miller-aeron.jpg')],
-    excerpt: 'The iconic Herman Miller Aeron remains the gold standard for ergonomic office chairs with its breathable mesh, PostureFit SL, and 12-year warranty.',
+    excerpt: 'The Herman Miller Aeron is an ergonomic office chair with with its breathable mesh, PostureFit SL, and 12-year warranty.',
     category: 'Home & Office',
     categorySlug: 'home-office',
     subcategory: 'Chairs',
@@ -952,7 +952,7 @@ Uplift offers over 30 desktop options in various materials, sizes, and colors. T
       'Warranty': '12 Years (Full)',
     },
     pros: [
-      'Unmatched ergonomic support with PostureFit SL',
+      'PostureFit SL back-support feature',
       'Breathable mesh keeps you cool all day',
       'Available in 3 sizes for proper fit',
       '12-year warranty — one of the best in the industry',
@@ -979,7 +979,7 @@ Uplift offers over 30 desktop options in various materials, sizes, and colors. T
 
 PostureFit SL is the standout ergonomic feature. It provides independent upper and lower back support that follows your spine\'s natural curve. The lower pad supports your sacral region, while the upper pad encourages a healthy thoracic curve. The result is a chair that actively promotes good posture rather than just accommodating whatever position you slump into.
 
-The three-size system (A for smaller frames, B for average, C for larger) is crucial. An Aeron that\'s the right size fits like a tailored suit; the wrong size defeats the purpose entirely. If possible, try the available sizes or review the manufacturer's sizing guidance before purchasing.`,
+The three-size system (A for smaller frames, B for average, C for larger) is crucial. Choosing the correct size is important for fit. Review the manufacturer\'s sizing guidance and, if possible, try the available sizes before purchasing. If possible, try the available sizes or review the manufacturer's sizing guidance before purchasing.`,
     whoIsItFor: 'Anyone who spends 6+ hours a day at a desk and wants the best ergonomic support available. People with back pain who are willing to invest in their health. Professionals who view a chair as a long-term investment.',
     whoShouldSkip: 'Those who prefer plush, cushioned seating — the Aeron\'s mesh is supportive but firm. Budget buyers who can\'t justify the cost. People who can\'t test the sizing in person.',
     specifications: {
@@ -1063,7 +1063,7 @@ Cable management is integrated directly into the arm, with channels that route y
     title: 'Garmin Venu 3 Fitness Smartwatch',
     image: assetUrl('/images/garmin-venu-3.jpg'),
     gallery: [assetUrl('/images/garmin-venu-3.jpg')],
-    excerpt: 'The Garmin Venu 3 combines best-in-class fitness tracking with a bright AMOLED display, advanced sleep coaching, and 14-day battery life.',
+    excerpt: 'The Garmin Venu 3 combines a bright AMOLED display, health and activity tracking features, sleep-related features, and a manufacturer-stated battery estimate.',
     category: 'Fitness',
     categorySlug: 'fitness',
     subcategory: 'Wearables',
@@ -1078,7 +1078,7 @@ Cable management is integrated directly into the arm, with channels that route y
       'Water Rating': '5 ATM',
     },
     pros: [
-      'Exceptional fitness and health tracking accuracy',
+      'Health and fitness tracking features',
       'Beautiful, always-on AMOLED display',
       'Up to 14-day battery life',
       'Advanced sleep coaching with nap detection',
@@ -1103,10 +1103,10 @@ Cable management is integrated directly into the arm, with channels that route y
     summary: 'The Garmin Venu 3 is the best fitness smartwatch for people who prioritize health tracking and battery life over smartwatch features. Its AMOLED display and 14-day battery make it the complete package.',
     fullReview: `Garmin has always led in fitness tracking, but the Venu 3 finally pairs that expertise with a display that rivals the Apple Watch. The 1.4" AMOLED screen is vibrant and crisp, with an always-on mode that doesn\'t destroy battery life. In fact, the 14-day battery life in smartwatch mode (26 hours with GPS) puts every other smartwatch to shame.
 
-The fitness tracking is where Garmin truly shines. The optical heart rate sensor is accurate enough for most training purposes, the multi-band GPS with SatIQ technology locks on quickly and produces precise route maps, and the 30+ built-in sport modes cover everything from running and cycling to pickleball and breathwork. The new Sleep Coach provides actionable insights rather than just raw data, and the nap detection is a clever addition.
+Garmin lists an optical heart-rate sensor, GPS features, multiple activity profiles, Sleep Coach, and nap detection for the Venu 3. Sensor readings and GPS results can vary by wearer, activity, settings, and environment; they are not a substitute for medical-grade measurements.
 
 Garmin\'s Body Battery metric — which estimates your energy reserves based on sleep, stress, and activity — remains one of the most useful wellness features on any wearable. It\'s remarkably accurate at predicting when you should push hard and when you should rest.`,
-    whoIsItFor: 'Fitness enthusiasts who want the most accurate health and activity tracking. Runners, cyclists, and swimmers who need reliable GPS and multi-sport support. Anyone who values long battery life over third-party apps.',
+    whoIsItFor: 'Fitness enthusiasts comparing health and activity tracking features. Runners, cyclists, and swimmers who need reliable GPS and multi-sport support. Anyone who values long battery life over third-party apps.',
     whoShouldSkip: 'People who want a full smartwatch experience with apps, messaging, and cellular. iPhone users who are deeply embedded in the Apple ecosystem. Those who find Garmin\'s interface unintuitive.',
     specifications: {
       'Brand': 'Garmin',
@@ -1162,7 +1162,7 @@ Garmin\'s Body Battery metric — which estimates your energy reserves based on 
     authorSlug: 'maya-chen',
     reviewStatus: 'verified',
     bestFor: ['Athletes', 'Physical therapy patients', 'Chronic muscle tension sufferers'],
-    summary: 'The Theragun PRO Plus is the most powerful and feature-rich massage gun available. Its heated tip and Smart Percussion technology make it the ultimate recovery tool for serious athletes.',
+    summary: 'The Theragun PRO Plus includes a heated tip and Smart Percussion features. It is one option to compare by attachments, settings, size, noise, warranty, and intended use; it does not guarantee recovery or performance outcomes.',
     fullReview: `The Theragun PRO Plus represents the pinnacle of percussive therapy devices. The 60 lbs of stall force means it won\'t stall even when you press hard into dense muscle tissue — a common issue with cheaper massage guns. The 16mm amplitude drives deep into muscles, reaching layers that surface-level vibration devices simply can\'t touch.
 
 The new heated tip attachment is a game-changer. Combining heat therapy with percussive massage is something that used to require two separate devices. The heat promotes blood flow and relaxes tight muscles, while the percussion breaks up adhesions and speeds recovery. The effect is noticeably more effective than percussion alone, especially for chronic tension areas like the shoulders and lower back.
@@ -1414,7 +1414,7 @@ The 1,000-gallon capacity means this will last the average person years of occas
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Beach trips', 'Camping', 'Backyard gatherings'],
-    summary: 'The JBL Charge 5 is the portable Bluetooth speaker option. It sounds great, survives any weather, charges your phone, and plays for 20 hours straight.',
+    summary: 'The JBL Charge 5 is a portable Bluetooth speaker with a stated battery estimate, water- and dust-resistance rating, and power-bank feature. Actual battery life and durability depend on volume, settings, exposure, and use.',
     fullReview: `The JBL Charge 5 hits the sweet spot of portable audio: big enough to fill a room or a campsite with sound, small enough to toss in a backpack. The dedicated woofer and tweeter produce a more balanced soundstage than previous Charge models, with clearer mids and highs that don\'t get lost in the bass.
 
 And there is plenty of bass — JBL\'s signature sound is bass-forward, and the dual passive radiators push impressive low end for the size. At moderate volumes, the sound is balanced and enjoyable. Crank it to maximum, and the bass can dominate, but that\'s par for the course in this category.
@@ -1454,8 +1454,8 @@ The manufacturer-stated IP67 rating describes dust protection and defined immers
       'Multipoint': 'Yes — 2 Devices',
     },
     pros: [
-      'Outstanding sound quality — best in class for wireless',
-      '45-hour battery life is exceptional',
+      'Wireless audio features and supported codecs',
+      'Manufacturer-stated battery life of up to 45 hours',
       'Supports virtually all high-res codecs',
       'Adjustable ANC with transparency mode',
       'Comfortable for extended listening',
@@ -1476,7 +1476,7 @@ The manufacturer-stated IP67 rating describes dust protection and defined immers
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Audiophiles', 'Music producers on the go', 'Long-haul travelers'],
-    summary: 'The Shure AONIC 50 Gen 2 is the best-sounding wireless headphone available. Its 45-hour battery and codec support make it the audiophile\'s wireless choice.',
+    summary: 'The Shure AONIC 50 Gen 2 is a wireless over-ear headphone option with multiple supported audio codecs and a manufacturer-stated battery estimate. Its 45-hour battery and codec support make it the audiophile\'s wireless choice.',
     fullReview: `Shure has been making professional audio equipment for nearly a century, and the AONIC 50 Gen 2 brings that expertise to the consumer wireless headphone market. The sound quality is simply in a different class from most wireless headphones — rich, detailed, and effortlessly dynamic. Whether you\'re listening to orchestral music, electronic production, or vocal jazz, the AONIC 50 reveals details that other headphones gloss over.
 
 The codec support is comprehensive: LDAC for high-res Android streaming, aptX Adaptive for low-latency gaming and video, and AAC for Apple devices. This flexibility ensures you get the audio performance supported by your device and streaming source regardless of your source device. The 45-hour battery life is remarkable — nearly double the Bose QC Ultra and Sony XM5. You can go a full work week between charges.
@@ -1519,7 +1519,7 @@ The adjustable ANC is good but not class-leading. It effectively reduces low-fre
     },
     pros: [
       'Sleek, minimalist design with premium feel',
-      'Hinomoto spinner wheels are incredibly smooth',
+      'Hinomoto spinner wheels',
       'Antibacterial interior lining is unique and practical',
       'Aerospace-grade polycarbonate is lightweight and tough',
       '4-position telescopic handle suits all heights',
@@ -1545,7 +1545,7 @@ The adjustable ANC is good but not class-leading. It effectively reduces low-fre
 
 The Hinomoto spinner wheels are the same Japanese-made wheels found on luggage costing twice as much. They\'re buttery smooth and virtually silent, rolling effortlessly across any surface. The 4-position aluminum telescopic handle is a thoughtful upgrade over the typical 2-position design, accommodating travelers from about 5\'2" to 6\'4" comfortably.
 
-The interior is where Monos differentiates itself. The antibacterial microfiber lining is treated with an antimicrobial agent that inhibits bacterial growth — a feature that sounds gimmicky until you consider how many germs your luggage picks up in airports and hotel rooms. The compression panel and mesh divider keep contents organized, and the YKK zippers feel robust.`,
+The interior is where Monos differentiates itself. The interior includes a microfiber lining. Check the current manufacturer specification for material and care details. The compression panel and mesh divider keep contents organized, and the YKK zippers feel robust.`,
     whoIsItFor: 'Travelers who want luggage that looks as good as it performs. People who take 4-7 day trips and need slightly more capacity than a standard carry-on. Design enthusiasts who appreciate thoughtful details.',
     whoShouldSkip: 'Travelers who frequently fly on airlines with strict carry-on size limits (the Plus may be slightly too large). Those who need expandability or exterior pockets. Budget-conscious buyers.',
     specifications: {

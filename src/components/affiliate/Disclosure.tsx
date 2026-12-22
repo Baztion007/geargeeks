@@ -18,7 +18,7 @@ export function Disclosure({ compact = false }: { compact?: boolean }) {
       <p className="text-sm text-amber-800">
         <strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. GearGeekz may also earn commissions from qualifying purchases
         through affiliate links to Amazon, Walmart, Best Buy, and other retailers. This does not affect
-        our editorial independence — our recommendations are based on research, comparison, and expert evaluation.
+        our editorial approach — our recommendations are based on published product information, manufacturer documentation, and available independent coverage.
       </p>
     </div>
   );
@@ -30,8 +30,7 @@ export function EditorialIndependence() {
       <Info className="text-emerald-600 shrink-0 mt-0.5" size={16} />
       <p className="text-sm text-emerald-800">
         <strong>Editorial Independence:</strong> While GearGeekz may earn commissions from qualifying purchases
-        through affiliate partnerships with multiple retailers, our recommendations are based on research,
-        comparison, and editorial evaluation. Affiliate commissions do not influence our rankings or recommendations.
+        through affiliate partnerships with multiple retailers, our recommendations are based on published product information and comparison. We disclose affiliate relationships so readers can take them into account.
       </p>
     </div>
   );
