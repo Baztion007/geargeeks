@@ -2,92 +2,48 @@
 
 import { create } from 'zustand';
 
-const SESSION_KEY = 'gs_admin_session';
-const TOKEN_KEY = 'gs_admin_token';
-
-// ─── Types ─────────────────────────────────────────────────────────────────────
-
 interface AdminAuthState {
   isAuthenticated: boolean;
   isChecking: boolean;
-  token: string | null;
   loginError: string | null;
   lockoutRemainingMs: number | null;
   login: (password: string) => Promise<{ success: boolean; error?: string; lockoutRemainingMs?: number }>;
   logout: () => Promise<void>;
   checkSession: () => Promise<void>;
-  refreshToken: () => Promise<void>;
 }
 
-// ─── Storage helpers ───────────────────────────────────────────────────────────
-
-function getStoredToken(): string | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    return localStorage.getItem(TOKEN_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function setStoredToken(token: string) {
-  if (typeof window === 'undefined') return;
-  try {
-    localStorage.setItem(TOKEN_KEY, token);
-  } catch {
-    // ignore
-  }
-}
-
-function clearStoredToken() {
-  if (typeof window === 'undefined') return;
-  try {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(SESSION_KEY);
-  } catch {
-    // ignore
-  }
-}
-
-// ─── Idle timeout ──────────────────────────────────────────────────────────────
-
+const IDLE_TIMEOUT = 30 * 60 * 1000;
 let idleTimer: ReturnType<typeof setTimeout> | null = null;
-const IDLE_TIMEOUT = 30 * 60 * 1000; // 30 minutes (matches server-side)
+let activityHandler: (() => void) | null = null;
+
+function stopIdleTimer() {
+  if (idleTimer) clearTimeout(idleTimer);
+  idleTimer = null;
+  if (activityHandler && typeof window !== 'undefined') {
+    ['mousedown', 'keydown', 'scroll', 'touchstart', 'click'].forEach((event) =>
+      window.removeEventListener(event, activityHandler!)
+    );
+  }
+  activityHandler = null;
+}
 
 function startIdleTimer(onIdle: () => void) {
+  if (typeof window === 'undefined') return;
   stopIdleTimer();
-
   const resetTimer = () => {
     if (idleTimer) clearTimeout(idleTimer);
     idleTimer = setTimeout(onIdle, IDLE_TIMEOUT);
   };
-
-  // Listen for user activity
-  const events = ['mousedown', 'keydown', 'scroll', 'touchstart', 'click'];
-  events.forEach((event) => {
-    window.addEventListener(event, resetTimer, { passive: true });
-  });
-
+  activityHandler = resetTimer;
+  ['mousedown', 'keydown', 'scroll', 'touchstart', 'click'].forEach((event) =>
+    window.addEventListener(event, resetTimer, { passive: true })
+  );
   resetTimer();
 }
-
-function stopIdleTimer() {
-  if (idleTimer) {
-    clearTimeout(idleTimer);
-    idleTimer = null;
-  }
-  const events = ['mousedown', 'keydown', 'scroll', 'touchstart', 'click'];
-  events.forEach((event) => {
-    window.removeEventListener(event, () => {}, false);
-  });
-}
-
-// ─── Zustand Store ─────────────────────────────────────────────────────────────
 
 export const useAdminAuth = create<AdminAuthState>((set, get) => ({
   isAuthenticated: false,
   isChecking: true,
-  token: null,
   loginError: null,
   lockoutRemainingMs: null,
 
@@ -96,122 +52,55 @@ export const useAdminAuth = create<AdminAuthState>((set, get) => ({
       const res = await fetch('/api/admin/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
         body: JSON.stringify({ password }),
       });
-
       const data = await res.json();
-
-      if (data.success && data.token) {
-        setStoredToken(data.token);
-        set({
-          isAuthenticated: true,
-          token: data.token,
-          loginError: null,
-          lockoutRemainingMs: null,
-        });
-
-        // Start idle timer
-        startIdleTimer(() => {
-          get().logout();
-        });
-
+      if (res.ok && data.success) {
+        set({ isAuthenticated: true, loginError: null, lockoutRemainingMs: null });
+        startIdleTimer(() => { void get().logout(); });
         return { success: true };
       }
-
-      set({
-        loginError: data.error || 'Login failed',
-        lockoutRemainingMs: data.lockoutRemainingMs || null,
-      });
-
-      return {
-        success: false,
-        error: data.error || 'Login failed',
-        lockoutRemainingMs: data.lockoutRemainingMs,
-      };
+      const error = data.error || 'Login failed';
+      set({ loginError: error, lockoutRemainingMs: data.lockoutRemainingMs || null });
+      return { success: false, error, lockoutRemainingMs: data.lockoutRemainingMs };
     } catch {
-      set({ loginError: 'Network error — the server may still be starting up, please try again in a moment' });
-      return { success: false, error: 'Network error — the server may still be starting up, please try again in a moment' };
+      const error = 'Network error — the server may still be starting up, please try again in a moment';
+      set({ loginError: error });
+      return { success: false, error };
     }
   },
 
   logout: async () => {
-    const token = get().token || getStoredToken();
     try {
       await fetch('/api/admin/auth/logout', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token }),
+        credentials: 'same-origin',
       });
     } catch {
-      // ignore network errors on logout
+      // Clear local UI state even if the logout request cannot reach the server.
     }
-
-    clearStoredToken();
     stopIdleTimer();
-    set({ isAuthenticated: false, token: null, loginError: null, lockoutRemainingMs: null });
+    set({ isAuthenticated: false, isChecking: false, loginError: null, lockoutRemainingMs: null });
   },
 
   checkSession: async () => {
-    const token = getStoredToken();
-    if (!token) {
-      set({ isAuthenticated: false, isChecking: false, token: null });
-      return;
-    }
-
     try {
       const res = await fetch('/api/admin/auth/validate', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token }),
+        credentials: 'same-origin',
+        cache: 'no-store',
       });
-
       const data = await res.json();
-
-      if (data.valid) {
-        // Update token if refreshed
-        if (data.refreshedToken) {
-          setStoredToken(data.refreshedToken);
-        }
-        set({
-          isAuthenticated: true,
-          token: data.refreshedToken || token,
-          isChecking: false,
-        });
-
-        // Start idle timer
-        startIdleTimer(() => {
-          get().logout();
-        });
+      if (res.ok && data.valid) {
+        set({ isAuthenticated: true, isChecking: false });
+        startIdleTimer(() => { void get().logout(); });
       } else {
-        clearStoredToken();
         stopIdleTimer();
-        set({ isAuthenticated: false, isChecking: false, token: null });
+        set({ isAuthenticated: false, isChecking: false });
       }
     } catch {
-      // Network error — keep existing token state but mark as checked
       set({ isChecking: false });
-    }
-  },
-
-  refreshToken: async () => {
-    const token = get().token || getStoredToken();
-    if (!token) return;
-
-    try {
-      const res = await fetch('/api/admin/auth/validate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token }),
-      });
-
-      const data = await res.json();
-
-      if (data.valid && data.refreshedToken) {
-        setStoredToken(data.refreshedToken);
-        set({ token: data.refreshedToken });
-      }
-    } catch {
-      // ignore
     }
   },
 }));
