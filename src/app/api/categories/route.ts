@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { ensureSeeded } from '@/lib/auto-seed';
+import { requireAdminSession } from '@/lib/require-admin-session';
 
 // GET /api/categories — List all categories
 export async function GET() {
@@ -21,6 +22,8 @@ export async function GET() {
 
 // POST /api/categories — Create a category
 export async function POST(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
   try {
     const body = await req.json();
 
@@ -56,6 +59,8 @@ export async function POST(req: NextRequest) {
 // PATCH /api/categories — Update a category
 // Body: { slug: string, ...updates }
 export async function PATCH(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
   try {
     const body = await req.json();
     const { slug, ...updates } = body;
@@ -96,6 +101,8 @@ export async function PATCH(req: NextRequest) {
 // DELETE /api/categories — Delete a category
 // Body: { slug: string }
 export async function DELETE(req: NextRequest) {
+  const unauthorized = await requireAdminSession(req);
+  if (unauthorized) return unauthorized;
   try {
     const body = await req.json();
     const { slug } = body;
