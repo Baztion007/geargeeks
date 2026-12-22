@@ -54,6 +54,7 @@ import { generateGuidePageJsonLd, generateGuideMeta } from '@/lib/seo';
 import { JsonLdScript } from '@/components/affiliate/JsonLdScript';
 import { useSeoMeta } from '@/lib/use-seo-meta';
 import { getAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
+import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 import type { Merchant, Product } from '@/lib/types';
 
 // Guide type badge configuration
@@ -488,6 +489,7 @@ export function BuyingGuidePage({ guideSlug }: BuyingGuidePageProps) {
                             color: '#ffffff',
                             opacity: isPrimary ? 1 : 0.85,
                           }}
+                          onClick={() => trackAffiliateClick(r.merchant, product.asin, 'guide-retailer')}
                           onMouseEnter={(e) => {
                             e.currentTarget.style.opacity = '1';
                             e.currentTarget.style.filter = 'brightness(1.1)';
