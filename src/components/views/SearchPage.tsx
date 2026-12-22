@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
-import { useDataStore, useEnsureData, searchProducts, matchesSearchQuery } from '@/lib/data-store';
+import { useDataStore, useEnsureData, searchProducts } from '@/lib/data-store';
+import { matchesSearchQuery } from '@/lib/search-utils';
 import { buyingGuides } from '@/data/buying-guides';
 import { useRouterStore } from '@/lib/router';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
