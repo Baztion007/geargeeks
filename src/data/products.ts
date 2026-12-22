@@ -667,7 +667,7 @@ The universal voltage (100-240V) means it works worldwide — just pair it with 
 
 Sony lists its V2 integrated processor, V1 noise-cancelling chip, and adaptive ANC features for this model. Actual noise reduction depends on fit, settings, firmware, and the sounds around the listener; consult independent measurements of the exact model.
 
-Sound quality is another highlight. The new 8.4mm Dynamic Driver X delivers rich, detailed audio with excellent bass extension and crisp highs. LDAC support means you can stream high-resolution audio from compatible devices. Whether you\'re listening to podcasts or orchestral music, the XM5 handles it all with aplomb.`,
+Sony lists an 8.4mm Dynamic Driver X and LDAC support for compatible devices. The perceived sound depends on fit, source quality, codec, equalizer settings, and personal preference. Whether you\'re listening to podcasts or orchestral music, the XM5 handles it all with aplomb.`,
     whoIsItFor: 'Commuters, frequent flyers, and anyone who values top-tier noise cancellation in an earbud form factor. Audiophiles who want wireless convenience without sacrificing sound quality.',
     whoShouldSkip: 'Android users who rely on aptX (Sony only supports LDAC, AAC, and SBC). Those on a tight budget — there are excellent alternatives at lower price points. People who prefer over-ear headphones for longer sessions.',
     specifications: {
@@ -787,7 +787,7 @@ But comfort is where Bose truly separates itself. The QC Ultra has padded ear cu
     reviewStatus: 'updated',
     bestFor: ['Photographers', 'Video creators', 'Traveling professionals'],
     summary: 'The Samsung T7 Shield is a portable SSD with a manufacturer-stated IP rating. Check the exact capacity, interface, and protection conditions for the model you are considering.',
-    fullReview: `The Samsung T7 Shield takes the already-excellent T7 and wraps it in a rugged, rubberized aluminum shell that can handle real-world abuse. The IP65 rating means it\'s completely dust-tight and can withstand water jets — not just splashes. The manufacturer describes defined dust- and water-resistance conditions; these should not be treated as a guarantee against every type of exposure or damage.
+    fullReview: `The Samsung T7 Shield has a rubberized exterior and an IP65 rating. That rating describes performance under specified dust and water exposure tests; it is not a guarantee against all damage or every type of exposure. The IP65 rating means it\'s completely dust-tight and can withstand water jets — not just splashes. The manufacturer describes defined dust- and water-resistance conditions; these should not be treated as a guarantee against every type of exposure or damage.
 
 Performance matches the standard T7, with read speeds up to 1,050 MB/s and write speeds up to 1,000 MB/s over USB 3.2 Gen 2. Actual transfer times depend on the host device, connection standard, file sizes, and other system conditions; published maximum speeds are not guaranteed in everyday use. The 2TB capacity is generous enough for most travel workflows, whether you\'re backing up photos, storing video footage, or carrying your entire work library.
 
@@ -853,7 +853,7 @@ The rubberized exterior provides excellent grip and absorbs impacts. Samsung rat
 
 The hot-swappable switch sockets mean you can change the typing feel without any soldering. Prefer a clicky blue switch for typing and a linear red for gaming? Swap them in seconds. The included Gateron G Pro switches provide a starting configuration; typing feel and sound vary with switch type, keycaps, desk surface, and personal preference.
 
-Triple connectivity is the Q1 Pro\'s killer feature. Bluetooth 5.1 connects to three devices with easy switching, the 2.4GHz dongle provides low-latency gaming performance, and USB-C offers wired reliability. The 4,000 mAh battery lasts weeks between charges with backlighting, or months without. QMK and VIA support means you can remap every key and create custom layers for different workflows.`,
+The Q1 Pro supports Bluetooth, 2.4GHz wireless, and USB-C connectivity, plus QMK and VIA customisation. Battery life depends on backlighting, connection mode, and use; check the current manufacturer's estimate and configuration.`,
     whoIsItFor: 'Writers and programmers who spend hours typing every day. Mechanical keyboard enthusiasts who want wireless freedom without sacrificing build quality. Multi-device users who switch between computers regularly.',
     whoShouldSkip: 'Casual typers who don\'t notice the difference between mechanical and membrane. Those who need a numpad for data entry. People who want a lightweight, portable keyboard.',
     specifications: {
@@ -1476,7 +1476,7 @@ The manufacturer-stated IP67 rating describes dust protection and defined immers
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Audiophiles', 'Music producers on the go', 'Long-haul travelers'],
-    summary: 'The Shure AONIC 50 Gen 2 is the best-sounding wireless headphone available. Its 45-hour battery and codec support make it the audiophile\'s wireless choice.',
+    summary: 'The Shure AONIC 50 Gen 2 is a wireless over-ear headphone option with multiple supported audio codecs and a manufacturer-stated battery estimate. Its 45-hour battery and codec support make it the audiophile\'s wireless choice.',
     fullReview: `Shure has been making professional audio equipment for nearly a century, and the AONIC 50 Gen 2 brings that expertise to the consumer wireless headphone market. The sound quality is simply in a different class from most wireless headphones — rich, detailed, and effortlessly dynamic. Whether you\'re listening to orchestral music, electronic production, or vocal jazz, the AONIC 50 reveals details that other headphones gloss over.
 
 The codec support is comprehensive: LDAC for high-res Android streaming, aptX Adaptive for low-latency gaming and video, and AAC for Apple devices. This flexibility ensures you get the audio performance supported by your device and streaming source regardless of your source device. The 45-hour battery life is remarkable — nearly double the Bose QC Ultra and Sony XM5. You can go a full work week between charges.
