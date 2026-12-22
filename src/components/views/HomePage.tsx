@@ -121,9 +121,9 @@ function GearFinderCTA() {
               <Target className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl md:text-2xl font-extrabold text-white">
+              <p className="text-lg sm:text-xl md:text-2xl font-extrabold text-white">
                 Not sure what to buy?
-              </h2>
+              </p>
               <p className="text-amber-100 text-sm mt-0.5">
                 Take our 60-second quiz and find the perfect gear for you
               </p>

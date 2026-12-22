@@ -5,7 +5,7 @@ import { ContentPageShell } from '@/components/layout/ContentPageShell';
 const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 
 export const metadata: Metadata = {
-  title: 'Buying Guides | GearGeekz',
+  title: { absolute: 'Buying Guides | GearGeekz' },
   description: 'Browse practical, research-led buying guides and product comparisons to help choose the right gear.',
   alternates: { canonical: `${SITE_URL}/guides` },
   openGraph: {

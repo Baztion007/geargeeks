@@ -53,7 +53,7 @@ There is no universal perfect setup. Make one change at a time, notice what feel
   {
     id: '3',
     slug: 'wireless-earbuds-vs-headphones',
-    title: 'Wireless Earbuds vs Over-Ear Headphones: How to Choose',
+    title: 'Wireless Earbuds vs Over-Ear Headphones',
     excerpt: 'Compare wireless earbuds and over-ear headphones by fit, portability, controls, noise cancellation, battery needs, and everyday use.',
     image: assetUrl('/images/blog-earbuds-vs-headphones.jpg'),
     category: 'Electronics',
@@ -79,7 +79,7 @@ A simple decision rule: choose earbuds if compact size and easy carrying are pri
   {
     id: '4',
     slug: '5-recovery-tools-every-athlete-needs',
-    title: 'Fitness Recovery Gear: What to Consider Before You Buy',
+    title: 'Fitness Recovery Gear: What to Know',
     excerpt: 'A practical, non-medical overview of recovery-related gear, including massage tools, mobility accessories, sleep environment basics, and hydration equipment.',
     image: assetUrl('/images/blog-5-recovery-tools-every-athlete.jpg'),
     category: 'Fitness',
@@ -127,7 +127,7 @@ A simple decision rule: choose earbuds if compact size and easy carrying are pri
   {
     id: '6',
     slug: 'travel-adapter-vs-voltage-converter',
-    title: 'Travel Adapter vs Voltage Converter: What Is the Difference?',
+    title: 'Travel Adapter vs Voltage Converter',
     excerpt: 'Learn what plug adapters and voltage converters do, how to check device input labels, and what to verify before using electronics abroad.',
     image: assetUrl('/images/blog-ultimate-travel-tech-packing-list.jpg'),
     category: 'Travel Gear',
@@ -151,7 +151,7 @@ A simple decision rule: choose earbuds if compact size and easy carrying are pri
   {
     id: '7',
     slug: 'carry-on-luggage-size-guide',
-    title: 'Carry-On Luggage Sizes: What to Measure Before You Fly',
+    title: 'Carry-On Luggage Size Guide',
     excerpt: 'A practical carry-on sizing checklist covering wheels, handles, expandable sections, airline rules, and personal-item dimensions.',
     image: assetUrl('/images/guide-best-carry-on-luggage.jpg'),
     category: 'Travel Gear',
@@ -175,7 +175,7 @@ A simple decision rule: choose earbuds if compact size and easy carrying are pri
   {
     id: '8',
     slug: 'small-home-office-desk-setup',
-    title: 'Small Home Office Desk Setup: Practical Space-Saving Ideas',
+    title: 'Small Home Office Desk Setup Ideas',
     excerpt: 'Plan a compact home-office desk with sensible monitor placement, cable management, lighting, and storage that fits your work.',
     image: assetUrl('/images/blog-how-to-build-perfect-home-office.jpg'),
     category: 'Home & Office',
@@ -199,7 +199,7 @@ A simple decision rule: choose earbuds if compact size and easy carrying are pri
   {
     id: '9',
     slug: 'wireless-headphones-buying-checklist',
-    title: 'Wireless Headphones Buying Checklist: 8 Things to Compare',
+    title: 'Wireless Headphones Buying Checklist',
     excerpt: 'Compare fit, battery estimates, connectivity, controls, noise cancellation, microphones, durability, and warranty before choosing wireless audio.',
     image: assetUrl('/images/blog-earbuds-vs-headphones.jpg'),
     category: 'Electronics',
