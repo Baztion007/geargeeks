@@ -3,7 +3,7 @@ import { matchesSearchQuery } from './search-utils';
 
 describe('matchesSearchQuery', () => {
   test('matches all query terms even when they appear in different fields', () => {
-    expect(matchesSearchQuery('travel power bank', 'Travel accessories portable charging bank')).toBe(true);
+    expect(matchesSearchQuery('travel power bank', 'Travel accessories portable power bank')).toBe(true);
   });
 
   test('does not depend on query word order', () => {
