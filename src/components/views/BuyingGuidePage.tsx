@@ -60,7 +60,7 @@ import type { Merchant, Product } from '@/lib/types';
 const guideTypeConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
   'best-products': { label: 'Best Products', icon: Star, color: 'bg-amber-500 text-white' },
   'comparison': { label: 'Comparison', icon: GitCompare, color: 'bg-emerald-600 text-white' },
-  'brand-review': { label: 'Brand Review', icon: Tag, color: 'bg-violet-600 text-white' },
+  'brand-review': { label: 'Brand Overview', icon: Tag, color: 'bg-violet-600 text-white' },
   'category-guide': { label: 'Category Guide', icon: BookOpen, color: 'bg-sky-600 text-white' },
 };
 

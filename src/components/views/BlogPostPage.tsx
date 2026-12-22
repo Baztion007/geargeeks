@@ -7,6 +7,7 @@ import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
 import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useDataStore, useEnsureData, getRelatedPosts } from '@/lib/data-store';
 import { getAuthorBySlug } from '@/data/authors';
+import { buyingGuides } from '@/data/buying-guides';
 import { useRouterStore } from '@/lib/router';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -106,7 +107,9 @@ function TableOfContents({ content }: { content: string }) {
   // Create TOC entries from content - use first few paragraphs as sections
   const sections = paragraphs.slice(0, 6).map((p, i) => {
     const firstLine = p.split('\n')[0];
-    const title = firstLine.length > 60 ? firstLine.substring(0, 57) + '...' : firstLine;
+    const headingMatch = firstLine.match(/^\*\*(.+?)\*\*/);
+    const rawTitle = headingMatch ? headingMatch[1] : firstLine;
+    const title = rawTitle.length > 60 ? rawTitle.substring(0, 57) + '...' : rawTitle;
     return { id: `section-${i}`, title };
   });
 
@@ -148,6 +151,7 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
   const goToBlog = useRouterStore((s) => s.goToPage);
   const goToAuthor = useRouterStore((s) => s.goToAuthor);
   const goToBlogPost = useRouterStore((s) => s.goToBlogPost);
+  const goToBuyingGuide = useRouterStore((s) => s.goToBuyingGuide);
   const goToProduct = useRouterStore((s) => s.goToProduct);
 
   // Update SEO meta tags for this blog post
@@ -185,6 +189,18 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
 
   const author = getAuthorBySlug(post.authorSlug);
   const relatedPosts = getRelatedPosts(blogPosts, postSlug, 3);
+  const relatedGuideSlugs: Record<string, string[]> = {
+    'ultimate-travel-tech-packing-list-2026': ['best-travel-gadgets-2026'],
+    'how-to-choose-a-travel-power-bank': ['best-travel-gadgets-2026', 'is-anker-worth-it'],
+    'travel-adapter-vs-voltage-converter': ['best-travel-gadgets-2026'],
+    'carry-on-luggage-size-guide': ['best-carry-on-luggage', 'how-to-choose-travel-backpack'],
+    'wireless-earbuds-vs-headphones': ['best-noise-cancelling-headphones', 'sony-vs-bose-headphones'],
+    'wireless-headphones-buying-checklist': ['best-noise-cancelling-headphones', 'sony-vs-bose-headphones'],
+  };
+  const relatedGuides = (relatedGuideSlugs[postSlug] || [])
+    .map((slug) => buyingGuides.find((guide) => guide.slug === slug))
+    .filter((guide): guide is (typeof buyingGuides)[number] => Boolean(guide));
+
   const readTime = post.readingTime ? `${post.readingTime} min read` : getReadTime(post.content);
 
   // Split content into paragraphs
@@ -268,13 +284,36 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
               {/* Table of Contents */}
               <TableOfContents content={post.content} />
 
+              <aside className="rounded-lg border border-sky-200 dark:border-sky-900 bg-sky-50 dark:bg-sky-950/30 px-4 py-3 mb-5">
+                <p className="text-xs sm:text-sm text-sky-900 dark:text-sky-200 leading-relaxed">
+                  <strong>Research approach:</strong> GearGeekz articles use published product information, manufacturer documentation, and available independent coverage. We do not claim hands-on testing unless a specific test is clearly described.
+                </p>
+              </aside>
+
               {/* Article Content */}
               <div className="prose prose-gray max-w-none" itemProp="articleBody">
-                {paragraphs.map((paragraph, idx) => (
-                  <p key={idx} id={`section-${idx}`} className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4 scroll-mt-4">
-                    {paragraph}
-                  </p>
-                ))}
+                {paragraphs.map((paragraph, idx) => {
+                  const headingMatch = paragraph.match(/^\*\*(.+?)\*\*\s*([\s\S]*)$/);
+                  if (headingMatch) {
+                    return (
+                      <section key={idx} id={`section-${idx}`} className="mb-5 scroll-mt-4">
+                        <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-2">
+                          {headingMatch[1]}
+                        </h2>
+                        {headingMatch[2] && (
+                          <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+                            {headingMatch[2]}
+                          </p>
+                        )}
+                      </section>
+                    );
+                  }
+                  return (
+                    <p key={idx} id={`section-${idx}`} className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4 scroll-mt-4">
+                      {paragraph}
+                    </p>
+                  );
+                })}
               </div>
 
               {/* Sources and further reading */}
@@ -426,9 +465,13 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
                 <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Related Articles</p>
                 <div className="space-y-4">
                   {relatedPosts.map((relPost) => (
-                    <button
+                    <a
                       key={relPost.id}
-                      onClick={() => goToBlogPost(relPost.slug)}
+                      href={`/blog/${relPost.slug}`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        goToBlogPost(relPost.slug);
+                      }}
                       className="block w-full text-left group"
                     >
                       <div className="flex items-start gap-3">
@@ -446,10 +489,40 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
                           </div>
                         </div>
                       </div>
-                    </button>
+                    </a>
                   ))}
                 </div>
               </div>
+            )}
+
+            {/* Contextual buying guides — reciprocal internal links */}
+            {relatedGuides.length > 0 && (
+              <section aria-labelledby="related-guides-heading" className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-6">
+                <h2 id="related-guides-heading" className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
+                  Related Buying Guides
+                </h2>
+                <ul className="space-y-3">
+                  {relatedGuides.map((guide) => (
+                    <li key={guide.slug}>
+                      <a
+                        href={`/guides/${guide.slug}`}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          goToBuyingGuide(guide.slug);
+                        }}
+                        className="group block"
+                      >
+                        <span className="block text-sm font-semibold text-gray-900 dark:text-white group-hover:text-[#c7511f] transition-colors">
+                          {guide.title}
+                        </span>
+                        <span className="block text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">
+                          {guide.excerpt}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             )}
 
             {/* Back to Blog */}
