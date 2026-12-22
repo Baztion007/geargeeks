@@ -82,9 +82,6 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
   const brands = useDataStore((s) => s.brands);
   const blogPosts = useDataStore((s) => s.blogPosts);
   const category = categories.find((c) => c.slug === categorySlug);
-  const goToCategory = useRouterStore((s) => s.goToCategory);
-  const goToBuyingGuide = useRouterStore((s) => s.goToBuyingGuide);
-  const goToBrand = useRouterStore((s) => s.goToBrand);
   const goToBlogPost = useRouterStore((s) => s.goToBlogPost);
 
   // Update SEO meta tags for this category
@@ -294,11 +291,9 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
             </h2>
             <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
               {categoryGuides.map((guide) => (
-                <Card
-                  key={guide.id}
-                  className="group cursor-pointer shrink-0 w-72 hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 card-hover-lift"
-                  onClick={() => goToBuyingGuide(guide.slug)}
-                >
+                <a key={guide.id} href={`/guides/${guide.slug}`} className="block shrink-0 w-72">
+                  <Card className="group hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 card-hover-lift">
+
                   <div className="aspect-video overflow-hidden relative">
                     <img
                       src={guide.image}
@@ -335,6 +330,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
                     </div>
                   </CardContent>
                 </Card>
+                  </a>
               ))}
             </div>
           </div>
@@ -526,16 +522,10 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
             </h3>
             <div className="flex flex-wrap gap-2">
               {relatedCategories.map((cat) => (
-                <Button
-                  key={cat.slug}
-                  variant="outline"
-                  size="sm"
-                  onClick={() => goToCategory(cat.slug)}
-                  className="text-xs text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-amber-500 hover:text-amber-600 dark:hover:border-amber-400 dark:hover:text-amber-400"
-                >
+                <a key={cat.slug} href={`/categories/${cat.slug}`} className="inline-flex items-center rounded-md border px-3 py-2 text-xs text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-amber-500 hover:text-amber-600 dark:hover:border-amber-400 dark:hover:text-amber-400">
                   {cat.name}
                   <ArrowRight className="w-3 h-3 ml-1" />
-                </Button>
+                </a>
               ))}
             </div>
           </div>
@@ -549,16 +539,10 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
             </h3>
             <div className="flex flex-wrap gap-2">
               {categoryBrands.map((brand) => (
-                <Button
-                  key={brand.slug}
-                  variant="outline"
-                  size="sm"
-                  onClick={() => goToBrand(brand.slug)}
-                  className="text-xs text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-amber-500 hover:text-amber-600 dark:hover:border-amber-400 dark:hover:text-amber-400"
-                >
+                <a key={brand.slug} href={`/brands/${brand.slug}`} className="inline-flex items-center rounded-md border px-3 py-2 text-xs text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-amber-500 hover:text-amber-600 dark:hover:border-amber-400 dark:hover:text-amber-400">
                   {brand.name}
                   <ChevronRight className="w-3 h-3 ml-1" />
-                </Button>
+                </a>
               ))}
             </div>
           </div>
