@@ -464,19 +464,26 @@ export function getBlogPostBySlug(posts: BlogPost[], slug: string): BlogPost | u
 
 export function getRelatedPosts(posts: BlogPost[], currentSlug: string, limit = 3): BlogPost[] {
   const current = getBlogPostBySlug(posts, currentSlug);
-  if (!current) return posts.slice(0, limit);
+  if (!current || limit <= 0) return [];
 
-  const scored = posts
-    .filter((p) => p.slug !== currentSlug)
-    .map((p) => {
-      let score = 0;
-      if (p.category === current.category) score += 3;
-      score += p.tags.filter((t) => current.tags.includes(t)).length;
-      return { post: p, score };
+  const currentTags = new Set(current.tags.map((tag) => tag.trim().toLowerCase()).filter(Boolean));
+  return posts
+    .filter((post) => post.slug !== currentSlug)
+    .map((post) => {
+      const sharedTags = post.tags.filter((tag) => currentTags.has(tag.trim().toLowerCase())).length;
+      const categoryMatch = post.category.trim().toLowerCase() === current.category.trim().toLowerCase();
+      return { post, score: sharedTags * 2 + (categoryMatch ? 3 : 0), sharedTags, categoryMatch };
     })
-    .sort((a, b) => b.score - a.score);
-
-  return scored.slice(0, limit).map((s) => s.post);
+    // Do not fill the module with unrelated articles just to reach its display limit.
+    .filter((item) => item.score > 0)
+    .sort((a, b) =>
+      b.score - a.score ||
+      Number(b.categoryMatch) - Number(a.categoryMatch) ||
+      b.sharedTags - a.sharedTags ||
+      a.post.title.localeCompare(b.post.title)
+    )
+    .slice(0, limit)
+    .map((item) => item.post);
 }
 
 export function searchProducts(products: Product[], query: string): Product[] {

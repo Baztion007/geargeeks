@@ -160,11 +160,20 @@ export function BlogPostPage({ postSlug }: { postSlug: string }) {
   // Find related products by matching tags — must be before conditional return
   const relatedProducts = useMemo(() => {
     if (!post) return [];
-    const matched = products
-      .filter((p) => p.tags.some((t) => post.tags.includes(t)))
-      .slice(0, 6);
-    return matched.length > 0 ? matched : products.slice(0, 6);
-  }, [postSlug, post]);
+
+    const articleTags = new Set(post.tags.map((tag) => tag.trim().toLowerCase()).filter(Boolean));
+    return products
+      .map((product) => {
+        const sharedTags = product.tags.filter((tag) => articleTags.has(tag.trim().toLowerCase())).length;
+        const categoryMatch = product.category.trim().toLowerCase() === post.category.trim().toLowerCase();
+        return { product, score: sharedTags * 2 + (categoryMatch ? 2 : 0) };
+      })
+      // Only show products with a real tag or category relationship to this article.
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score || a.product.title.localeCompare(b.product.title))
+      .slice(0, 6)
+      .map((item) => item.product);
+  }, [products, post]);
 
   if (!post) {
     return (
