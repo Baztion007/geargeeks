@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   publisher: "GearGeekz",
   metadataBase: new URL("https://geargeekz.ridgepix.workers.dev"),
   alternates: {
-    canonical: "/",
+    canonical: "https://geargeekz.ridgepix.workers.dev/",
   },
   icons: {
     icon: assetUrl("/logo.svg"),
