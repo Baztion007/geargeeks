@@ -152,7 +152,7 @@ This comparison is based on published specifications, manufacturer documentation
       {
         useCase: 'Long-haul flights and all-day office use',
         recommendation: 'Bose QuietComfort Ultra',
-        reason: 'The QC Ultra\'s unmatched comfort and best-in-class over-ear ANC make it ideal for extended wear. You can sleep in these on a plane, then wear them for a full workday without fatigue.',
+        reason: 'The QC Ultra is an over-ear option with active noise cancellation. Comfort depends on fit, heat, clamping force, and wearing time; try the headphones if possible or check the retailer's return policy.',
       },
       {
         useCase: 'Commuting and everyday portability',
@@ -301,7 +301,7 @@ This guide explains the main selection criteria using product documentation and 
     id: '6',
     slug: 'is-anker-worth-it',
     title: 'Is Anker Worth It? A Brand Deep Dive',
-    excerpt: 'We examine whether Anker\'s premium charging products live up to the hype and the price, from power banks to GaN chargers.',
+    excerpt: 'This guide compares selected Anker charging products by published specifications, compatibility, and practical buying considerations.',
     image: assetUrl('/images/guide-anker-brand.jpg'),
     category: 'Travel Gadgets',
     categorySlug: 'travel-gadgets',
