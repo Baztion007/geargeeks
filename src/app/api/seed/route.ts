@@ -86,6 +86,7 @@ const CREATE_TABLES_SQL = [
     updatedAt TEXT DEFAULT '',
     authorSlug TEXT DEFAULT '',
     tags TEXT DEFAULT '[]',
+    sources TEXT DEFAULT '[]',
     readingTime INTEGER DEFAULT 5
   )`,
 
@@ -200,6 +201,7 @@ const MIGRATION_SQL = [
   'ALTER TABLE BlogPost ADD COLUMN authorSlug TEXT DEFAULT ""',
   'ALTER TABLE BlogPost ADD COLUMN tags TEXT DEFAULT "[]"',
   'ALTER TABLE BlogPost ADD COLUMN readingTime INTEGER DEFAULT 5',
+  'ALTER TABLE BlogPost ADD COLUMN sources TEXT DEFAULT "[]"',
 
   // contact_messages table
   'ALTER TABLE contact_messages ADD COLUMN ip_address TEXT',
@@ -504,6 +506,7 @@ export async function POST(req: NextRequest) {
             updatedAt: post.updatedAt || new Date().toISOString(),
             authorSlug: post.authorSlug,
             tags: JSON.stringify(post.tags || []),
+            sources: JSON.stringify(post.sources || []),
             readingTime: post.readingTime || 5,
           };
 

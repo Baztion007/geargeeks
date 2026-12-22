@@ -184,6 +184,18 @@ function parseBrand(raw: Record<string, unknown>): Brand {
   };
 }
 
+function parseBlogSources(val: unknown): { label: string; url: string }[] {
+  let sources = val;
+  if (typeof sources === 'string') {
+    try { sources = JSON.parse(sources || '[]'); } catch { return []; }
+  }
+  if (!Array.isArray(sources)) return [];
+  return sources
+    .filter((source): source is Record<string, unknown> => !!source && typeof source === 'object')
+    .map((source) => ({ label: String(source.label ?? ''), url: String(source.url ?? '') }))
+    .filter((source) => source.label.length > 0 && source.url.length > 0);
+}
+
 function parseBlogPost(raw: Record<string, unknown>): BlogPost {
   return {
     id: String(raw.id ?? ''),
@@ -198,6 +210,7 @@ function parseBlogPost(raw: Record<string, unknown>): BlogPost {
     authorSlug: String(raw.authorSlug ?? ''),
     tags: parseJsonArray(raw.tags),
     readingTime: Number(raw.readingTime ?? 5),
+    sources: parseBlogSources(raw.sources),
   };
 }
 

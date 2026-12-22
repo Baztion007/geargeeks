@@ -96,6 +96,7 @@ const CREATE_TABLES_SQL = [
     updatedAt TEXT DEFAULT '',
     authorSlug TEXT DEFAULT '',
     tags TEXT DEFAULT '[]',
+    sources TEXT DEFAULT '[]',
     readingTime INTEGER DEFAULT 5
   )`,
   `CREATE TABLE IF NOT EXISTS contact_messages (
@@ -453,6 +454,7 @@ async function seedBlogPosts(): Promise<number> {
             updatedAt: post.updatedAt || new Date().toISOString(),
             authorSlug: post.authorSlug,
             tags: JSON.stringify(post.tags || []),
+            sources: JSON.stringify(post.sources || []),
             readingTime: post.readingTime || 5,
           },
         });
@@ -482,6 +484,7 @@ async function seedBlogPosts(): Promise<number> {
           updatedAt: post.updatedAt || new Date().toISOString(),
           authorSlug: post.authorSlug,
           tags: JSON.stringify(post.tags || []),
+          sources: JSON.stringify(post.sources || []),
           readingTime: post.readingTime || 5,
         },
       });
