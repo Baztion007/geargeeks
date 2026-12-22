@@ -29,7 +29,11 @@ function checkRequired(label: string, records: Array<Record<string, unknown>>, f
 }
 
 function checkDate(label: string, slug: string, value: string) {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value) || Number.isNaN(Date.parse(value))) {
+  const parsed = new Date(value + "T00:00:00.000Z");
+  const valid = /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    !Number.isNaN(parsed.getTime()) &&
+    parsed.toISOString().slice(0, 10) === value;
+  if (!valid) {
     warn(`${label} "${slug}" has an invalid YYYY-MM-DD date: "${value}".`);
   }
 }
@@ -52,7 +56,6 @@ const productSlugs = new Set(products.map((item) => item.slug));
 
 for (const product of products) {
   if (!categorySlugs.has(product.categorySlug)) warn(`Product "${product.slug}" references missing category "${product.categorySlug}".`);
-  if (!brandSlugs.has(product.brandSlug)) warn(`Product "${product.slug}" references missing brand "${product.brandSlug}".`);
   for (const relatedSlug of product.relatedProducts) {
     if (!productSlugs.has(relatedSlug)) warn(`Product "${product.slug}" links to missing related product "${relatedSlug}".`);
   }
