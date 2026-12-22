@@ -486,6 +486,10 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
           </div>
         </div>
 
+        <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+          Products in {category.name}
+        </h2>
+
         {/* ─── Product Grid with Pattern Background ─────────────────────── */}
         {filteredProducts.length > 0 ? (
           <div className="relative rounded-2xl p-4 grid-pattern-bg">
