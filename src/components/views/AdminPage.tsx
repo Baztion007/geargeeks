@@ -389,7 +389,7 @@ function AdminDashboard() {
   const [analyticsDays, setAnalyticsDays] = useState(30);
   const [analyticsLoading, setAnalyticsLoading] = useState(true);
   const [analyticsError, setAnalyticsError] = useState<string | null>(null);
-  const [analytics, setAnalytics] = useState<{ totalClicks: number; clicksByMerchant: Array<{ merchant: string; count: number | string }>; topProducts: Array<{ merchant: string; productId: string; count: number | string }>; topPages: Array<{ pagePath: string; count: number | string }>; campaigns: Array<{ utmSource: string; utmMedium: string; utmCampaign: string; utmTerm: string; utmContent: string; count: number | string }>; clicksByPlacement: Array<{ placement: string; count: number | string }>; recentClicks: Array<{ merchant: string; productId: string; pagePath: string; placement: string; utmSource: string; utmCampaign: string; createdAt: string }> } | null>(null);
+  const [analytics, setAnalytics] = useState<{ totalClicks: number; clicksByMerchant: Array<{ merchant: string; count: number | string }>; topProducts: Array<{ merchant: string; productId: string; count: number | string }>; topPages: Array<{ pagePath: string; count: number | string }>; campaigns: Array<{ utmSource: string; utmMedium: string; utmCampaign: string; utmTerm: string; utmContent: string; count: number | string }>; campaignLandingPages: Array<{ pagePath: string; utmSource: string; utmMedium: string; utmCampaign: string; count: number | string }>; clicksByPlacement: Array<{ placement: string; count: number | string }>; recentClicks: Array<{ merchant: string; productId: string; pagePath: string; placement: string; utmSource: string; utmCampaign: string; createdAt: string }> } | null>(null);
   const [seeding, setSeeding] = useState(false);
   const [seedResult, setSeedResult] = useState<string | null>(null);
 
@@ -803,6 +803,23 @@ function AdminDashboard() {
                             </div>
                           )) : <p className="text-xs text-gray-500 py-2">No UTM-tagged clicks recorded.</p>}
                         </div>
+                      </div>
+                      <div className="mt-4 rounded-lg border border-gray-800 bg-gray-900/60 p-4">
+                        <h3 className="text-sm font-semibold text-white mb-1">Campaign landing page performance</h3>
+                        <p className="mb-3 text-[11px] text-gray-500">Outbound affiliate clicks attributed to each campaign landing page and UTM source. This is click activity, not orders or commissions.</p>
+                        {analytics.campaignLandingPages?.length ? (
+                          <div className="space-y-2">
+                            {analytics.campaignLandingPages.map((item, index) => (
+                              <div key={item.pagePath + item.utmSource + item.utmCampaign + index} className="flex flex-col gap-1 border-b border-gray-800 pb-2 text-sm last:border-0">
+                                <div className="flex items-center justify-between gap-3">
+                                  <span className="truncate text-gray-200" title={item.pagePath}>{item.pagePath}</span>
+                                  <span className="shrink-0 font-semibold text-white">{Number(item.count).toLocaleString()} clicks</span>
+                                </div>
+                                <p className="text-[11px] text-gray-500">{[item.utmSource, item.utmMedium, item.utmCampaign].filter(Boolean).join(' / ') || 'Unattributed campaign'}</p>
+                              </div>
+                            ))}
+                          </div>
+                        ) : <p className="text-xs text-gray-500 py-2">No campaign landing page clicks recorded in this period. Campaign clicks will appear after a visitor follows an affiliate link from a campaign page.</p>}
                       </div>
                       <div>
                         <h3 className="text-sm font-semibold text-white mb-2">Recent outbound clicks</h3>

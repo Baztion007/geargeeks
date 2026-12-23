@@ -50,6 +50,7 @@ async function ensureClickTable() {
   await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_created ON AffiliateClickEvent(createdAt)');
   await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_product ON AffiliateClickEvent(merchant, productId)');
   await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_placement ON AffiliateClickEvent(placement)');
+    await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_campaign_page ON AffiliateClickEvent(pagePath, createdAt)');
 }
 
 export async function POST(request: NextRequest) {
