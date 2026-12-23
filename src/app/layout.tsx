@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { assetUrl } from "@/lib/utils";
 import { generateOrganizationJsonLd, siteData } from "@/lib/affiliate";
 import { CloudflareWebAnalytics } from "@/components/analytics/CloudflareWebAnalytics";
+import { CampaignPageViewTracker } from "@/components/analytics/CampaignPageViewTracker";
 import { RSS_FEED_URL } from "@/lib/site-feeds";
 
 const geistSans = Geist({
@@ -124,6 +125,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <CampaignPageViewTracker />
         <CloudflareWebAnalytics />
         <Toaster />
       </body>

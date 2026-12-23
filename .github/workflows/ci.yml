@@ -73,6 +73,9 @@ jobs:
       - name: Test campaign link generation
         run: bun test src/lib/campaign-links.test.ts
 
+      - name: Test campaign page view validation
+        run: bun test src/lib/campaign-pageviews.test.ts
+
       - name: Run ESLint
         run: bun run lint
 
