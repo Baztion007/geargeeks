@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { products, getProductBySlug } from '@/data/products';
 import type { Product } from '@/lib/types';
+import { enrichKnownProduct } from '@/lib/product-enrichments';
 import ProductDetailPage from '@/components/views/ProductDetailPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
@@ -18,11 +19,11 @@ async function findProduct(slug: string) {
   const fallback = getProductBySlug(slug);
   try {
     const record = await db.product.findUnique({ where: { slug } });
-    if (record) return { ...fallback, ...record };
+    if (record) return enrichKnownProduct({ ...fallback, ...record } as Product);
   } catch {
     // Keep statically authored catalogue pages available if the database is unavailable.
   }
-  return fallback;
+  return fallback ? enrichKnownProduct(fallback) : undefined;
 }
 
 export function generateStaticParams() {
