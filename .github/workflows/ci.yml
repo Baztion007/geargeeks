@@ -52,6 +52,9 @@ jobs:
       - name: Test relevance-led discovery
         run: bun test src/lib/discovery.test.ts
 
+      - name: Test database-aware sitemap merging
+        run: bun test src/lib/sitemap-utils.test.ts
+
       - name: Run ESLint
         run: bun run lint
 
