@@ -26,6 +26,27 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function GuideRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!getBuyingGuideBySlug(slug)) notFound();
-  return <ContentPageShell><BuyingGuidePage guideSlug={slug} /></ContentPageShell>;
+  const guide = getBuyingGuideBySlug(slug);
+  if (!guide) notFound();
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.title,
+    description: guide.excerpt,
+    image: guide.image ? [guide.image] : undefined,
+    dateModified: guide.updatedAt,
+    mainEntityOfPage: `${SITE_URL}/guides/${guide.slug}`,
+    publisher: {
+      '@type': 'Organization',
+      name: 'GearGeekz',
+      url: SITE_URL,
+    },
+  };
+  const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\\\u003c');
+  return (
+    <ContentPageShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson }} />
+      <BuyingGuidePage guideSlug={slug} />
+    </ContentPageShell>
+  );
 }
