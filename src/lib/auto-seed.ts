@@ -350,7 +350,6 @@ async function seedBrands(): Promise<number> {
  */
 async function seedProducts(): Promise<number> {
   const count = await db.product.count().catch(() => 0);
-  if (count >= products.length) return count; // Fully seeded
 
   // Helper to build product data from a product object
   function buildProductData(product: typeof products[number]): Record<string, unknown> {
@@ -387,6 +386,27 @@ async function seedProducts(): Promise<number> {
       publishedAt: product.publishedAt || new Date().toISOString(),
     };
   }
+
+  // Keep the existing Anker product record in sync with the corrected static catalogue.
+  // The product slug stays stable so existing links and analytics continue to work.
+  if (count > 0) {
+    const updatedAnker = products.find((product) => product.slug === 'anker-737-power-bank');
+    if (updatedAnker) {
+      try {
+        const existingAnker = await db.product.findUnique({ where: { slug: updatedAnker.slug } });
+        if (existingAnker) {
+          await db.product.update({
+            where: { slug: updatedAnker.slug },
+            data: buildProductData(updatedAnker),
+          });
+        }
+      } catch (error) {
+        console.warn('[auto-seed] Anker product refresh skipped:', error instanceof Error ? error.message?.substring(0, 80) : String(error));
+      }
+    }
+  }
+
+  if (count >= products.length) return count; // Fully seeded
 
   // If partially seeded, find and seed missing products
   if (count > 0) {
