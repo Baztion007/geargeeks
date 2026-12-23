@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert';
-import { campaignPages, getCampaignPage } from '@/data/campaign-pages';
+import { campaignPages, getCampaignPage } from '../data/campaign-pages';
 
 assert.equal(campaignPages.length, 3);
 assert.equal(new Set(campaignPages.map((page) => page.slug)).size, campaignPages.length);
