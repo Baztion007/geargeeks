@@ -11,7 +11,7 @@ import { CheckPriceButton, ViewLatestDealButton } from '@/components/affiliate/A
 import { StarRating } from '@/components/affiliate/RatingBar';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { UserReviewsSection } from '@/components/affiliate/UserReviewsSection';
-import { getAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
+import { getProductAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -429,7 +429,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
   ];
 
   const merchantName = getMerchantName(product.merchant);
-  const affiliateUrl = getAffiliateUrl({ merchant: product.merchant, productId: product.asin });
+  const affiliateUrl = getProductAffiliateUrl({ merchant: product.merchant, productId: product.asin, productTitle: product.title });
   const affiliateLinkProps = getAffiliateLinkProps(affiliateUrl);
 
   return (
