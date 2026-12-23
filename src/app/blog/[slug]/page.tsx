@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function BlogPostRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!(await findBlogPost(slug))) notFound();
-  return <ContentPageShell><BlogPostPage postSlug={slug} initialPost={await findBlogPost(slug) as BlogPost} /></ContentPageShell>;
+  const post = await findBlogPost(slug);
+  if (!post) notFound();
+  return <ContentPageShell><BlogPostPage postSlug={slug} initialPost={post as BlogPost} /></ContentPageShell>;
 }
