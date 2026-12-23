@@ -19,7 +19,15 @@ async function findProduct(slug: string) {
   const fallback = getProductBySlug(slug);
   try {
     const record = await db.product.findUnique({ where: { slug } });
-    if (record) return enrichKnownProduct({ ...fallback, ...record } as Product);
+    if (record) {
+      // Never render the stale pre-migration Anker record on the server while
+      // the first request triggers the guarded database refresh.
+      const isLegacyAnkerRecord = slug === 'anker-737-power-bank'
+        && (record.title === 'Anker 737 Power Bank 24,000 mAh'
+          || (typeof record.image === 'string' && record.image.includes('/images/anker-737-power-bank.jpg')));
+      if (isLegacyAnkerRecord && fallback) return enrichKnownProduct(fallback);
+      return enrichKnownProduct({ ...fallback, ...record } as Product);
+    }
   } catch {
     // Keep statically authored catalogue pages available if the database is unavailable.
   }
