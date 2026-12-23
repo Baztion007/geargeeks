@@ -24,16 +24,6 @@ export function getProductAffiliateUrl(params: { merchant: Merchant; productId: 
   return `https://www.amazon.com/s?${new URLSearchParams({ k: query, tag }).toString()}`;
 }
 
-// Legacy hardcoded tags for backward compatibility (used only when trackingId is provided)
-const AFFILIATE_TAGS: Record<Merchant, string> = {
-  amazon: 'productreview0b-20',
-  walmart: 'productreview0b',
-  bestbuy: 'productreview0b',
-  target: 'productreview0b',
-  rei: 'productreview0b',
-  bhphoto: 'productreview0b',
-};
-
 export type { Merchant };
 
 export function getAffiliateUrl(params: { merchant: Merchant; productId: string; trackingId?: string }): string {
@@ -66,8 +56,8 @@ export function getAffiliateUrl(params: { merchant: Merchant; productId: string;
 
 // Always bypass optional internal redirect/cloaking strategies when a CTA explicitly needs
 // to send shoppers to the retailer. This is especially important for Amazon product buttons.
-export function getDirectAffiliateUrl(params: { merchant: Merchant; productId: string }): string {
-  return generateDirectAffiliateUrl(params.merchant, params.productId);
+export function getDirectAffiliateUrl(params: { merchant: Merchant; productId: string; productTitle?: string }): string {
+  return getProductAffiliateUrl(params);
 }
 
 export function getMerchantName(merchant: Merchant): string {
