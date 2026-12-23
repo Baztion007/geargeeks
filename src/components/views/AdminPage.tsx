@@ -33,6 +33,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { campaignPages } from '@/data/campaign-pages';
+import { buildCampaignTrackingUrl } from '@/lib/campaign-links';
 
 type AdminTab = 'dashboard' | 'products' | 'categories' | 'brands' | 'blog' | 'affiliate' | 'messages';
 
@@ -374,6 +376,88 @@ function ChangePasswordCard() {
             ⚡ Password changes take effect immediately. On Cloudflare Workers, the password resets to the ADMIN_PASSWORD env var on redeployment. Set ADMIN_PASSWORD in your Cloudflare dashboard for a persistent password.
           </p>
         </form>
+      </CardContent>
+    </Card>
+  );
+}
+
+// ─── Campaign Link Builder ─────────────────────────────────────────────────────
+function CampaignLinkBuilder() {
+  const [slug, setSlug] = useState(campaignPages[0]?.slug || 'travel-tech');
+  const [source, setSource] = useState('pinterest');
+  const [medium, setMedium] = useState('social');
+  const [campaign, setCampaign] = useState('geargeekz-december-launch');
+  const [content, setContent] = useState('pin-01');
+  const [copied, setCopied] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  let generatedUrl = '';
+  try {
+    generatedUrl = buildCampaignTrackingUrl({ slug, source, medium, campaign, content });
+  } catch {
+    generatedUrl = '';
+  }
+
+  const copyLink = async () => {
+    if (!generatedUrl) return;
+    try {
+      await navigator.clipboard.writeText(generatedUrl);
+      setCopied(true);
+      setError(null);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
+      setError('Copy was blocked by the browser. Select and copy the link below.');
+    }
+  };
+
+  return (
+    <Card className="bg-gray-900 border-gray-800">
+      <CardHeader className="pb-3">
+        <CardTitle className="text-base text-white flex items-center gap-2">
+          <Link2 size={16} className="text-amber-500" /> Campaign Link Builder
+        </CardTitle>
+        <p className="text-xs text-gray-400">Create tagged links for Pinterest and other social posts. Use the generated GearGeekz URL as the post destination.</p>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        <div className="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label className="mb-1 block text-xs text-gray-400">Campaign landing page</label>
+            <select value={slug} onChange={(event) => setSlug(event.target.value)} className="h-9 w-full rounded-md border border-gray-700 bg-gray-800 px-3 text-sm text-white">
+              {campaignPages.map((page) => <option key={page.slug} value={page.slug}>{page.title}</option>)}
+            </select>
+          </div>
+          <div>
+            <label className="mb-1 block text-xs text-gray-400">Traffic source</label>
+            <select value={source} onChange={(event) => setSource(event.target.value)} className="h-9 w-full rounded-md border border-gray-700 bg-gray-800 px-3 text-sm text-white">
+              {['pinterest', 'instagram', 'tiktok', 'youtube', 'facebook'].map((value) => <option key={value} value={value}>{value}</option>)}
+            </select>
+          </div>
+          <div>
+            <label className="mb-1 block text-xs text-gray-400">Medium</label>
+            <Input value={medium} onChange={(event) => setMedium(event.target.value)} placeholder="social" className="h-9 border-gray-700 bg-gray-800 text-sm text-white" />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs text-gray-400">Campaign name</label>
+            <Input value={campaign} onChange={(event) => setCampaign(event.target.value)} placeholder="geargeekz-december-launch" className="h-9 border-gray-700 bg-gray-800 text-sm text-white" />
+          </div>
+          <div className="sm:col-span-2">
+            <label className="mb-1 block text-xs text-gray-400">Creative identifier (optional)</label>
+            <Input value={content} onChange={(event) => setContent(event.target.value)} placeholder="pin-01-travel-checklist" className="h-9 border-gray-700 bg-gray-800 text-sm text-white" />
+          </div>
+        </div>
+        <div className="rounded-lg border border-gray-700 bg-gray-950/70 p-3">
+          <p className="mb-1 text-[11px] font-medium text-gray-400">Generated destination URL</p>
+          <p className="break-all text-xs leading-relaxed text-gray-200">{generatedUrl || 'Enter a valid source and campaign name to generate a link.'}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button size="sm" onClick={copyLink} disabled={!generatedUrl} className="bg-amber-500 text-gray-950 hover:bg-amber-400">
+            {copied ? <Check size={14} className="mr-1" /> : <Link2 size={14} className="mr-1" />}
+            {copied ? 'Copied' : 'Copy campaign link'}
+          </Button>
+          {error && <span className="text-xs text-amber-300">{error}</span>}
+        </div>
+        <p className="text-[10px] leading-relaxed text-gray-500">Keep the campaign name consistent across a campaign. Change the creative identifier for each pin or video. Attribution is measured when a visitor follows a tracked affiliate link—not when this URL is generated or merely viewed.</p>
       </CardContent>
     </Card>
   );
@@ -843,6 +927,8 @@ function AdminDashboard() {
                   ) : <p className="text-sm text-gray-400">Analytics are not available yet.</p>}
                 </CardContent>
               </Card>
+
+              <CampaignLinkBuilder />
 
               {/* Review Status Breakdown */}
               <div className="grid sm:grid-cols-2 gap-4">

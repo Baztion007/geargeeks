@@ -70,6 +70,9 @@ jobs:
       - name: Test campaign landing page integrity
         run: bun test src/lib/campaign-pages.test.ts
 
+      - name: Test campaign link generation
+        run: bun test src/lib/campaign-links.test.ts
+
       - name: Run ESLint
         run: bun run lint
 
