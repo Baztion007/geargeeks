@@ -27,6 +27,70 @@ import { blogPosts } from '@/data/blog-posts';
 // Track whether auto-seed has been fully completed (all entity types present)
 let _autoSeedCompleted = false;
 let _autoSeedPromise: Promise<void> | null = null;
+let _ankerLegacyRefreshComplete = false;
+let _ankerLegacyRefreshPromise: Promise<void> | null = null;
+
+/**
+ * PR #70's legacy-record refresh must run even when the catalogue is already
+ * fully seeded. Keep this separate from seedProducts(), whose normal seeding
+ * path is skipped for a populated database.
+ */
+async function refreshLegacyAnkerProduct(): Promise<void> {
+  if (_ankerLegacyRefreshComplete) return;
+  if (_ankerLegacyRefreshPromise) return _ankerLegacyRefreshPromise;
+
+  _ankerLegacyRefreshPromise = (async () => {
+    const current = products.find((product) => product.slug === 'anker-737-power-bank');
+    if (!current) return;
+
+    const existing = await db.product.findUnique({ where: { slug: current.slug } });
+    if (!existing) return;
+
+    const legacyTitle = existing.title === 'Anker 737 Power Bank 24,000 mAh';
+    const legacyImage = typeof existing.image === 'string'
+      && existing.image.includes('/images/anker-737-power-bank.jpg');
+    if (!legacyTitle && !legacyImage) return;
+
+    await db.product.update({
+      where: { slug: current.slug },
+      data: {
+        title: current.title,
+        image: current.image,
+        gallery: JSON.stringify(current.gallery || []),
+        excerpt: current.excerpt,
+        category: current.category,
+        categorySlug: current.categorySlug,
+        subcategory: current.subcategory || '',
+        brand: current.brand,
+        brandSlug: current.brandSlug,
+        features: JSON.stringify(current.features || {}),
+        pros: JSON.stringify(current.pros || []),
+        cons: JSON.stringify(current.cons || []),
+        asin: current.asin || '',
+        merchant: current.merchant || 'amazon',
+        tags: JSON.stringify(current.tags || []),
+        updatedAt: current.updatedAt,
+        reviewStatus: current.reviewStatus || 'updated',
+        bestFor: JSON.stringify(current.bestFor || []),
+        summary: current.summary || '',
+        fullReview: current.fullReview || '',
+        whoIsItFor: current.whoIsItFor || '',
+        whoShouldSkip: current.whoShouldSkip || '',
+        specifications: JSON.stringify(current.specifications || {}),
+        relatedProducts: JSON.stringify(current.relatedProducts || []),
+      },
+    });
+    console.log('[auto-seed] Refreshed legacy Anker product record from the corrected catalogue.');
+  })().then(() => {
+    _ankerLegacyRefreshComplete = true;
+  }).catch((error) => {
+    console.warn('[auto-seed] Legacy Anker refresh will retry:', error instanceof Error ? error.message?.substring(0, 100) : String(error));
+  }).finally(() => {
+    _ankerLegacyRefreshPromise = null;
+  });
+
+  return _ankerLegacyRefreshPromise;
+}
 
 // Table creation SQL
 const CREATE_TABLES_SQL = [
@@ -604,6 +668,9 @@ export function getLastAutoSeedError(): string | null {
  * so the next request will try again.
  */
 export async function ensureSeeded(): Promise<void> {
+  // Run the legacy Anker correction even when all database tables are populated.
+  await refreshLegacyAnkerProduct();
+
   // If all entity types are already populated, skip
   if (_autoSeedCompleted) return;
 
