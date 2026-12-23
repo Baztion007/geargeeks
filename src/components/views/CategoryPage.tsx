@@ -114,7 +114,7 @@ export function CategoryPage({ categorySlug, initialCategory }: CategoryPageProp
   // Use the existing bundled kitchen-category image so the hero remains visible.
   const categoryHeroImage = categorySlug === 'kitchen-and-dining'
     ? assetUrl('/images/category-kettles.jpg')
-    : category.image;
+    : category?.image;
 
   const categoryProducts = useMemo(
     () => products.filter((p) => p.categorySlug === categorySlug),
