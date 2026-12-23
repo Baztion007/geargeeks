@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { products, getProductBySlug } from '@/data/products';
+import type { Product } from '@/lib/types';
 import ProductDetailPage from '@/components/views/ProductDetailPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 
@@ -45,5 +46,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProductRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!(await findProduct(slug))) notFound();
-  return <ContentPageShell><ProductDetailPage productSlug={slug} /></ContentPageShell>;
+  return <ContentPageShell><ProductDetailPage productSlug={slug} initialProduct={await findProduct(slug) as Product} /></ContentPageShell>;
 }
