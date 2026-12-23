@@ -5,7 +5,6 @@ import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { buyingGuides } from '@/data/buying-guides';
 import { categories } from '@/data/categories';
 import { getAuthorBySlug } from '@/data/authors';
-import { useRouterStore } from '@/lib/router';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -82,8 +81,6 @@ function isRecentlyAdded(updatedAt: string): boolean {
 }
 
 export function GuidesPage() {
-  const goToBuyingGuide = useRouterStore((s) => s.goToBuyingGuide);
-  const goToCategory = useRouterStore((s) => s.goToCategory);
 
   // Get unique categories from guides
   const guideCategories = Array.from(new Set(buyingGuides.map((g) => g.categorySlug)));
@@ -173,10 +170,10 @@ export function GuidesPage() {
               const count = buyingGuides.filter((guide) => guide.categorySlug === slug).length;
               if (!category) return null;
               return (
-                <button key={slug} type="button" onClick={() => goToCategory(slug)} className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3 text-left hover:border-amber-400 dark:hover:border-amber-500 transition-colors">
+                <a key={slug} href={`/categories/${slug}`} className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3 text-left hover:border-amber-400 dark:hover:border-amber-500 transition-colors">
                   <span className="block text-sm font-semibold text-gray-900 dark:text-white">{category.name}</span>
                   <span className="mt-1 block text-xs text-gray-500 dark:text-gray-400">{count} {count === 1 ? 'guide' : 'guides'} · Browse products</span>
-                </button>
+                </a>
               );
             })}
           </div>
@@ -278,11 +275,10 @@ export function GuidesPage() {
               const readingTimePercent = Math.min((guide.readingTime / MAX_READING_TIME) * 100, 100);
 
               return (
+                <a key={guide.id} href={`/guides/${guide.slug}`} className="block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500">
                 <Card
-                  key={guide.id}
-                  className={`group overflow-hidden hover:shadow-xl transition-all duration-300 border bg-white dark:bg-gray-800 card-hover-lift cursor-pointer relative card-entrance card-entrance-delay-${Math.min(index + 1, 12)}`}
+                  className={`group overflow-hidden hover:shadow-xl transition-all duration-300 border bg-white dark:bg-gray-800 card-hover-lift relative card-entrance card-entrance-delay-${Math.min(index + 1, 12)}`}
                   style={typeConfig ? { borderColor: `var(--guide-accent, #e5e7eb)` } : undefined}
-                  onClick={() => goToBuyingGuide(guide.slug)}
                 >
                   {/* Guide image / fallback */}
                   <div className="relative aspect-[16/9] overflow-hidden bg-gray-100">
@@ -380,6 +376,7 @@ export function GuidesPage() {
                     </div>
                   </CardContent>
                 </Card>
+                </a>
               );
             })}
           </div>
