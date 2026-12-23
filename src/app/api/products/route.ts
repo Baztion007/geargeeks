@@ -141,7 +141,7 @@ export async function GET(req: NextRequest) {
 
     // Products are already parsed by db.ts parseProductRow, but do an extra pass
     // for safety in case any fields weren't parsed
-    const parsed = products.map((p) => enrichKnownProduct(parseProduct(p as Record<string, unknown>) as Product));
+    const parsed = products.map((p) => enrichKnownProduct(parseProduct(p as Record<string, unknown>) as unknown as Product));
 
     return NextResponse.json({ products: parsed, total, limit, offset }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
   } catch (error) {
