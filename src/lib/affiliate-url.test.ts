@@ -9,6 +9,8 @@ assertEqual(isUsableAmazonAsin('B00H7WP2R4'), true, 'accepts a correctly shaped 
 assertEqual(isUsableAmazonAsin('B0EXAMPLE14'), false, 'rejects placeholder ASINs');
 assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'LifeStraw Personal Water Filter' }), 'https://www.amazon.com/dp/B006QF3TW4?tag=productreview0b-20', 'corrects the stale LifeStraw product ASIN');
 assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B0EXAMPLE2', productTitle: 'Away Packing Cubes Set' }), 'https://www.amazon.com/s?k=Away+Packing+Cubes+Set&tag=productreview0b-20', 'uses the product title for placeholder ASIN fallback');
+assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B09NF2JNNR', productTitle: 'Peak Design Travel Backpack 45L' }), 'https://link.amazon/B004ftjGe', 'uses the supplied Peak Design affiliate destination');
+assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B0EXAMPLE99', productTitle: 'Anker Laptop Power Bank, 25,000mAh' }), 'https://link.amazon/B000UjK8c', 'uses the supplied Anker Laptop Power Bank affiliate destination');
 assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B0EXAMPLE14', productTitle: 'LifeStraw Personal Water Filter for Hiking and Travel' }), 'https://www.amazon.com/dp/B006QF3TW4?tag=productreview0b-20', 'recognizes the LifeStraw title variant');
 assertEqual(isUsableAmazonAsin('not-an-asin'), false, 'rejects malformed ASINs');
 
