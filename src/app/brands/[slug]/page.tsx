@@ -5,6 +5,7 @@ import { brands, getBrandBySlug } from '@/data/brands';
 import type { Brand } from '@/lib/types';
 import { BrandPage } from '@/components/views/BrandPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
+import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
 const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 export const dynamicParams = true;
@@ -48,5 +49,6 @@ export default async function BrandRoute({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const brand = await findBrand(slug);
   if (!brand) notFound();
-  return <ContentPageShell><BrandPage brandSlug={slug} initialBrand={brand as Brand} /></ContentPageShell>;
+  const breadcrumbs = createBreadcrumbStructuredData([{ name: 'Home', item: SITE_URL }, { name: 'Brands', item: `${SITE_URL}/brands` }, { name: brand.name, item: `${SITE_URL}/brands/${slug}` }]);
+  return <ContentPageShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} /><BrandPage brandSlug={slug} initialBrand={brand as Brand} /></ContentPageShell>;
 }
