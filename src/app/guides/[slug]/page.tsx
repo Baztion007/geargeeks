@@ -42,7 +42,7 @@ export default async function GuideRoute({ params }: { params: Promise<{ slug: s
       url: SITE_URL,
     },
   };
-  const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\\\u003c');
+  const structuredDataJson = JSON.stringify(structuredData).replace(/</g, String.fromCharCode(92) + 'u003c');
   return (
     <ContentPageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson }} />
