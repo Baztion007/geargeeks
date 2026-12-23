@@ -1,4 +1,5 @@
 import type { Merchant } from '@/lib/types';
+import { resolveCampaignAttribution } from '@/lib/campaign-attribution';
 
 export type AffiliateClickPlacement =
   | 'affiliate-link'
@@ -14,18 +15,16 @@ export function trackAffiliateClick(
   placement: AffiliateClickPlacement = 'affiliate-link',
 ) {
   if (typeof window === 'undefined') return;
-  const params = new URLSearchParams(window.location.search);
-  const campaignValue = (key: string) => (params.get(key) || '').slice(0, 120);
+  const attribution = resolveCampaignAttribution(
+    new URLSearchParams(window.location.search),
+    window.sessionStorage,
+  );
   const payload = {
     merchant,
     productId,
     placement,
     pagePath: window.location.pathname,
-    utmSource: campaignValue('utm_source'),
-    utmMedium: campaignValue('utm_medium'),
-    utmCampaign: campaignValue('utm_campaign'),
-    utmTerm: campaignValue('utm_term'),
-    utmContent: campaignValue('utm_content'),
+    ...attribution,
   };
   try {
     void fetch('/api/affiliate/track', {
