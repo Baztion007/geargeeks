@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db, testConnection } from '@/lib/db';
 import { ensureSeeded } from '@/lib/auto-seed';
 import { requireAdminSession } from '@/lib/require-admin-session';
+import { enrichKnownProduct } from '@/lib/product-enrichments';
+import type { Product } from '@/lib/types';
 
 // JSON string fields that need parsing when reading from DB
 const JSON_ARRAY_FIELDS = ['gallery', 'pros', 'cons', 'tags', 'bestFor', 'relatedProducts'] as const;
@@ -139,7 +141,7 @@ export async function GET(req: NextRequest) {
 
     // Products are already parsed by db.ts parseProductRow, but do an extra pass
     // for safety in case any fields weren't parsed
-    const parsed = products.map((p) => parseProduct(p as Record<string, unknown>));
+    const parsed = products.map((p) => enrichKnownProduct(parseProduct(p as Record<string, unknown>) as unknown as Product));
 
     return NextResponse.json({ products: parsed, total, limit, offset }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
   } catch (error) {
