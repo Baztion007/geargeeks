@@ -6,6 +6,7 @@ import type { Brand } from '@/lib/types';
 import { BrandPage } from '@/components/views/BrandPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
+import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
 const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 export const dynamicParams = true;
