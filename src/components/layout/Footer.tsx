@@ -3,7 +3,7 @@
 import React from 'react';
 import { useRouterStore } from '@/lib/router';
 import { Twitter, Youtube, Rss } from 'lucide-react';
-import { assetUrl } from '@/lib/utils';
+import { RSS_FEED_PATH } from '@/lib/site-feeds';
 
 export function Footer() {
   const goHome = useRouterStore((s) => s.goHome);
@@ -177,7 +177,7 @@ export function Footer() {
               <span aria-hidden="true" className="font-serif font-bold text-xl leading-none">P</span>
             </a>
             <a
-              href={assetUrl("/rss.xml")}
+              href={RSS_FEED_PATH}
               className="w-9 h-9 rounded-full bg-[#232f3e]/80 hover:bg-[#febd69]/15 flex items-center justify-center text-gray-400 hover:text-[#febd69] transition-all duration-200 hover:scale-110"
               aria-label="RSS Feed"
             >

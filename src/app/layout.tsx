@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { assetUrl } from "@/lib/utils";
 import { generateOrganizationJsonLd, siteData } from "@/lib/affiliate";
 import { CloudflareWebAnalytics } from "@/components/analytics/CloudflareWebAnalytics";
+import { RSS_FEED_URL } from "@/lib/site-feeds";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -49,6 +50,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://geargeekz.ridgepix.workers.dev"),
   alternates: {
     canonical: "https://geargeekz.ridgepix.workers.dev/",
+    types: {
+      "application/rss+xml": RSS_FEED_URL,
+    },
   },
   icons: {
     icon: assetUrl("/logo.svg"),
