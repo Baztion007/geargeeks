@@ -6,7 +6,6 @@ import type { Product } from '@/lib/types';
 import ProductDetailPage from '@/components/views/ProductDetailPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
-import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
 const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 export const dynamicParams = true;
@@ -49,6 +48,7 @@ export default async function ProductRoute({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   const product = await findProduct(slug);
   if (!product) notFound();
-  const breadcrumbs = createBreadcrumbStructuredData([{ name: 'Home', item: SITE_URL }, { name: 'Products', item: `${SITE_URL}/products` }, { name: product.title, item: `${SITE_URL}/products/${slug}` }]);
+  const title = textValue(product.title, 'Product');
+  const breadcrumbs = createBreadcrumbStructuredData([{ name: 'Home', item: SITE_URL }, { name: 'Products', item: `${SITE_URL}/products` }, { name: title, item: `${SITE_URL}/products/${slug}` }]);
   return <ContentPageShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} /><ProductDetailPage productSlug={slug} initialProduct={product as Product} /></ContentPageShell>;
 }
