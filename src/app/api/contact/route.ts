@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { requireAdminSession } from '@/lib/require-admin-session';
+import { sendContactNotification } from '@/lib/contact-notification';
 
 // Rate limiting: max 3 messages per IP per hour (kept in-memory for perf)
 const contactRateLimit = new Map<string, { count: number; resetAt: number }>();
@@ -75,15 +76,35 @@ export async function POST(request: NextRequest) {
     }
 
     // Store message in the database
+    const contactMessage = {
+      name: name.trim(),
+      email: email.trim(),
+      subject: typeof subject === 'string' ? subject.trim() : '',
+      message: message.trim(),
+    };
+
     await db.contactMessage.create({
       data: {
-        name: name.trim(),
-        email: email.trim(),
-        subject: (subject || '').trim(),
-        message: message.trim(),
+        ...contactMessage,
         ipAddress: ip,
       },
     });
+
+    // Email is a best-effort notification; the database remains the source of
+    // truth and a mail-provider outage must not discard a visitor's message.
+    const notificationConfig = {
+      apiKey: process.env.RESEND_API_KEY,
+      from: process.env.CONTACT_FROM_EMAIL,
+      to: process.env.CONTACT_NOTIFICATION_EMAIL,
+    };
+    if (notificationConfig.apiKey && notificationConfig.from && notificationConfig.to) {
+      try {
+        const sent = await sendContactNotification(contactMessage, notificationConfig);
+        if (!sent) console.error('GearGeekz contact notification could not be delivered.');
+      } catch {
+        console.error('GearGeekz contact notification provider request failed.');
+      }
+    }
 
     return NextResponse.json({
       success: true,
