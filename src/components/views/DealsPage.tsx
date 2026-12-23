@@ -5,7 +5,7 @@ import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useDataStore, useEnsureData, getTrending, getBestSellers } from '@/lib/data-store';
-import { getAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
+import { getProductAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 import { useRouterStore } from '@/lib/router';
 import { Card, CardContent } from '@/components/ui/card';
@@ -296,7 +296,7 @@ export function DealsPage() {
                   )}
                   <div className="flex flex-wrap items-center gap-3">
                     <a
-                      {...getAffiliateLinkProps(getAffiliateUrl({ merchant: dealOfTheWeek.merchant, productId: dealOfTheWeek.asin }))}
+                      {...getAffiliateLinkProps(getProductAffiliateUrl({ merchant: dealOfTheWeek.merchant, productId: dealOfTheWeek.asin, productTitle: dealOfTheWeek.title }))}
                       className="inline-flex items-center justify-center gap-2 cta-primary cta-sweep rounded-lg font-bold px-6 py-3 text-sm hover:shadow-lg hover:shadow-amber-500/25"
                       onClick={(e) => {
                         e.stopPropagation();
