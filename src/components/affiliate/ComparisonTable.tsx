@@ -350,6 +350,7 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
                   <CheckPriceButton
                     merchant={product.merchant}
                     productId={product.asin}
+                    productTitle={product.title}
                     customUrl={product.priceUrl || product.affiliateUrl || undefined}
                   />
                 </td>
