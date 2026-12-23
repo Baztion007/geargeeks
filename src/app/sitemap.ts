@@ -62,12 +62,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const liveResults = await Promise.allSettled([
-    db.product.findMany({ select: { slug: true, updatedAt: true } }),
-    db.categoryDB.findMany({ select: { slug: true } }),
-    db.brandDB.findMany({ select: { slug: true } }),
-    db.$queryRaw<Array<{ slug: string; updatedAt: string }>>(
-      'SELECT slug, updatedAt FROM BlogPost WHERE slug IS NOT NULL AND slug != ""',
-    ),
+    db.product.findMany(),
+    db.categoryDB.findMany(),
+    db.brandDB.findMany(),
+    db.blogPost.findMany(),
   ]);
 
   const live: SitemapEntry[] = [];
@@ -75,7 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   if (productResult.status === 'fulfilled') {
     for (const item of productResult.value) {
-      if (item.slug) live.push({
+      if (typeof item.slug === 'string' && item.slug) live.push({
         url: `${SITE_URL}/products/${encodeURIComponent(item.slug)}`,
         lastModified: asDate(item.updatedAt),
         changeFrequency: 'weekly',
