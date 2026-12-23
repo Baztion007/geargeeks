@@ -35,6 +35,7 @@ import { rankRelatedCategories } from '@/lib/discovery';
 import { generateCategoryPageJsonLd, generateCategoryMeta } from '@/lib/seo';
 import { JsonLdScript } from '@/components/affiliate/JsonLdScript';
 import { useSeoMeta } from '@/lib/use-seo-meta';
+import { assetUrl } from '@/lib/utils';
 
 interface CategoryPageProps {
   categorySlug: string;
@@ -109,6 +110,11 @@ export function CategoryPage({ categorySlug, initialCategory }: CategoryPageProp
   }, []);
 
   const accentClass = CATEGORY_ACCENT_MAP[categorySlug] || 'category-accent-audio';
+  // The Kitchen & Dining database record may contain an outdated or empty banner URL.
+  // Use the existing bundled kitchen-category image so the hero remains visible.
+  const categoryHeroImage = categorySlug === 'kitchen-and-dining'
+    ? assetUrl('/images/category-kettles.jpg')
+    : category.image;
 
   const categoryProducts = useMemo(
     () => products.filter((p) => p.categorySlug === categorySlug),
@@ -228,9 +234,9 @@ export function CategoryPage({ categorySlug, initialCategory }: CategoryPageProp
         {/* ─── Parallax-style Hero Section ─────────────────────────────── */}
         <div className="relative rounded-2xl overflow-hidden mb-6 shadow-xl ring-1 ring-black/5">
           <div className="aspect-[16/9] sm:aspect-[21/9] lg:aspect-[3/1] relative">
-            {category.image ? (
+            {categoryHeroImage ? (
               <img
-                src={category.image}
+                src={categoryHeroImage}
                 alt={category.name}
                 className="w-full h-full object-cover scale-105"
                 onError={(e) => {
@@ -242,7 +248,7 @@ export function CategoryPage({ categorySlug, initialCategory }: CategoryPageProp
             ) : null}
             <div
               className="w-full h-full absolute inset-0 bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#0f172a] items-center justify-center"
-              style={{ display: category.image ? 'none' : 'flex' }}
+              style={{ display: categoryHeroImage ? 'none' : 'flex' }}
             >
               <Compass className="w-16 h-16 text-white/30" />
             </div>
