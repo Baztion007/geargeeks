@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { getAffiliateUrl, getDirectAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
+import { getProductAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
 import { ExternalLink } from 'lucide-react';
 import type { Merchant } from '@/lib/types';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
