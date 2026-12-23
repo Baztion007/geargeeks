@@ -61,6 +61,9 @@ jobs:
       - name: Test RSS feed generation
         run: bun test src/lib/rss-feed.test.ts
 
+      - name: Test contact form email notifications
+        run: bun test src/lib/contact-notification.test.ts
+
       - name: Test RSS feed discovery metadata
         run: bun test src/lib/site-feeds.test.ts
 
