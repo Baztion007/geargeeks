@@ -2,7 +2,7 @@
 
 ## Findings
 
-A source-level audit of the 25 bundled product records found that 15 use obvious placeholder ASINs containing `EXAMPLE`. The shared URL builder already rejects those ASINs, but several call sites did not provide the product title or bypassed the safe builder:
+A source-level audit of the 25 bundled product records found that 14 use obvious placeholder ASINs containing `EXAMPLE`. The shared URL builder already rejects those ASINs, but several call sites did not provide the product title or bypassed the safe builder:
 
 - Product cards and quick-view CTAs omitted `productTitle`, so a placeholder ASIN could become the Amazon search query.
 - Comparison-table CTAs omitted `productTitle`.
