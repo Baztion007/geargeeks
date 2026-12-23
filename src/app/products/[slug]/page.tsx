@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProductRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!(await findProduct(slug))) notFound();
-  return <ContentPageShell><ProductDetailPage productSlug={slug} initialProduct={await findProduct(slug) as Product} /></ContentPageShell>;
+  const product = await findProduct(slug);
+  if (!product) notFound();
+  return <ContentPageShell><ProductDetailPage productSlug={slug} initialProduct={product as Product} /></ContentPageShell>;
 }
