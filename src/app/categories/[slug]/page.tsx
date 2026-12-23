@@ -46,6 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CategoryRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!(await findCategory(slug))) notFound();
-  return <ContentPageShell><CategoryPage categorySlug={slug} initialCategory={await findCategory(slug) as Category} /></ContentPageShell>;
+  const category = await findCategory(slug);
+  if (!category) notFound();
+  return <ContentPageShell><CategoryPage categorySlug={slug} initialCategory={category as Category} /></ContentPageShell>;
 }
