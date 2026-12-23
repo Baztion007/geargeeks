@@ -394,7 +394,7 @@ async function seedProducts(): Promise<number> {
     if (updatedAnker) {
       try {
         const existingAnker = await db.product.findUnique({ where: { slug: updatedAnker.slug } });
-        if (existingAnker) {
+        if (existingAnker?.title === 'Anker 737 Power Bank 24,000 mAh') {
           await db.product.update({
             where: { slug: updatedAnker.slug },
             data: buildProductData(updatedAnker),
