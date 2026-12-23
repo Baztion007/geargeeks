@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { campaignPages, getCampaignPage } from '@/data/campaign-pages';
+import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
 const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 
@@ -47,9 +48,15 @@ export default async function CampaignLandingRoute({ params }: CampaignRouteProp
   const articles = page.resources.filter((resource) => resource.type === 'article');
   const guides = page.resources.filter((resource) => resource.type === 'buying-guide');
   const categories = page.resources.filter((resource) => resource.type === 'category');
+  const breadcrumbs = createBreadcrumbStructuredData([
+    { name: 'Home', item: SITE_URL },
+    { name: 'Campaigns', item: `${SITE_URL}/campaigns` },
+    { name: page.title, item: `${SITE_URL}/campaigns/${page.slug}` },
+  ]);
 
   return (
     <ContentPageShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} />
       <main className="min-h-screen bg-[#eaeded]">
         <section className="bg-[#131921] text-white">
           <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
