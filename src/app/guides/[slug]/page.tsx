@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { buyingGuides, getBuyingGuideBySlug } from '@/data/buying-guides';
 import { BuyingGuidePage } from '@/components/views/BuyingGuidePage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
+import { createArticleStructuredData, createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
 const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 
@@ -28,24 +29,12 @@ export default async function GuideRoute({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const guide = getBuyingGuideBySlug(slug);
   if (!guide) notFound();
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: guide.title,
-    description: guide.excerpt,
-    image: guide.image ? [guide.image] : undefined,
-    dateModified: guide.updatedAt,
-    mainEntityOfPage: `${SITE_URL}/guides/${guide.slug}`,
-    publisher: {
-      '@type': 'Organization',
-      name: 'GearGeekz',
-      url: SITE_URL,
-    },
-  };
-  const structuredDataJson = JSON.stringify(structuredData).replace(/</g, String.fromCharCode(92) + 'u003c');
+  const article = createArticleStructuredData({ headline: guide.title, description: guide.excerpt, url: `${SITE_URL}/guides/${guide.slug}`, image: guide.image, dateModified: guide.updatedAt });
+  const breadcrumbs = createBreadcrumbStructuredData([{ name: 'Home', item: SITE_URL }, { name: 'Buying Guides', item: `${SITE_URL}/guides` }, { name: guide.title, item: `${SITE_URL}/guides/${guide.slug}` }]);
   return (
     <ContentPageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(article) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} />
       <BuyingGuidePage guideSlug={slug} />
     </ContentPageShell>
   );
