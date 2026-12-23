@@ -49,6 +49,9 @@ jobs:
       - name: Test editorial section extraction
         run: bun test src/lib/editorial-utils.test.ts
 
+      - name: Test relevance-led discovery
+        run: bun test src/lib/discovery.test.ts
+
       - name: Run ESLint
         run: bun run lint
 

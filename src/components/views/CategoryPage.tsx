@@ -31,6 +31,7 @@ import {
   Filter,
 } from 'lucide-react';
 import type { GuideType } from '@/lib/types';
+import { rankRelatedCategories } from '@/lib/discovery';
 import { generateCategoryPageJsonLd, generateCategoryMeta } from '@/lib/seo';
 import { JsonLdScript } from '@/components/affiliate/JsonLdScript';
 import { useSeoMeta } from '@/lib/use-seo-meta';
@@ -139,10 +140,11 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
       .slice(0, 3);
   }, [blogPosts, category?.name]);
 
-  // Get related categories (share brands or are in the same parent category)
-  const relatedCategories = useMemo(() => {
-    return categories.filter((c) => c.slug !== categorySlug).slice(0, 6);
-  }, [categorySlug]);
+  // Show only categories with a real shared brand or product-topic signal.
+  const relatedCategories = useMemo(
+    () => rankRelatedCategories(categorySlug, categories, products, 6),
+    [categorySlug, categories, products]
+  );
 
   const filteredProducts = useMemo(() => {
     let result = [...categoryProducts];

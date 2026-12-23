@@ -5,13 +5,13 @@ import { useDataStore, useEnsureData } from '@/lib/data-store';
 import type { Brand } from '@/lib/types';
 import { buyingGuides } from '@/data/buying-guides';
 import { useRouterStore } from '@/lib/router';
+import { rankRelatedBrands } from '@/lib/discovery';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { StarRating } from '@/components/affiliate/RatingBar';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
-import { Building2, MapPin, Calendar, ExternalLink, ArrowLeft, Package, Globe, BookOpen, Users, ChevronDown, ChevronUp, Trophy, Sparkles } from 'lucide-react';
+import { Building2, MapPin, Calendar, ExternalLink, ArrowLeft, Package, Globe, BookOpen, Users, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import { generateBrandPageJsonLd, generateBrandMeta } from '@/lib/seo';
 import { JsonLdScript } from '@/components/affiliate/JsonLdScript';
 import { useSeoMeta } from '@/lib/use-seo-meta';
@@ -63,14 +63,13 @@ function AnimatedCounter({ value, suffix = '' }: { value: number; suffix?: strin
 }
 
 // ─── Brand Story Timeline ──────────────────────────────────────────────
-function BrandStory({ brand, avgRating, brandProducts }: { brand: Brand; avgRating: number; brandProducts: ReturnType<typeof useDataStore.getState>['products'] }) {
+function BrandStory({ brand }: { brand: Brand }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const facts = [
     ...(brand.founded ? [{ icon: Calendar, label: 'Founded', value: brand.founded }] : []),
     ...(brand.headquarters ? [{ icon: MapPin, label: 'Headquarters', value: brand.headquarters }] : []),
     { icon: Package, label: 'Products Reviewed', value: `${brand.productCount} items` },
     { icon: Users, label: 'Categories', value: `${brand.categories.length} categor${brand.categories.length !== 1 ? 'ies' : 'y'}` },
-    ...(avgRating > 0 ? [{ icon: Trophy, label: 'Average Rating', value: `${avgRating.toFixed(1)} / 5.0` }] : []),
   ];
 
   if (facts.length === 0) return null;
@@ -137,22 +136,17 @@ export function BrandPage({ brandSlug }: BrandPageProps) {
     );
   }, [brand, brandProducts]);
 
-  // Find related brands (share categories)
-  const relatedBrands = useMemo(() => {
-    if (!brand) return [];
-    const brandCategorySet = new Set(brand.categories);
-    return brands
-      .filter((b) => b.slug !== brand.slug && b.categories.some((c) => brandCategorySet.has(c)))
-      .slice(0, 6);
-  }, [brand, brands]);
+  // Order related brands by the number of categories they genuinely share.
+  const relatedBrands = useMemo(
+    () => brand ? rankRelatedBrands(brand, brands, 6) : [],
+    [brand, brands]
+  );
 
   // Sort state for products
-  const [sortBy, setSortBy] = useState<'rating' | 'name' | 'updated'>('rating');
+  const [sortBy, setSortBy] = useState<'name' | 'updated'>('updated');
   const sortedProducts = useMemo(() => {
     const sorted = [...brandProducts];
     switch (sortBy) {
-      case 'rating':
-        return sorted.sort((a, b) => b.rating - a.rating);
       case 'name':
         return sorted.sort((a, b) => a.title.localeCompare(b.title));
       case 'updated':
@@ -186,11 +180,6 @@ export function BrandPage({ brandSlug }: BrandPageProps) {
       </div>
     );
   }
-
-  // Average rating across brand products
-  const avgRating = brandProducts.length > 0
-    ? brandProducts.reduce((sum, p) => sum + p.rating, 0) / brandProducts.length
-    : 0;
 
   const accent = getBrandAccent(brand.name);
 
@@ -270,14 +259,6 @@ export function BrandPage({ brandSlug }: BrandPageProps) {
                       <AnimatedCounter value={brand.productCount} /> Products Reviewed
                     </span>
                   </div>
-                  {avgRating > 0 && (
-                    <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">
-                      <Trophy size={16} style={{ color: accent.color }} />
-                      <span className="text-white text-sm font-semibold">
-                        <AnimatedCounter value={avgRating} /> Avg. Rating
-                      </span>
-                    </div>
-                  )}
                   <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">
                     <Users size={16} style={{ color: accent.color }} />
                     <span className="text-white text-sm font-semibold">
@@ -293,7 +274,7 @@ export function BrandPage({ brandSlug }: BrandPageProps) {
         </Card>
 
         {/* ─── Brand Story Timeline ────────────────────────────────────── */}
-        <BrandStory brand={brand} avgRating={avgRating} brandProducts={brandProducts} />
+        <BrandStory brand={brand} />
 
         {/* Products by this brand */}
         {brandProducts.length > 0 && (
@@ -306,7 +287,6 @@ export function BrandPage({ brandSlug }: BrandPageProps) {
                 <span className="text-xs text-gray-500 dark:text-gray-400">Sort by:</span>
                 <div className="flex gap-1">
                   {[
-                    { key: 'rating' as const, label: 'Top Rated' },
                     { key: 'name' as const, label: 'Name' },
                     { key: 'updated' as const, label: 'Recently Updated' },
                   ].map((opt) => (

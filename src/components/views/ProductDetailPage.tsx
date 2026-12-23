@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { useRouterStore } from '@/lib/router';
+import { rankRelatedProducts } from '@/lib/discovery';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { EditorialIndependence, Disclosure } from '@/components/affiliate/Disclosure';
 import { CheckPriceButton, ViewLatestDealButton } from '@/components/affiliate/AffiliateLink';
@@ -406,10 +407,8 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
   const category = categories.find((c) => c.slug === product.categorySlug);
   const brand = brands.find((b) => b.slug === product.brandSlug);
 
-  // Related products: same category, excluding current
-  const relatedProducts = products.filter((p) => p.categorySlug === product.categorySlug)
-    .filter((p) => p.slug !== productSlug)
-    .slice(0, 3);
+  // Prefer explicit editorial relationships, then shared brand/category/tags.
+  const relatedProducts = rankRelatedProducts(product, products, 3);
 
   // Check if there are recently viewed items (excluding current product)
   const hasRecentlyViewed = recentlyViewedItems
