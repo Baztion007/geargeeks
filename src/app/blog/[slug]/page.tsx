@@ -5,6 +5,7 @@ import { blogPosts, getBlogPostBySlug } from '@/data/blog-posts';
 import type { BlogPost } from '@/lib/types';
 import { BlogPostPage } from '@/components/views/BlogPostPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
+import { createArticleStructuredData, createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
 const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 export const dynamicParams = true;
@@ -47,5 +48,7 @@ export default async function BlogPostRoute({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const post = await findBlogPost(slug);
   if (!post) notFound();
-  return <ContentPageShell><BlogPostPage postSlug={slug} initialPost={post as BlogPost} /></ContentPageShell>;
+  const article = createArticleStructuredData({ headline: post.title, description: post.excerpt, url: `${SITE_URL}/blog/${slug}`, image: post.image, datePublished: post.publishedAt, dateModified: post.updatedAt });
+  const breadcrumbs = createBreadcrumbStructuredData([{ name: 'Home', item: SITE_URL }, { name: 'Blog', item: `${SITE_URL}/blog` }, { name: post.title, item: `${SITE_URL}/blog/${slug}` }]);
+  return <ContentPageShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(article) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} /><BlogPostPage postSlug={slug} initialPost={post as BlogPost} /></ContentPageShell>;
 }
