@@ -473,7 +473,7 @@ function AdminDashboard() {
   const [analyticsDays, setAnalyticsDays] = useState(30);
   const [analyticsLoading, setAnalyticsLoading] = useState(true);
   const [analyticsError, setAnalyticsError] = useState<string | null>(null);
-  const [analytics, setAnalytics] = useState<{ totalClicks: number; clicksByMerchant: Array<{ merchant: string; count: number | string }>; topProducts: Array<{ merchant: string; productId: string; count: number | string }>; topPages: Array<{ pagePath: string; count: number | string }>; campaigns: Array<{ utmSource: string; utmMedium: string; utmCampaign: string; utmTerm: string; utmContent: string; count: number | string }>; campaignLandingPages: Array<{ pagePath: string; utmSource: string; utmMedium: string; utmCampaign: string; count: number | string }>; clicksByPlacement: Array<{ placement: string; count: number | string }>; recentClicks: Array<{ merchant: string; productId: string; pagePath: string; placement: string; utmSource: string; utmCampaign: string; createdAt: string }> } | null>(null);
+  const [analytics, setAnalytics] = useState<{ totalClicks: number; clicksByMerchant: Array<{ merchant: string; count: number | string }>; topProducts: Array<{ merchant: string; productId: string; count: number | string }>; topPages: Array<{ pagePath: string; count: number | string }>; campaigns: Array<{ utmSource: string; utmMedium: string; utmCampaign: string; utmTerm: string; utmContent: string; count: number | string }>; campaignLandingPages: Array<{ pagePath: string; utmSource: string; utmMedium: string; utmCampaign: string; count: number | string }>; campaignVisits: Array<{ pagePath: string; utmSource: string; utmMedium: string; utmCampaign: string; count: number | string }>; clicksByPlacement: Array<{ placement: string; count: number | string }>; recentClicks: Array<{ merchant: string; productId: string; pagePath: string; placement: string; utmSource: string; utmCampaign: string; createdAt: string }> } | null>(null);
   const [seeding, setSeeding] = useState(false);
   const [seedResult, setSeedResult] = useState<string | null>(null);
 
@@ -887,6 +887,29 @@ function AdminDashboard() {
                             </div>
                           )) : <p className="text-xs text-gray-500 py-2">No UTM-tagged clicks recorded.</p>}
                         </div>
+                      </div>
+                      <div className="mt-4 rounded-lg border border-gray-800 bg-gray-900/60 p-4">
+                        <h3 className="text-sm font-semibold text-white mb-1">Campaign visits and affiliate-click funnel</h3>
+                        <p className="mb-3 text-[11px] text-gray-500">Recorded campaign landing-page views compared with outbound affiliate clicks. The ratio is directional, not a unique-visitor conversion rate.</p>
+                        {analytics.campaignVisits?.length ? (
+                          <div className="space-y-2">
+                            {analytics.campaignVisits.map((item, index) => {
+                              const clicks = analytics.campaignLandingPages?.filter((click) => click.pagePath === item.pagePath && click.utmSource === item.utmSource && click.utmMedium === item.utmMedium && click.utmCampaign === item.utmCampaign).reduce((sum, click) => sum + Number(click.count || 0), 0) || 0;
+                              const visits = Number(item.count || 0);
+                              const ratio = visits > 0 ? Math.round((clicks / visits) * 100) : 0;
+                              return (
+                                <div key={item.pagePath + item.utmSource + item.utmCampaign + index} className="border-b border-gray-800 pb-2 text-sm last:border-0">
+                                  <div className="flex items-center justify-between gap-3">
+                                    <span className="truncate text-gray-200" title={item.pagePath}>{item.pagePath}</span>
+                                    <span className="shrink-0 text-white font-semibold">{visits.toLocaleString()} visits</span>
+                                  </div>
+                                  <p className="text-[11px] text-gray-500">{[item.utmSource, item.utmMedium, item.utmCampaign].filter(Boolean).join(' / ') || 'Unattributed campaign'}</p>
+                                  <p className="text-[11px] text-gray-400">{clicks.toLocaleString()} outbound clicks · {ratio}% click-to-visit ratio</p>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        ) : <p className="text-xs text-gray-500 py-2">No campaign page views recorded yet. Visits will appear after the tracking release is deployed and a visitor opens a campaign landing page.</p>}
                       </div>
                       <div className="mt-4 rounded-lg border border-gray-800 bg-gray-900/60 p-4">
                         <h3 className="text-sm font-semibold text-white mb-1">Campaign landing page performance</h3>
