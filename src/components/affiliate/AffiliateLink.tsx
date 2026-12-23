@@ -55,7 +55,7 @@ function isAmazonRetailerUrl(value: string | undefined): value is string {
   if (!value) return false;
   try {
     const parsed = new URL(value);
-    return parsed.protocol === 'https:' && (parsed.hostname === 'amzn.to' || /(^|\\.)amazon\\.[a-z.]+$/i.test(parsed.hostname));
+    return parsed.protocol === 'https:' && (parsed.hostname === 'amzn.to' || /(^|\.)amazon\.[a-z.]+$/i.test(parsed.hostname));
   } catch {
     return false;
   }
