@@ -6,6 +6,7 @@ import type { BlogPost } from '@/lib/types';
 import { BlogPostPage } from '@/components/views/BlogPostPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createArticleStructuredData, createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
+import { createArticleStructuredData, createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
 const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 export const dynamicParams = true;
