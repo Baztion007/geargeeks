@@ -28,10 +28,10 @@ console.log('Affiliate URL tests passed.');
 for (const product of products.filter((item) => item.merchant === 'amazon')) {
   const url = new URL(getProductAffiliateUrl({ merchant: 'amazon', productId: product.asin, productTitle: product.title }));
   assertEqual(url.hostname === 'www.amazon.com', true, `${product.title} uses Amazon`);
-  assertEqual(url.searchParams.get('tag'), 'productreview0b-20', `${product.title} retains the affiliate tag`);
+  assertEqual(url.searchParams.get('tag') ?? '', 'productreview0b-20', `${product.title} retains the affiliate tag`);
   if (!isUsableAmazonAsin(product.asin)) {
     assertEqual(url.pathname, '/s', `${product.title} uses Amazon search for a placeholder ASIN`);
-    assertEqual(url.searchParams.get('k'), product.title, `${product.title} search uses its actual title`);
+    assertEqual(url.searchParams.get('k') ?? '', product.title, `${product.title} search uses its actual title`);
   } else {
     assertEqual(url.pathname, `/dp/${product.asin}`, `${product.title} uses its ASIN product page`);
   }
