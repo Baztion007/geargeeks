@@ -7,6 +7,8 @@ function assertEqual(actual: string | boolean, expected: string | boolean, label
 assertEqual(isUsableAmazonAsin('B00H7WP2R4'), true, 'accepts a correctly shaped ASIN');
 assertEqual(isUsableAmazonAsin('B0EXAMPLE14'), false, 'rejects placeholder ASINs');
 assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'LifeStraw Personal Water Filter' }), 'https://www.amazon.com/dp/B006QF3TW4?tag=productreview0b-20', 'corrects the stale LifeStraw product ASIN');
+assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B0EXAMPLE2', productTitle: 'Away Packing Cubes Set' }), 'https://www.amazon.com/s?k=Away+Packing+Cubes+Set&tag=productreview0b-20', 'uses the product title for placeholder ASIN fallback');
+assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B0EXAMPLE14', productTitle: 'LifeStraw Personal Water Filter for Hiking and Travel' }), 'https://www.amazon.com/dp/B006QF3TW4?tag=productreview0b-20', 'recognizes the LifeStraw title variant');
 assertEqual(isUsableAmazonAsin('not-an-asin'), false, 'rejects malformed ASINs');
 
 const productUrl = getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'LifeStraw Personal Water Filter', customUrl: 'https://example.com/broken' });
