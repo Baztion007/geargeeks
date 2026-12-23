@@ -210,9 +210,20 @@ export function BestSellersPage() {
                     </h3>
                   </div>
 
-                  {/* CTA */}
+                  {/* Product overview CTA — keep catalogue browsing separate from affiliate shopping */}
                   <div className="shrink-0 text-right hidden sm:block">
-                    <CheckPriceButton merchant={product.merchant} productId={product.asin} customUrl={product.priceUrl || product.affiliateUrl || undefined} size="sm" />
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        goToProduct(product.slug);
+                      }}
+                      className="whitespace-nowrap border-[#febd69] text-[#131921] hover:bg-[#febd69]/15 dark:text-[#febd69]"
+                    >
+                      Show product overview
+                    </Button>
                   </div>
                 </div>
               );
