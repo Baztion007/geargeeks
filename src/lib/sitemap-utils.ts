@@ -5,6 +5,14 @@ export interface SitemapEntry {
   priority?: number;
 }
 
+export function createCampaignSitemapEntries(slugs: string[], siteUrl: string): SitemapEntry[] {
+  return slugs.map((slug) => ({
+    url: `${siteUrl}/campaigns/${encodeURIComponent(slug)}`,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+}
+
 export function mergeSitemapEntries(
   fallback: SitemapEntry[],
   live: SitemapEntry[],
