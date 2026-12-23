@@ -48,7 +48,15 @@ export default async function BlogPostRoute({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const post = await findBlogPost(slug);
   if (!post) notFound();
-  const article = createArticleStructuredData({ headline: post.title, description: post.excerpt, url: `${SITE_URL}/blog/${slug}`, image: post.image, datePublished: post.publishedAt, dateModified: post.updatedAt });
-  const breadcrumbs = createBreadcrumbStructuredData([{ name: 'Home', item: SITE_URL }, { name: 'Blog', item: `${SITE_URL}/blog` }, { name: post.title, item: `${SITE_URL}/blog/${slug}` }]);
+  const title = textValue(post.title, 'GearGeekz Article');
+  const article = createArticleStructuredData({
+    headline: title,
+    description: textValue(post.excerpt),
+    url: `${SITE_URL}/blog/${slug}`,
+    image: textValue(post.image) || undefined,
+    datePublished: textValue(post.publishedAt) || undefined,
+    dateModified: textValue(post.updatedAt) || undefined,
+  });
+  const breadcrumbs = createBreadcrumbStructuredData([{ name: 'Home', item: SITE_URL }, { name: 'Blog', item: `${SITE_URL}/blog` }, { name: title, item: `${SITE_URL}/blog/${slug}` }]);
   return <ContentPageShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(article) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} /><BlogPostPage postSlug={slug} initialPost={post as BlogPost} /></ContentPageShell>;
 }
