@@ -6,6 +6,7 @@ import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { authors, getAuthorBySlug } from '@/data/authors';
 import { categories } from '@/data/categories';
 import type { BlogPost } from '@/lib/types';
+import { matchesSearchQuery } from '@/lib/search-utils';
 import { useRouterStore } from '@/lib/router';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -74,13 +75,10 @@ export function BlogPage() {
       posts = posts.filter((p) => p.category === selectedCategory);
     }
 
-    const q = searchQuery.trim().toLowerCase();
+    const q = searchQuery.trim();
     if (q) {
       posts = posts.filter((p) =>
-        p.title.toLowerCase().includes(q) ||
-        p.excerpt.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.toLowerCase().includes(q)) ||
-        p.category.toLowerCase().includes(q)
+        matchesSearchQuery(q, [p.title, p.excerpt, p.category, ...p.tags].join(' '))
       );
     }
 

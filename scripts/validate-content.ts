@@ -1,4 +1,5 @@
 import { blogPosts } from '../src/data/blog-posts';
+import { extractArticleSections } from '../src/lib/editorial-utils';
 import { brands } from '../src/data/brands';
 import { buyingGuides } from '../src/data/buying-guides';
 import { categories } from '../src/data/categories';
@@ -93,13 +94,24 @@ for (const post of blogPosts) {
   }
   checkDate('Blog post', post.slug, post.publishedAt);
   checkDate('Blog post', post.slug, post.updatedAt);
+  if (!Number.isInteger(post.readingTime) || post.readingTime <= 0) {
+    warn(`Blog post "${post.slug}" has an invalid readingTime; use a positive whole number of minutes.`);
+  }
+  const sourceUrls = new Set<string>();
   for (const source of post.sources ?? []) {
+    if (!source.label.trim()) warn(`Blog post "${post.slug}" has a source without a label.`);
+    if (sourceUrls.has(source.url)) warn(`Blog post "${post.slug}" repeats source URL "${source.url}".`);
+    sourceUrls.add(source.url);
     try {
       const url = new URL(source.url);
       if (url.protocol !== 'https:') warn(`Blog post "${post.slug}" has a non-HTTPS source URL: "${source.url}".`);
     } catch {
       warn(`Blog post "${post.slug}" has an invalid source URL: "${source.url}".`);
     }
+  }
+  const articleSections = extractArticleSections(post.content);
+  if (articleSections.length > 0 && new Set(articleSections.map((section) => section.title.toLowerCase())).size !== articleSections.length) {
+    warn(`Blog post "${post.slug}" contains duplicate section headings.`);
   }
 }
 
