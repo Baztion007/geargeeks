@@ -40,6 +40,7 @@ export async function GET(request: NextRequest) {
       }
     }
     await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_placement ON AffiliateClickEvent(placement)');
+    await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_campaign_page ON AffiliateClickEvent(pagePath, createdAt)');
     const days = Math.min(90, Math.max(1, Number(request.nextUrl.searchParams.get('days')) || 30));
     const since = new Date(Date.now() - days * 86400000).toISOString();
     const total = await db.$queryRaw<Record<string, unknown>[]>('SELECT COUNT(*) AS count FROM AffiliateClickEvent WHERE createdAt >= ?', since);
