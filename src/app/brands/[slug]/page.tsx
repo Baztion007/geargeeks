@@ -46,6 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function BrandRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!(await findBrand(slug))) notFound();
-  return <ContentPageShell><BrandPage brandSlug={slug} initialBrand={await findBrand(slug) as Brand} /></ContentPageShell>;
+  const brand = await findBrand(slug);
+  if (!brand) notFound();
+  return <ContentPageShell><BrandPage brandSlug={slug} initialBrand={brand as Brand} /></ContentPageShell>;
 }
