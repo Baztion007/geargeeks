@@ -1,4 +1,8 @@
 import type { Metadata } from 'next';
+import { db } from '@/lib/db';
+import { ensureSeeded } from '@/lib/auto-seed';
+import { blogPosts as staticBlogPosts } from '@/data/blog-posts';
+import type { BlogPost } from '@/lib/types';
 import { BlogPage } from '@/components/views/BlogPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 
@@ -16,6 +20,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogIndexRoute() {
-  return <ContentPageShell><BlogPage /></ContentPageShell>;
+async function getInitialBlogPosts(): Promise<BlogPost[]> {
+  try {
+    await ensureSeeded();
+    const posts = await db.blogPost.findMany({ orderBy: { publishedAt: 'desc' } });
+    return (posts.length > 0 ? posts : staticBlogPosts) as BlogPost[];
+  } catch {
+    // Keep the editorial archive available if the database is temporarily unavailable.
+    return staticBlogPosts;
+  }
+}
+
+export default async function BlogIndexRoute() {
+  const initialPosts = await getInitialBlogPosts();
+  return <ContentPageShell><BlogPage initialPosts={initialPosts} /></ContentPageShell>;
 }
