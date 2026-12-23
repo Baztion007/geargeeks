@@ -8,6 +8,7 @@ import { getAffiliateUrl, getMerchantName, siteData } from '@/lib/affiliate';
 import { getAffiliateLinkProps } from '@/lib/affiliate';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { LqipImage } from '@/components/ui/lqip-image';
+import { assetUrl } from '@/lib/utils';
 
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
@@ -363,7 +364,7 @@ function CategoriesSection() {
               {/* Category image */}
               <div className="aspect-[4/3] overflow-hidden relative">
                 <img
-                  src={cat.image}
+                  src={cat.slug === 'kitchen-and-dining' ? assetUrl('/images/category-kettles.jpg') : cat.image}
                   alt={cat.name}
                   width={400}
                   height={300}
