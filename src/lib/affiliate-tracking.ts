@@ -15,10 +15,13 @@ export function trackAffiliateClick(
   placement: AffiliateClickPlacement = 'affiliate-link',
 ) {
   if (typeof window === 'undefined') return;
-  const attribution = resolveCampaignAttribution(
-    new URLSearchParams(window.location.search),
-    window.sessionStorage,
-  );
+  const params = new URLSearchParams(window.location.search);
+  let attribution = resolveCampaignAttribution(params);
+  try {
+    attribution = resolveCampaignAttribution(params, window.sessionStorage);
+  } catch {
+    // Browser storage may be unavailable; current-page UTM values still work.
+  }
   const payload = {
     merchant,
     productId,
