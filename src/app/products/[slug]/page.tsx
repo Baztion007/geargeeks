@@ -1,10 +1,27 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { db } from '@/lib/db';
 import { products, getProductBySlug } from '@/data/products';
 import ProductDetailPage from '@/components/views/ProductDetailPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 
 const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
+export const dynamicParams = true;
+
+function textValue(value: unknown, fallback = ''): string {
+  return typeof value === 'string' && value.trim() ? value : fallback;
+}
+
+async function findProduct(slug: string) {
+  const fallback = getProductBySlug(slug);
+  try {
+    const record = await db.product.findUnique({ where: { slug } });
+    if (record) return { ...fallback, ...record };
+  } catch {
+    // Keep statically authored catalogue pages available if the database is unavailable.
+  }
+  return fallback;
+}
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -12,22 +29,21 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await findProduct(slug);
   if (!product) return { title: 'Product Not Found', robots: { index: false, follow: false } };
-  const title = product.title;
-  const description = product.excerpt;
-  const url = `${SITE_URL}/products/${product.slug}`;
+  const title = textValue(product.title, 'GearGeekz Product Guide');
+  const description = textValue(product.excerpt);
+  const url = `${SITE_URL}/products/${slug}`;
+  const image = textValue(product.image);
   return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: { type: 'article', title, description, url, images: product.image ? [product.image] : [] },
-    twitter: { card: 'summary_large_image', title, description, images: product.image ? [product.image] : [] },
+    title, description, alternates: { canonical: url },
+    openGraph: { type: 'article', title, description, url, images: image ? [image] : [] },
+    twitter: { card: 'summary_large_image', title, description, images: image ? [image] : [] },
   };
 }
 
 export default async function ProductRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!getProductBySlug(slug)) notFound();
+  if (!(await findProduct(slug))) notFound();
   return <ContentPageShell><ProductDetailPage productSlug={slug} /></ContentPageShell>;
 }
