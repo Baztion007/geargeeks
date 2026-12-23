@@ -1,5 +1,5 @@
 import type { Merchant } from '@/lib/types';
-import { generateAffiliateUrl as generateUrl, getLinkAttributes as getConfigLinkAttributes, getMerchantConfig } from './affiliate-config';
+import { generateAffiliateUrl as generateUrl, generateDirectAffiliateUrl, getLinkAttributes as getConfigLinkAttributes, getMerchantConfig } from './affiliate-config';
 import { assetUrl } from '@/lib/utils';
 
 // Legacy hardcoded tags for backward compatibility (used only when trackingId is provided)
@@ -40,6 +40,12 @@ export function getAffiliateUrl(params: { merchant: Merchant; productId: string;
 
   // Otherwise use the centralized config
   return generateUrl(merchant, productId);
+}
+
+// Always bypass optional internal redirect/cloaking strategies when a CTA explicitly needs
+// to send shoppers to the retailer. This is especially important for Amazon product buttons.
+export function getDirectAffiliateUrl(params: { merchant: Merchant; productId: string }): string {
+  return generateDirectAffiliateUrl(params.merchant, params.productId);
 }
 
 export function getMerchantName(merchant: Merchant): string {

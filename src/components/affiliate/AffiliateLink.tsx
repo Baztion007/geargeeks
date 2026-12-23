@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { getAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
+import { getAffiliateUrl, getDirectAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
 import { ExternalLink } from 'lucide-react';
 import type { Merchant } from '@/lib/types';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
@@ -51,9 +51,23 @@ interface CheckPriceButtonProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
+function isAmazonRetailerUrl(value: string | undefined): value is string {
+  if (!value) return false;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'https:' && (parsed.hostname === 'amzn.to' || /(^|\.)amazon\.[a-z.]+$/i.test(parsed.hostname));
+  } catch {
+    return false;
+  }
+}
+
 export function CheckPriceButton({ merchant, productId, customUrl, className = '', size = 'md' }: CheckPriceButtonProps) {
   const autoUrl = getAffiliateUrl({ merchant, productId });
-  const url = customUrl || autoUrl;
+  // Amazon price CTAs must leave GearGeekz directly. Only retain a custom URL
+  // when it is an HTTPS Amazon destination; reject internal /go or product URLs.
+  const url = merchant === 'amazon'
+    ? (isAmazonRetailerUrl(customUrl) ? customUrl : getDirectAffiliateUrl({ merchant, productId }))
+    : (customUrl || autoUrl);
   const linkProps = getAffiliateLinkProps(url);
   const merchantName = getMerchantName(merchant);
 
