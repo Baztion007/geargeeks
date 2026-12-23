@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { categories, getCategoryBySlug } from '@/data/categories';
+import type { Category } from '@/lib/types';
 import { CategoryPage } from '@/components/views/CategoryPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 
@@ -46,5 +47,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function CategoryRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!(await findCategory(slug))) notFound();
-  return <ContentPageShell><CategoryPage categorySlug={slug} /></ContentPageShell>;
+  return <ContentPageShell><CategoryPage categorySlug={slug} initialCategory={await findCategory(slug) as Category} /></ContentPageShell>;
 }
