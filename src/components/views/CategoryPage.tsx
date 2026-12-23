@@ -30,7 +30,7 @@ import {
   ChevronRight,
   Filter,
 } from 'lucide-react';
-import type { GuideType } from '@/lib/types';
+import type { Category, GuideType } from '@/lib/types';
 import { rankRelatedCategories } from '@/lib/discovery';
 import { generateCategoryPageJsonLd, generateCategoryMeta } from '@/lib/seo';
 import { JsonLdScript } from '@/components/affiliate/JsonLdScript';
@@ -38,6 +38,7 @@ import { useSeoMeta } from '@/lib/use-seo-meta';
 
 interface CategoryPageProps {
   categorySlug: string;
+  initialCategory?: Category;
 }
 
 type SortOption = 'featured' | 'newest';
@@ -76,14 +77,14 @@ function getGuideTypeBadge(type: GuideType) {
   }
 }
 
-export function CategoryPage({ categorySlug }: CategoryPageProps) {
+export function CategoryPage({ categorySlug, initialCategory }: CategoryPageProps) {
   useEnsureData();
   const products = useDataStore((s) => s.products);
   const categories = useDataStore((s) => s.categories);
   const brands = useDataStore((s) => s.brands);
   const blogPosts = useDataStore((s) => s.blogPosts);
   const goToCategory = useRouterStore((s) => s.goToCategory);
-  const category = categories.find((c) => c.slug === categorySlug);
+  const category = categories.find((c) => c.slug === categorySlug) ?? initialCategory;
 
   // Update SEO meta tags for this category
   useSeoMeta(category ? generateCategoryMeta(category) : undefined);
