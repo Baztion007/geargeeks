@@ -55,6 +55,8 @@ jobs:
       - name: Test database-aware sitemap merging
         run: bun test src/lib/sitemap-utils.test.ts
 
+      - name: Test structured data helpers
+        run: bun test src/lib/structured-data.test.ts
       - name: Run ESLint
         run: bun run lint
 
