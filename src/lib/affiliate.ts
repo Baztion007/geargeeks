@@ -7,6 +7,14 @@ const VERIFIED_ASIN_BY_TITLE: Record<string, string> = {
   'lifestraw personal water filter': 'B006QF3TW4',
 };
 
+// Exact affiliate destinations supplied by GearGeekz for these catalogue products.
+// Keep the short links intact: they may contain the merchant's own attribution routing.
+const VERIFIED_AFFILIATE_URL_BY_TITLE: Record<string, string> = {
+  'peak design travel backpack 45l': 'https://link.amazon/B004ftjGe',
+};
+
+const ANKER_LAPTOP_POWER_BANK_AFFILIATE_URL = 'https://link.amazon/B000UjK8c';
+
 export function isUsableAmazonAsin(value: string): boolean {
   const asin = value.trim().toUpperCase();
   return /^[A-Z0-9]{10}$/.test(asin) && !INVALID_ASIN_MARKERS.some((marker) => asin.includes(marker));
@@ -21,6 +29,10 @@ export function getProductAffiliateUrl(params: { merchant: Merchant; productId: 
   const config = getMerchantConfig('amazon');
   const tag = config?.affiliateTag || 'productreview0b-20';
   const normalizedTitle = (productTitle || '').trim().toLowerCase();
+  const suppliedAffiliateUrl = VERIFIED_AFFILIATE_URL_BY_TITLE[normalizedTitle]
+    || (normalizedTitle.startsWith('anker laptop power bank') ? ANKER_LAPTOP_POWER_BANK_AFFILIATE_URL : undefined);
+  if (suppliedAffiliateUrl) return suppliedAffiliateUrl;
+
   const verifiedAsin = VERIFIED_ASIN_BY_TITLE[normalizedTitle] || (normalizedTitle.startsWith('lifestraw personal water filter') ? 'B006QF3TW4' : undefined);
   const asin = verifiedAsin || (isUsableAmazonAsin(productId) ? productId.trim().toUpperCase() : undefined);
   if (asin) return `https://www.amazon.com/dp/${asin}?tag=${encodeURIComponent(tag)}`;
