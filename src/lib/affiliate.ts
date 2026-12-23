@@ -21,7 +21,7 @@ export function getProductAffiliateUrl(params: { merchant: Merchant; productId: 
   const config = getMerchantConfig('amazon');
   const tag = config?.affiliateTag || 'productreview0b-20';
   const normalizedTitle = (productTitle || '').trim().toLowerCase();
-  const verifiedAsin = VERIFIED_ASIN_BY_TITLE[normalizedTitle];
+  const verifiedAsin = VERIFIED_ASIN_BY_TITLE[normalizedTitle] || (normalizedTitle.startsWith('lifestraw personal water filter') ? 'B006QF3TW4' : undefined);
   const asin = verifiedAsin || (isUsableAmazonAsin(productId) ? productId.trim().toUpperCase() : undefined);
   if (asin) return `https://www.amazon.com/dp/${asin}?tag=${encodeURIComponent(tag)}`;
 
