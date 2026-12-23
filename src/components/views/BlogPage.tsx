@@ -36,9 +36,12 @@ const categoryColors: Record<string, string> = {
   'Fitness': 'bg-rose-600',
 };
 
-export function BlogPage() {
+export function BlogPage({ initialPosts = [] }: { initialPosts?: BlogPost[] }) {
   useEnsureData();
-  const blogPosts = useDataStore((s) => s.blogPosts);
+  const storePosts = useDataStore((s) => s.blogPosts);
+  // Keep database-backed archive content visible during the first render while
+  // the client store hydrates; prefer live store data once it is available.
+  const blogPosts = storePosts.length > 0 ? storePosts : initialPosts;
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const goToBlogPost = useRouterStore((s) => s.goToBlogPost);
