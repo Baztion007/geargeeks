@@ -394,7 +394,7 @@ function CampaignLinkBuilder() {
   let generatedUrl = '';
   try {
     generatedUrl = buildCampaignTrackingUrl({ slug, source, medium, campaign, content });
-  } catch (buildError) {
+  } catch {
     generatedUrl = '';
   }
 
