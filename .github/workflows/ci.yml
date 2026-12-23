@@ -67,6 +67,9 @@ jobs:
       - name: Test campaign attribution persistence
         run: bun test src/lib/campaign-attribution.test.ts
 
+      - name: Test campaign landing page integrity
+        run: bun test src/lib/campaign-pages.test.ts
+
       - name: Run ESLint
         run: bun run lint
 
