@@ -3,6 +3,9 @@ import { generateAffiliateUrl as generateUrl, getLinkAttributes as getConfigLink
 import { assetUrl } from '@/lib/utils';
 
 const INVALID_ASIN_MARKERS = ['EXAMPLE', 'PLACEHOLDER', 'DUMMY', 'TEST', 'UNKNOWN'];
+const VERIFIED_ASIN_BY_TITLE: Record<string, string> = {
+  'lifestraw personal water filter': 'B006QF3TW4',
+};
 
 export function isUsableAmazonAsin(value: string): boolean {
   const asin = value.trim().toUpperCase();
@@ -17,7 +20,9 @@ export function getProductAffiliateUrl(params: { merchant: Merchant; productId: 
 
   const config = getMerchantConfig('amazon');
   const tag = config?.affiliateTag || 'productreview0b-20';
-  const asin = isUsableAmazonAsin(productId) ? productId.trim().toUpperCase() : undefined;
+  const normalizedTitle = (productTitle || '').trim().toLowerCase();
+  const verifiedAsin = VERIFIED_ASIN_BY_TITLE[normalizedTitle];
+  const asin = verifiedAsin || (isUsableAmazonAsin(productId) ? productId.trim().toUpperCase() : undefined);
   if (asin) return `https://www.amazon.com/dp/${asin}?tag=${encodeURIComponent(tag)}`;
 
   const query = (productTitle || productId).trim();
