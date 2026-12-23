@@ -4,10 +4,7 @@ function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
-assert(
-  escapeEmailHtml(`A & B < "C" > 'D'`) === 'A &amp; B &lt; &quot;C&quot; &gt; &#39;D&#39;',
-  'Email HTML must escape reserved characters',
-);
+assert(escapeEmailHtml(`A & B < "C" > 'D'`) === 'A &amp; B &lt; &quot;C&quot; &gt; &#39;D&#39;', 'Email HTML must escape user-supplied content');
 
 const skipped = await sendContactNotification(
   { name: 'Taylor', email: 'taylor@example.com', subject: '', message: 'Hello there, this is a test.' },
