@@ -5,7 +5,7 @@ import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useDataStore, useEnsureData, getTrending, getBestSellers } from '@/lib/data-store';
-import { getProductAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
+import { getProductAffiliateUrl, getAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 import { useRouterStore } from '@/lib/router';
 import { Card, CardContent } from '@/components/ui/card';
@@ -335,7 +335,11 @@ export function DealsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {merchantDeals.map((md) => {
               const Icon = md.icon;
-              const url = getAffiliateUrl({ merchant: md.merchant, productId: getMerchantProductId(md.merchant) });
+              const merchantProduct = bestSellers.find((product) => product.merchant === md.merchant);
+              const merchantProductId = merchantProduct?.asin ?? getMerchantProductId(md.merchant);
+              const url = md.merchant === 'amazon' && merchantProduct
+                ? getProductAffiliateUrl({ merchant: md.merchant, productId: merchantProductId, productTitle: merchantProduct.title })
+                : getAffiliateUrl({ merchant: md.merchant, productId: merchantProductId });
               const linkProps = getAffiliateLinkProps(url);
               const merchantName = getMerchantName(md.merchant);
 
