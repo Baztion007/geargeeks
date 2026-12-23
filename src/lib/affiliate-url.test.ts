@@ -28,7 +28,17 @@ console.log('Affiliate URL tests passed.');
 // Audit every bundled Amazon product: valid ASINs produce product links; placeholders
 // must search by the human-readable product title, never by the placeholder token.
 for (const product of products.filter((item) => item.merchant === 'amazon')) {
-  const url = new URL(getProductAffiliateUrl({ merchant: 'amazon', productId: product.asin, productTitle: product.title }));
+  const destination = getProductAffiliateUrl({ merchant: 'amazon', productId: product.asin, productTitle: product.title });
+  const suppliedShortLink = product.title.toLowerCase() === 'peak design travel backpack 45l'
+    || product.title.toLowerCase().startsWith('anker laptop power bank');
+  if (suppliedShortLink) {
+    const expected = product.title.toLowerCase() === 'peak design travel backpack 45l'
+      ? 'https://link.amazon/B004ftjGe'
+      : 'https://link.amazon/B000UjK8c';
+    assertEqual(destination, expected, `${product.title} uses its supplied affiliate destination`);
+    continue;
+  }
+  const url = new URL(destination);
   assertEqual(url.hostname === 'www.amazon.com', true, `${product.title} uses Amazon`);
   assertEqual(url.searchParams.get('tag') ?? '', 'productreview0b-20', `${product.title} retains the affiliate tag`);
   if (!isUsableAmazonAsin(product.asin)) {
