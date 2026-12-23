@@ -109,7 +109,7 @@ export function BestSellersPage() {
                       {product.title}
                     </h3>
                     <div className="mt-2">
-                      <CheckPriceButton merchant={product.merchant} productId={product.asin} customUrl={product.priceUrl || product.affiliateUrl || undefined} size="sm" className="w-full" />
+                      <CheckPriceButton merchant={product.merchant} productId={product.asin} productTitle={product.title} customUrl={product.priceUrl || product.affiliateUrl || undefined} size="sm" className="w-full" />
                     </div>
                   </CardContent>
                 </Card>
