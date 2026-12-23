@@ -18,6 +18,7 @@ import { useSeoMeta } from '@/lib/use-seo-meta';
 
 interface BrandPageProps {
   brandSlug: string;
+  initialBrand?: Brand;
 }
 
 // ─── Brand accent color from name hash ─────────────────────────────────
@@ -114,11 +115,11 @@ function BrandStory({ brand }: { brand: Brand }) {
   );
 }
 
-export function BrandPage({ brandSlug }: BrandPageProps) {
+export function BrandPage({ brandSlug, initialBrand }: BrandPageProps) {
   useEnsureData();
   const brands = useDataStore((s) => s.brands);
   const products = useDataStore((s) => s.products);
-  const brand = brands.find((b) => b.slug === brandSlug);
+  const brand = brands.find((b) => b.slug === brandSlug) ?? initialBrand;
   const goHome = useRouterStore((s) => s.goHome);
 
   // Update SEO meta tags for this brand
