@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
+import type { Product } from '@/lib/types';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { useRouterStore } from '@/lib/router';
 import { rankRelatedProducts } from '@/lib/discovery';
@@ -55,6 +56,7 @@ import { useSeoMeta } from '@/lib/use-seo-meta';
 
 interface ProductDetailPageProps {
   productSlug: string;
+  initialProduct?: Product;
 }
 
 function formatDate(dateStr: string): string {
@@ -349,7 +351,7 @@ function ImageGallery({ gallery, title }: { gallery: string[]; title: string }) 
 }
 
 // ─── Main Component ────────────────────────────────────────────────────────
-export default function ProductDetailPage({ productSlug }: ProductDetailPageProps) {
+export default function ProductDetailPage({ productSlug, initialProduct }: ProductDetailPageProps) {
   const goToProduct = useRouterStore((s) => s.goToProduct);
   const goToCategory = useRouterStore((s) => s.goToCategory);
   const goToBrand = useRouterStore((s) => s.goToBrand);
@@ -365,7 +367,7 @@ export default function ProductDetailPage({ productSlug }: ProductDetailPageProp
   const products = useDataStore((s) => s.products);
   const brands = useDataStore((s) => s.brands);
   const categories = useDataStore((s) => s.categories);
-  const product = products.find((p) => p.slug === productSlug);
+  const product = products.find((p) => p.slug === productSlug) ?? initialProduct;
 
   // Update SEO meta tags for this product
   useSeoMeta(product ? generateProductMeta(product) : undefined);
