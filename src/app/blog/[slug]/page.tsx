@@ -1,10 +1,27 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { db } from '@/lib/db';
 import { blogPosts, getBlogPostBySlug } from '@/data/blog-posts';
 import { BlogPostPage } from '@/components/views/BlogPostPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 
 const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
+export const dynamicParams = true;
+
+function textValue(value: unknown, fallback = ''): string {
+  return typeof value === 'string' && value.trim() ? value : fallback;
+}
+
+async function findBlogPost(slug: string) {
+  const fallback = getBlogPostBySlug(slug);
+  try {
+    const record = await db.blogPost.findUnique({ where: { slug } });
+    if (record) return { ...fallback, ...record };
+  } catch {
+    // The API initializes the blog table; static editorial pages remain available on DB errors.
+  }
+  return fallback;
+}
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
@@ -12,20 +29,21 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = await findBlogPost(slug);
   if (!post) return { title: 'Article Not Found', robots: { index: false, follow: false } };
-  const title = post.title;
-  const description = post.excerpt;
-  const url = `${SITE_URL}/blog/${post.slug}`;
+  const title = textValue(post.title, 'GearGeekz Buying Guide');
+  const description = textValue(post.excerpt);
+  const url = `${SITE_URL}/blog/${slug}`;
+  const image = textValue(post.image);
   return {
     title, description, alternates: { canonical: url },
-    openGraph: { type: 'article', title, description, url, images: post.image ? [post.image] : [] },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { type: 'article', title, description, url, images: image ? [image] : [] },
+    twitter: { card: 'summary_large_image', title, description, images: image ? [image] : [] },
   };
 }
 
 export default async function BlogPostRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!getBlogPostBySlug(slug)) notFound();
+  if (!(await findBlogPost(slug))) notFound();
   return <ContentPageShell><BlogPostPage postSlug={slug} /></ContentPageShell>;
 }
