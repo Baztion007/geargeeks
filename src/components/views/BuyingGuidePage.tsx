@@ -53,7 +53,7 @@ import {
 import { generateGuidePageJsonLd, generateGuideMeta } from '@/lib/seo';
 import { JsonLdScript } from '@/components/affiliate/JsonLdScript';
 import { useSeoMeta } from '@/lib/use-seo-meta';
-import { getAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
+import { getProductAffiliateUrl, getAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 import type { Merchant, Product } from '@/lib/types';
 
@@ -472,7 +472,7 @@ export function BuyingGuidePage({ guideSlug }: BuyingGuidePageProps) {
                   <h3 className="font-semibold text-white mb-3 text-sm leading-tight">{product.title}</h3>
                   <div className="flex flex-wrap gap-2">
                     {retailers.map((r) => {
-                      const url = getAffiliateUrl({ merchant: r.merchant, productId: product.asin });
+                      const url = r.merchant === 'amazon' ? getProductAffiliateUrl({ merchant: r.merchant, productId: product.asin, productTitle: product.title }) : getAffiliateUrl({ merchant: r.merchant, productId: product.asin });
                       const linkProps = getAffiliateLinkProps(url);
                       const isPrimary = product.merchant === r.merchant;
                       return (
