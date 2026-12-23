@@ -83,17 +83,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   if (categoryResult.status === 'fulfilled') {
     for (const item of categoryResult.value) {
-      if (item.slug) live.push({ url: `${SITE_URL}/categories/${encodeURIComponent(item.slug)}`, changeFrequency: 'weekly', priority: 0.8 });
+      if (typeof item.slug === 'string' && item.slug) live.push({
+        url: `${SITE_URL}/categories/${encodeURIComponent(item.slug)}`,
+        changeFrequency: 'weekly',
+        priority: 0.8,
+      });
     }
   }
   if (brandResult.status === 'fulfilled') {
     for (const item of brandResult.value) {
-      if (item.slug) live.push({ url: `${SITE_URL}/brands/${encodeURIComponent(item.slug)}`, changeFrequency: 'monthly', priority: 0.7 });
+      if (typeof item.slug === 'string' && item.slug) live.push({
+        url: `${SITE_URL}/brands/${encodeURIComponent(item.slug)}`,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      });
     }
   }
   if (blogResult.status === 'fulfilled') {
     for (const item of blogResult.value) {
-      if (item.slug) live.push({
+      if (typeof item.slug === 'string' && item.slug) live.push({
         url: `${SITE_URL}/blog/${encodeURIComponent(item.slug)}`,
         lastModified: asDate(item.updatedAt),
         changeFrequency: 'monthly',
