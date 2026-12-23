@@ -6,7 +6,6 @@ import type { Category } from '@/lib/types';
 import { CategoryPage } from '@/components/views/CategoryPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
-import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
 const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 export const dynamicParams = true;
@@ -50,6 +49,7 @@ export default async function CategoryRoute({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const category = await findCategory(slug);
   if (!category) notFound();
-  const breadcrumbs = createBreadcrumbStructuredData([{ name: 'Home', item: SITE_URL }, { name: 'Categories', item: `${SITE_URL}/categories` }, { name: category.name, item: `${SITE_URL}/categories/${slug}` }]);
+  const name = textValue(category.name, 'Category');
+  const breadcrumbs = createBreadcrumbStructuredData([{ name: 'Home', item: SITE_URL }, { name: 'Categories', item: `${SITE_URL}/categories` }, { name, item: `${SITE_URL}/categories/${slug}` }]);
   return <ContentPageShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} /><CategoryPage categorySlug={slug} initialCategory={category as Category} /></ContentPageShell>;
 }
