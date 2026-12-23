@@ -5,7 +5,6 @@ import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { buyingGuides } from '@/data/buying-guides';
 import { categories } from '@/data/categories';
 import { getAuthorBySlug } from '@/data/authors';
-import { useRouterStore } from '@/lib/router';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -82,7 +81,6 @@ function isRecentlyAdded(updatedAt: string): boolean {
 }
 
 export function GuidesPage() {
-  const goToBuyingGuide = useRouterStore((s) => s.goToBuyingGuide);
 
   // Get unique categories from guides
   const guideCategories = Array.from(new Set(buyingGuides.map((g) => g.categorySlug)));
