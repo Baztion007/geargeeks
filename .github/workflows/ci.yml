@@ -52,7 +52,7 @@ jobs:
       - name: Test relevance-led discovery
         run: bun test src/lib/discovery.test.ts
 
-      - name: Test database-aware sitemap merging
+      - name: Test database-aware sitemap merging and campaign entries
         run: bun test src/lib/sitemap-utils.test.ts
 
       - name: Test structured data helpers
