@@ -1,4 +1,5 @@
 import { getProductAffiliateUrl, isUsableAmazonAsin } from './affiliate';
+import { products } from '../data/products';
 
 function assertEqual(actual: string | boolean, expected: string | boolean, label: string) {
   if (actual !== expected) throw new Error(`Affiliate URL test failed: ${label}. Expected ${expected}, received ${actual}`);
@@ -21,3 +22,17 @@ const customRetailerUrl = getProductAffiliateUrl({ merchant: 'walmart', productI
 assertEqual(customRetailerUrl, 'https://walmart.com/item/123?affid=partner', 'preserves configured non-Amazon custom retailer URLs');
 
 console.log('Affiliate URL tests passed.');
+
+// Audit every bundled Amazon product: valid ASINs produce product links; placeholders
+// must search by the human-readable product title, never by the placeholder token.
+for (const product of products.filter((item) => item.merchant === 'amazon')) {
+  const url = new URL(getProductAffiliateUrl({ merchant: 'amazon', productId: product.asin, productTitle: product.title }));
+  assertEqual(url.hostname === 'www.amazon.com', true, `${product.title} uses Amazon`);
+  assertEqual(url.searchParams.get('tag'), 'productreview0b-20', `${product.title} retains the affiliate tag`);
+  if (!isUsableAmazonAsin(product.asin)) {
+    assertEqual(url.pathname, '/s', `${product.title} uses Amazon search for a placeholder ASIN`);
+    assertEqual(url.searchParams.get('k'), product.title, `${product.title} search uses its actual title`);
+  } else {
+    assertEqual(url.pathname, `/dp/${product.asin}`, `${product.title} uses its ASIN product page`);
+  }
+}
