@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { blogPosts, getBlogPostBySlug } from '@/data/blog-posts';
+import type { BlogPost } from '@/lib/types';
 import { BlogPostPage } from '@/components/views/BlogPostPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 
@@ -44,6 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function BlogPostRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!(await findBlogPost(slug))) notFound();
-  return <ContentPageShell><BlogPostPage postSlug={slug} /></ContentPageShell>;
+  const post = await findBlogPost(slug);
+  if (!post) notFound();
+  return <ContentPageShell><BlogPostPage postSlug={slug} initialPost={post as BlogPost} /></ContentPageShell>;
 }

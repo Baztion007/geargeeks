@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import type { BlogPost } from '@/lib/types';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
@@ -136,11 +137,11 @@ function TableOfContents({ content }: { content: string }) {
   );
 }
 
-export function BlogPostPage({ postSlug }: { postSlug: string }) {
+export function BlogPostPage({ postSlug, initialPost }: { postSlug: string; initialPost?: BlogPost }) {
   useEnsureData();
   const blogPosts = useDataStore((s) => s.blogPosts);
   const products = useDataStore((s) => s.products);
-  const post = blogPosts.find((p) => p.slug === postSlug);
+  const post = blogPosts.find((p) => p.slug === postSlug) ?? initialPost;
   const goToBlog = useRouterStore((s) => s.goToPage);
   const goToAuthor = useRouterStore((s) => s.goToAuthor);
   const goToBlogPost = useRouterStore((s) => s.goToBlogPost);

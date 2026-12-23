@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { brands, getBrandBySlug } from '@/data/brands';
+import type { Brand } from '@/lib/types';
 import { BrandPage } from '@/components/views/BrandPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 
@@ -45,6 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function BrandRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!(await findBrand(slug))) notFound();
-  return <ContentPageShell><BrandPage brandSlug={slug} /></ContentPageShell>;
+  const brand = await findBrand(slug);
+  if (!brand) notFound();
+  return <ContentPageShell><BrandPage brandSlug={slug} initialBrand={brand as Brand} /></ContentPageShell>;
 }
