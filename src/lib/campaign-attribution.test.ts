@@ -17,7 +17,7 @@ const first = resolveCampaignAttribution(
 if (first.utmSource !== 'pinterest' || first.utmCampaign !== 'travel-kit') {
   throw new Error('Captures campaign attribution on the landing page.');
 }
-if (!storage.read()?.includes(CAMPAIGN_ATTRIBUTION_KEY) && !storage.read()?.includes('pinterest')) {
+if (!storage.read() || JSON.parse(storage.read() || '{}').utmSource !== 'pinterest') {
   throw new Error('Persists campaign attribution in session storage.');
 }
 
