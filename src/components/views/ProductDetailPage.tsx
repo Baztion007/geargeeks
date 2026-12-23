@@ -536,6 +536,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
             <ViewLatestDealButton
               merchant={product.merchant}
               productId={product.asin}
+              productTitle={product.title}
               customUrl={product.affiliateUrl || undefined}
               size="lg"
               className="w-full sm:w-auto cta-shimmer bg-gradient-to-r from-[#febd69] via-[#f3a847] to-[#febd69] hover:shadow-lg hover:shadow-amber-500/20 rounded-lg font-bold text-lg h-14 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
@@ -820,6 +821,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
               <CheckPriceButton
                 merchant={product.merchant}
                 productId={product.asin}
+                productTitle={product.title}
                 customUrl={product.priceUrl || product.affiliateUrl || undefined}
                 size="lg"
                 className="w-full sm:w-auto cta-shimmer bg-gradient-to-r from-[#febd69] via-[#f3a847] to-[#febd69] hover:shadow-lg hover:shadow-amber-500/20 rounded-lg font-bold text-lg h-14 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
@@ -864,6 +866,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
           <CheckPriceButton
             merchant={product.merchant}
             productId={product.asin}
+            productTitle={product.title}
             customUrl={product.priceUrl || product.affiliateUrl || undefined}
             size="sm"
             className="shrink-0"
