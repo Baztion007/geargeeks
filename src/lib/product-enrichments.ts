@@ -93,7 +93,19 @@ The Barista Express is worth comparing if you want an integrated grinder and han
   updatedAt: '2026-12-23',
 };
 
+const TRIPPED_PACKING_CUBES_SLUG = 'tripped-travel-gear-large-compression-packing-cubes-7-piece-set-for-travel';
+const TRIPPED_PACKING_CUBES_IMAGE =
+  'https://m.media-amazon.com/images/I/71OOxnOjedL._AC_SL1500_.jpg';
+
 export function enrichKnownProduct<T extends Product>(product: T): T {
+  if (product.slug === TRIPPED_PACKING_CUBES_SLUG) {
+    const image = product.image?.trim() ? product.image : TRIPPED_PACKING_CUBES_IMAGE;
+    const gallery = Array.isArray(product.gallery) && product.gallery.some((item) => typeof item === 'string' && item.trim())
+      ? product.gallery
+      : [image];
+    return { ...product, image, gallery };
+  }
+
   if (product.asin?.toUpperCase() !== 'B00CH9QWOU') return product;
 
   // Replace blank or generic imported fields with verified model information.
