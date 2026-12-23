@@ -9,19 +9,6 @@ export function isUsableAmazonAsin(value: string): boolean {
   return /^[A-Z0-9]{10}$/.test(asin) && !INVALID_ASIN_MARKERS.some((marker) => asin.includes(marker));
 }
 
-function getAsinFromAmazonUrl(value?: string): string | undefined {
-  if (!value) return undefined;
-  try {
-    const url = new URL(value);
-    if (url.protocol !== 'https:' || !/(^|\\.)amazon\\.[a-z.]+$/i.test(url.hostname)) return undefined;
-    const match = url.pathname.match(/\\/(?:dp|gp\\/product)\\/([A-Z0-9]{10})(?:[/?]|$)/i);
-    const asin = match?.[1]?.toUpperCase();
-    return asin && isUsableAmazonAsin(asin) ? asin : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 /** Build a canonical Amazon destination for every product CTA. Invalid/missing ASINs
  * fall back to a tagged Amazon search for the product title instead of a dead /dp URL. */
 export function getProductAffiliateUrl(params: { merchant: Merchant; productId: string; productTitle?: string; customUrl?: string }): string {
@@ -30,7 +17,7 @@ export function getProductAffiliateUrl(params: { merchant: Merchant; productId: 
 
   const config = getMerchantConfig('amazon');
   const tag = config?.affiliateTag || 'productreview0b-20';
-  const asin = isUsableAmazonAsin(productId) ? productId.trim().toUpperCase() : getAsinFromAmazonUrl(customUrl);
+  const asin = isUsableAmazonAsin(productId) ? productId.trim().toUpperCase() : undefined;
   if (asin) return `https://www.amazon.com/dp/${asin}?tag=${encodeURIComponent(tag)}`;
 
   const query = (productTitle || productId).trim();
