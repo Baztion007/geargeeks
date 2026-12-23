@@ -1,0 +1,21 @@
+import { getProductAffiliateUrl, isUsableAmazonAsin } from './affiliate';
+
+function assertEqual(actual: string | boolean, expected: string | boolean, label: string) {
+  if (actual !== expected) throw new Error(`Affiliate URL test failed: ${label}. Expected ${expected}, received ${actual}`);
+}
+
+assertEqual(isUsableAmazonAsin('B00H7WP2R4'), true, 'accepts a correctly shaped ASIN');
+assertEqual(isUsableAmazonAsin('B0EXAMPLE14'), false, 'rejects placeholder ASINs');
+assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'LifeStraw Personal Water Filter' }), 'https://www.amazon.com/dp/B006QF3TW4?tag=productreview0b-20', 'corrects the stale LifeStraw product ASIN');
+assertEqual(isUsableAmazonAsin('not-an-asin'), false, 'rejects malformed ASINs');
+
+const productUrl = getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'LifeStraw Personal Water Filter', customUrl: 'https://example.com/broken' });
+assertEqual(productUrl, 'https://www.amazon.com/dp/B006QF3TW4?tag=productreview0b-20', 'uses canonical product URL and configured affiliate tag instead of stale custom URL');
+
+const fallbackUrl = getProductAffiliateUrl({ merchant: 'amazon', productId: 'B0EXAMPLE14', productTitle: 'Shure AONIC 50 Gen 2 Wireless Headphones' });
+assertEqual(fallbackUrl, 'https://www.amazon.com/s?k=Shure+AONIC+50+Gen+2+Wireless+Headphones&tag=productreview0b-20', 'uses a tagged Amazon search for placeholder ASINs');
+
+const customRetailerUrl = getProductAffiliateUrl({ merchant: 'walmart', productId: '123', productTitle: 'Example', customUrl: 'https://walmart.com/item/123?affid=partner' });
+assertEqual(customRetailerUrl, 'https://walmart.com/item/123?affid=partner', 'preserves configured non-Amazon custom retailer URLs');
+
+console.log('Affiliate URL tests passed.');

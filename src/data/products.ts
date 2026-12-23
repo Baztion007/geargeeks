@@ -1342,7 +1342,7 @@ The USB charging is best thought of as a bonus rather than a primary feature. At
     ],
     rating: 0,
     ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
-    asin: 'B00H7WP2R4',
+    asin: 'B006QF3TW4',
     merchant: 'amazon',
     tags: ['water filter', 'lifestraw', 'survival', 'camping', 'backpacking'],
     updatedAt: '2025-11-15',

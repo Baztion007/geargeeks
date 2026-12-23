@@ -1,16 +1,33 @@
 import type { Merchant } from '@/lib/types';
-import { generateAffiliateUrl as generateUrl, generateDirectAffiliateUrl, getLinkAttributes as getConfigLinkAttributes, getMerchantConfig } from './affiliate-config';
+import { generateAffiliateUrl as generateUrl, getLinkAttributes as getConfigLinkAttributes, getMerchantConfig } from './affiliate-config';
 import { assetUrl } from '@/lib/utils';
 
-// Legacy hardcoded tags for backward compatibility (used only when trackingId is provided)
-const AFFILIATE_TAGS: Record<Merchant, string> = {
-  amazon: 'productreview0b-20',
-  walmart: 'productreview0b',
-  bestbuy: 'productreview0b',
-  target: 'productreview0b',
-  rei: 'productreview0b',
-  bhphoto: 'productreview0b',
+const INVALID_ASIN_MARKERS = ['EXAMPLE', 'PLACEHOLDER', 'DUMMY', 'TEST', 'UNKNOWN'];
+const VERIFIED_ASIN_BY_TITLE: Record<string, string> = {
+  'lifestraw personal water filter': 'B006QF3TW4',
 };
+
+export function isUsableAmazonAsin(value: string): boolean {
+  const asin = value.trim().toUpperCase();
+  return /^[A-Z0-9]{10}$/.test(asin) && !INVALID_ASIN_MARKERS.some((marker) => asin.includes(marker));
+}
+
+/** Build a canonical Amazon destination for every product CTA. Invalid/missing ASINs
+ * fall back to a tagged Amazon search for the product title instead of a dead /dp URL. */
+export function getProductAffiliateUrl(params: { merchant: Merchant; productId: string; productTitle?: string; customUrl?: string }): string {
+  const { merchant, productId, productTitle, customUrl } = params;
+  if (merchant !== 'amazon') return customUrl || getAffiliateUrl({ merchant, productId });
+
+  const config = getMerchantConfig('amazon');
+  const tag = config?.affiliateTag || 'productreview0b-20';
+  const normalizedTitle = (productTitle || '').trim().toLowerCase();
+  const verifiedAsin = VERIFIED_ASIN_BY_TITLE[normalizedTitle];
+  const asin = verifiedAsin || (isUsableAmazonAsin(productId) ? productId.trim().toUpperCase() : undefined);
+  if (asin) return `https://www.amazon.com/dp/${asin}?tag=${encodeURIComponent(tag)}`;
+
+  const query = (productTitle || productId).trim();
+  return `https://www.amazon.com/s?${new URLSearchParams({ k: query, tag }).toString()}`;
+}
 
 export type { Merchant };
 
@@ -44,8 +61,8 @@ export function getAffiliateUrl(params: { merchant: Merchant; productId: string;
 
 // Always bypass optional internal redirect/cloaking strategies when a CTA explicitly needs
 // to send shoppers to the retailer. This is especially important for Amazon product buttons.
-export function getDirectAffiliateUrl(params: { merchant: Merchant; productId: string }): string {
-  return generateDirectAffiliateUrl(params.merchant, params.productId);
+export function getDirectAffiliateUrl(params: { merchant: Merchant; productId: string; productTitle?: string }): string {
+  return getProductAffiliateUrl(params);
 }
 
 export function getMerchantName(merchant: Merchant): string {
