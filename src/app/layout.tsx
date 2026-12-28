@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { assetUrl } from "@/lib/utils";
 import { generateOrganizationJsonLd, siteData } from "@/lib/affiliate";
 import { CloudflareWebAnalytics } from "@/components/analytics/CloudflareWebAnalytics";
+import { GoogleAnalytics4 } from "@/components/analytics/GoogleAnalytics4";
 import { CampaignPageViewTracker } from "@/components/analytics/CampaignPageViewTracker";
 import { RSS_FEED_URL } from "@/lib/site-feeds";
 
@@ -127,6 +128,7 @@ export default function RootLayout({
         {children}
         <CampaignPageViewTracker />
         <CloudflareWebAnalytics />
+        <GoogleAnalytics4 />
         <Toaster />
       </body>
     </html>
