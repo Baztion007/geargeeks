@@ -1,7 +1,7 @@
 'use client';
 
 import Script from 'next/script';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 declare global {
@@ -18,7 +18,6 @@ declare global {
 export function GoogleAnalytics4() {
   const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const pathname = usePathname();
-  const searchParams = useSearchParams();
 
   useEffect(() => {
     if (!measurementId || typeof window.gtag !== 'function') return;
@@ -26,9 +25,9 @@ export function GoogleAnalytics4() {
     window.gtag('event', 'page_view', {
       page_title: document.title,
       page_location: window.location.href,
-      page_path: `${pathname}${searchParams.toString() ? `?${searchParams.toString()}` : ''}`,
+      page_path: `${pathname}${window.location.search}`,
     });
-  }, [measurementId, pathname, searchParams]);
+  }, [measurementId, pathname]);
 
   if (!measurementId) return null;
 
