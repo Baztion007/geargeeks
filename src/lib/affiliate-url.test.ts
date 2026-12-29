@@ -1,4 +1,4 @@
-import { getProductAffiliateUrl, isUsableAmazonAsin } from './affiliate';
+import { getProductAffiliateUrl, isUsableAmazonAsin, isValidAmazonAsinInput } from './affiliate';
 import { products } from '../data/products';
 
 function assertEqual(actual: string | boolean, expected: string | boolean, label: string) {
@@ -18,6 +18,9 @@ assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B09NF2JNNR'
 assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B0EXAMPLE99', productTitle: 'Anker Laptop Power Bank, 25,000mAh' }), 'https://link.amazon/B000UjK8c', 'uses the supplied Anker Laptop Power Bank affiliate destination');
 assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B0EXAMPLE14', productTitle: 'LifeStraw Personal Water Filter for Hiking and Travel' }), 'https://www.amazon.com/dp/B006QF3TW4?tag=productreview0b-20', 'recognizes the LifeStraw title variant');
 assertEqual(isUsableAmazonAsin('not-an-asin'), false, 'rejects malformed ASINs');
+assertEqual(isValidAmazonAsinInput(''), true, 'allows a blank ASIN for safe search fallback');
+assertEqual(isValidAmazonAsinInput('B0EXAMPLE2'), false, 'rejects placeholder ASIN input');
+assertEqual(isValidAmazonAsinInput('B00H7WP2R4'), true, 'allows a valid ASIN input');
 
 const productUrl = getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'LifeStraw Personal Water Filter', customUrl: 'https://example.com/broken' });
 assertEqual(productUrl, 'https://www.amazon.com/dp/B006QF3TW4?tag=productreview0b-20', 'uses canonical product URL and configured affiliate tag instead of stale custom URL');
