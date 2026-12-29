@@ -4,7 +4,7 @@ import { ensureSeeded } from '@/lib/auto-seed';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { enrichKnownProduct } from '@/lib/product-enrichments';
 import type { Product } from '@/lib/types';
-import { isUsableAmazonAsin } from '@/lib/affiliate';
+import { isValidAmazonAsinInput } from '@/lib/affiliate';
 
 // JSON string fields that need parsing when reading from DB
 const JSON_ARRAY_FIELDS = ['gallery', 'pros', 'cons', 'tags', 'bestFor', 'relatedProducts'] as const;
@@ -177,7 +177,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: `Missing required fields: ${missing.join(', ')}` }, { status: 400 });
     }
 
-    if (String(body.merchant ?? 'amazon') === 'amazon' && String(body.asin ?? '').trim() && !isUsableAmazonAsin(String(body.asin))) {
+    if (String(body.merchant ?? 'amazon') === 'amazon' && !isValidAmazonAsinInput(body.asin == null ? '' : String(body.asin))) {
       return NextResponse.json({
         error: 'Invalid Amazon ASIN. Enter a 10-character product ASIN or leave it blank to use the safe Amazon search fallback.',
         field: 'asin',
@@ -254,7 +254,7 @@ export async function PATCH(req: NextRequest) {
     }
 
     const resultingMerchant = String(updates.merchant ?? existing.merchant ?? 'amazon');
-    if (resultingMerchant === 'amazon' && updates.asin !== undefined && String(updates.asin ?? '').trim() && !isUsableAmazonAsin(String(updates.asin))) {
+    if (resultingMerchant === 'amazon' && updates.asin !== undefined && !isValidAmazonAsinInput(updates.asin == null ? '' : String(updates.asin))) {
       return NextResponse.json({
         error: 'Invalid Amazon ASIN. Enter a 10-character product ASIN or leave it blank to use the safe Amazon search fallback.',
         field: 'asin',
