@@ -35,6 +35,30 @@ export function isUsableAmazonAsin(value: string): boolean {
   return /^[A-Z0-9]{10}$/.test(asin) && !INVALID_ASIN_MARKERS.some((marker) => asin.includes(marker));
 }
 
+/** True only when the product's effective Amazon CTA still falls back to search.
+ * Known title-specific ASINs and supplied Amazon short links count as resolved. */
+export function needsAmazonDestinationReview(product: {
+  merchant: string;
+  asin?: string;
+  title?: string;
+  affiliateUrl?: string;
+  priceUrl?: string;
+}): boolean {
+  if (product.merchant !== 'amazon') return false;
+  const destination = getProductAffiliateUrl({
+    merchant: 'amazon',
+    productId: product.asin || '',
+    productTitle: product.title || '',
+    customUrl: product.affiliateUrl || product.priceUrl || undefined,
+  });
+  try {
+    const url = new URL(destination);
+    return url.hostname === 'www.amazon.com' && url.pathname === '/s';
+  } catch {
+    return true;
+  }
+}
+
 /** Build a canonical Amazon destination for every product CTA. Invalid/missing ASINs
  * fall back to a tagged Amazon search for the product title instead of a dead /dp URL. */
 export function getProductAffiliateUrl(params: { merchant: Merchant; productId: string; productTitle?: string; customUrl?: string }): string {

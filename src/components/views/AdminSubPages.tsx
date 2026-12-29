@@ -33,6 +33,7 @@ import {
 import { useRouterStore, type SimplePage } from '@/lib/router';
 import { useAdminAuth } from '@/lib/admin-auth';
 import { useDataStore } from '@/lib/data-store';
+import { needsAmazonDestinationReview } from '@/lib/affiliate';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -369,7 +370,7 @@ function ProductsContent() {
     const matchesSearch = !searchQuery || p.title.toLowerCase().includes(searchQuery.toLowerCase()) || p.brand.toLowerCase().includes(searchQuery.toLowerCase()) || p.asin.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = filterCategory === 'all' || p.categorySlug === filterCategory;
     const matchesBrand = filterBrand === 'all' || p.brandSlug === filterBrand;
-    const matchesStatus = filterStatus === 'all' || p.reviewStatus === filterStatus;
+    const matchesStatus = filterStatus === 'all' || (filterStatus === 'asin-review' ? needsAmazonDestinationReview(p) : p.reviewStatus === filterStatus);
     return matchesSearch && matchesCategory && matchesBrand && matchesStatus;
   });
 
@@ -646,6 +647,7 @@ function ProductsContent() {
             <option value="verified">Verified</option>
             <option value="updated">Updated</option>
             <option value="new">New</option>
+            <option value="asin-review">Needs Amazon destination review</option>
           </select>
         </div>
         <div className="flex items-center gap-2">
@@ -726,7 +728,7 @@ function ProductsContent() {
                     <td className="py-2.5 px-4 text-gray-400">{product.brand}</td>
                     <td className="py-2.5 px-4"><div className="flex items-center gap-1"><Star size={12} className="text-amber-500 fill-amber-500" /><span className="text-white">{product.rating}</span></div></td>
                     <td className="py-2.5 px-4"><Badge variant="outline" className="text-[10px] border-gray-600 text-gray-300 capitalize">{product.merchant}</Badge>{(product.affiliateUrl || product.priceUrl) && <div className="mt-0.5"><Badge variant="outline" className="text-[9px] border-amber-500/30 text-amber-400">Custom Link</Badge></div>}</td>
-                    <td className="py-2.5 px-4"><Badge variant="outline" className={`text-[10px] ${product.reviewStatus === 'verified' ? 'border-green-500/30 text-green-400' : product.reviewStatus === 'updated' ? 'border-amber-500/30 text-amber-400' : 'border-blue-500/30 text-blue-400'}`}>{product.reviewStatus}</Badge></td>
+                    <td className="py-2.5 px-4"><Badge variant="outline" className={`text-[10px] ${product.reviewStatus === 'verified' ? 'border-green-500/30 text-green-400' : product.reviewStatus === 'updated' ? 'border-amber-500/30 text-amber-400' : 'border-blue-500/30 text-blue-400'}`}>{product.reviewStatus}</Badge>{needsAmazonDestinationReview(product) && <div className="mt-1"><Badge variant="outline" className="text-[9px] border-amber-500/30 text-amber-400">Needs destination review</Badge></div>}</td>
                     <td className="py-2.5 px-4"><div className="flex items-center gap-1"><Button variant="ghost" size="sm" className="h-7 px-2 text-gray-400 hover:text-amber-400" onClick={() => { setEditingProduct(product); setShowForm(true); }}>Edit</Button><Button variant="ghost" size="sm" className="h-7 px-2 text-gray-400 hover:text-green-400" onClick={() => handleRefetch(product, refetchOverwrite)} disabled={refetching === product.id} title={refetchOverwrite ? "Re-fetch from Amazon (overwrite ALL fields)" : "Re-fetch from Amazon (fill empty fields only)"}>{refetching === product.id ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />}</Button><Button variant="ghost" size="sm" className="h-7 px-2 text-gray-400 hover:text-blue-400" onClick={() => handleDuplicate(product)} disabled={duplicating === product.id}>{duplicating === product.id ? <Loader2 size={12} className="animate-spin" /> : <Copy size={12} />}</Button><Button variant="ghost" size="sm" className="h-7 px-2 text-gray-400 hover:text-red-400" onClick={() => setDeleteTarget(product)}>Delete</Button></div></td>
                   </tr>
                 ))
