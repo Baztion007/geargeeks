@@ -35,6 +35,11 @@ export function isUsableAmazonAsin(value: string): boolean {
   return /^[A-Z0-9]{10}$/.test(asin) && !INVALID_ASIN_MARKERS.some((marker) => asin.includes(marker));
 }
 
+/** Empty ASINs are allowed so products can use the tagged Amazon search fallback. */
+export function isValidAmazonAsinInput(value: string | null | undefined): boolean {
+  return !value?.trim() || isUsableAmazonAsin(value);
+}
+
 /** Build a canonical Amazon destination for every product CTA. Invalid/missing ASINs
  * fall back to a tagged Amazon search for the product title instead of a dead /dp URL. */
 export function getProductAffiliateUrl(params: { merchant: Merchant; productId: string; productTitle?: string; customUrl?: string }): string {
