@@ -7,7 +7,7 @@ import { brands } from '@/data/brands';
 import { buyingGuides } from '@/data/buying-guides';
 import { campaignPages } from '@/data/campaign-pages';
 import { categories } from '@/data/categories';
-import { products } from '@/data/products';
+import { getCatalogHubData } from '@/lib/catalog-pages';
 
 const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 
@@ -34,7 +34,8 @@ function DirectorySection({ title, children }: { title: string; children: ReactN
   );
 }
 
-export default function SiteMapPage() {
+export default async function SiteMapPage() {
+  const { products, categories, brands } = await getCatalogHubData();
   return (
     <ContentPageShell>
       <main className="min-h-screen bg-[#eaeded]">

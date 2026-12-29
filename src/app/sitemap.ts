@@ -29,6 +29,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/blog`, changeFrequency: 'daily', priority: 0.8 },
     { url: `${SITE_URL}/guides`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/campaigns`, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${SITE_URL}/categories`, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/brands`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE_URL}/site-map`, changeFrequency: 'weekly', priority: 0.6 },
     ...createCampaignSitemapEntries(campaignPages.map((page) => page.slug), SITE_URL),
   ];
 
