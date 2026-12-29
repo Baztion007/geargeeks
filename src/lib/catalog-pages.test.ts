@@ -1,4 +1,4 @@
-import { buildCatalogueBrands } from "./catalog-pages";
+import { buildCatalogueBrands } from "./catalogue-brands";
 import type { Brand, Product } from "./types";
 
 const known: Brand = {

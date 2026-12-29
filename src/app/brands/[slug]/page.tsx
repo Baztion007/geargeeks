@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { brands, getBrandBySlug } from '@/data/brands';
 import { products as staticProducts } from '@/data/products';
-import { buildCatalogueBrands } from '@/lib/catalog-pages';
+import { buildCatalogueBrands } from '@/lib/catalogue-brands';
 import type { Brand } from '@/lib/types';
 import { BrandPage } from '@/components/views/BrandPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';

@@ -69,7 +69,7 @@ function BrandStory({ brand }: { brand: Brand }) {
   const facts = [
     ...(brand.founded ? [{ icon: Calendar, label: 'Founded', value: brand.founded }] : []),
     ...(brand.headquarters ? [{ icon: MapPin, label: 'Headquarters', value: brand.headquarters }] : []),
-    { icon: Package, label: 'Products Reviewed', value: `${brand.productCount} items` },
+    { icon: Package, label: 'Products Listed', value: `${brand.productCount} items` },
     { icon: Users, label: 'Categories', value: `${brand.categories.length} categor${brand.categories.length !== 1 ? 'ies' : 'y'}` },
   ];
 
@@ -257,7 +257,7 @@ export function BrandPage({ brandSlug, initialBrand }: BrandPageProps) {
                   <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">
                     <Package size={16} style={{ color: accent.color }} />
                     <span className="text-white text-sm font-semibold">
-                      <AnimatedCounter value={brand.productCount} /> Products Reviewed
+                      <AnimatedCounter value={brand.productCount} /> Products Listed
                     </span>
                   </div>
                   <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">
