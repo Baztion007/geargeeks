@@ -29,7 +29,7 @@ export function AffiliateLink({ merchant, productId, productTitle, children, cla
   }
 
   return (
-    <a {...linkProps} onClick={() => trackAffiliateClick(merchant, productId, 'affiliate-link', url)} className={`text-[#007185] hover:text-[#c7511f] hover:underline inline-flex items-center gap-1 ${className}`}>
+    <a {...linkProps} onClick={() => trackAffiliateClick(merchant, productId, 'affiliate-link', url, productTitle)} className={`text-[#007185] hover:text-[#c7511f] hover:underline inline-flex items-center gap-1 ${className}`}>
       {children}
       <ExternalLink size={12} className="shrink-0" />
     </a>
