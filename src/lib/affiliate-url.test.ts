@@ -1,4 +1,4 @@
-import { getProductAffiliateUrl, isUsableAmazonAsin } from './affiliate';
+import { getProductAffiliateUrl, isUsableAmazonAsin, needsAmazonDestinationReview } from './affiliate';
 import { products } from '../data/products';
 
 function assertEqual(actual: string | boolean, expected: string | boolean, label: string) {
@@ -27,6 +27,14 @@ assertEqual(fallbackUrl, 'https://www.amazon.com/s?k=Shure+AONIC+50+Gen+2+Wirele
 
 const customRetailerUrl = getProductAffiliateUrl({ merchant: 'walmart', productId: '123', productTitle: 'Example', customUrl: 'https://walmart.com/item/123?affid=partner' });
 assertEqual(customRetailerUrl, 'https://walmart.com/item/123?affid=partner', 'preserves configured non-Amazon custom retailer URLs');
+
+// Catalogue review counts must reflect the effective CTA, not merely ASIN shape.
+const unresolvedProducts = products.filter(needsAmazonDestinationReview);
+assertEqual(unresolvedProducts.length, 14, 'flags only the 14 catalogue products whose effective destination remains an Amazon search');
+assertEqual(needsAmazonDestinationReview(products.find((product) => product.title.startsWith('Anker Laptop Power Bank'))!), false, 'recognizes the supplied Anker short affiliate link as resolved');
+assertEqual(needsAmazonDestinationReview(products.find((product) => product.title === 'Peak Design Travel Backpack 45L')!), false, 'recognizes the supplied Peak Design short affiliate link as resolved');
+assertEqual(needsAmazonDestinationReview(products.find((product) => product.title === 'LifeStraw Personal Water Filter')!), false, 'recognizes the title-specific verified LifeStraw ASIN as resolved');
+assertEqual(needsAmazonDestinationReview({ merchant: 'walmart', asin: '', title: 'Example' }), false, 'does not flag non-Amazon products');
 
 console.log('Affiliate URL tests passed.');
 

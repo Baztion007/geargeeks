@@ -35,7 +35,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { campaignPages } from '@/data/campaign-pages';
 import { buildCampaignTrackingUrl } from '@/lib/campaign-links';
-import { isUsableAmazonAsin } from '@/lib/affiliate';
+import { needsAmazonDestinationReview } from '@/lib/affiliate';
 
 type AdminTab = 'dashboard' | 'products' | 'categories' | 'brands' | 'blog' | 'affiliate' | 'messages';
 
@@ -515,7 +515,7 @@ function AdminDashboard() {
         : '0';
 
       const customLinks = products.filter((p: any) => p.affiliateUrl || p.priceUrl).length;
-      const needsAsinReview = products.filter((p: any) => p.merchant === 'amazon' && !isUsableAmazonAsin(p.asin || '')).length;
+      const needsAsinReview = products.filter(needsAmazonDestinationReview).length;
 
       setStats({
         products: products.length,
