@@ -62,11 +62,16 @@ function sendGa4AffiliateClick(params: Record<string, string>) {
   window.gtag('event', 'affiliate_click', params);
 }
 
+export function resolveAffiliateClickProductId(productId: string, productTitle?: string): string {
+  return productId.trim() || productTitle?.trim().slice(0, 160) || 'unknown';
+}
+
 export function trackAffiliateClick(
   merchant: Merchant,
   productId: string,
   placement: AffiliateClickPlacement = 'affiliate-link',
   destinationUrl?: string,
+  productTitle?: string,
 ) {
   if (typeof window === 'undefined') return;
   const params = new URLSearchParams(window.location.search);
@@ -77,9 +82,10 @@ export function trackAffiliateClick(
     // Browser storage may be unavailable; current-page UTM values still work.
   }
 
+  const trackedProductId = resolveAffiliateClickProductId(productId, productTitle);
   const analyticsParams = buildAffiliateClickAnalyticsParams({
     merchant,
-    productId,
+    productId: trackedProductId,
     placement,
     pagePath: window.location.pathname,
     destinationUrl,
@@ -93,7 +99,7 @@ export function trackAffiliateClick(
 
   const payload = {
     merchant,
-    productId,
+    productId: trackedProductId,
     placement,
     pagePath: window.location.pathname,
     ...attribution,
