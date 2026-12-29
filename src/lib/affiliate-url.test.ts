@@ -1,7 +1,7 @@
 import { getProductAffiliateUrl, isUsableAmazonAsin, needsAmazonDestinationReview } from './affiliate';
 import { products } from '../data/products';
 
-function assertEqual(actual: string | boolean, expected: string | boolean, label: string) {
+function assertEqual(actual: string | number | boolean, expected: string | number | boolean, label: string) {
   if (actual !== expected) throw new Error(`Affiliate URL test failed: ${label}. Expected ${expected}, received ${actual}`);
 }
 
