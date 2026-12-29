@@ -39,7 +39,8 @@ jobs:
       - name: Build with OpenNext for Cloudflare
         run: npx opennextjs-cloudflare build
         env:
-          NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
+          # Dedicated GearGeekz GA4 web stream; do not route site traffic to the legacy property.
+          NEXT_PUBLIC_GA_MEASUREMENT_ID: G-Z287JH2N1X
 
       - name: Deploy to Cloudflare Workers
         run: npx opennextjs-cloudflare deploy
