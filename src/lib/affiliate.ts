@@ -15,6 +15,21 @@ const VERIFIED_AFFILIATE_URL_BY_TITLE: Record<string, string> = {
 
 const ANKER_LAPTOP_POWER_BANK_AFFILIATE_URL = 'https://link.amazon/B000UjK8c';
 
+export function isAllowedAmazonAffiliateUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:') return false;
+    const host = url.hostname.toLowerCase();
+    return host === 'amazon.com'
+      || host.endsWith('.amazon.com')
+      || host === 'amzn.to'
+      || host.endsWith('.amzn.to')
+      || host === 'link.amazon';
+  } catch {
+    return false;
+  }
+}
+
 export function isUsableAmazonAsin(value: string): boolean {
   const asin = value.trim().toUpperCase();
   return /^[A-Z0-9]{10}$/.test(asin) && !INVALID_ASIN_MARKERS.some((marker) => asin.includes(marker));
@@ -29,6 +44,11 @@ export function getProductAffiliateUrl(params: { merchant: Merchant; productId: 
   const config = getMerchantConfig('amazon');
   const tag = config?.affiliateTag || 'productreview0b-20';
   const normalizedTitle = (productTitle || '').trim().toLowerCase();
+  // Honour a product's saved Amazon destination when it is an HTTPS Amazon URL
+  // or one of the short-link domains explicitly used for Amazon Associates links.
+  // Never allow an arbitrary custom URL to override the retailer destination.
+  if (customUrl && isAllowedAmazonAffiliateUrl(customUrl)) return customUrl.trim();
+
   const suppliedAffiliateUrl = VERIFIED_AFFILIATE_URL_BY_TITLE[normalizedTitle]
     || (normalizedTitle.startsWith('anker laptop power bank') ? ANKER_LAPTOP_POWER_BANK_AFFILIATE_URL : undefined);
   if (suppliedAffiliateUrl) return suppliedAffiliateUrl;

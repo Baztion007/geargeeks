@@ -1,4 +1,4 @@
-import { buildAffiliateClickAnalyticsParams } from './affiliate-tracking';
+import { buildAffiliateClickAnalyticsParams, resolveAffiliateClickProductId } from './affiliate-tracking';
 
 const params = buildAffiliateClickAnalyticsParams({
   merchant: 'amazon',
@@ -44,6 +44,13 @@ const malformedDestination = buildAffiliateClickAnalyticsParams({
 });
 if (malformedDestination.destination_host !== '') {
   throw new Error('Malformed optional destinations must not break affiliate click measurement.');
+}
+
+if (resolveAffiliateClickProductId('', 'Anker Laptop Power Bank 25,000mAh') !== 'Anker Laptop Power Bank 25,000mAh') {
+  throw new Error('Clicks without an ASIN must retain a readable product identifier.');
+}
+if (resolveAffiliateClickProductId('B00H7WP2R4', 'Sample Product') !== 'B00H7WP2R4') {
+  throw new Error('A valid ASIN must remain the primary product identifier.');
 }
 
 console.log('Affiliate GA4 event tests passed.');

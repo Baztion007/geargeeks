@@ -35,6 +35,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { campaignPages } from '@/data/campaign-pages';
 import { buildCampaignTrackingUrl } from '@/lib/campaign-links';
+import { isUsableAmazonAsin } from '@/lib/affiliate';
 
 type AdminTab = 'dashboard' | 'products' | 'categories' | 'brands' | 'blog' | 'affiliate' | 'messages';
 
@@ -484,7 +485,7 @@ function AdminDashboard() {
     avgRating: 0,
     blogs: 0,
     customLinks: 0,
-    noAsin: 0,
+    needsAsinReview: 0,
   });
   const [verifiedCount, setVerifiedCount] = useState(0);
   const [updatedCount, setUpdatedCount] = useState(0);
@@ -514,7 +515,7 @@ function AdminDashboard() {
         : '0';
 
       const customLinks = products.filter((p: any) => p.affiliateUrl || p.priceUrl).length;
-      const noAsin = products.filter((p: any) => !p.asin).length;
+      const needsAsinReview = products.filter((p: any) => p.merchant === 'amazon' && !isUsableAmazonAsin(p.asin || '')).length;
 
       setStats({
         products: products.length,
@@ -523,7 +524,7 @@ function AdminDashboard() {
         avgRating: parseFloat(avgRating),
         blogs: blogs.length,
         customLinks,
-        noAsin,
+        needsAsinReview,
       });
 
       setVerifiedCount(products.filter((p: any) => p.reviewStatus === 'verified').length);
@@ -721,7 +722,7 @@ function AdminDashboard() {
                     </div>
                     <p className="text-3xl font-bold text-white">{stats.products}</p>
                     <p className="text-sm text-gray-300 mt-1">Products</p>
-                    {stats.noAsin > 0 && <p className="text-[10px] text-amber-400 mt-0.5">{stats.noAsin} missing ASIN</p>}
+                    {stats.needsAsinReview > 0 && <p className="text-[10px] text-amber-400 mt-0.5">{stats.needsAsinReview} missing or placeholder ASINs</p>}
                   </CardContent>
                 </Card>
                 <Card className="bg-gray-900 border-gray-800">
