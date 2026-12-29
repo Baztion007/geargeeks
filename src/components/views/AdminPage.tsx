@@ -490,6 +490,7 @@ function AdminDashboard() {
   const [verifiedCount, setVerifiedCount] = useState(0);
   const [updatedCount, setUpdatedCount] = useState(0);
   const [recentProducts, setRecentProducts] = useState<ProductItem[]>([]);
+  const [needsAsinProducts, setNeedsAsinProducts] = useState<ProductItem[]>([]);
 
   const fetchStats = useCallback(async () => {
     try {
@@ -515,7 +516,9 @@ function AdminDashboard() {
         : '0';
 
       const customLinks = products.filter((p: any) => p.affiliateUrl || p.priceUrl).length;
-      const needsAsinReview = products.filter((p: any) => p.merchant === 'amazon' && !isUsableAmazonAsin(p.asin || '')).length;
+      const unresolvedAmazonProducts = products.filter((p: any) => p.merchant === 'amazon' && !isUsableAmazonAsin(p.asin || ''));
+      const needsAsinReview = unresolvedAmazonProducts.length;
+      setNeedsAsinProducts(unresolvedAmazonProducts);
 
       setStats({
         products: products.length,
@@ -793,6 +796,41 @@ function AdminDashboard() {
                   </CardContent>
                 </Card>
               </div>
+
+              {needsAsinProducts.length > 0 && (
+                <Card className="bg-gray-900 border-amber-700/50">
+                  <CardHeader className="pb-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div>
+                        <CardTitle className="text-base text-white flex items-center gap-2">
+                          <AlertTriangle size={16} className="text-amber-400" /> Amazon catalogue needs ASIN review
+                        </CardTitle>
+                        <p className="text-xs text-gray-400 mt-1">
+                          These products safely use Amazon search links until an exact product ASIN is verified. No guessed product IDs are used.
+                        </p>
+                      </div>
+                      <Badge variant="outline" className="border-amber-700 text-amber-300">
+                        {needsAsinProducts.length} to review
+                      </Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                      {needsAsinProducts.map((product) => (
+                        <div key={product.slug} className="flex items-center justify-between gap-3 rounded-lg border border-gray-800 px-3 py-2">
+                          <div className="min-w-0">
+                            <p className="text-sm text-gray-100 truncate">{product.title}</p>
+                            <p className="text-[11px] text-gray-500">{product.brand} · {product.slug}</p>
+                          </div>
+                          <Badge variant="outline" className="shrink-0 border-gray-700 text-gray-400">
+                            {product.asin?.trim() || 'Missing ASIN'}
+                          </Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
 
               {/* Persistent affiliate click analytics */}
               <Card className="bg-gray-900 border-gray-800">
