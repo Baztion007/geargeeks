@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { ensureAnalyticsSchema } from '@/lib/analytics-schema';
 import { requireAdminSession } from '@/lib/require-admin-session';
 
 export async function GET(request: NextRequest) {
@@ -7,54 +8,7 @@ export async function GET(request: NextRequest) {
   if (unauthorized) return unauthorized;
 
   try {
-    await db.$executeRawUnsafe(`
-      CREATE TABLE IF NOT EXISTS AffiliateClickEvent (
-        id TEXT PRIMARY KEY NOT NULL,
-        merchant TEXT NOT NULL,
-        productId TEXT NOT NULL,
-        pagePath TEXT NOT NULL,
-        utmSource TEXT NOT NULL DEFAULT '',
-        utmMedium TEXT NOT NULL DEFAULT '',
-        utmCampaign TEXT NOT NULL DEFAULT '',
-        createdAt TEXT NOT NULL,
-        placement TEXT NOT NULL DEFAULT 'unknown',
-        utmTerm TEXT NOT NULL DEFAULT '',
-        utmContent TEXT NOT NULL DEFAULT ''
-      )
-    `);
-    const columns = await db.$queryRaw<Array<{ name: string }>>('PRAGMA table_info(AffiliateClickEvent)');
-    const existing = new Set(columns.map((column) => column.name));
-    const additions = [
-      ['placement', "TEXT NOT NULL DEFAULT 'unknown'"],
-      ['utmTerm', "TEXT NOT NULL DEFAULT ''"],
-      ['utmContent', "TEXT NOT NULL DEFAULT ''"],
-    ] as const;
-    for (const [name, definition] of additions) {
-      if (!existing.has(name)) {
-        try {
-          await db.$executeRawUnsafe(`ALTER TABLE AffiliateClickEvent ADD COLUMN ${name} ${definition}`);
-        } catch (error) {
-          const refreshed = await db.$queryRaw<Array<{ name: string }>>('PRAGMA table_info(AffiliateClickEvent)');
-          if (!refreshed.some((column) => column.name === name)) throw error;
-        }
-      }
-    }
-    await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_placement ON AffiliateClickEvent(placement)');
-    await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_campaign_page ON AffiliateClickEvent(pagePath, createdAt)');
-    await db.$executeRawUnsafe(`
-      CREATE TABLE IF NOT EXISTS CampaignPageViewEvent (
-        id TEXT PRIMARY KEY NOT NULL,
-        pagePath TEXT NOT NULL,
-        utmSource TEXT NOT NULL DEFAULT '',
-        utmMedium TEXT NOT NULL DEFAULT '',
-        utmCampaign TEXT NOT NULL DEFAULT '',
-        utmTerm TEXT NOT NULL DEFAULT '',
-        utmContent TEXT NOT NULL DEFAULT '',
-        createdAt TEXT NOT NULL
-      )
-    `);
-    await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_campaign_pageview_created ON CampaignPageViewEvent(createdAt)');
-    await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_campaign_pageview_page_created ON CampaignPageViewEvent(pagePath, createdAt)');
+    await ensureAnalyticsSchema();
     const days = Math.min(90, Math.max(1, Number(request.nextUrl.searchParams.get('days')) || 30));
     const since = new Date(Date.now() - days * 86400000).toISOString();
     const total = await db.$queryRaw<Record<string, unknown>[]>('SELECT COUNT(*) AS count FROM AffiliateClickEvent WHERE createdAt >= ?', since);
