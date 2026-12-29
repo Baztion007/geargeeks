@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import HomeApp from '@/components/HomeApp';
 import { HomeDiscoveryLinks } from '@/components/seo/HomeDiscoveryLinks';
 
-const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
+const SITE_URL = 'https://geargeekz.ridgepix.workers.dev/';
 
 export const metadata: Metadata = {
   title: 'GearGeekz — Product Comparisons & Buying Guides',
