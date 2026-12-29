@@ -43,6 +43,9 @@ jobs:
       - name: Validate editorial content relationships
         run: bun run validate:content
 
+      - name: Test bounded public API pagination
+        run: bun test src/lib/api-pagination.test.ts
+
       - name: Test search matching
         run: bun test src/lib/search-utils.test.ts
 
