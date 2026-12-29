@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { ensureAnalyticsSchema } from '@/lib/analytics-schema';
 import { buildCampaignPageView } from '@/lib/campaign-pageviews';
 
 export const runtime = 'nodejs';
@@ -19,20 +20,7 @@ export async function POST(request: NextRequest) {
     const event = buildCampaignPageView(pathname, params.toString());
     if (!event) return NextResponse.json({ success: false }, { status: 400 });
 
-    await db.$executeRawUnsafe(`
-      CREATE TABLE IF NOT EXISTS CampaignPageViewEvent (
-        id TEXT PRIMARY KEY NOT NULL,
-        pagePath TEXT NOT NULL,
-        utmSource TEXT NOT NULL DEFAULT '',
-        utmMedium TEXT NOT NULL DEFAULT '',
-        utmCampaign TEXT NOT NULL DEFAULT '',
-        utmTerm TEXT NOT NULL DEFAULT '',
-        utmContent TEXT NOT NULL DEFAULT '',
-        createdAt TEXT NOT NULL
-      )
-    `);
-    await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_campaign_pageview_created ON CampaignPageViewEvent(createdAt)');
-    await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_campaign_pageview_page_created ON CampaignPageViewEvent(pagePath, createdAt)');
+    await ensureAnalyticsSchema();
     await db.$executeRawUnsafe(
       'INSERT INTO CampaignPageViewEvent (id, pagePath, utmSource, utmMedium, utmCampaign, utmTerm, utmContent, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       crypto.randomUUID(), event.pagePath, event.utmSource, event.utmMedium, event.utmCampaign,
