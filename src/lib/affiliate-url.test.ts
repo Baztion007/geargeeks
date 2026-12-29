@@ -5,6 +5,11 @@ function assertEqual(actual: string | boolean, expected: string | boolean, label
   if (actual !== expected) throw new Error(`Affiliate URL test failed: ${label}. Expected ${expected}, received ${actual}`);
 }
 
+assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'Sample Product', customUrl: 'https://www.amazon.com/dp/B012345678?tag=custom-20' }), 'https://www.amazon.com/dp/B012345678?tag=custom-20', 'honours a valid saved Amazon affiliate destination');
+assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'Sample Product', customUrl: 'https://link.amazon/custom-short-link' }), 'https://link.amazon/custom-short-link', 'honours a saved Amazon short link');
+assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'Sample Product', customUrl: 'http://www.amazon.com/dp/B012345678' }), 'https://www.amazon.com/dp/B00H7WP2R4?tag=productreview0b-20', 'rejects insecure custom Amazon URLs');
+assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'Sample Product', customUrl: 'https://notamazon.com/dp/B012345678' }), 'https://www.amazon.com/dp/B00H7WP2R4?tag=productreview0b-20', 'rejects non-Amazon custom destinations');
+
 assertEqual(isUsableAmazonAsin('B00H7WP2R4'), true, 'accepts a correctly shaped ASIN');
 assertEqual(isUsableAmazonAsin('B0EXAMPLE14'), false, 'rejects placeholder ASINs');
 assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'LifeStraw Personal Water Filter' }), 'https://www.amazon.com/dp/B006QF3TW4?tag=productreview0b-20', 'corrects the stale LifeStraw product ASIN');
