@@ -6,6 +6,7 @@ import { brands } from '@/data/brands';
 import { buyingGuides } from '@/data/buying-guides';
 import { blogPosts } from '@/data/blog-posts';
 import { campaignPages } from '@/data/campaign-pages';
+import { buildCatalogueBrands } from '@/lib/catalog-pages';
 import { createCampaignSitemapEntries, mergeSitemapEntries, type SitemapEntry } from '@/lib/sitemap-utils';
 
 const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
@@ -48,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
-    ...brands.map((brand) => ({
+    ...buildCatalogueBrands(brands, products).map((brand) => ({
       url: `${SITE_URL}/brands/${brand.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
@@ -84,6 +85,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: asDate(item.updatedAt),
         changeFrequency: 'weekly',
         priority: 0.9,
+      });
+      if (typeof item.brandSlug === 'string' && item.brandSlug.trim()) live.push({
+        url: `${SITE_URL}/brands/${encodeURIComponent(item.brandSlug.trim())}`,
+        changeFrequency: 'monthly',
+        priority: 0.7,
       });
     }
   }

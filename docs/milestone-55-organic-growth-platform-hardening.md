@@ -14,6 +14,12 @@ This release bundles public API resilience and content-discovery guardrails into
 - Both list endpoints expose `total`, `limit`, `offset`, and `hasMore` metadata while retaining their existing `products` and `posts` arrays.
 - Single-blog-post lookup remains unchanged.
 
+## Brand discovery and crawl coverage
+
+The catalogue contained product brand slugs without matching curated brand records. Product pages could therefore link to brand routes that returned a not-found page, and the sitemap could omit those brand hubs. The release now derives a minimal brand hub from existing product records when a curated brand entry is absent, and includes those product-referenced brand URLs in the sitemap and brand directory.
+
+Derived brand profiles contain only catalogue-supported facts: the brand name, linked category slugs, product count, and a neutral description that says the products are listed in the GearGeekz catalogue. The implementation deliberately does not invent a logo, official website, founding date, headquarters, or brand history. Curated brand records always take precedence.
+
 ## Compatibility
 
 - Existing clients that only read `products` or `posts` continue to work.
