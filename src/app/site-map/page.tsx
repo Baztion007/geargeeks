@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { blogPosts } from '@/data/blog-posts';
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 
 const linkClass = 'text-sm leading-6 text-sky-700 hover:text-sky-900 hover:underline';
 
-function DirectorySection({ title, children }: { title: string; children: React.ReactNode }) {
+function DirectorySection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
       <h2 className="mb-4 text-lg font-bold text-[#131921]">{title}</h2>
