@@ -9,7 +9,7 @@ export function buildCatalogueBrands(
   knownBrands: Brand[],
   catalogueProducts: Pick<Product, 'brandSlug' | 'brand' | 'categorySlug'>[],
 ): Brand[] {
-  const result = new Map(knownBrands.map((brand) => [brand.slug, brand]));
+  const result = new Map<string, Brand>(knownBrands.map((brand) => [brand.slug, brand] as const));
   const grouped = new Map<string, typeof catalogueProducts>();
 
   for (const product of catalogueProducts) {

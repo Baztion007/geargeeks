@@ -21,8 +21,13 @@ export function parsePaginationParams(
   maximumLimit = 100,
   maximumOffset = 100_000,
 ): PaginationParams {
+  const requestedLimit = searchParams.get("limit");
   return {
-    limit: parseBoundedInteger(searchParams.get("limit"), defaults.limit, 1, maximumLimit),
+    // A zero limit was historically used by the blog endpoint to mean "all";
+    // preserve that caller intent as the safe default page rather than 1 or unbounded.
+    limit: requestedLimit === "0"
+      ? defaults.limit
+      : parseBoundedInteger(requestedLimit, defaults.limit, 1, maximumLimit),
     offset: parseBoundedInteger(searchParams.get("offset"), defaults.offset, 0, maximumOffset),
   };
 }

@@ -18,6 +18,9 @@ const params = parsePaginationParams(new URLSearchParams("limit=5000&offset=-2")
 assertEqual(params.limit, 100, "caps requested page size");
 assertEqual(params.offset, 0, "prevents negative database offsets");
 
+const zeroLimit = parsePaginationParams(new URLSearchParams("limit=0"));
+assertEqual(zeroLimit.limit, 100, "maps legacy zero-as-unbounded requests to the bounded default");
+
 const defaults = parsePaginationParams(new URLSearchParams());
 assertEqual(defaults.limit, 100, "uses the default page size");
 assertEqual(defaults.offset, 0, "uses the default offset");
