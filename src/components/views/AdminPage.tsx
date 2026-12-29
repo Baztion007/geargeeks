@@ -35,7 +35,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { campaignPages } from '@/data/campaign-pages';
 import { buildCampaignTrackingUrl } from '@/lib/campaign-links';
-import { isUsableAmazonAsin } from '@/lib/affiliate';
+import { getProductAffiliateUrl, isUsableAmazonAsin } from '@/lib/affiliate';
 
 type AdminTab = 'dashboard' | 'products' | 'categories' | 'brands' | 'blog' | 'affiliate' | 'messages';
 
@@ -516,7 +516,11 @@ function AdminDashboard() {
         : '0';
 
       const customLinks = products.filter((p: any) => p.affiliateUrl || p.priceUrl).length;
-      const unresolvedAmazonProducts = products.filter((p: any) => p.merchant === 'amazon' && !isUsableAmazonAsin(p.asin || ''));
+      const unresolvedAmazonProducts = products.filter((p: any) => {
+        if (p.merchant !== 'amazon' || isUsableAmazonAsin(p.asin || '')) return false;
+        const destination = getProductAffiliateUrl({ merchant: 'amazon', productId: p.asin || '', productTitle: p.title, customUrl: p.affiliateUrl || p.priceUrl || undefined });
+        return new URL(destination).pathname === '/s';
+      });
       const needsAsinReview = unresolvedAmazonProducts.length;
       setNeedsAsinProducts(unresolvedAmazonProducts);
 
