@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { brands, getBrandBySlug } from '@/data/brands';
-import type { Brand } from '@/lib/types';
+import { products as staticProducts } from '@/data/products';
+import { buildCatalogueBrands } from '@/lib/catalogue-brands';
+import type { Brand, Product } from '@/lib/types';
 import { BrandPage } from '@/components/views/BrandPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
@@ -19,10 +21,20 @@ async function findBrand(slug: string) {
   try {
     const record = await db.brandDB.findUnique({ where: { slug } });
     if (record) return { ...fallback, ...record };
+    const productRows = await db.product.findMany({ where: { brandSlug: slug } });
+    if (productRows.length > 0) {
+      return buildCatalogueBrands(
+        fallback ? [fallback] : [],
+        productRows as Pick<Product, 'brandSlug' | 'brand' | 'categorySlug'>[],
+      ).find((brand) => brand.slug === slug);
+    }
   } catch {
-    // Keep statically authored brand pages available if the database is unavailable.
+    // Keep statically authored and product-derived brand pages available if the database is unavailable.
   }
-  return fallback;
+  return buildCatalogueBrands(
+    fallback ? [fallback] : [],
+    staticProducts,
+  ).find((brand) => brand.slug === slug);
 }
 
 export function generateStaticParams() {

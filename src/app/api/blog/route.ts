@@ -3,6 +3,7 @@ import { db } from '@/lib/db';
 import { ensureSeeded } from '@/lib/auto-seed';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { blogPosts } from '@/data/blog-posts';
+import { parsePaginationParams } from '@/lib/api-pagination';
 
 // JSON array fields that need parsing for blog posts
 const BLOG_JSON_ARRAY_FIELDS = ['tags', 'sources'] as const;
@@ -89,9 +90,9 @@ export async function GET(req: NextRequest) {
     await ensureSeeded();
     await ensureBlogTable();
     const { searchParams } = new URL(req.url);
-    const category = searchParams.get('category');
-    const slug = searchParams.get('slug');
-    const limit = Number(searchParams.get('limit')) || 0;
+    const category = searchParams.get('category')?.trim().slice(0, 80) || null;
+    const slug = searchParams.get('slug')?.trim().slice(0, 160) || null;
+    const { limit, offset } = parsePaginationParams(searchParams);
 
     if (slug) {
       const post = await db.blogPost.findUnique({ where: { slug } });
@@ -109,20 +110,26 @@ export async function GET(req: NextRequest) {
       posts = await db.blogPost.findMany({
         where: Object.keys(where).length > 0 ? where : undefined,
         orderBy: { publishedAt: 'desc' },
-        take: limit > 0 ? limit : undefined,
+        take: limit,
+        skip: offset,
       });
     } catch {
       // Fallback: orderBy may fail if column doesn't exist yet
       console.warn('Blog query with orderBy failed, trying without');
       posts = await db.blogPost.findMany({
         where: Object.keys(where).length > 0 ? where : undefined,
-        take: limit > 0 ? limit : undefined,
+        take: limit,
+        skip: offset,
       });
     }
 
+    const total = await db.blogPost.count({ where: Object.keys(where).length > 0 ? where : undefined });
     const parsed = posts.map((p) => parseBlogPost(p as Record<string, unknown>));
 
-    return NextResponse.json({ posts: parsed }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+    return NextResponse.json(
+      { posts: parsed, total, limit, offset, hasMore: offset + parsed.length < total },
+      { headers: { 'Cache-Control': 'no-store, max-age=0' } },
+    );
   } catch (error) {
     console.error('Error fetching blog posts:', error);
     const errorMessage = error instanceof Error ? error.message : '';

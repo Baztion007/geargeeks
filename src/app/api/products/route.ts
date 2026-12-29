@@ -4,6 +4,7 @@ import { ensureSeeded } from '@/lib/auto-seed';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { enrichKnownProduct } from '@/lib/product-enrichments';
 import type { Product } from '@/lib/types';
+import { parsePaginationParams } from '@/lib/api-pagination';
 
 // JSON string fields that need parsing when reading from DB
 const JSON_ARRAY_FIELDS = ['gallery', 'pros', 'cons', 'tags', 'bestFor', 'relatedProducts'] as const;
@@ -79,11 +80,10 @@ export async function GET(req: NextRequest) {
     await ensureSeeded();
 
     const { searchParams } = new URL(req.url);
-    const category = searchParams.get('category');
-    const brand = searchParams.get('brand');
-    const search = searchParams.get('search');
-    const limit = parseInt(searchParams.get('limit') || '100', 10);
-    const offset = parseInt(searchParams.get('offset') || '0', 10);
+    const category = searchParams.get('category')?.trim().slice(0, 80) || null;
+    const brand = searchParams.get('brand')?.trim().slice(0, 80) || null;
+    const search = searchParams.get('search')?.trim().slice(0, 120) || null;
+    const { limit, offset } = parsePaginationParams(searchParams);
 
     const where: Record<string, unknown> = {};
 
@@ -143,7 +143,7 @@ export async function GET(req: NextRequest) {
     // for safety in case any fields weren't parsed
     const parsed = products.map((p) => enrichKnownProduct(parseProduct(p as Record<string, unknown>) as unknown as Product));
 
-    return NextResponse.json({ products: parsed, total, limit, offset }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+    return NextResponse.json({ products: parsed, total, limit, offset, hasMore: offset + parsed.length < total }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
   } catch (error) {
     const errMsg = error instanceof Error ? error.message : String(error);
     console.error('Error fetching products:', errMsg);

@@ -4,6 +4,9 @@ import { products as staticProducts } from '@/data/products';
 import { categories as staticCategories } from '@/data/categories';
 import { brands as staticBrands } from '@/data/brands';
 import type { Product, Category, Brand } from '@/lib/types';
+import { buildCatalogueBrands } from '@/lib/catalogue-brands';
+
+export { buildCatalogueBrands } from '@/lib/catalogue-brands';
 
 /** Load live catalogue records for server-rendered catalogue hubs. */
 export async function getCatalogHubData(): Promise<{ products: Product[]; categories: Category[]; brands: Brand[] }> {
@@ -14,12 +17,21 @@ export async function getCatalogHubData(): Promise<{ products: Product[]; catego
       db.categoryDB.findMany({ orderBy: { name: 'asc' } }),
       db.brandDB.findMany({ orderBy: { name: 'asc' } }),
     ]);
+    const catalogueProducts = (productRows.length ? productRows : staticProducts) as Product[];
+    const catalogueBrands = buildCatalogueBrands(
+      (brandRows.length ? brandRows : staticBrands) as Brand[],
+      catalogueProducts,
+    );
     return {
-      products: (productRows.length ? productRows : staticProducts) as Product[],
+      products: catalogueProducts,
       categories: (categoryRows.length ? categoryRows : staticCategories) as Category[],
-      brands: (brandRows.length ? brandRows : staticBrands) as Brand[],
+      brands: catalogueBrands,
     };
   } catch {
-    return { products: staticProducts, categories: staticCategories, brands: staticBrands };
+    return {
+      products: staticProducts,
+      categories: staticCategories,
+      brands: buildCatalogueBrands(staticBrands, staticProducts),
+    };
   }
 }
