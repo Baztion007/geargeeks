@@ -1,5 +1,5 @@
 import type { Merchant } from '@/lib/types';
-import { resolveCampaignAttribution } from '@/lib/campaign-attribution';
+import { resolveCampaignAttribution, type CampaignAttribution } from '@/lib/campaign-attribution';
 
 export type AffiliateClickPlacement =
   | 'affiliate-link'
@@ -9,10 +9,64 @@ export type AffiliateClickPlacement =
   | 'merchant-store'
   | 'guide-retailer';
 
+export interface AffiliateClickAnalyticsParams {
+  merchant: Merchant;
+  productId: string;
+  placement: AffiliateClickPlacement;
+  pagePath: string;
+  destinationUrl?: string;
+  attribution?: CampaignAttribution;
+}
+
+/** Keep the GA4 event contract deterministic so it can be tested without a browser. */
+export function buildAffiliateClickAnalyticsParams({
+  merchant,
+  productId,
+  placement,
+  pagePath,
+  destinationUrl,
+  attribution,
+}: AffiliateClickAnalyticsParams): Record<string, string> {
+  let destinationHost = '';
+  if (destinationUrl) {
+    try {
+      destinationHost = new URL(destinationUrl).hostname;
+    } catch {
+      // Do not let a malformed optional destination suppress click measurement.
+    }
+  }
+
+  return {
+    merchant,
+    product_id: productId,
+    link_placement: placement,
+    page_path: pagePath,
+    link_url: destinationUrl || '',
+    destination_host: destinationHost,
+    utm_source: attribution?.utmSource || '',
+    utm_medium: attribution?.utmMedium || '',
+    utm_campaign: attribution?.utmCampaign || '',
+    utm_term: attribution?.utmTerm || '',
+    utm_content: attribution?.utmContent || '',
+  };
+}
+
+function sendGa4AffiliateClick(params: Record<string, string>) {
+  // Queue events even if a visitor clicks before the GA4 script finishes loading.
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = (...args: unknown[]) => {
+      window.dataLayer.push(args);
+    };
+  }
+  window.gtag('event', 'affiliate_click', params);
+}
+
 export function trackAffiliateClick(
   merchant: Merchant,
   productId: string,
   placement: AffiliateClickPlacement = 'affiliate-link',
+  destinationUrl?: string,
 ) {
   if (typeof window === 'undefined') return;
   const params = new URLSearchParams(window.location.search);
@@ -22,6 +76,21 @@ export function trackAffiliateClick(
   } catch {
     // Browser storage may be unavailable; current-page UTM values still work.
   }
+
+  const analyticsParams = buildAffiliateClickAnalyticsParams({
+    merchant,
+    productId,
+    placement,
+    pagePath: window.location.pathname,
+    destinationUrl,
+    attribution,
+  });
+  try {
+    sendGa4AffiliateClick(analyticsParams);
+  } catch {
+    // GA4 is optional; the first-party click record is still attempted below.
+  }
+
   const payload = {
     merchant,
     productId,
