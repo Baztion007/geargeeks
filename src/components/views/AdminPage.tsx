@@ -788,7 +788,7 @@ function AdminDashboard() {
                     </div>
                     <div>
                       <p className="text-xl font-bold text-white">{stats.products > 0 ? Math.round((verifiedCount / stats.products) * 100) : 0}%</p>
-                      <p className="text-xs text-gray-300">Verified Reviews</p>
+                      <p className="text-xs text-gray-300">Research-based product profiles</p>
                     </div>
                   </CardContent>
                 </Card>
