@@ -63,6 +63,7 @@ export function HomeDiscoveryLinks() {
             <ul className="space-y-2">
               {campaignPages.map((campaign) => <li key={campaign.slug}><Link className={linkClass} href={`/campaigns/${campaign.slug}`}>{campaign.title}</Link></li>)}
               <li><Link className={linkClass} href="/campaigns">Browse all topic collections</Link></li>
+              <li><Link className={linkClass} href="/site-map">Explore the full site directory</Link></li>
             </ul>
           </div>
         </div>
