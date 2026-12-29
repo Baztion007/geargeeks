@@ -79,6 +79,12 @@ export function Footer() {
         </div>
       </div>
 
+      <div className="pb-5 text-center">
+        <a href="/site-map" className="text-sm text-gray-400 hover:text-[#febd69] hover:underline">
+          Site directory
+        </a>
+      </div>
+
       {/* Gradient separator */}
       <div className="h-px bg-gradient-to-r from-transparent via-gray-500/30 to-transparent" />
 
