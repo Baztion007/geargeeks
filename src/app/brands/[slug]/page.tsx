@@ -4,7 +4,7 @@ import { db } from '@/lib/db';
 import { brands, getBrandBySlug } from '@/data/brands';
 import { products as staticProducts } from '@/data/products';
 import { buildCatalogueBrands } from '@/lib/catalogue-brands';
-import type { Brand } from '@/lib/types';
+import type { Brand, Product } from '@/lib/types';
 import { BrandPage } from '@/components/views/BrandPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
