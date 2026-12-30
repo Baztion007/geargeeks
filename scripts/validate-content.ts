@@ -4,17 +4,21 @@ import { brands } from '../src/data/brands';
 import { buyingGuides } from '../src/data/buying-guides';
 import { categories } from '../src/data/categories';
 import { products } from '../src/data/products';
+import { getProductAffiliateUrl, isAllowedAmazonAffiliateUrl } from '../src/lib/affiliate';
 
 type SlugRecord = { slug: string; title?: string; name?: string };
 
 const errors: string[] = [];
 const warn = (message: string) => errors.push(message);
+const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SAFE_LOCAL_ASSET = /^\/(?!\/)[^?#\\\u0000-\u001f]+$/;
 
 function checkUniqueSlugs(label: string, records: SlugRecord[]) {
   const seen = new Set<string>();
   for (const record of records) {
     const displayName = record.title ?? record.name ?? 'unknown';
     if (!record.slug?.trim()) warn(`${label}: "${displayName}" has an empty slug.`);
+    else if (!SAFE_SLUG.test(record.slug)) warn(`${label}: "${displayName}" has a non-canonical slug "${record.slug}". Use lowercase letters, numbers, and single hyphens.`);
     if (seen.has(record.slug)) warn(`${label}: duplicate slug "${record.slug}".`);
     seen.add(record.slug);
   }
@@ -35,8 +39,16 @@ function checkDate(label: string, slug: string, value: string) {
   const valid = /^\d{4}-\d{2}-\d{2}$/.test(value) &&
     !Number.isNaN(parsed.getTime()) &&
     parsed.toISOString().slice(0, 10) === value;
-  if (!valid) {
-    warn(`${label} "${slug}" has an invalid YYYY-MM-DD date: "${value}".`);
+  if (!valid) warn(`${label} "${slug}" has an invalid YYYY-MM-DD date: "${value}".`);
+}
+
+function checkImage(label: string, slug: string, value: string) {
+  if (SAFE_LOCAL_ASSET.test(value)) return;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:') warn(`${label} "${slug}" has a non-HTTPS image URL.`);
+  } catch {
+    warn(`${label} "${slug}" has an invalid image path or URL: "${value}".`);
   }
 }
 
@@ -63,40 +75,46 @@ for (const product of products) {
   }
   checkDate('Product', product.slug, product.updatedAt);
   checkDate('Product', product.slug, product.publishedAt);
+  checkImage('Product', product.slug, product.image);
+  for (const image of product.gallery) checkImage('Product gallery', product.slug, image);
+  if (product.merchant === 'amazon') {
+    const destination = getProductAffiliateUrl({ merchant: 'amazon', productId: product.asin, productTitle: product.title, customUrl: product.affiliateUrl || product.priceUrl });
+    if (!isAllowedAmazonAffiliateUrl(destination)) warn(`Product "${product.slug}" resolves to a non-Amazon affiliate destination.`);
+    try {
+      const url = new URL(destination);
+      if (url.protocol !== 'https:') warn(`Product "${product.slug}" has a non-HTTPS Amazon destination.`);
+      if (url.hostname === 'www.amazon.com' && url.pathname === '/dp/' + product.asin && !url.searchParams.has('tag')) warn(`Product "${product.slug}" direct Amazon destination is missing its affiliate tag.`);
+      if (url.hostname === 'www.amazon.com' && url.pathname === '/s' && !url.searchParams.get('k')) warn(`Product "${product.slug}" fallback Amazon search is missing its product title.`);
+    } catch {
+      warn(`Product "${product.slug}" has an invalid effective Amazon destination.`);
+    }
+  }
 }
 
+for (const category of categories) checkImage('Category', category.slug, category.image);
 for (const brand of brands) {
   for (const categorySlug of brand.categories) {
     if (!categorySlugs.has(categorySlug)) warn(`Brand "${brand.slug}" references missing category "${categorySlug}".`);
   }
+  checkImage('Brand', brand.slug, brand.logo);
 }
 
 for (const guide of buyingGuides) {
-  if (new Set(guide.recommendedProducts).size !== guide.recommendedProducts.length) {
-    warn(`Guide "${guide.slug}" contains duplicate recommended product links.`);
-  }
+  if (new Set(guide.recommendedProducts).size !== guide.recommendedProducts.length) warn(`Guide "${guide.slug}" contains duplicate recommended product links.`);
   if (!categorySlugs.has(guide.categorySlug)) warn(`Guide "${guide.slug}" references missing category "${guide.categorySlug}".`);
-  for (const productSlug of guide.recommendedProducts) {
-    if (!productSlugs.has(productSlug)) warn(`Guide "${guide.slug}" references missing product "${productSlug}".`);
-  }
+  for (const productSlug of guide.recommendedProducts) if (!productSlugs.has(productSlug)) warn(`Guide "${guide.slug}" references missing product "${productSlug}".`);
   checkDate('Buying guide', guide.slug, guide.updatedAt);
+  checkImage('Buying guide', guide.slug, guide.image);
 }
 
 for (const post of blogPosts) {
-  if (!categoryNames.has(post.category.toLowerCase())) {
-    warn(`Blog post "${post.slug}" uses category "${post.category}" without a matching category hub.`);
-  }
-  if (new Set(post.tags.map((tag) => tag.toLowerCase())).size !== post.tags.length) {
-    warn(`Blog post "${post.slug}" contains duplicate tags (case-insensitive).`);
-  }
-  if (Date.parse(post.updatedAt) < Date.parse(post.publishedAt)) {
-    warn(`Blog post "${post.slug}" has updatedAt earlier than publishedAt.`);
-  }
+  if (!categoryNames.has(post.category.toLowerCase())) warn(`Blog post "${post.slug}" uses category "${post.category}" without a matching category hub.`);
+  if (new Set(post.tags.map((tag) => tag.toLowerCase())).size !== post.tags.length) warn(`Blog post "${post.slug}" contains duplicate tags (case-insensitive).`);
+  if (Date.parse(post.updatedAt) < Date.parse(post.publishedAt)) warn(`Blog post "${post.slug}" has updatedAt earlier than publishedAt.`);
   checkDate('Blog post', post.slug, post.publishedAt);
   checkDate('Blog post', post.slug, post.updatedAt);
-  if (!Number.isInteger(post.readingTime) || post.readingTime <= 0) {
-    warn(`Blog post "${post.slug}" has an invalid readingTime; use a positive whole number of minutes.`);
-  }
+  checkImage('Blog post', post.slug, post.image);
+  if (!Number.isInteger(post.readingTime) || post.readingTime <= 0) warn(`Blog post "${post.slug}" has an invalid readingTime; use a positive whole number of minutes.`);
   const sourceUrls = new Set<string>();
   for (const source of post.sources ?? []) {
     if (!source.label.trim()) warn(`Blog post "${post.slug}" has a source without a label.`);
@@ -105,14 +123,10 @@ for (const post of blogPosts) {
     try {
       const url = new URL(source.url);
       if (url.protocol !== 'https:') warn(`Blog post "${post.slug}" has a non-HTTPS source URL: "${source.url}".`);
-    } catch {
-      warn(`Blog post "${post.slug}" has an invalid source URL: "${source.url}".`);
-    }
+    } catch { warn(`Blog post "${post.slug}" has an invalid source URL: "${source.url}".`); }
   }
   const articleSections = extractArticleSections(post.content);
-  if (articleSections.length > 0 && new Set(articleSections.map((section) => section.title.toLowerCase())).size !== articleSections.length) {
-    warn(`Blog post "${post.slug}" contains duplicate section headings.`);
-  }
+  if (articleSections.length > 0 && new Set(articleSections.map((section) => section.title.toLowerCase())).size !== articleSections.length) warn(`Blog post "${post.slug}" contains duplicate section headings.`);
 }
 
 if (errors.length > 0) {
@@ -120,7 +134,5 @@ if (errors.length > 0) {
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
-  console.log(
-    `Content integrity validation passed: ${products.length} products, ${categories.length} categories, ${brands.length} brands, ${buyingGuides.length} buying guides, and ${blogPosts.length} blog posts.`,
-  );
+  console.log(`Content integrity validation passed: ${products.length} products, ${categories.length} categories, ${brands.length} brands, ${buyingGuides.length} buying guides, and ${blogPosts.length} blog posts. Canonical slugs, image URLs, and effective Amazon destinations were also checked.`);
 }
