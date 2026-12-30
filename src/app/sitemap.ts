@@ -122,5 +122,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  return mergeSitemapEntries(fallback, live) as MetadataRoute.Sitemap;
+  return mergeSitemapEntries(fallback, live, SITE_URL) as MetadataRoute.Sitemap;
 }
