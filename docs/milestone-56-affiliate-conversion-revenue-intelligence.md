@@ -5,6 +5,7 @@ Improve the reliability and usefulness of GearGeekz first-party affiliate analyt
 
 ## Event integrity
 - Browser-generated UUID event IDs are used as primary event keys for affiliate clicks and campaign page views.
+- The original campaign landing page is retained with session attribution so later product-page clicks can still be credited to the campaign that introduced the visit.
 - Inserts use conflict-ignore behavior so a retried event with the same ID is not counted twice.
 - Tracking endpoints validate same-origin browser requests when Origin is present, reject cross-site Fetch Metadata, cap request bodies, and normalize page paths and campaign values.
 - Older clients without event IDs remain compatible through server-generated IDs.

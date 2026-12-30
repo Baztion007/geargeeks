@@ -24,6 +24,7 @@ async function initializeAnalyticsSchema(): Promise<void> {
       merchant TEXT NOT NULL,
       productId TEXT NOT NULL,
       pagePath TEXT NOT NULL,
+      landingPagePath TEXT NOT NULL DEFAULT '',
       utmSource TEXT NOT NULL DEFAULT '',
       utmMedium TEXT NOT NULL DEFAULT '',
       utmCampaign TEXT NOT NULL DEFAULT '',
@@ -40,6 +41,7 @@ async function initializeAnalyticsSchema(): Promise<void> {
     ['placement', "TEXT NOT NULL DEFAULT 'unknown'"],
     ['utmTerm', "TEXT NOT NULL DEFAULT ''"],
     ['utmContent', "TEXT NOT NULL DEFAULT ''"],
+    ['landingPagePath', "TEXT NOT NULL DEFAULT ''"],
   ] as const;
 
   for (const [name, definition] of additions) {
@@ -58,6 +60,7 @@ async function initializeAnalyticsSchema(): Promise<void> {
   await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_product ON AffiliateClickEvent(merchant, productId)');
   await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_placement ON AffiliateClickEvent(placement)');
   await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_campaign_page ON AffiliateClickEvent(pagePath, createdAt)');
+  await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_affiliate_click_landing_page ON AffiliateClickEvent(landingPagePath, createdAt)');
 
   await db.$executeRawUnsafe(`
     CREATE TABLE IF NOT EXISTS CampaignPageViewEvent (
