@@ -1,16 +1,28 @@
 import { buildCatalogueQualityReport } from './catalogue-quality';
+
 const report = buildCatalogueQualityReport({
   generatedAt: '2026-12-30T00:00:00.000Z',
   categories: [{ slug: 'travel', name: 'Travel', productCount: 4 }],
   brands: [{ slug: 'anker', name: 'Anker', categories: ['travel', 'missing'] }],
   products: [
     { slug: 'charger', title: 'Anker Charger', categorySlug: 'travel', brandSlug: 'anker', merchant: 'amazon', asin: 'B012345678', rating: 4.5, image: '/images/charger.jpg', relatedProducts: ['unknown'] },
-    { slug: 'charger-copy', title: ' anker   charger ', categorySlug: 'missing', brandSlug: 'unknown', merchant: 'amazon', asin: 'B012345678', rating: 6, image: 'http://unsafe.example/image.jpg', ratingBreakdown: { build: 7 } },
+    { slug: 'charger-copy', title: ' anker   charger ', categorySlug: 'missing', brandSlug: 'unknown', merchant: 'amazon', asin: 'B012345678', rating: 6, image: 'http://unsafe.example/image.jpg', affiliateUrl: 'https://notamazon.example/product' , ratingBreakdown: { build: 7 } },
+    { slug: 'fallback-item', title: '', categorySlug: 'travel', brandSlug: 'anker', merchant: 'amazon', asin: 'B0EXAMPLE12', image: '' },
+    { slug: 'fallback-item', title: 'Duplicate slug', categorySlug: 'travel', brandSlug: 'anker', merchant: 'amazon', asin: 'B0EXAMPLE13', image: '/images/duplicate.jpg' },
   ],
 });
 const codes = new Set(report.issues.map((issue) => issue.code));
-for (const code of ['duplicate-title', 'missing-category', 'missing-brand', 'duplicate-asin', 'rating-out-of-range', 'rating-breakdown-out-of-range', 'invalid-image', 'missing-related-product', 'stale-category-count', 'missing-brand-category']) {
+for (const code of [
+  'duplicate-title', 'missing-category', 'missing-brand', 'duplicate-asin',
+  'rating-out-of-range', 'rating-breakdown-out-of-range', 'invalid-image',
+  'missing-related-product', 'stale-category-count', 'missing-brand-category',
+  'duplicate-slug', 'missing-title', 'missing-image', 'amazon-search-fallback',
+  'invalid-affiliate-url',
+]) {
   if (!codes.has(code)) throw new Error(`Catalogue quality audit missed ${code}`);
 }
-if (report.totals.errors !== 4 || report.totals.warnings < 5 || report.totals.score >= 100) throw new Error('Catalogue quality totals or score are incorrect.');
+if (report.totals.errors < 6 || report.totals.warnings < 6 || report.totals.score >= 100) {
+  throw new Error('Catalogue quality totals or score are incorrect.');
+}
+if (report.byCode['amazon-search-fallback'] !== 2) throw new Error('Amazon fallback review count is incorrect.');
 console.log('Catalogue quality tests passed.');

@@ -1,3 +1,4 @@
+import { isAllowedAmazonAffiliateUrl, needsAmazonDestinationReview } from '@/lib/affiliate';
 export interface CatalogueProductRecord {
   slug: string; title: string; categorySlug: string; brandSlug: string; merchant: string;
   asin?: string; affiliateUrl?: string; priceUrl?: string; rating?: number;
@@ -29,9 +30,16 @@ export function buildCatalogueQualityReport(input: {
   const brandSlugs = new Set(brands.map((item) => item.slug));
   const productSlugs = new Set(products.map((item) => item.slug));
   const titleOwners = new Map<string, string>();
+  const slugOwners = new Map<string, string>();
   const asinOwners = new Map<string, string>();
   const categoryCounts = new Map<string, number>();
   for (const product of products) {
+    if (!product.slug.trim()) add('missing-slug', 'error', 'product', product.slug || '(missing)', 'Product slug is required for stable URLs and internal links.');
+    const previousSlug = slugOwners.get(product.slug);
+    if (previousSlug) add('duplicate-slug', 'error', 'product', product.slug, `Slug is also assigned to "${previousSlug}".`);
+    else if (product.slug) slugOwners.set(product.slug, product.slug);
+    if (!product.title.trim()) add('missing-title', 'error', 'product', product.slug || '(missing)', 'Product title is required for accessible links and search discovery.');
+    if (!product.image?.trim()) add('missing-image', 'warning', 'product', product.slug, 'Primary product image is missing.');
     const titleKey = normalize(product.title);
     const previousTitle = titleOwners.get(titleKey);
     if (previousTitle) add('duplicate-title', 'warning', 'product', product.slug, `Title duplicates catalogue item "${previousTitle}".`);
@@ -39,6 +47,8 @@ export function buildCatalogueQualityReport(input: {
     if (!categorySlugs.has(product.categorySlug)) add('missing-category', 'error', 'product', product.slug, `Category "${product.categorySlug}" does not exist.`);
     if (!brandSlugs.has(product.brandSlug)) add('missing-brand', 'warning', 'product', product.slug, `Brand "${product.brandSlug}" does not exist.`);
     categoryCounts.set(product.categorySlug, (categoryCounts.get(product.categorySlug) ?? 0) + 1);
+    if (product.merchant === 'amazon' && needsAmazonDestinationReview(product)) add('amazon-search-fallback', 'warning', 'product', product.slug, 'The effective Amazon CTA uses a title search; verify the exact product and variant before replacing it with a product link.');
+    if (product.merchant === 'amazon' && [product.affiliateUrl, product.priceUrl].some((value) => !!value?.trim() && !isAllowedAmazonAffiliateUrl(value.trim()))) add('invalid-affiliate-url', 'error', 'product', product.slug, 'Saved Amazon destination is not an approved HTTPS Amazon or Amazon short-link URL.');
     if (product.merchant === 'amazon' && product.asin?.trim() && !/^(?:B0[A-Z0-9]{8}|[A-Z0-9]{10})$/.test(product.asin.trim().toUpperCase())) {
       add('malformed-asin', 'warning', 'product', product.slug, 'Amazon identifier is not a 10-character ASIN; verify the product destination.');
     }
