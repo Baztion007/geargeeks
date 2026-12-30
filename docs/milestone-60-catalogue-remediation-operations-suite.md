@@ -1,31 +1,26 @@
 # Milestone 60: Catalogue remediation operations suite
 
 ## Scope
+This PR expands the read-only catalogue audit into an operational quality workflow. It combines catalogue integrity checks, affiliate destination safety, searchable findings and CSV export in the authenticated admin area.
 
-This release turns the catalogue-quality API into an actionable admin dashboard and expands the audit rules so data-quality problems are visible before they damage discovery or affiliate conversion.
+## Catalogue integrity checks
+- Detects missing, duplicate and malformed product slugs.
+- Detects missing product titles and primary images, unsafe image URLs and galleries without a primary image.
+- Detects missing category/brand relationships, malformed or duplicate taxonomy slugs, missing taxonomy names and stale category product counts.
+- Detects unsupported merchants, malformed or duplicate Amazon identifiers, unsafe saved Amazon destinations and title-search fallbacks.
+- Detects invalid rating values, missing related products and duplicate related-product references.
+- Keeps the scoring model deterministic and exposes issue counts by code.
 
-## Admin dashboard
+## Admin operations
+- Adds a live health panel to the authenticated admin dashboard.
+- Supports severity filtering and text search across issue codes, entities, slugs and remediation messages.
+- Supports expanding the complete finding list and exporting the currently filtered findings to CSV.
+- Keeps the endpoint read-only, admin-session protected and non-cacheable. No catalogue records or affiliate URLs are automatically modified.
 
-- Adds a live catalogue health panel to the authenticated admin dashboard.
-- Shows the quality score, product count, errors, warnings and a refresh action.
-- Supports filtering findings by severity.
-- Displays the issue code, affected catalogue slug and remediation guidance.
-- Links product findings to the public product page for inspection.
-- Keeps the full destination-review workflow in the existing Products admin filter.
-
-## Catalogue and affiliate checks
-
-- Detects missing and duplicate product slugs.
-- Detects missing product titles and primary images.
-- Detects unsafe saved Amazon custom destinations.
-- Flags Amazon CTAs that still resolve to tagged title-search fallbacks.
-- Preserves the no-guessing policy: a missing or placeholder ASIN is not replaced unless the exact product and variant have been verified.
-- Retains existing checks for category/brand relationships, duplicate titles and ASINs, ratings, image URL safety, related products and stale category counts.
-
-## Safety and data handling
-
-The report endpoint remains protected by the existing admin-session check and returns private, non-cacheable responses. The panel uses same-origin credentials and does not expose database credentials or write catalogue data. It is read-only; remediation is performed through the existing product editor after manual verification.
+## Affiliate safety
+- Retains exact supplied short links and existing destination resolution behavior.
+- Never guesses an ASIN or automatically replaces a destination. Search fallbacks remain explicit manual-review findings.
+- Does not expose destination credentials or database secrets in the report.
 
 ## Validation
-
-The PR-only CI workflow already runs the catalogue-quality test, editorial validation, ESLint, TypeScript and the Cloudflare OpenNext build. The workflow remains validation-only and does not deploy.
+The existing PR-only CI workflow remains validation-only. It runs the project lint, TypeScript, editorial validation, Cloudflare build and test scripts. No deployment is added to the PR validation workflow.
