@@ -2,15 +2,14 @@ import { isAllowedAmazonAffiliateUrl, needsAmazonDestinationReview } from '@/lib
 
 export interface CatalogueProductRecord {
   slug: string; title: string; categorySlug: string; brandSlug: string; merchant: string;
+  excerpt?: string; features?: string[]; pros?: string[]; cons?: string[]; tags?: string[];
   asin?: string; affiliateUrl?: string; priceUrl?: string; rating?: number;
   ratingBreakdown?: Record<string, number>; image?: string; gallery?: string[];
   relatedProducts?: string[];
 }
 export interface CatalogueCategoryRecord { slug: string; name: string; productCount?: number; }
 export interface CatalogueBrandRecord { slug: string; name: string; categories?: string[]; }
-export interface CatalogueQualityIssue {
-  code: string; severity: 'error' | 'warning'; entity: string; slug: string; message: string;
-}
+export interface CatalogueQualityIssue { code: string; severity: 'error' | 'warning'; entity: string; slug: string; message: string; }
 export interface CatalogueQualityReport {
   generatedAt: string;
   totals: { products: number; categories: number; brands: number; errors: number; warnings: number; score: number };
@@ -53,7 +52,17 @@ export function buildCatalogueQualityReport(input: {
       const previousTitle = titleOwners.get(titleKey);
       if (previousTitle) add('duplicate-title', 'warning', 'product', slug, `Title duplicates catalogue item "${previousTitle}".`);
       else titleOwners.set(titleKey, slug);
+      if (product.title.trim().length > 180) add('long-product-title', 'warning', 'product', slug, 'Product title exceeds 180 characters; review SERP and card readability.');
     }
+    if (!product.excerpt?.trim()) add('missing-excerpt', 'warning', 'product', slug, 'Add a concise product summary to support useful product-page content and search snippets.');
+    else if (product.excerpt.trim().length < 40) add('short-excerpt', 'warning', 'product', slug, 'Product summary is under 40 characters; add useful context rather than keyword repetition.');
+    if (!product.features?.some((value) => value.trim())) add('missing-features', 'warning', 'product', slug, 'Add meaningful product features to make the overview useful.');
+    if (!product.pros?.some((value) => value.trim())) add('missing-pros', 'warning', 'product', slug, 'Add evidence-based strengths or remove the empty pros section.');
+    if (!product.cons?.some((value) => value.trim())) add('missing-cons', 'warning', 'product', slug, 'Add balanced limitations or remove the empty cons section.');
+    const tagValues = (product.tags ?? []).map(normalize).filter(Boolean);
+    if (new Set(tagValues).size !== tagValues.length) add('duplicate-tags', 'warning', 'product', slug, 'Product tags contain duplicates after case and whitespace normalization.');
+    if (!tagValues.length) add('missing-tags', 'warning', 'product', slug, 'Add relevant discovery tags for related content and internal navigation.');
+
     if (!product.image?.trim()) add('missing-image', 'warning', 'product', slug, 'Primary product image is missing.');
     if (product.image && !validAsset(product.image)) add('invalid-image', 'error', 'product', slug, 'Primary image must be a safe local path or HTTPS URL.');
     for (const image of product.gallery ?? []) if (!validAsset(image)) add('invalid-gallery-image', 'error', 'product', slug, 'A gallery image is not a safe local path or HTTPS URL.');
@@ -63,30 +72,18 @@ export function buildCatalogueQualityReport(input: {
     if (!brandSlugs.has(product.brandSlug)) add('missing-brand', 'warning', 'product', slug, `Brand "${product.brandSlug}" does not exist.`);
     categoryCounts.set(product.categorySlug, (categoryCounts.get(product.categorySlug) ?? 0) + 1);
 
-    if (!['amazon', 'walmart', 'bestbuy', 'target', 'rei', 'bhphoto'].includes(product.merchant)) {
-      add('unknown-merchant', 'error', 'product', slug, `Merchant "${product.merchant || '(empty)'}" is not supported by the affiliate configuration.`);
-    }
-    if (product.merchant === 'amazon' && needsAmazonDestinationReview(product)) {
-      add('amazon-search-fallback', 'warning', 'product', slug, 'The effective Amazon CTA uses a title search; verify the exact product and variant before replacing it with a product link.');
-    }
-    if (product.merchant === 'amazon' && [product.affiliateUrl, product.priceUrl].some((value) => !!value?.trim() && !isAllowedAmazonAffiliateUrl(value.trim()))) {
-      add('invalid-affiliate-url', 'error', 'product', slug, 'Saved Amazon destination is not an approved HTTPS Amazon or Amazon short-link URL.');
-    }
-    if (product.merchant === 'amazon' && product.asin?.trim() && !/^[A-Z0-9]{10}$/.test(product.asin.trim().toUpperCase())) {
-      add('malformed-asin', 'warning', 'product', slug, 'Amazon identifier is not a 10-character ASIN; verify the product destination.');
-    }
+    if (!['amazon', 'walmart', 'bestbuy', 'target', 'rei', 'bhphoto'].includes(product.merchant)) add('unknown-merchant', 'error', 'product', slug, `Merchant "${product.merchant || '(empty)'}" is not supported by the affiliate configuration.`);
+    if (product.merchant === 'amazon' && needsAmazonDestinationReview(product)) add('amazon-search-fallback', 'warning', 'product', slug, 'The effective Amazon CTA uses a title search; verify the exact product and variant before replacing it with a product link.');
+    if (product.merchant === 'amazon' && [product.affiliateUrl, product.priceUrl].some((value) => !!value?.trim() && !isAllowedAmazonAffiliateUrl(value.trim()))) add('invalid-affiliate-url', 'error', 'product', slug, 'Saved Amazon destination is not an approved HTTPS Amazon or Amazon short-link URL.');
+    if (product.merchant === 'amazon' && product.asin?.trim() && !/^[A-Z0-9]{10}$/.test(product.asin.trim().toUpperCase())) add('malformed-asin', 'warning', 'product', slug, 'Amazon identifier is not a 10-character ASIN; verify the product destination.');
     const asin = product.merchant === 'amazon' ? product.asin?.trim().toUpperCase() : '';
     if (asin && !/EXAMPLE|PLACEHOLDER|DUMMY|TEST|UNKNOWN/.test(asin)) {
       const previous = asinOwners.get(asin);
       if (previous) add('duplicate-asin', 'warning', 'product', slug, `ASIN is also assigned to "${previous}". Verify both catalogue records.`);
       else asinOwners.set(asin, slug);
     }
-    if (typeof product.rating === 'number' && (!Number.isFinite(product.rating) || product.rating < 0 || product.rating > 5)) {
-      add('rating-out-of-range', 'error', 'product', slug, 'Rating must be between 0 and 5.');
-    }
-    for (const [key, value] of Object.entries(product.ratingBreakdown ?? {})) {
-      if (!Number.isFinite(value) || value < 0 || value > 5) add('rating-breakdown-out-of-range', 'error', 'product', slug, `Rating component "${key}" must be between 0 and 5.`);
-    }
+    if (typeof product.rating === 'number' && (!Number.isFinite(product.rating) || product.rating < 0 || product.rating > 5)) add('rating-out-of-range', 'error', 'product', slug, 'Rating must be between 0 and 5.');
+    for (const [key, value] of Object.entries(product.ratingBreakdown ?? {})) if (!Number.isFinite(value) || value < 0 || value > 5) add('rating-breakdown-out-of-range', 'error', 'product', slug, `Rating component "${key}" must be between 0 and 5.`);
     const related = product.relatedProducts ?? [];
     if (new Set(related).size !== related.length) add('duplicate-related-product', 'warning', 'product', slug, 'Related products contain duplicate references.');
     for (const item of related) if (!productSlugs.has(item)) add('missing-related-product', 'warning', 'product', slug, `Related product "${item}" does not exist.`);
@@ -109,20 +106,12 @@ export function buildCatalogueQualityReport(input: {
     if (brandOwners.has(brand.slug)) add('duplicate-brand-slug', 'error', 'brand', brand.slug, 'Brand slug is duplicated.');
     brandOwners.add(brand.slug);
     if (!brand.name.trim()) add('missing-brand-name', 'warning', 'brand', brand.slug || '(missing)', 'Brand name is missing.');
-    for (const category of brand.categories ?? []) if (!categorySlugs.has(category)) {
-      add('missing-brand-category', 'warning', 'brand', brand.slug, `Brand references missing category "${category}".`);
-    }
+    for (const category of brand.categories ?? []) if (!categorySlugs.has(category)) add('missing-brand-category', 'warning', 'brand', brand.slug, `Brand references missing category "${category}".`);
   }
 
   const errors = issues.filter((issue) => issue.severity === 'error').length;
   const warnings = issues.length - errors;
   const score = Math.max(0, Math.round(100 - errors * 8 - warnings * 2));
-  const byCode = issues.reduce<Record<string, number>>((result, issue) => {
-    result[issue.code] = (result[issue.code] ?? 0) + 1; return result;
-  }, {});
-  return {
-    generatedAt: input.generatedAt ?? new Date().toISOString(),
-    totals: { products: products.length, categories: categories.length, brands: brands.length, errors, warnings, score },
-    issues, byCode,
-  };
+  const byCode = issues.reduce<Record<string, number>>((result, issue) => { result[issue.code] = (result[issue.code] ?? 0) + 1; return result; }, {});
+  return { generatedAt: input.generatedAt ?? new Date().toISOString(), totals: { products: products.length, categories: categories.length, brands: brands.length, errors, warnings, score }, issues, byCode };
 }
