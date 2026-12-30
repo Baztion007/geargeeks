@@ -6,6 +6,7 @@ export type CampaignAttribution = {
   utmCampaign: string;
   utmTerm: string;
   utmContent: string;
+  landingPagePath: string;
 };
 
 type StorageLike = {
@@ -24,6 +25,7 @@ const PARAMETER_MAP = {
 export function resolveCampaignAttribution(
   search: URLSearchParams,
   storage?: StorageLike,
+  currentPath = '',
 ): CampaignAttribution {
   const stored: Partial<CampaignAttribution> = {};
   try {
@@ -35,6 +37,8 @@ export function resolveCampaignAttribution(
           const value = (parsed as Record<string, unknown>)[key];
           if (typeof value === 'string') stored[key] = value.slice(0, 120);
         }
+        const landingPagePath = (parsed as Record<string, unknown>).landingPagePath;
+        if (typeof landingPagePath === 'string' && /^\\/campaigns\\/[a-z0-9-]+$/.test(landingPagePath)) stored.landingPagePath = landingPagePath;
       }
     }
   } catch {
@@ -46,6 +50,9 @@ export function resolveCampaignAttribution(
     const current = (search.get(PARAMETER_MAP[key]) || '').trim().slice(0, 120);
     resolved[key] = current || stored[key] || '';
   }
+
+  const currentLandingPage = /^\\/campaigns\\/[a-z0-9-]+$/.test(currentPath) ? currentPath : '';
+  resolved.landingPagePath = currentLandingPage || stored.landingPagePath || '';
 
   if (Object.values(resolved).some(Boolean)) {
     try {

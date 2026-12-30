@@ -24,6 +24,7 @@ async function initializeAnalyticsSchema(): Promise<void> {
       merchant TEXT NOT NULL,
       productId TEXT NOT NULL,
       pagePath TEXT NOT NULL,
+      landingPagePath TEXT NOT NULL DEFAULT '',
       utmSource TEXT NOT NULL DEFAULT '',
       utmMedium TEXT NOT NULL DEFAULT '',
       utmCampaign TEXT NOT NULL DEFAULT '',
@@ -40,6 +41,7 @@ async function initializeAnalyticsSchema(): Promise<void> {
     ['placement', "TEXT NOT NULL DEFAULT 'unknown'"],
     ['utmTerm', "TEXT NOT NULL DEFAULT ''"],
     ['utmContent', "TEXT NOT NULL DEFAULT ''"],
+    ['landingPagePath', "TEXT NOT NULL DEFAULT ''"],
   ] as const;
 
   for (const [name, definition] of additions) {
