@@ -22,8 +22,8 @@ export async function POST(request: NextRequest) {
     const id = isValidAnalyticsEventId(body.eventId) ? body.eventId : crypto.randomUUID();
     await ensureAnalyticsSchema();
     await db.$executeRawUnsafe(
-      'INSERT OR IGNORE INTO AffiliateClickEvent (id, merchant, productId, pagePath, landingPagePath, utmSource, utmMedium, utmCampaign, createdAt, placement, utmTerm, utmContent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      id, merchant, productId, safePath, normalizeAnalyticsPagePath(body.landingPagePath) || '', normalizeAnalyticsTag(body.utmSource), normalizeAnalyticsTag(body.utmMedium),
+      'INSERT OR IGNORE INTO AffiliateClickEvent (id, merchant, productId, pagePath, utmSource, utmMedium, utmCampaign, createdAt, placement, utmTerm, utmContent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      id, merchant, productId, safePath, normalizeAnalyticsTag(body.utmSource), normalizeAnalyticsTag(body.utmMedium),
       normalizeAnalyticsTag(body.utmCampaign), new Date().toISOString(), placement, normalizeAnalyticsTag(body.utmTerm), normalizeAnalyticsTag(body.utmContent),
     );
     return NextResponse.json({ success: true }, { status: 202 });

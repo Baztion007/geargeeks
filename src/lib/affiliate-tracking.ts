@@ -75,9 +75,9 @@ export function trackAffiliateClick(
 ) {
   if (typeof window === 'undefined') return;
   const params = new URLSearchParams(window.location.search);
-  let attribution = resolveCampaignAttribution(params, undefined, window.location.pathname);
+  let attribution = resolveCampaignAttribution(params);
   try {
-    attribution = resolveCampaignAttribution(params, window.sessionStorage, window.location.pathname);
+    attribution = resolveCampaignAttribution(params, window.sessionStorage);
   } catch {
     // Browser storage may be unavailable; current-page UTM values still work.
   }

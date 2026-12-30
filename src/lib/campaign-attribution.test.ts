@@ -13,17 +13,16 @@ const storage = createStorage();
 const first = resolveCampaignAttribution(
   new URLSearchParams('utm_source=pinterest&utm_medium=social&utm_campaign=travel-kit&utm_content=pin-a'),
   storage,
-  '/campaigns/travel-tech',
 );
-if (first.utmSource !== 'pinterest' || first.utmCampaign !== 'travel-kit' || first.landingPagePath !== '/campaigns/travel-tech') {
+if (first.utmSource !== 'pinterest' || first.utmCampaign !== 'travel-kit') {
   throw new Error('Captures campaign attribution on the landing page.');
 }
-if (!storage.read() || JSON.parse(storage.read() || '{}').utmSource !== 'pinterest' || JSON.parse(storage.read() || '{}').landingPagePath !== '/campaigns/travel-tech') {
+if (!storage.read() || JSON.parse(storage.read() || '{}').utmSource !== 'pinterest') {
   throw new Error('Persists campaign attribution in session storage.');
 }
 
 const later = resolveCampaignAttribution(new URLSearchParams(''), storage);
-if (later.utmSource !== 'pinterest' || later.utmContent !== 'pin-a' || later.landingPagePath !== '/campaigns/travel-tech') {
+if (later.utmSource !== 'pinterest' || later.utmContent !== 'pin-a') {
   throw new Error('Retains attribution after navigation to a URL without UTM parameters.');
 }
 
