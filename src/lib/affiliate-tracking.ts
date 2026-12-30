@@ -98,6 +98,7 @@ export function trackAffiliateClick(
   }
 
   const payload = {
+    eventId: crypto.randomUUID(),
     merchant,
     productId: trackedProductId,
     placement,

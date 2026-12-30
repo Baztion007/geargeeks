@@ -85,6 +85,9 @@ jobs:
       - name: Test campaign page view validation
         run: bun test src/lib/campaign-pageviews.test.ts
 
+      - name: Test analytics event safety, idempotency, and funnel aggregation
+        run: bun test src/lib/analytics-events.test.ts
+
       - name: Run ESLint
         run: bun run lint
 
