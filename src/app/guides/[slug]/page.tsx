@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title, description, alternates: { canonical: url },
     openGraph: { type: 'article', title, description, url, images: guide.image ? [guide.image] : [] },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: { card: 'summary_large_image', title, description, images: guide.image ? [guide.image] : [] },
   };
 }
 
@@ -29,7 +29,13 @@ export default async function GuideRoute({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const guide = getBuyingGuideBySlug(slug);
   if (!guide) notFound();
-  const article = createArticleStructuredData({ headline: guide.title, description: guide.excerpt, url: `${SITE_URL}/guides/${guide.slug}`, image: guide.image, dateModified: guide.updatedAt });
+  const article = createArticleStructuredData({
+    headline: guide.title,
+    description: guide.excerpt,
+    url: `${SITE_URL}/guides/${guide.slug}`,
+    image: guide.image,
+    dateModified: guide.updatedAt,
+  });
   const breadcrumbs = createBreadcrumbStructuredData([{ name: 'Home', item: SITE_URL }, { name: 'Buying Guides', item: `${SITE_URL}/guides` }, { name: guide.title, item: `${SITE_URL}/guides/${guide.slug}` }]);
   return (
     <ContentPageShell>
