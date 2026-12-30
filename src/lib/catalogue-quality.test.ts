@@ -12,5 +12,5 @@ const codes = new Set(report.issues.map((issue) => issue.code));
 for (const code of ['duplicate-title', 'missing-category', 'missing-brand', 'duplicate-asin', 'rating-out-of-range', 'rating-breakdown-out-of-range', 'invalid-image', 'missing-related-product', 'stale-category-count', 'missing-brand-category']) {
   if (!codes.has(code)) throw new Error(`Catalogue quality audit missed ${code}`);
 }
-if (report.totals.errors !== 3 || report.totals.warnings < 5 || report.totals.score >= 100) throw new Error('Catalogue quality totals or score are incorrect.');
+if (report.totals.errors !== 4 || report.totals.warnings < 5 || report.totals.score >= 100) throw new Error('Catalogue quality totals or score are incorrect.');
 console.log('Catalogue quality tests passed.');
