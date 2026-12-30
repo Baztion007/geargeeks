@@ -2,7 +2,7 @@ import { buildCatalogueQualityReport } from './catalogue-quality';
 
 const report = buildCatalogueQualityReport({
   generatedAt: '2026-12-30T00:00:00.000Z',
-  categories: [{ slug: 'travel', name: 'Travel', productCount: 4 }, { slug: 'bad slug', name: '' }],
+  categories: [{ slug: 'travel', name: 'Travel', productCount: 5 }, { slug: 'bad slug', name: '' }],
   brands: [{ slug: 'anker', name: 'Anker', categories: ['travel', 'missing'] }, { slug: 'bad brand', name: '' }],
   products: [
     { slug: 'charger', title: 'Anker Charger', categorySlug: 'travel', brandSlug: 'anker', merchant: 'amazon', asin: 'B012345678', rating: 4.5, image: '/images/charger.jpg', excerpt: 'A useful charger for travel and everyday carry.', features: ['Compact'], pros: ['Small'], cons: ['Limited ports'], tags: ['travel'], relatedProducts: ['unknown'] },
