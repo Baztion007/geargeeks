@@ -1,3 +1,5 @@
+const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
+
 export interface BreadcrumbItem {
   name: string;
   item: string;
@@ -26,19 +28,32 @@ export function createBreadcrumbStructuredData(items: BreadcrumbItem[]) {
 }
 
 export function createArticleStructuredData(input: ArticleStructuredDataInput) {
+  const image = input.image ? new URL(input.image, SITE_URL).toString() : undefined;
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: input.headline,
     description: input.description,
-    mainEntityOfPage: input.url,
-    ...(input.image ? { image: [input.image] } : {}),
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': input.url,
+    },
+    ...(image ? { image: [image] } : {}),
     ...(input.datePublished ? { datePublished: input.datePublished } : {}),
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),
+    author: {
+      '@type': 'Organization',
+      name: 'GearGeekz',
+      url: SITE_URL,
+    },
     publisher: {
       '@type': 'Organization',
       name: 'GearGeekz',
-      url: 'https://geargeekz.ridgepix.workers.dev',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: new URL('/logo.svg', SITE_URL).toString(),
+      },
     },
   };
 }
