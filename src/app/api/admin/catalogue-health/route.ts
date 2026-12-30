@@ -1,0 +1,108 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { db } from '@/lib/db';
+import { products as staticProducts } from '@/data/products';
+import { categories as staticCategories } from '@/data/categories';
+import { brands as staticBrands } from '@/data/brands';
+import { requireAdminSession } from '@/lib/require-admin-session';
+import {
+  buildCatalogueQualityReport,
+  type CatalogueBrandRecord,
+  type CatalogueCategoryRecord,
+  type CatalogueProductRecord,
+} from '@/lib/catalogue-quality';
+
+function asRecord(value: unknown): Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : {};
+}
+
+function asString(value: unknown): string {
+  return typeof value === 'string' ? value : '';
+}
+
+function asOptionalNumber(value: unknown): number | undefined {
+  return typeof value === 'number' && Number.isFinite(value) ? value : undefined;
+}
+
+function asStringArray(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is string => typeof item === 'string');
+}
+
+function asNumberRecord(value: unknown): Record<string, number> | undefined {
+  const record = asRecord(value);
+  const entries = Object.entries(record).filter((entry): entry is [string, number] =>
+    typeof entry[1] === 'number' && Number.isFinite(entry[1])
+  );
+  return entries.length ? Object.fromEntries(entries) : undefined;
+}
+
+function toProductRecord(value: unknown): CatalogueProductRecord {
+  const row = asRecord(value);
+  return {
+    slug: asString(row.slug),
+    title: asString(row.title),
+    categorySlug: asString(row.categorySlug),
+    brandSlug: asString(row.brandSlug),
+    merchant: asString(row.merchant),
+    asin: asString(row.asin) || undefined,
+    affiliateUrl: asString(row.affiliateUrl) || undefined,
+    priceUrl: asString(row.priceUrl) || undefined,
+    rating: asOptionalNumber(row.rating),
+    ratingBreakdown: asNumberRecord(row.ratingBreakdown),
+    image: asString(row.image) || undefined,
+    gallery: asStringArray(row.gallery),
+    relatedProducts: asStringArray(row.relatedProducts),
+  };
+}
+
+function toCategoryRecord(value: unknown): CatalogueCategoryRecord {
+  const row = asRecord(value);
+  return {
+    slug: asString(row.slug),
+    name: asString(row.name),
+    productCount: asOptionalNumber(row.productCount),
+  };
+}
+
+function toBrandRecord(value: unknown): CatalogueBrandRecord {
+  const row = asRecord(value);
+  return {
+    slug: asString(row.slug),
+    name: asString(row.name),
+    categories: asStringArray(row.categories),
+  };
+}
+
+export async function GET(request: NextRequest) {
+  const unauthorized = await requireAdminSession(request);
+  if (unauthorized) return unauthorized;
+
+  try {
+    const [productRows, categoryRows, brandRows] = await Promise.all([
+      db.product.findMany(),
+      db.categoryDB.findMany(),
+      db.brandDB.findMany(),
+    ]);
+
+    const productRecords = (productRows.length ? productRows : staticProducts).map(toProductRecord);
+    const categoryRecords = (categoryRows.length ? categoryRows : staticCategories).map(toCategoryRecord);
+    const brandRecords = (brandRows.length ? brandRows : staticBrands).map(toBrandRecord);
+
+    const report = buildCatalogueQualityReport({
+      products: productRecords,
+      categories: categoryRecords,
+      brands: brandRecords,
+    });
+
+    return NextResponse.json(report, {
+      headers: { 'Cache-Control': 'private, no-store, max-age=0' },
+    });
+  } catch {
+    return NextResponse.json(
+      { error: 'Catalogue health report is temporarily unavailable.' },
+      { status: 503, headers: { 'Cache-Control': 'private, no-store, max-age=0' } },
+    );
+  }
+}
