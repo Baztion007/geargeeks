@@ -75,9 +75,9 @@ export function trackAffiliateClick(
 ) {
   if (typeof window === 'undefined') return;
   const params = new URLSearchParams(window.location.search);
-  let attribution = resolveCampaignAttribution(params);
+  let attribution = resolveCampaignAttribution(params, undefined, window.location.pathname);
   try {
-    attribution = resolveCampaignAttribution(params, window.sessionStorage);
+    attribution = resolveCampaignAttribution(params, window.sessionStorage, window.location.pathname);
   } catch {
     // Browser storage may be unavailable; current-page UTM values still work.
   }
@@ -98,6 +98,7 @@ export function trackAffiliateClick(
   }
 
   const payload = {
+    eventId: crypto.randomUUID(),
     merchant,
     productId: trackedProductId,
     placement,

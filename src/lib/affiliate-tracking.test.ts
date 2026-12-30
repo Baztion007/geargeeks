@@ -12,6 +12,7 @@ const params = buildAffiliateClickAnalyticsParams({
     utmCampaign: 'travel-tech',
     utmTerm: 'packing',
     utmContent: 'pin-variant-a',
+    landingPagePath: '/campaigns/travel-tech',
   },
 });
 
