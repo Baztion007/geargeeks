@@ -75,6 +75,8 @@ interface ProductItem {
   whoShouldSkip: string;
   specifications: Record<string, string>;
   relatedProducts: string[];
+  researchSources?: { label: string; url: string; supports?: string; accessedAt?: string }[];
+  ratingMethod?: string;
 }
 
 function getAdminProductDestination(product: ProductItem): string {
@@ -1120,6 +1122,8 @@ function ProductFormModal({ product, categories, brands, onClose, saving, setSav
     pros: product?.pros?.join('\n') ?? '', cons: product?.cons?.join('\n') ?? '',
     tags: product?.tags?.join(', ') ?? '', reviewStatus: product?.reviewStatus ?? 'new',
     authorSlug: product?.authorSlug ?? 'alex-rivera',
+    ratingMethod: product?.ratingMethod ?? '',
+    researchSources: product?.researchSources?.map((source) => [source.label, source.url, source.supports ?? '', source.accessedAt ?? ''].join(' | ')).join('\n') ?? '',
   });
   const [features, setFeatures] = useState<Record<string, string>>(product?.features ?? {});
   const [specifications, setSpecifications] = useState<Record<string, string>>(product?.specifications ?? {});
@@ -1252,6 +1256,8 @@ function ProductFormModal({ product, categories, brands, onClose, saving, setSav
       whoShouldSkip: form.whoShouldSkip,
       specifications: specifications,
       relatedProducts: product?.relatedProducts || [],
+      ratingMethod: form.ratingMethod.trim(),
+      researchSources: form.researchSources.split('\n').map((line) => line.split('|').map((part) => part.trim())).filter((parts) => parts.length >= 2 && parts[0] && parts[1]).map((parts) => ({ label: parts[0], url: parts[1], supports: parts[2] || '', accessedAt: parts[3] || '' })),
     };
 
     try {
@@ -1401,6 +1407,14 @@ function ProductFormModal({ product, categories, brands, onClose, saving, setSav
                 <div><label className="text-xs text-gray-300 mb-1 block">Who Is It For</label><textarea value={form.whoIsItFor} onChange={(e) => setForm((f) => ({ ...f, whoIsItFor: e.target.value }))} rows={3} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
                 <div><label className="text-xs text-gray-300 mb-1 block">Who Should Skip</label><textarea value={form.whoShouldSkip} onChange={(e) => setForm((f) => ({ ...f, whoShouldSkip: e.target.value }))} rows={3} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
               </div>
+            </div>
+          </section>
+          <section>
+            <h4 className="text-sm font-semibold text-amber-400 uppercase tracking-wider mb-3">Research Evidence & Rating Method</h4>
+            <p className="text-xs text-gray-400 mb-3">Record the sources actually consulted. One source per line: Label | HTTPS URL | claim or specification supported | access date (YYYY-MM-DD). Do not add sources that were not reviewed or imply hands-on testing.</p>
+            <div className="space-y-3">
+              <div><label className="text-xs text-gray-300 mb-1 block">Research sources</label><textarea value={form.researchSources} onChange={(e) => setForm((current) => ({ ...current, researchSources: e.target.value }))} rows={4} placeholder={'Manufacturer specifications | https://example.com/specs | Dimensions and supported features | 2026-12-30'} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500 resize-y" /></div>
+              <div><label className="text-xs text-gray-300 mb-1 block">Rating methodology (required to substantiate a non-zero rating)</label><textarea value={form.ratingMethod} onChange={(e) => setForm((current) => ({ ...current, ratingMethod: e.target.value }))} rows={2} placeholder="Describe the reproducible criteria and evidence behind this score, or leave blank and hide the rating." className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-y" /></div>
             </div>
           </section>
           <section>
