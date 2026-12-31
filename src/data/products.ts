@@ -1,5 +1,6 @@
 import { Product } from '@/lib/types';
 import { assetUrl } from '@/lib/utils';
+import { ANKER_737_PRODUCT_IMAGE } from '@/lib/product-enrichments';
 
 export const products: Product[] = [
   // ─── Travel Gear ───────────────────────────────────────────────
@@ -315,8 +316,8 @@ The magnetic Fidlock closure deserves special mention — it snaps shut with a s
     id: '6',
     slug: 'anker-737-power-bank',
     title: 'Anker Laptop Power Bank, 25,000mAh Travel Essential',
-    image: assetUrl('https://cdn.shopify.com/s/files/1/1034/7603/5955/files/A1695H11_TD01_V1_3840x.png?v=1796798005'),
-    gallery: [assetUrl('https://cdn.shopify.com/s/files/1/1034/7603/5955/files/A1695H11_TD01_V1_3840x.png?v=1796798005')],
+    image: ANKER_737_PRODUCT_IMAGE,
+    gallery: [ANKER_737_PRODUCT_IMAGE],
     excerpt: 'A 25,000mAh laptop power bank with up to 165W total output, three USB-C charging connections, one USB-A port, a smart display, and two built-in USB-C cables.',
     category: 'Travel Gadgets',
     categorySlug: 'travel-gadgets',
