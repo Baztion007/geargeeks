@@ -3,6 +3,7 @@ import { db } from '@/lib/db';
 import type { Merchant } from '@/lib/types';
 import type { InValue } from '@libsql/client';
 import { requireAdminSession } from '@/lib/require-admin-session';
+import { isValidAffiliateMerchantUpdate, isValidAffiliateSettingsUpdate } from '@/lib/affiliate-policy';
 
 // ── In-memory click tracking ───────────────────────────────────────────────
 
@@ -505,6 +506,9 @@ export async function PATCH(request: NextRequest) {
     const { type, merchantId, updates } = body;
 
     if (type === 'merchant' && merchantId) {
+      if (!isValidAffiliateMerchantUpdate(merchantId, updates)) {
+        return NextResponse.json({ error: 'Invalid merchant configuration update.' }, { status: 400 });
+      }
       // Check for env var override — don't allow updating tag if set via env
       if (updates.affiliateTag && ENV_TAG_MAP[merchantId]) {
         return NextResponse.json(
@@ -564,6 +568,9 @@ export async function PATCH(request: NextRequest) {
     }
 
     if (type === 'settings') {
+      if (!isValidAffiliateSettingsUpdate(updates)) {
+        return NextResponse.json({ error: 'Invalid affiliate settings update.' }, { status: 400 });
+      }
       try {
         const data: Record<string, unknown> = {};
         if (updates.linkStrategy !== undefined) data.linkStrategy = updates.linkStrategy;
