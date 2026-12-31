@@ -13,6 +13,13 @@ export async function GET(request: NextRequest) {
     const since = new Date(now - days * 86400000).toISOString();
     const previousSince = new Date(now - days * 2 * 86400000).toISOString();
     const total = await db.$queryRaw<Record<string, unknown>[]>('SELECT COUNT(*) AS count FROM AffiliateClickEvent WHERE createdAt >= ?', since);
+    const pageViewTotal = await db.$queryRaw<Record<string, unknown>[]>('SELECT COUNT(*) AS count FROM SitePageViewEvent WHERE createdAt >= ?', since);
+    const previousPageViewTotal = await db.$queryRaw<Record<string, unknown>[]>('SELECT COUNT(*) AS count FROM SitePageViewEvent WHERE createdAt >= ? AND createdAt < ?', previousSince, since);
+    const topPageViews = await db.$queryRaw<Record<string, unknown>[]>('SELECT pagePath, COUNT(*) AS pageViews FROM SitePageViewEvent WHERE createdAt >= ? GROUP BY pagePath ORDER BY pageViews DESC LIMIT 25', since);
+    const trafficSources = await db.$queryRaw<Record<string, unknown>[]>(`SELECT CASE WHEN utmSource != '' THEN utmSource WHEN referrerHost != '' THEN referrerHost ELSE 'direct / unknown' END AS source, COUNT(*) AS pageViews FROM SitePageViewEvent WHERE createdAt >= ? GROUP BY source ORDER BY pageViews DESC LIMIT 20`, since);
+    const pageConversion = await db.$queryRaw<Record<string, unknown>[]>(`SELECT v.pagePath, COUNT(*) AS pageViews, COALESCE(c.clicks, 0) AS outboundClicks, CASE WHEN COUNT(*) > 0 THEN ROUND(COALESCE(c.clicks, 0) * 100.0 / COUNT(*), 1) ELSE 0 END AS clicksPer100Views FROM SitePageViewEvent v LEFT JOIN (SELECT pagePath, COUNT(*) AS clicks FROM AffiliateClickEvent WHERE createdAt >= ? GROUP BY pagePath) c ON c.pagePath = v.pagePath WHERE v.createdAt >= ? GROUP BY v.pagePath ORDER BY pageViews DESC LIMIT 25`, since, since);
+    const dailyPageViews = await db.$queryRaw<Record<string, unknown>[]>('SELECT substr(createdAt, 1, 10) AS date, COUNT(*) AS count FROM SitePageViewEvent WHERE createdAt >= ? GROUP BY substr(createdAt, 1, 10) ORDER BY date ASC', since);
+
     const previousTotal = await db.$queryRaw<Record<string, unknown>[]>('SELECT COUNT(*) AS count FROM AffiliateClickEvent WHERE createdAt >= ? AND createdAt < ?', previousSince, since);
     const merchants = await db.$queryRaw<Record<string, unknown>[]>('SELECT merchant, COUNT(*) AS count FROM AffiliateClickEvent WHERE createdAt >= ? GROUP BY merchant ORDER BY count DESC', since);
     const products = await db.$queryRaw<Record<string, unknown>[]>('SELECT merchant, productId, COUNT(*) AS count FROM AffiliateClickEvent WHERE createdAt >= ? GROUP BY merchant, productId ORDER BY count DESC LIMIT 20', since);
@@ -28,8 +35,12 @@ export async function GET(request: NextRequest) {
       campaignLandingPages as Array<{ pagePath: string; utmSource: string; utmMedium: string; utmCampaign: string; count: number | string }>,
     );
     const totalClicks = Number(total[0]?.count ?? 0);
+    const totalPageViews = Number(pageViewTotal[0]?.count ?? 0);
+    const previousPeriodPageViews = Number(previousPageViewTotal[0]?.count ?? 0);
+    const pageViewChangePercent = previousPeriodPageViews > 0 ? Math.round(((totalPageViews - previousPeriodPageViews) / previousPeriodPageViews) * 1000) / 10 : null;
+
     const previousPeriodClicks = Number(previousTotal[0]?.count ?? 0);
     const clickChangePercent = previousPeriodClicks > 0 ? Math.round(((totalClicks - previousPeriodClicks) / previousPeriodClicks) * 1000) / 10 : null;
-    return NextResponse.json({ days, totalClicks, previousPeriodClicks, clickChangePercent, dailyClicks, clicksByMerchant: merchants, topProducts: products, topPages: pages, campaigns, campaignLandingPages, campaignVisits, campaignFunnel, clicksByPlacement, recentClicks: recent }, { headers: { 'Cache-Control': 'private, no-store, max-age=0' } });
+    return NextResponse.json({ days, totalClicks, previousPeriodClicks, clickChangePercent, totalPageViews, previousPeriodPageViews, pageViewChangePercent, topPageViews, trafficSources, pageConversion, dailyPageViews, dailyClicks, clicksByMerchant: merchants, topProducts: products, topPages: pages, campaigns, campaignLandingPages, campaignVisits, campaignFunnel, clicksByPlacement, recentClicks: recent }, { headers: { 'Cache-Control': 'private, no-store, max-age=0' } });
   } catch { return NextResponse.json({ error: 'Affiliate analytics are temporarily unavailable' }, { status: 503 }); }
 }

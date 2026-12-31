@@ -7,6 +7,7 @@ import { generateOrganizationJsonLd, siteData } from "@/lib/affiliate";
 import { CloudflareWebAnalytics } from "@/components/analytics/CloudflareWebAnalytics";
 import { GoogleAnalytics4 } from "@/components/analytics/GoogleAnalytics4";
 import { CampaignPageViewTracker } from "@/components/analytics/CampaignPageViewTracker";
+import { SitePageViewTracker } from "@/components/analytics/SitePageViewTracker";
 import { RSS_FEED_URL } from "@/lib/site-feeds";
 
 const geistSans = Geist({
@@ -127,6 +128,7 @@ export default function RootLayout({
         />
         {children}
         <CampaignPageViewTracker />
+        <SitePageViewTracker />
         <CloudflareWebAnalytics />
         <GoogleAnalytics4 />
         <Toaster />

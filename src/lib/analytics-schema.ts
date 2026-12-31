@@ -76,4 +76,22 @@ async function initializeAnalyticsSchema(): Promise<void> {
   `);
   await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_campaign_pageview_created ON CampaignPageViewEvent(createdAt)');
   await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_campaign_pageview_page_created ON CampaignPageViewEvent(pagePath, createdAt)');
+
+  await db.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS SitePageViewEvent (
+      id TEXT PRIMARY KEY NOT NULL,
+      pagePath TEXT NOT NULL,
+      referrerHost TEXT NOT NULL DEFAULT '',
+      utmSource TEXT NOT NULL DEFAULT '',
+      utmMedium TEXT NOT NULL DEFAULT '',
+      utmCampaign TEXT NOT NULL DEFAULT '',
+      utmTerm TEXT NOT NULL DEFAULT '',
+      utmContent TEXT NOT NULL DEFAULT '',
+      createdAt TEXT NOT NULL
+    )
+  `);
+  await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_site_pageview_created ON SitePageViewEvent(createdAt)');
+  await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_site_pageview_path_created ON SitePageViewEvent(pagePath, createdAt)');
+  await db.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS idx_site_pageview_source_created ON SitePageViewEvent(utmSource, utmMedium, createdAt)');
+
 }

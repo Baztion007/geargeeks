@@ -75,6 +75,10 @@ export function PrivacyPage() {
               <li>Links clicked and products viewed</li>
               <li>Date and time of visits</li>
             </ul>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">First-Party Page and Affiliate Measurement</h3>
+            <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+              GearGeekz records basic page-view and outbound affiliate-click events to understand which pages and campaigns are useful. These event records may include the page path, event time, referring website domain, and campaign parameters such as source, medium, and campaign name. We do not attach a visitor account ID or store the full referring URL in these first-party event records. Search terms entered into the site search are not recorded as page-view paths. Affiliate click reporting measures outbound clicks, not retailer purchases, orders, or commissions.
+            </p>
           </section>
 
           <Separator className="my-8" />
