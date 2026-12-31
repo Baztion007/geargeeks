@@ -739,7 +739,7 @@ function ProductsContent() {
                     <td className="py-2.5 px-4"><button onClick={() => navigate({ page: 'product', slug: product.slug })} className="text-white font-medium hover:text-amber-400 transition-colors text-left max-w-[200px] truncate block">{product.title}</button><span className="text-xs text-gray-400 font-mono">{product.asin}</span></td>
                     <td className="py-2.5 px-4 text-gray-400">{product.category}</td>
                     <td className="py-2.5 px-4 text-gray-400">{product.brand}</td>
-                    <td className="py-2.5 px-4"><div className="flex items-center gap-1"><Star size={12} className="text-amber-500 fill-amber-500" /><span className="text-white">{product.rating}</span></div></td>
+                    <td className="py-2.5 px-4">{product.rating > 0 && product.ratingMethod?.trim() ? <div className="flex items-center gap-1"><Star size={12} className="text-amber-500 fill-amber-500" /><span className="text-white">{product.rating}</span></div> : <span className="text-gray-500" title="No documented rating methodology">Not rated</span>}</td>
                     <td className="py-2.5 px-4"><Badge variant="outline" className="text-[10px] border-gray-600 text-gray-300 capitalize">{product.merchant}</Badge>{(product.affiliateUrl || product.priceUrl) && <div className="mt-0.5"><Badge variant="outline" className="text-[9px] border-amber-500/30 text-amber-400">Custom Link</Badge></div>}</td>
                     <td className="py-2.5 px-4">
                       {(() => {
@@ -1118,7 +1118,7 @@ function ProductFormModal({ product, categories, brands, onClose, saving, setSav
     affiliateUrl: product?.affiliateUrl ?? '', priceUrl: product?.priceUrl ?? '',
     excerpt: product?.excerpt ?? '', summary: product?.summary ?? '', fullReview: product?.fullReview ?? '',
     whoIsItFor: product?.whoIsItFor ?? '', whoShouldSkip: product?.whoShouldSkip ?? '',
-    rating: product?.rating ?? 4, bestFor: product?.bestFor?.join(', ') ?? '',
+    rating: product?.rating ?? 0, bestFor: product?.bestFor?.join(', ') ?? '',
     pros: product?.pros?.join('\n') ?? '', cons: product?.cons?.join('\n') ?? '',
     tags: product?.tags?.join(', ') ?? '', reviewStatus: product?.reviewStatus ?? 'new',
     authorSlug: product?.authorSlug ?? 'alex-rivera',
@@ -1306,7 +1306,7 @@ function ProductFormModal({ product, categories, brands, onClose, saving, setSav
               <div><label className="text-xs text-gray-300 mb-1 block">Category</label><select value={form.categorySlug} onChange={(e) => setForm((f) => ({ ...f, categorySlug: e.target.value }))} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"><option value="">Select category</option>{categories.map((c) => (<option key={c.slug} value={c.slug}>{c.name}</option>))}</select></div>
               <div><label className="text-xs text-gray-300 mb-1 block">Brand</label><select value={form.brandSlug} onChange={(e) => setForm((f) => ({ ...f, brandSlug: e.target.value }))} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"><option value="">Select brand</option>{brands.map((b) => (<option key={b.slug} value={b.slug}>{b.name}</option>))}</select></div>
               <div><label className="text-xs text-gray-300 mb-1 block">Merchant</label><select value={form.merchant} onChange={(e) => setForm((f) => ({ ...f, merchant: e.target.value }))} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"><option value="amazon">Amazon</option><option value="walmart">Walmart</option><option value="bestbuy">Best Buy</option><option value="target">Target</option><option value="rei">REI</option><option value="bhphoto">B&H Photo</option></select></div>
-              <div><label className="text-xs text-gray-300 mb-1 block">Rating (1-5)</label><input type="number" min={1} max={5} step={0.1} value={form.rating} onChange={(e) => setForm((f) => ({ ...f, rating: parseFloat(e.target.value) || 1 }))} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" /></div>
+              <div><label className="text-xs text-gray-300 mb-1 block">Rating (0-5; requires documented methodology)</label><input type="number" min={0} max={5} step={0.1} value={form.rating} onChange={(e) => setForm((f) => ({ ...f, rating: parseFloat(e.target.value) || 0 }))} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" /></div>
             </div>
           </section>
           <section>
