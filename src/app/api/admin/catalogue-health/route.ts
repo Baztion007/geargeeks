@@ -17,9 +17,13 @@ function asRecord(value: unknown): Record<string, unknown> {
 function asString(value: unknown): string { return typeof value === 'string' ? value : ''; }
 function asOptionalNumber(value: unknown): number | undefined { return typeof value === 'number' && Number.isFinite(value) ? value : undefined; }
 function asStringArray(value: unknown): string[] {
-  if (!Array.isArray(value)) return [];
-  if (typeof value === 'string') { try { const parsed: unknown = JSON.parse(value); return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : []; } catch { return []; } }
-  return value.filter((item): item is string => typeof item === 'string');
+  if (typeof value === 'string') {
+    try {
+      const parsed: unknown = JSON.parse(value);
+      return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : [];
+    } catch { return []; }
+  }
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
 }
 function asNumberRecord(value: unknown): Record<string, number> | undefined {
   const record = asRecord(value);
