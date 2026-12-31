@@ -1,4 +1,6 @@
 import { SITE_URL } from '@/lib/site-config';
+import { products } from '@/data/products';
+import { getSearchIndexableGuides, getSearchIndexableProducts } from '@/lib/search-indexability';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { buyingGuides, getBuyingGuideBySlug } from '@/data/buying-guides';
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const url = `${SITE_URL}/guides/${guide.slug}`;
   return {
     title, description, alternates: { canonical: url },
+    robots: getSearchIndexableGuides([guide], getSearchIndexableProducts(products)).length ? undefined : { index: false, follow: true },
     openGraph: { type: 'article', title, description, url, images: guide.image ? [guide.image] : [] },
     twitter: { card: 'summary_large_image', title, description, images: guide.image ? [guide.image] : [] },
   };

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { blogPosts, getBlogPostBySlug } from '@/data/blog-posts';
 import type { BlogPost } from '@/lib/types';
+import { getSearchIndexableBlogPosts } from '@/lib/search-indexability';
 import { BlogPostPage } from '@/components/views/BlogPostPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createArticleStructuredData, createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
@@ -18,7 +19,7 @@ async function findBlogPost(slug: string) {
   const fallback = getBlogPostBySlug(slug);
   try {
     const record = await db.blogPost.findUnique({ where: { slug } });
-    if (record) return { ...fallback, ...record };
+    if (record) return { ...(fallback ?? {}), ...record } as unknown as BlogPost;
   } catch {
     // The API initializes the blog table; static editorial pages remain available on DB errors.
   }
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const image = textValue(post.image);
   return {
     title, description, alternates: { canonical: url },
+    robots: getSearchIndexableBlogPosts([post]).length ? undefined : { index: false, follow: true },
     openGraph: { type: 'article', title, description, url, images: image ? [image] : [] },
     twitter: { card: 'summary_large_image', title, description, images: image ? [image] : [] },
   };

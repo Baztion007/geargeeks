@@ -5,6 +5,7 @@ import { db } from '@/lib/db';
 import { products, getProductBySlug } from '@/data/products';
 import type { Product } from '@/lib/types';
 import { enrichKnownProduct } from '@/lib/product-enrichments';
+import { isSearchIndexableProduct } from '@/lib/search-indexability';
 import ProductDetailPage from '@/components/views/ProductDetailPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { serializeJsonLd } from '@/lib/structured-data';
@@ -49,6 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const image = textValue(product.image);
   return {
     title, description, alternates: { canonical: url },
+    robots: isSearchIndexableProduct(product) ? undefined : { index: false, follow: true },
     openGraph: { type: 'article', title, description, url, images: image ? [image] : [] },
     twitter: { card: 'summary_large_image', title, description, images: image ? [image] : [] },
   };
