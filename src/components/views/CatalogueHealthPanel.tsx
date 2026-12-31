@@ -16,7 +16,15 @@ interface CatalogueReport {
   issues: CatalogueIssue[];
   byCode: Record<string, number>;
 }
-const labelForCode = (code: string) => code.replace(/-/g, ' ').replace(/^./, (letter) => letter.toUpperCase());
+const ISSUE_LABELS: Record<string, string> = {
+  'duplicate-product-id': 'Duplicate product ID',
+  'invalid-category-image': 'Invalid category image URL',
+  'missing-category-image': 'Missing category image',
+  'invalid-brand-image': 'Invalid brand logo URL',
+  'missing-brand-image': 'Missing brand logo',
+  'stale-brand-count': 'Stale brand product count',
+};
+const labelForCode = (code: string) => ISSUE_LABELS[code] ?? code.replace(/-/g, ' ').replace(/^./, (letter) => letter.toUpperCase());
 const csvCell = (value: string) => `"${value.replace(/"/g, '""')}"`;
 
 export function CatalogueHealthPanel() {

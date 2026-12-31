@@ -17,9 +17,13 @@ function asRecord(value: unknown): Record<string, unknown> {
 function asString(value: unknown): string { return typeof value === 'string' ? value : ''; }
 function asOptionalNumber(value: unknown): number | undefined { return typeof value === 'number' && Number.isFinite(value) ? value : undefined; }
 function asStringArray(value: unknown): string[] {
-  if (!Array.isArray(value)) return [];
-  if (typeof value === 'string') { try { const parsed: unknown = JSON.parse(value); return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : []; } catch { return []; } }
-  return value.filter((item): item is string => typeof item === 'string');
+  if (typeof value === 'string') {
+    try {
+      const parsed: unknown = JSON.parse(value);
+      return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : [];
+    } catch { return []; }
+  }
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
 }
 function asNumberRecord(value: unknown): Record<string, number> | undefined {
   const record = asRecord(value);
@@ -29,7 +33,7 @@ function asNumberRecord(value: unknown): Record<string, number> | undefined {
 function toProductRecord(value: unknown): CatalogueProductRecord {
   const row = asRecord(value);
   return {
-    slug: asString(row.slug), title: asString(row.title), categorySlug: asString(row.categorySlug),
+    id: asString(row.id) || undefined, slug: asString(row.slug), title: asString(row.title), categorySlug: asString(row.categorySlug),
     brandSlug: asString(row.brandSlug), merchant: asString(row.merchant),
     excerpt: asString(row.excerpt), features: asStringArray(row.features), pros: asStringArray(row.pros),
     cons: asStringArray(row.cons), tags: asStringArray(row.tags),
@@ -41,11 +45,11 @@ function toProductRecord(value: unknown): CatalogueProductRecord {
 }
 function toCategoryRecord(value: unknown): CatalogueCategoryRecord {
   const row = asRecord(value);
-  return { slug: asString(row.slug), name: asString(row.name), productCount: asOptionalNumber(row.productCount) };
+  return { slug: asString(row.slug), name: asString(row.name), productCount: asOptionalNumber(row.productCount), image: asString(row.image) || undefined };
 }
 function toBrandRecord(value: unknown): CatalogueBrandRecord {
   const row = asRecord(value);
-  return { slug: asString(row.slug), name: asString(row.name), categories: asStringArray(row.categories) };
+  return { slug: asString(row.slug), name: asString(row.name), categories: asStringArray(row.categories), productCount: asOptionalNumber(row.productCount), logo: asString(row.logo) || undefined };
 }
 
 export async function GET(request: NextRequest) {
