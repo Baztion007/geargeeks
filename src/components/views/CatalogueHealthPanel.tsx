@@ -23,6 +23,11 @@ const ISSUE_LABELS: Record<string, string> = {
   'invalid-brand-image': 'Invalid brand logo URL',
   'missing-brand-image': 'Missing brand logo',
   'stale-brand-count': 'Stale brand product count',
+  'missing-summary': 'Missing product research summary',
+  'missing-research-body': 'Missing product research content',
+  'missing-audience-guidance': 'Missing buyer suitability guidance',
+  'missing-specifications': 'Missing product specifications',
+  'missing-gallery': 'Missing product gallery image',
 };
 const labelForCode = (code: string) => ISSUE_LABELS[code] ?? code.replace(/-/g, ' ').replace(/^./, (letter) => letter.toUpperCase());
 const csvCell = (value: string) => `"${value.replace(/"/g, '""')}"`;
