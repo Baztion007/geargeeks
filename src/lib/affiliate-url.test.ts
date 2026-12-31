@@ -1,10 +1,13 @@
-import { getAffiliateLinkProps, getProductAffiliateUrl, isAllowedAmazonAffiliateUrl, isUsableAmazonAsin, needsAmazonDestinationReview } from './affiliate';
+import { getAffiliateLinkProps, getProductAffiliateUrl, getProductCustomAffiliateUrl, isAllowedAmazonAffiliateUrl, isUsableAmazonAsin, needsAmazonDestinationReview } from './affiliate';
 import { products } from '../data/products';
 
 function assertEqual(actual: string | number | boolean, expected: string | number | boolean, label: string) {
   if (actual !== expected) throw new Error(`Affiliate URL test failed: ${label}. Expected ${expected}, received ${actual}`);
 }
 
+assertEqual(getProductCustomAffiliateUrl({ merchant: 'amazon', priceUrl: 'https://www.amazon.com/dp/B000000001?tag=price-20', affiliateUrl: 'https://www.amazon.com/dp/B000000002?tag=legacy-20' }), 'https://www.amazon.com/dp/B000000001?tag=price-20', 'prefers priceUrl consistently over the legacy affiliateUrl');
+assertEqual(getProductCustomAffiliateUrl({ merchant: 'amazon', priceUrl: 'https://attacker.example/item', affiliateUrl: 'https://link.amazon/verified-short-link' }), 'https://link.amazon/verified-short-link', 'falls back to a valid saved Amazon link when priceUrl is unsafe');
+assertEqual(getProductCustomAffiliateUrl({ merchant: 'amazon', priceUrl: 'http://amazon.com/item', affiliateUrl: '' }), undefined, 'does not return unsafe saved Amazon destinations');
 assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'Sample Product', customUrl: 'https://www.amazon.com/dp/B012345678?tag=custom-20' }), 'https://www.amazon.com/dp/B012345678?tag=custom-20', 'honours a valid saved Amazon affiliate destination');
 assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'Sample Product', customUrl: 'https://link.amazon/custom-short-link' }), 'https://link.amazon/custom-short-link', 'honours a saved Amazon short link');
 assertEqual(getProductAffiliateUrl({ merchant: 'amazon', productId: 'B00H7WP2R4', productTitle: 'Sample Product', customUrl: 'http://www.amazon.com/dp/B012345678' }), 'https://www.amazon.com/dp/B00H7WP2R4?tag=productreview0b-20', 'rejects insecure custom Amazon URLs');
