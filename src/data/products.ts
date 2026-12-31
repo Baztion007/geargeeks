@@ -10,14 +10,14 @@ export const products: Product[] = [
     title: 'Samsonite Freeform Carry-On Spinner',
     image: assetUrl('/images/samsonite-freeform-carry-on.jpg'),
     gallery: [assetUrl('/images/samsonite-freeform-carry-on.jpg')],
-    excerpt: 'The Samsonite Freeform is a lightweight, ultra-durable carry-on with four multi-directional spinner wheels and a scratch-resistant polycarbonate shell.',
+    excerpt: 'The Samsonite Freeform is a lightweight, ultra-durable carry-on with four multi-directional spinner wheels and a scratch-resistant polypropylene shell.',
     category: 'Travel Gear',
     categorySlug: 'travel-gear',
     subcategory: 'Luggage',
     brand: 'Samsonite',
     brandSlug: 'samsonite',
     features: {
-      'Material': 'Polycarbonate',
+      'Material': 'Polypropylene',
       'Wheels': '4 Multi-directional Spinners',
       'Handle': 'Telescoping Push-Button',
       'TSA Lock': 'Yes — Built-in',
@@ -25,7 +25,7 @@ export const products: Product[] = [
       'Weight': '6.5 lbs',
     },
     pros: [
-      'Polycarbonate shell with a textured finish',
+      'Polypropylene hardshell construction',
       'Silent, smooth-rolling spinner wheels',
       'Built-in TSA lock for secure travel',
       'Expands 1.5" for extra packing room',
@@ -42,7 +42,7 @@ export const products: Product[] = [
     asin: 'B08V8HS2Z4',
     merchant: 'amazon',
     tags: ['luggage', 'carry-on', 'spinner', 'polycarbonate', 'travel'],
-    updatedAt: '2026-02-15',
+    updatedAt: '2026-12-31',
     publishedAt: '2025-08-01',
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
@@ -63,6 +63,8 @@ Interior organization includes a divider panel with zippered pockets and cross-s
       'Weight': '6.5 lbs',
       'Warranty': '10-Year Limited',
     },
+    modelIdentifier: "782551041",
+    researchSources: [{ label: "Samsonite — Freeform Carry-On Spinner", url: "https://shop.samsonite.com/luggage-carry-on-luggage/freeform-carry-on-spinner/782551041.html", supports: "Official item 782551041 dimensions, 6.5 lb weight, polypropylene material, TSA lock, expansion and limited 10-year global warranty.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['peak-design-travel-backpack', 'monos-carry-on-plus'],
   },
   {
@@ -144,7 +146,7 @@ Interior features include mesh pockets, compression straps, and compatibility wi
     features: {
       'Set Size': '4 Pieces',
       'Material': 'Nylon with Mesh Top',
-      'Sizes': 'Small, Medium, Large, Slim',
+      'Sizes': 'Small Wide, Medium Slim, Medium Wide, Large Slim',
       'Compression': 'No — standard four-piece set',
       'Water-Repellent': 'Yes',
       'Weight': '0.5 lbs (total set)',
@@ -177,7 +179,7 @@ Interior features include mesh pockets, compression straps, and compatibility wi
 
 The translucent mesh top panel allows contents to be viewed without opening each cube. The standard set does not have compression zippers. Away lists four different cube sizes and a combined set weight of 0.5 lb. Check the dimensions against your suitcase and packing style.
 
-The product is described as using water-resistant nylon; this should not be treated as a waterproof guarantee. The four-piece set covers the right range of sizes for a week-long trip: the large cube handles pants and jackets, the medium is perfect for shirts, the small works for undergarments, and the slim cube fits flat items like documents or tablets.`,
+The product is described as using water-repellent nylon; this should not be treated as a waterproof guarantee. The four-piece set covers the right range of sizes for a week-long trip: the large cube handles pants and jackets, the medium is perfect for shirts, the small works for undergarments, and the slim cube fits flat items like documents or tablets.`,
     whoIsItFor: 'Travelers who value organization and want to maximize luggage space. Especially useful for couples sharing a single suitcase or anyone who frequently lives out of their bag.',
     whoShouldSkip: 'Minimalist packers who travel with very little, or those who find packing cubes unnecessary. The slim cube may feel redundant for some users.',
     specifications: {
@@ -806,13 +808,13 @@ But comfort is where Bose truly separates itself. The QC Ultra has padded ear cu
     asin: 'B0B7H3J5X6',
     merchant: 'amazon',
     tags: ['SSD', 'portable storage', 'samsung', 'rugged', '2TB'],
-    updatedAt: '2026-01-28',
+    updatedAt: '2026-12-31',
     publishedAt: '2025-06-15',
     authorSlug: 'alex-rivera',
     reviewStatus: 'updated',
     bestFor: ['Photographers', 'Video creators', 'Traveling professionals'],
     summary: 'The Samsung T7 Shield is a portable SSD with a manufacturer-stated IP rating. Check the exact capacity, interface, and protection conditions for the model you are considering.',
-    fullReview: `The Samsung T7 Shield has a rubberized exterior and an IP65 rating. That rating describes performance under specified dust and water exposure tests; it is not a guarantee against all damage or every type of exposure. The IP65 rating means it\'s completely dust-tight and can withstand water jets — not just splashes. The manufacturer describes defined dust- and water-resistance conditions; these should not be treated as a guarantee against every type of exposure or damage.
+    fullReview: `The T7 Shield 2TB uses a USB 3.2 Gen 2 interface and is rated IP65 for dust and water resistance. Samsung lists sequential speeds up to 1,050 MB/s read and 1,000 MB/s write, a 98 g weight and drop resistance up to 3 m. Actual transfer speeds depend on the host device, interface and workload; the IP rating describes defined test conditions, not immunity from all damage.
 
 Performance matches the standard T7, with read speeds up to 1,050 MB/s and write speeds up to 1,000 MB/s over USB 3.2 Gen 2. Actual transfer times depend on the host device, connection standard, file sizes, and other system conditions; published maximum speeds are not guaranteed in everyday use. The 2TB capacity is generous enough for most travel workflows, whether you\'re backing up photos, storing video footage, or carrying your entire work library.
 
@@ -821,13 +823,15 @@ The rubberized exterior provides excellent grip and absorbs impacts. Samsung rat
     whoShouldSkip: 'Casual users who just need occasional backup — a cheaper, non-rugged SSD will suffice. Those who need the absolute fastest speeds should consider Thunderbolt drives instead.',
     specifications: {
       'Brand': 'Samsung',
-      'Model': 'MU-PE2T0S',
+      'Model': 'MU-PE2T0S/AM',
       'Capacity': '2TB',
       'Read Speed': '1,050 MB/s',
       'Protection': 'IP65, 3m Drop',
       'Encryption': 'AES 256-bit',
-      'Weight': '3.6 oz',
+      'Weight': '3.46 oz (98 g)',
     },
+    modelIdentifier: "MU-PE2T0S/AM",
+    researchSources: [{ label: "Samsung — T7 Shield 2TB specifications", url: "https://www.samsung.com/us/memory-storage/portable-ssd/portable-ssd-t7-shield-usb-3-2-2tb-black-sku-mu-pe2t0s-am/", supports: "Official 2 TB model code, USB 3.2 Gen 2 interface, up to 1,050/1,000 MB/s sequential speeds, IP65 rating, 98 g weight and 3 m drop resistance.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['keychron-q1-pro', 'apple-airtag-4-pack'],
   },
   {
@@ -934,7 +938,7 @@ The Q1 Pro supports Bluetooth, 2.4GHz wireless, and USB-C connectivity, plus QMK
     asin: '',
     merchant: 'amazon',
     tags: ['standing desk', 'home office', 'ergonomic', 'adjustable', 'uplift'],
-    updatedAt: '2026-02-22',
+    updatedAt: '2026-12-31',
     publishedAt: '2025-07-20',
     authorSlug: 'maya-chen',
     reviewStatus: 'updated',
@@ -954,8 +958,10 @@ Uplift offers over 30 desktop options in various materials, sizes, and colors. T
       'Height Range': '25.3" – 50.9"',
       'Weight Capacity': '355 lbs',
       'Presets': '4',
-      'Frame Warranty': '10 Year',
+      'Frame Warranty': '15 Year',
     },
+    modelIdentifier: "V2 two-leg frame (FRMA-2)",
+    researchSources: [{ label: "UPLIFT Desk — V2 Standing Desk Frame specification sheet", url: "https://checkout.upliftdesk.com/content/pdfs/desks-and-frames/frma-2-srd-c-v2-standing-desk-spec-sheet.pdf", supports: "Official V2 two-leg frame height range of 24.3–49.9 inches, 355 lb lifting capacity and 15-year warranty; desktop configuration affects final dimensions.", accessedAt: '2026-12-31', sourceType: "support" }],
     relatedProducts: ['herman-miller-aeron', 'ergotron-lx-monitor-arm'],
   },
   {
@@ -1060,13 +1066,13 @@ The three-size system (A for smaller frames, B for average, C for larger) is cru
     asin: '',
     merchant: 'amazon',
     tags: ['monitor arm', 'ergonomic', 'ergotron', 'desk accessory', 'home office'],
-    updatedAt: '2025-12-20',
+    updatedAt: '2026-12-31',
     publishedAt: '2025-04-01',
     authorSlug: 'maya-chen',
     reviewStatus: 'verified',
     bestFor: ['Desk workers', 'Dual-monitor setups', 'Small desk spaces'],
-    summary: 'The Ergotron LX is the monitor arm that all others are compared to. Its smooth, stable positioning and premium build quality make it the best choice for optimizing your workspace ergonomics.',
-    fullReview: `A monitor arm might not seem like a necessity until you use one. The Ergotron LX transforms your desk by freeing up the footprint of a monitor stand and allowing you to position your screen at the exact height, distance, and angle that\'s ergonomically correct for you. The difference in neck and eye comfort is immediate and significant.
+    summary: 'The Ergotron LX Desk Monitor Arm is a configurable monitor mount. Check the monitor's weight, depth, VESA pattern and desk thickness against the exact arm and clamp configuration before buying.',
+    fullReview: `The LX Desk Monitor Arm (45-241) supports compatible monitors weighing 7–25 lb, with up to 13 inches of lift and 25 inches of extension. Actual movement range can be reduced for heavier or deeper monitors. Confirm the VESA pattern and desk-clamp or grommet requirements before purchase.
 
 The constant force technology is what sets the LX apart from cheaper alternatives. The arm holds its position at any point in its range without needing to tighten knobs or levers. Push your monitor up, and it stays. Pull it toward you, and it stays. The movement is butter-smooth with no jerking or sudden drops.
 
@@ -1082,6 +1088,8 @@ Cable management is integrated directly into the arm, with channels that route y
       'Material': 'Polished Aluminum',
       'Warranty': '10 Year',
     },
+    modelIdentifier: "LX Desk Monitor Arm (45-241)",
+    researchSources: [{ label: "Ergotron — LX Desk Monitor Arm (45-241)", url: "https://www.ergotron.com/en-us/products/product-details/45-241", supports: "Official 45-241 configuration, 7–25 lb monitor capacity, up to 13-inch lift, 25-inch extension, VESA mounting and 10-year warranty.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['uplift-v2-standing-desk', 'herman-miller-aeron'],
   },
 
@@ -1100,7 +1108,7 @@ Cable management is integrated directly into the arm, with channels that route y
     brandSlug: 'garmin',
     features: {
       'Display': '1.4" AMOLED (454x454)',
-      'Battery': '14 Days (Smartwatch) / 26h (GPS)',
+      'Battery': 'Up to 14 days smartwatch; up to 26 hours GPS-only (settings dependent)',
       'GPS': 'Multi-Band + SatIQ',
       'Health Tracking': 'HR, SpO2, Stress, Sleep Score, Body Battery',
       'Sports Modes': '30+ Built-in',
@@ -1124,12 +1132,12 @@ Cable management is integrated directly into the arm, with channels that route y
     asin: 'B0C9X8W7V6',
     merchant: 'amazon',
     tags: ['smartwatch', 'garmin', 'fitness tracker', 'AMOLED', 'GPS'],
-    updatedAt: '2026-02-25',
+    updatedAt: '2026-12-31',
     publishedAt: '2025-09-15',
     authorSlug: 'maya-chen',
     reviewStatus: 'updated',
     bestFor: ['Fitness enthusiasts', 'Runners and cyclists', 'Sleep optimization seekers'],
-    summary: 'The Garmin Venu 3 is the best fitness smartwatch for people who prioritize health tracking and battery life over smartwatch features. Its AMOLED display and 14-day battery make it the complete package.',
+    summary: 'The Garmin Venu 3 (45 mm) combines an AMOLED display, fitness and wellness features, 5 ATM water rating and manufacturer-stated battery estimates. Battery life varies by settings: always-on display and GPS use reduce the maximum smartwatch-mode estimate.',
     fullReview: `Garmin has always led in fitness tracking, but the Venu 3 finally pairs that expertise with a display that rivals the Apple Watch. The 1.4" AMOLED screen is vibrant and crisp, with an always-on mode that doesn\'t destroy battery life. In fact, the 14-day battery life in smartwatch mode (26 hours with GPS) puts every other smartwatch to shame.
 
 Garmin lists an optical heart-rate sensor, GPS features, multiple activity profiles, Sleep Coach, and nap detection for the Venu 3. Sensor readings and GPS results can vary by wearer, activity, settings, and environment; they are not a substitute for medical-grade measurements.
@@ -1144,8 +1152,10 @@ Garmin\'s Body Battery metric — which estimates your energy reserves based on 
       'Battery': '14 days / 26h GPS',
       'GPS': 'Multi-Band + SatIQ',
       'Water Rating': '5 ATM',
-      'Weight': '47g',
+      'Weight': '47 g with included band (30 g watch only)',
     },
+    modelIdentifier: "Venu 3 (45 mm)",
+    researchSources: [{ label: "Garmin — Venu 3 product specifications", url: "https://www.garmin.com/en-CA/p/873008/", supports: "Official 45 mm Venu 3 display, dimensions, weight, 5 ATM water rating and battery estimates by smartwatch and GPS mode.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['theragun-pro-plus', 'bowflex-selecttech-552'],
   },
   {
@@ -1186,13 +1196,13 @@ Garmin\'s Body Battery metric — which estimates your energy reserves based on 
     asin: '',
     merchant: 'amazon',
     tags: ['massage gun', 'theragun', 'recovery', 'percussive therapy', 'fitness'],
-    updatedAt: '2026-02-01',
+    updatedAt: '2026-12-31',
     publishedAt: '2025-11-20',
     authorSlug: 'maya-chen',
     reviewStatus: 'verified',
     bestFor: ['Athletes', 'Physical therapy patients', 'Chronic muscle tension sufferers'],
     summary: 'The Theragun PRO Plus includes a heated tip and Smart Percussion features. It is one option to compare by attachments, settings, size, noise, warranty, and intended use; it does not guarantee recovery or performance outcomes.',
-    fullReview: `The Theragun PRO Plus represents the pinnacle of percussive therapy devices. The 60 lbs of stall force means it won\'t stall even when you press hard into dense muscle tissue — a common issue with cheaper massage guns. The 16mm amplitude drives deep into muscles, reaching layers that surface-level vibration devices simply can\'t touch.
+    fullReview: `The PRO Plus combines percussive massage with heat, vibration and infrared LED features. Therabody lists five attachments, five speeds, an on-device biometric sensor and Bluetooth app connectivity. The manufacturer estimates about 150 minutes of battery life on average, with runtime varying by attachment and use.
 
 The new heated tip attachment is a game-changer. Combining heat therapy with percussive massage is something that used to require two separate devices. The heat promotes blood flow and relaxes tight muscles, while the percussion breaks up adhesions and speeds recovery. The effect is noticeably more effective than percussion alone, especially for chronic tension areas like the shoulders and lower back.
 
@@ -1206,8 +1216,10 @@ Smart Percussion is Therabody\'s term for the device\'s ability to automatically
       'Amplitude': '16mm',
       'Battery': '150 min',
       'Attachments': '7 (incl. Heated Tip)',
-      'Weight': '2.9 lbs',
+      'Weight': '3.64 lbs (1,650 g without attachments)',
     },
+    modelIdentifier: "Theragun PRO Plus",
+    researchSources: [{ label: "Therabody — Theragun PRO Plus specifications", url: "https://www.therabody.com/products/theragun-pro-plus?cgid=products", supports: "Official PRO Plus included therapies and attachments, dimensions, 1,650 g device weight and approximate 150-minute average battery life.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['garmin-venu-3', 'bowflex-selecttech-552'],
   },
   {
@@ -1290,9 +1302,9 @@ The build quality is good but not indestructible. The plastic dial mechanism wor
     brandSlug: 'biolite',
     features: {
       'Fuel': 'Wood / Twigs / Biomass',
-      'Power Output': '3W USB (Peak 5W)',
+      'Power Output': '3W USB output',
       'Boil Time': '4.5 min (1L Water)',
-      'Battery': '2,600 mAh Integrated',
+      'Battery': '3,200 mAh Integrated',
       'Weight': '2.06 lbs',
       'LED Dashboard': 'Yes — Fire/Power Indicators',
     },
@@ -1314,13 +1326,13 @@ The build quality is good but not indestructible. The plastic dial mechanism wor
     asin: '',
     merchant: 'amazon',
     tags: ['camp stove', 'biolite', 'backpacking', 'wood burning', 'USB charging'],
-    updatedAt: '2026-01-10',
+    updatedAt: '2026-12-31',
     publishedAt: '2025-06-25',
     authorSlug: 'maya-chen',
     reviewStatus: 'verified',
     bestFor: ['Backpackers', 'Car campers', 'Emergency preparedness'],
-    summary: 'The BioLite CampStove 2+ is a clever device that turns wood-burning heat into electricity for device charging. It\'s a must-have for backpackers who want to travel fuel-free.',
-    fullReview: `The BioLite CampStove 2+ solves two problems at once: cooking in the backcountry and keeping your devices charged. By burning twigs, sticks, and other biomass, it eliminates the need to carry heavy canister fuel. The thermoelectric generator converts waste heat into electricity, which powers an internal fan for more efficient combustion and charges a built-in 2,600 mAh battery that can top off your phone.
+    summary: 'The BioLite CampStove 2+ burns biomass such as sticks and twigs and converts heat into electricity for its fan and USB output. BioLite lists a 3,200 mAh battery, 3 W USB output and a 4.5-minute stated boil time for one litre; actual results depend on fuel, conditions and setup.',
+    fullReview: `The BioLite CampStove 2+ solves two problems at once: cooking in the backcountry and keeping your devices charged. By burning twigs, sticks, and other biomass, it eliminates the need to carry heavy canister fuel. The thermoelectric generator converts waste heat into electricity, which powers an internal fan for more efficient combustion and charges a built-in 3,200 mAh battery that can top off your phone.
 
 The fan is the key innovation. By forcing air into the combustion chamber, it creates a cleaner, hotter burn with less smoke. The LED dashboard shows real-time fire strength and battery level, which is both useful and oddly satisfying. Boiling a liter of water takes about 4.5 minutes with good wood and a well-established fire.
 
@@ -1331,11 +1343,13 @@ The USB charging is best thought of as a bonus rather than a primary feature. At
       'Brand': 'BioLite',
       'Model': 'CampStove 2+',
       'Fuel': 'Wood / Biomass',
-      'USB Output': '3W (5W peak)',
+      'USB Output': '3W',
       'Boil Time': '4.5 min (1L)',
       'Weight': '2.06 lbs',
-      'Battery': '2,600 mAh',
+      'Battery': '3,200 mAh',
     },
+    modelIdentifier: "CampStove 2+",
+    researchSources: [{ label: "BioLite — CampStove 2+ technical specifications", url: "https://www.bioliteenergy.com/products/campstove-2-plus", supports: "Official 3,200 mAh battery, 3 W USB output, 4.5-minute stated 1 L boil time, biomass fuel and 2.06 lb weight.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['lifestraw-personal-filter', 'peak-design-travel-backpack'],
   },
   {
@@ -1344,7 +1358,7 @@ The USB charging is best thought of as a bonus rather than a primary feature. At
     title: 'LifeStraw Personal Water Filter',
     image: assetUrl('/images/lifestraw-personal-filter.jpg'),
     gallery: [assetUrl('/images/lifestraw-personal-filter.jpg')],
-    excerpt: 'The LifeStraw Personal Water Filter removes 99.9999% of bacteria and 99.9% of parasites from any freshwater source — essential for outdoor safety.',
+    excerpt: 'The LifeStraw Personal Water Filter is a 0.2-micron membrane straw rated for up to 4,000 L (1,000 gallons). LifeStraw lists reductions for bacteria, parasites and microplastics; it is not a universal purifier for every possible contaminant.',
     category: 'Outdoor & Camping',
     categorySlug: 'outdoor',
     subcategory: 'Water Filtration',
@@ -1356,7 +1370,7 @@ The USB charging is best thought of as a bonus rather than a primary feature. At
       'Parasite Removal': '99.9%',
       'Capacity': '1,000 Gallons',
       'Flow Rate': '9.5 oz per minute',
-      'Weight': '2 oz',
+      'Weight': '1.6 oz (46 g)',
     },
     pros: [
       'Extremely lightweight at just 2 ounces',
@@ -1376,13 +1390,13 @@ The USB charging is best thought of as a bonus rather than a primary feature. At
     asin: 'B006QF3TW4',
     merchant: 'amazon',
     tags: ['water filter', 'lifestraw', 'survival', 'camping', 'backpacking'],
-    updatedAt: '2025-11-15',
+    updatedAt: '2026-12-31',
     publishedAt: '2025-02-01',
     authorSlug: 'maya-chen',
     reviewStatus: 'verified',
     bestFor: ['Backpackers', 'Emergency kits', 'International travelers to remote areas'],
-    summary: 'The LifeStraw is a backpacking and emergency essential that weighs just 2 ounces and can filter 1,000 gallons of water. It\'s cheap insurance against waterborne illness.',
-    fullReview: `At 2 ounces and the size of a large cigar, the LifeStraw is one of the most important pieces of safety gear you can carry in the backcountry. It requires no batteries, no pumping, and no setup — just uncap it, place the bottom in a water source, and sip through the mouthpiece.
+    summary: 'The LifeStraw Personal Water Filter is a compact, 46 g straw filter with a manufacturer-stated service life of up to 4,000 L. Check the manufacturer's contaminant-removal claims and usage instructions; it should not be treated as protection against contaminants outside its stated scope.',
+    fullReview: `At 1.6 ounces and the size of a large cigar, the LifeStraw is one of the most important pieces of safety gear you can carry in the backcountry. It requires no batteries, no pumping, and no setup — just uncap it, place the bottom in a water source, and sip through the mouthpiece.
 
 The 0.2-micron hollow fiber membrane removes 99.9999% of waterborne bacteria (including E. coli and Salmonella) and 99.9% of waterborne parasites (including Giardia and Cryptosporidium). This covers the most common threats in North American and European backcountry water sources. It does NOT filter viruses, heavy metals, or chemicals — for those, you need a more advanced system.
 
@@ -1398,6 +1412,8 @@ The 1,000-gallon capacity means this will last the average person years of occas
       'Weight': '2 oz',
       'Shelf Life': '5 Years',
     },
+    modelIdentifier: "LSRF017",
+    researchSources: [{ label: "LifeStraw — Personal Water Filter specifications", url: "https://lifestraw.com/products/lifestraw", supports: "Official 0.2-micron membrane filter, stated reduction rates for bacteria, parasites and microplastics, up to 4,000 L capacity and 46 g weight.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['biolite-campstove-2-plus', 'garmin-venu-3'],
   },
 
@@ -1416,7 +1432,7 @@ The 1,000-gallon capacity means this will last the average person years of occas
     brandSlug: 'jbl',
     features: {
       'Drivers': 'Woofer + Tweeter + Passive Radiators',
-      'Output': '30W RMS',
+      'Output': '40W total (30W woofer + 10W tweeter)',
       'Battery': '20 Hours',
       'Waterproof': 'IP67',
       'Power Bank': 'Built-in (7,500 mAh)',
@@ -1440,12 +1456,12 @@ The 1,000-gallon capacity means this will last the average person years of occas
     asin: 'B091B5DHJP',
     merchant: 'amazon',
     tags: ['speaker', 'JBL', 'bluetooth', 'portable', 'waterproof'],
-    updatedAt: '2026-01-22',
+    updatedAt: '2026-12-31',
     publishedAt: '2025-08-05',
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Beach trips', 'Camping', 'Backyard gatherings'],
-    summary: 'The JBL Charge 5 is a portable Bluetooth speaker with a stated battery estimate, water- and dust-resistance rating, and power-bank feature. Actual battery life and durability depend on volume, settings, exposure, and use.',
+    summary: 'The JBL Charge 5 is a portable Bluetooth speaker with 40 W total rated output, up to 20 hours of stated playback, an IP67 rating and a built-in power bank. Actual battery life depends on volume, content and operating conditions.',
     fullReview: `The JBL Charge 5 hits the sweet spot of portable audio: big enough to fill a room or a campsite with sound, small enough to toss in a backpack. The dedicated woofer and tweeter produce a more balanced soundstage than previous Charge models, with clearer mids and highs that don\'t get lost in the bass.
 
 And there is plenty of bass — JBL\'s signature sound is bass-forward, and the dual passive radiators push impressive low end for the size. At moderate volumes, the sound is balanced and enjoyable. Crank it to maximum, and the bass can dominate, but that\'s par for the course in this category.
@@ -1462,6 +1478,8 @@ The manufacturer-stated IP67 rating describes dust protection and defined immers
       'Power Bank': '7,500 mAh',
       'Weight': '2.1 lbs',
     },
+    modelIdentifier: "Charge 5",
+    researchSources: [{ label: "JBL Philippines — Charge 5 specifications", url: "https://www.jbl.com.ph/bluetooth-portables/CHARGE5-.html", supports: "Official Charge 5 40 W total output (30 W woofer plus 10 W tweeter), 20-hour stated playback, IP67 rating, 27 Wh battery and 0.96 kg weight.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['shure-aonic-50-gen2', 'sony-wf1000xm5'],
   },
   {
@@ -1502,7 +1520,7 @@ The manufacturer-stated IP67 rating describes dust protection and defined immers
     asin: '',
     merchant: 'amazon',
     tags: ['headphones', 'shure', 'audiophile', 'ANC', 'LDAC', 'wireless'],
-    updatedAt: '2026-02-14',
+    updatedAt: '2026-12-31',
     publishedAt: '2025-10-15',
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
@@ -1522,8 +1540,10 @@ The adjustable ANC is good but not class-leading. It effectively reduces low-fre
       'ANC': 'Adjustable',
       'Battery': '45 Hours',
       'Codecs': 'LDAC, aptX Adaptive, AAC',
-      'Weight': '326g',
+      'Weight': '334 g (11.8 oz)',
     },
+    modelIdentifier: "MH36458",
+    researchSources: [{ label: "Shure — AONIC 50 Gen 2 user guide and specifications", url: "https://www.shure.com/en-US/docs/guide/AONIC50G2-UC", supports: "Official model MH36458, 50 mm dynamic driver, up to 45-hour battery life, 334 g weight and supported Bluetooth audio codecs.", accessedAt: '2026-12-31', sourceType: "support" }],
     relatedProducts: ['bose-qc-ultra-headphones', 'jbl-charge-5'],
   },
 
@@ -1566,7 +1586,7 @@ The adjustable ANC is good but not class-leading. It effectively reduces low-fre
     asin: '',
     merchant: 'amazon',
     tags: ['luggage', 'carry-on', 'monos', 'polycarbonate', 'travel'],
-    updatedAt: '2026-02-03',
+    updatedAt: '2026-12-31',
     publishedAt: '2025-07-05',
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
@@ -1586,8 +1606,10 @@ The interior is where Monos differentiates itself. The interior includes a micro
       'Wheels': 'Hinomoto Spinners',
       'Interior': 'Antibacterial Microfiber',
       'Dimensions': '22.3" x 14.7" x 9.8"',
-      'Weight': '7.5 lbs',
+      'Weight': '6.90 lbs (3.13 kg)',
     },
+    modelIdentifier: "Carry-On Plus",
+    researchSources: [{ label: "Monos — Carry-On Plus product specifications", url: "https://monos.com/products/carry-on-plus", supports: "Official Carry-On Plus external dimensions including wheels and handles, 45.9 L volume, 6.90 lb weight and material/warranty details.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['samsonite-freeform-carry-on', 'peak-design-travel-backpack'],
   },
 ];
