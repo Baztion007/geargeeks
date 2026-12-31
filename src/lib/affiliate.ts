@@ -1,4 +1,4 @@
-import type { Merchant, Product } from '@/lib/types';
+import type { Merchant } from '@/lib/types';
 import { generateAffiliateUrl as generateUrl, getLinkAttributes as getConfigLinkAttributes, getMerchantConfig } from './affiliate-config';
 import { assetUrl } from '@/lib/utils';
 import { getCompliantAffiliateRel } from './affiliate-policy';
