@@ -9,6 +9,8 @@ import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useDataStore, useEnsureData, getRelatedPosts } from '@/lib/data-store';
 import { getAuthorBySlug } from '@/data/authors';
 import { buyingGuides } from '@/data/buying-guides';
+import { categories } from '@/data/categories';
+import { getRelatedGuidesForBlogPost } from '@/lib/content-clusters';
 import { useRouterStore } from '@/lib/router';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -192,34 +194,7 @@ export function BlogPostPage({ postSlug, initialPost }: { postSlug: string; init
 
   const author = getAuthorBySlug(post.authorSlug);
   const relatedPosts = getRelatedPosts(blogPosts, postSlug, 3);
-  const curatedRelatedGuideSlugs: Record<string, string[]> = {
-    'ultimate-travel-tech-packing-list-2026': ['best-travel-gadgets-2026'],
-    'how-to-choose-a-travel-power-bank': ['best-travel-gadgets-2026', 'is-anker-worth-it'],
-    'travel-adapter-vs-voltage-converter': ['best-travel-gadgets-2026'],
-    'carry-on-luggage-size-guide': ['best-carry-on-luggage', 'how-to-choose-travel-backpack'],
-    'wireless-earbuds-vs-headphones': ['best-noise-cancelling-headphones', 'sony-vs-bose-headphones'],
-    'wireless-headphones-buying-checklist': ['best-noise-cancelling-headphones', 'sony-vs-bose-headphones'],
-  };
-  const relatedGuides = (() => {
-    const curatedSlugs = curatedRelatedGuideSlugs[postSlug] || [];
-    const curated = curatedSlugs
-      .map((slug) => buyingGuides.find((guide) => guide.slug === slug))
-      .filter((guide): guide is (typeof buyingGuides)[number] => Boolean(guide));
-    const curatedSet = new Set(curated.map((guide) => guide.slug));
-    const articleTags = new Set(post.tags.map((tag) => tag.trim().toLowerCase()).filter(Boolean));
-    const additional = buyingGuides
-      .filter((guide) => !curatedSet.has(guide.slug))
-      .map((guide) => {
-        const guideText = [guide.title, guide.excerpt, guide.category].join(' ').toLowerCase();
-        const sharedTags = [...articleTags].filter((tag) => guideText.includes(tag)).length;
-        const categoryMatch = guide.category.trim().toLowerCase() === post.category.trim().toLowerCase();
-        return { guide, score: sharedTags * 2 + (categoryMatch ? 3 : 0) };
-      })
-      .filter((item) => item.score > 0)
-      .sort((a, b) => b.score - a.score || a.guide.title.localeCompare(b.guide.title))
-      .map((item) => item.guide);
-    return [...curated, ...additional].slice(0, 3);
-  })();
+  const relatedGuides = getRelatedGuidesForBlogPost(post, buyingGuides, products, categories, 3);
 
   const readTime = post.readingTime ? `${post.readingTime} min read` : getReadTime(post.content);
 
