@@ -16,7 +16,7 @@ export const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 /** Build a same-origin absolute URL for canonical metadata, feeds and structured data. */
 export function absoluteSiteUrl(path: string, origin = SITE_URL): string {
-  if (typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//') || /[?#\\\\\\u0000-\\u0020]/.test(path)) {
+  if (typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//') || /[?#]/.test(path) || path.includes('\\\\') || [...path].some((character) => character.charCodeAt(0) <= 0x20)) {
     throw new Error('Site URL paths must be safe, absolute-path references without query or fragment components.');
   }
   const normalizedOrigin = normalizeSiteUrl(origin);
