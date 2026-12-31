@@ -806,7 +806,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
                   </div>
                 ) : (
                   <p className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700 text-xs text-amber-700 dark:text-amber-400">
-                    No source references have been recorded for this product yet. Treat detailed specifications as preliminary and verify them with the manufacturer before purchasing.
+                    Source references have not yet been added to this product page. Verify model-specific details with the manufacturer before purchasing.
                   </p>
                 )}
                 {product.ratingMethod?.trim() && <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">Rating methodology: {product.ratingMethod}</p>}
