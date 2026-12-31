@@ -25,6 +25,14 @@ function asStringArray(value: unknown): string[] {
   }
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
 }
+function asStringRecord(value: unknown): Record<string, string> {
+  let parsed = value;
+  if (typeof parsed === 'string') {
+    try { parsed = JSON.parse(parsed); } catch { return {}; }
+  }
+  const record = asRecord(parsed);
+  return Object.fromEntries(Object.entries(record).filter((entry): entry is [string, string] => typeof entry[1] === 'string'));
+}
 function asNumberRecord(value: unknown): Record<string, number> | undefined {
   const record = asRecord(value);
   const entries = Object.entries(record).filter((entry): entry is [string, number] => typeof entry[1] === 'number' && Number.isFinite(entry[1]));
@@ -35,7 +43,9 @@ function toProductRecord(value: unknown): CatalogueProductRecord {
   return {
     id: asString(row.id) || undefined, slug: asString(row.slug), title: asString(row.title), categorySlug: asString(row.categorySlug),
     brandSlug: asString(row.brandSlug), merchant: asString(row.merchant),
-    excerpt: asString(row.excerpt), features: asStringArray(row.features), pros: asStringArray(row.pros),
+    excerpt: asString(row.excerpt), summary: asString(row.summary), fullReview: asString(row.fullReview),
+    whoIsItFor: asString(row.whoIsItFor), whoShouldSkip: asString(row.whoShouldSkip),
+    features: asStringRecord(row.features), specifications: asStringRecord(row.specifications), pros: asStringArray(row.pros),
     cons: asStringArray(row.cons), tags: asStringArray(row.tags),
     asin: asString(row.asin) || undefined, affiliateUrl: asString(row.affiliateUrl) || undefined,
     priceUrl: asString(row.priceUrl) || undefined, rating: asOptionalNumber(row.rating),
