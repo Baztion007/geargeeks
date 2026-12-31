@@ -7,6 +7,7 @@ import { products } from '../src/data/products';
 import { getProductAffiliateUrl, getProductCustomAffiliateUrl, isAllowedAmazonAffiliateUrl, isUsableAmazonAsin } from '../src/lib/affiliate';
 import { auditProductResearch } from '../src/lib/product-research-evidence';
 import { auditContentClusterGraph, buildContentClusterSummaries } from '../src/lib/content-clusters';
+import { buildSeoQualityReport } from '../src/lib/seo-quality';
 
 type SlugRecord = { slug: string; title?: string; name?: string };
 
@@ -73,6 +74,8 @@ const categoryNames = new Set(categories.map((item) => item.name.toLowerCase()))
 const contentClusterFindings = auditContentClusterGraph(categories, products, buyingGuides, blogPosts);
 for (const finding of contentClusterFindings) warn(`Content cluster integrity: ${finding}`);
 const contentClusterSummaries = buildContentClusterSummaries(categories, products, buyingGuides, blogPosts);
+const seoQualityReport = buildSeoQualityReport({ products, categories, guides: buyingGuides, posts: blogPosts });
+for (const issue of seoQualityReport.issues) if (issue.severity === 'error') warn(`SEO quality: ${issue.entity} "${issue.slug}": ${issue.message}`);
 
 for (const product of products) {
   for (const finding of auditProductResearch(product)) {
@@ -146,5 +149,5 @@ if (errors.length > 0) {
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
-  console.log(`Content integrity validation passed: ${products.length} products, ${categories.length} categories, ${brands.length} brands, ${buyingGuides.length} buying guides, and ${blogPosts.length} blog posts. ${contentClusterSummaries.filter((cluster) => cluster.connected).length} category content clusters are connected. Canonical slugs, image URLs, and effective Amazon destinations were also checked.`);
+  console.log(`Content integrity validation passed: ${products.length} products, ${categories.length} categories, ${brands.length} brands, ${buyingGuides.length} buying guides, and ${blogPosts.length} blog posts. ${contentClusterSummaries.filter((cluster) => cluster.connected).length} category content clusters are connected. Canonical slugs, image URLs, effective Amazon destinations, and site-wide SEO quality were also checked.`);
 }

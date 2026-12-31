@@ -37,6 +37,7 @@ import { campaignPages } from '@/data/campaign-pages';
 import { buildCampaignTrackingUrl } from '@/lib/campaign-links';
 import { needsAmazonDestinationReview } from '@/lib/affiliate';
 import { CatalogueHealthPanel } from '@/components/views/CatalogueHealthPanel';
+import { SeoHealthPanel } from '@/components/views/SeoHealthPanel';
 
 type AdminTab = 'dashboard' | 'products' | 'categories' | 'brands' | 'blog' | 'affiliate' | 'messages';
 
@@ -709,6 +710,7 @@ function AdminDashboard() {
 
         {/* Dashboard content */}
         <div className="px-4 sm:px-6 lg:px-8 pt-6"><CatalogueHealthPanel /></div>
+        <div className="px-4 sm:px-6 lg:px-8 pt-4"><SeoHealthPanel /></div>
         <div className="p-4 sm:p-6 lg:p-8">
           {loading ? (
             <div className="space-y-6">

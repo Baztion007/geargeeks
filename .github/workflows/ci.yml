@@ -85,6 +85,9 @@ jobs:
       - name: Test organic growth content cluster integrity
         run: bun test src/lib/content-clusters.test.ts
 
+      - name: Test site-wide SEO, search intent, and conversion quality
+        run: bun test src/lib/seo-quality.test.ts
+
       - name: Test safe product research source backfills
         run: bun test src/lib/product-research-backfill.test.ts
 
