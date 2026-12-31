@@ -138,7 +138,7 @@ export function CategoryPage({ categorySlug, initialCategory }: CategoryPageProp
   // Get buying guides for this category
   const categoryGuides = useMemo(
     () => getGuidesForCategory(categorySlug, buyingGuides, products),
-    [categorySlug]
+    [categorySlug, products]
   );
 
   // Match editorial articles to this category without arbitrary fallback links.
