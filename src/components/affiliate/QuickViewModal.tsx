@@ -5,6 +5,7 @@ import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
 import { StarRating } from '@/components/affiliate/RatingBar';
 import { getProductCustomAffiliateUrl } from '@/lib/affiliate';
+import { enrichKnownProduct } from '@/lib/product-enrichments';
 import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useRouterStore } from '@/lib/router';
 import {
@@ -28,9 +29,10 @@ export function QuickViewModal({ productSlug, isOpen, onClose }: QuickViewModalP
   const goToProduct = useRouterStore((s) => s.goToProduct);
   const [imgError, setImgError] = useState(false);
 
-  const product = productSlug
+  const productRecord = productSlug
     ? products.find((p) => p.slug === productSlug)
     : null;
+  const product = productRecord ? enrichKnownProduct(productRecord) : null;
 
   // Reset image error when product changes
   React.useEffect(() => {
