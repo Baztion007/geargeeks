@@ -5,6 +5,7 @@ import { categories as staticCategories } from '@/data/categories';
 import { brands as staticBrands } from '@/data/brands';
 import type { Product, Category, Brand } from '@/lib/types';
 import { buildCatalogueBrands } from '@/lib/catalogue-brands';
+import { buildCatalogueCategories } from '@/lib/catalogue-categories';
 
 export { buildCatalogueBrands } from '@/lib/catalogue-brands';
 
@@ -24,13 +25,13 @@ export async function getCatalogHubData(): Promise<{ products: Product[]; catego
     );
     return {
       products: catalogueProducts,
-      categories: (categoryRows.length ? categoryRows : staticCategories) as Category[],
+      categories: buildCatalogueCategories((categoryRows.length ? categoryRows : staticCategories) as Category[], catalogueProducts),
       brands: catalogueBrands,
     };
   } catch {
     return {
       products: staticProducts,
-      categories: staticCategories,
+      categories: buildCatalogueCategories(staticCategories, staticProducts),
       brands: buildCatalogueBrands(staticBrands, staticProducts),
     };
   }
