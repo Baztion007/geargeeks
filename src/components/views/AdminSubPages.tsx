@@ -1221,7 +1221,7 @@ function ProductFormModal({ product, categories, brands, onClose, saving, setSav
     const prosArray = form.pros.split('\n').map((s) => s.trim()).filter(Boolean);
     const consArray = form.cons.split('\n').map((s) => s.trim()).filter(Boolean);
     const tagsArray = form.tags.split(',').map((s) => s.trim()).filter(Boolean);
-    const researchLines = form.researchSources.split('\\n').map((line) => line.trim()).filter(Boolean);
+    const researchLines = form.researchSources.split('\n').map((line) => line.trim()).filter(Boolean);
     if (researchLines.some((line) => {
       const parts = line.split('|').map((part) => part.trim());
       return parts.length < 2 || !parts[0] || !parts[1];
