@@ -38,6 +38,7 @@ assertEqual(needsAmazonDestinationReview(products.find((product) => product.titl
 assertEqual(needsAmazonDestinationReview(products.find((product) => product.title === 'Peak Design Travel Backpack 45L')!), false, 'recognizes the supplied Peak Design short affiliate link as resolved');
 assertEqual(needsAmazonDestinationReview(products.find((product) => product.title === 'LifeStraw Personal Water Filter')!), false, 'recognizes the title-specific verified LifeStraw ASIN as resolved');
 assertEqual(needsAmazonDestinationReview({ merchant: 'walmart', asin: '', title: 'Example' }), false, 'does not flag non-Amazon products');
+assertEqual(needsAmazonDestinationReview({ merchant: 'amazon', asin: 'B012345678', title: 'Example Product', priceUrl: 'https://www.amazon.com/dp/B000000001?tag=custom-20', affiliateUrl: 'https://www.amazon.com/dp/B000000002?tag=legacy-20' }), false, 'destination review uses the same preferred priceUrl as visible CTAs');
 
 console.log('Affiliate URL tests passed.');
 
