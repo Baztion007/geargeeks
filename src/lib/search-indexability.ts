@@ -90,7 +90,7 @@ export function getSearchIndexableCategories(categories: Category[], products: P
 export function getSearchIndexableBrands(brands: Brand[], products: Product[]): Brand[] {
   const available = new Set(getSearchIndexableProducts(products).map((product) => product.brandSlug));
   return mergeCatalogueRecordsBySlug(brands)
-    .filter((brand) => brand.slug !== 'unknown' && available.has(brand.slug) && clean(brand.name).length > 1);
+    .filter((brand) => brand.slug !== 'unknown' && available.has(brand.slug) && clean(brand.name).length > 1 && clean(brand.description).length >= 40);
 }
 
 export function getSearchIndexableGuides(guides: BuyingGuide[], products: Product[]): BuyingGuide[] {
