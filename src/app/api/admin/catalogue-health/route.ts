@@ -59,7 +59,7 @@ function toProductRecord(value: unknown): CatalogueProductRecord {
     priceUrl: asString(row.priceUrl) || undefined, rating: asOptionalNumber(row.rating),
     ratingBreakdown: asNumberRecord(row.ratingBreakdown), image: asString(row.image) || undefined,
     gallery: asStringArray(row.gallery), relatedProducts: asStringArray(row.relatedProducts),
-    researchSources: asResearchSources(row.researchSources), ratingMethod: asString(row.ratingMethod),
+    modelIdentifier: asString(row.modelIdentifier), researchSources: asResearchSources(row.researchSources), ratingMethod: asString(row.ratingMethod),
   };
 }
 function toCategoryRecord(value: unknown): CatalogueCategoryRecord {

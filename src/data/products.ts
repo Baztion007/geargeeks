@@ -125,6 +125,8 @@ Interior features include mesh pockets, compression straps, and compatibility wi
       'Weight': '3.8 lbs',
       'Warranty': 'Lifetime',
     },
+    modelIdentifier: "45L Travel Backpack",
+    researchSources: [{ label: "Peak Design — Travel Backpack 45L", url: "https://www.peakdesign.com/products/travel-backpack?Color=Black&Size=45L", supports: "Official 45L product overview, access and expansion design, materials and manufacturer product information.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['samsonite-freeform-carry-on', 'away-packing-cubes'],
   },
   {
@@ -143,14 +145,14 @@ Interior features include mesh pockets, compression straps, and compatibility wi
       'Set Size': '4 Pieces',
       'Material': 'Nylon with Mesh Top',
       'Sizes': 'Small, Medium, Large, Slim',
-      'Compression': 'Yes — Dual Zippers',
-      'Water-Resistant': 'Yes',
-      'Weight': '0.8 lbs (total set)',
+      'Compression': 'No — standard four-piece set',
+      'Water-Repellent': 'Yes',
+      'Weight': '0.5 lbs (total set)',
     },
     pros: [
       'Translucent mesh top for quick visibility',
-      'Compression zippers save up to 30% space',
-      'Water-resistant nylon construction',
+      'Four different cube sizes help separate clothing and accessories',
+      'Water-repellent nylon body with mesh tops',
       'Color-coded for easy sorting',
       'Fits perfectly in Away and standard luggage',
     ],
@@ -164,16 +166,16 @@ Interior features include mesh pockets, compression straps, and compatibility wi
     ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: '',
     merchant: 'amazon',
-    tags: ['packing cubes', 'travel', 'organization', 'away', 'compression'],
+    tags: ['packing cubes', 'travel', 'organization', 'away', 'organization'],
     updatedAt: '2026-01-20',
     publishedAt: '2025-09-10',
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Organized packers', 'Frequent travelers', 'Couples sharing luggage'],
-    summary: 'Away\'s Packing Cubes Set brings the same design-first philosophy as their luggage to packing organization. The compression zippers and mesh visibility make these a worthwhile upgrade from basic cubes.',
+    summary: 'Away\'s Packing Cubes Set is a standard four-piece organizer with a water-repellent nylon body and mesh tops. It is designed to fit inside Away luggage and is distinct from Away's separately sold Compression Packing Cubes.',
     fullReview: `Packing cubes are one of those travel accessories you don\'t realize you need until you try them. Away\'s set elevates the concept with premium materials and smart design touches that make a real difference on the road.
 
-The translucent mesh top panel allows contents to be viewed without opening each cube. The compression zippers are designed to reduce packed volume; actual space savings depend on the items packed. This is particularly useful on return trips when your clothes have expanded.
+The translucent mesh top panel allows contents to be viewed without opening each cube. The standard set does not have compression zippers. Away lists four different cube sizes and a combined set weight of 0.5 lb. Check the dimensions against your suitcase and packing style.
 
 The product is described as using water-resistant nylon; this should not be treated as a waterproof guarantee. The four-piece set covers the right range of sizes for a week-long trip: the large cube handles pants and jackets, the medium is perfect for shirts, the small works for undergarments, and the slim cube fits flat items like documents or tablets.`,
     whoIsItFor: 'Travelers who value organization and want to maximize luggage space. Especially useful for couples sharing a single suitcase or anyone who frequently lives out of their bag.',
@@ -182,10 +184,12 @@ The product is described as using water-resistant nylon; this should not be trea
       'Brand': 'Away',
       'Pieces': '4',
       'Material': 'Nylon + Mesh',
-      'Compression': 'Dual Zipper',
+      'Compression': 'No — standard four-piece set',
       'Water-Resistant': 'Yes',
-      'Weight': '0.8 lbs',
+      'Weight': '0.5 lbs',
     },
+    modelIdentifier: "Packing Cubes Set of 4",
+    researchSources: [{ label: "Away — Packing Cubes Set of 4", url: "https://www.awaytravel.com/products/packing-cubes-four-jet-black", supports: "Official standard four-piece set, materials, mesh top, dimensions and total set weight; not the separate compression-cube product.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['samsonite-freeform-carry-on', 'peak-design-travel-backpack'],
   },
   {
@@ -247,6 +251,8 @@ The included compression sack shrinks the pillow down to about 30% of its expand
       'Compressed Size': '70% Smaller',
       'Weight': '0.75 lbs',
     },
+    modelIdentifier: "Evolution S3",
+    researchSources: [{ label: "Cabeau — Evolution S3 product details", url: "https://cabeau.com/products/evolution-s3-neck-pillow", supports: "Official S3 seat-strap system, flat-back shape, memory-foam construction, washable cover and travel case.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['samsonite-freeform-carry-on', 'epicka-universal-adapter'],
   },
   {
@@ -379,6 +385,8 @@ For travel, check the rules of the airline and route before departure. Although 
       'Weight': '21.0 oz (595 g)',
       'Pass-through Charging': 'Supported',
     },
+    modelIdentifier: "A1695",
+    researchSources: [{ label: "Anker Support — Power Bank 25K (A1695)", url: "https://service.anker.com/product-description/a08J1000000YR5QIAW", supports: "Official A1695 specifications including 25,000mAh capacity, 3C1A ports and physical dimensions; confirm the cited A1695 model matches the product and retailer destination.", accessedAt: '2026-12-31', sourceType: "support" }],
     relatedProducts: ['anker-523-powerport', 'epicka-universal-adapter'],
   },
   {
@@ -440,6 +448,8 @@ Safety features are important with travel adapters, and Epicka includes a replac
       'USB-A': '2x 2.4A',
       'Weight': '0.25 lbs',
     },
+    modelIdentifier: "TA-105+",
+    researchSources: [{ label: "EPICKA — TA-105+ Universal Travel Adapter", url: "https://www.epickatech.com/products/epicka-ta-1052-universal-travel-adapter", supports: "Official adapter compatibility, plug types, USB charging and explicit voltage-conversion limitations.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['anker-737-power-bank', 'anker-523-powerport'],
   },
   {
@@ -502,6 +512,8 @@ Setup is characteristically Apple-simple: pull the battery tab, hold the AirTag 
       'Diameter': '1.26"',
       'Weight': '0.39 oz',
     },
+    modelIdentifier: "AirTag (1st generation)",
+    researchSources: [{ label: "Apple Support — AirTag technical specifications", url: "https://support.apple.com/en-ph/111847", supports: "Apple's first-generation AirTag dimensions, weight, IP67 rating, replaceable CR2032 battery and connectivity; confirm generation matches the retailer's 4-pack.", accessedAt: '2026-12-31', sourceType: "support" }],
     relatedProducts: ['glocalme-g4-hotspot', 'samsonite-freeform-carry-on'],
   },
   {
@@ -563,6 +575,8 @@ The 3,900 mAh battery provides up to 15 hours of use, which covers a full day of
       'Battery': '3,900 mAh (15 hrs)',
       'Max Devices': '10',
     },
+    modelIdentifier: "G4 Pro",
+    researchSources: [{ label: "GlocalMe — G4 Pro product specifications", url: "https://store.glocalme.com/products/g4-pro", supports: "Official G4 Pro display, battery capacity, supported device count, dimensions and stated network coverage; availability varies by country.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['epicka-universal-adapter', 'anker-737-power-bank'],
   },
   {
@@ -688,6 +702,8 @@ Sony lists an 8.4mm Dynamic Driver X and LDAC support for compatible devices. Th
       'Water Resistance': 'IPX4',
       'Weight': '5.2g per earbud',
     },
+    modelIdentifier: "WF-1000XM5",
+    researchSources: [{ label: "Sony Support — WF-1000XM5 specifications", url: "https://www.sony.com.ph/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm5/specifications", supports: "Sony's official driver, codec, Bluetooth, IPX4-equivalent and battery specifications for WF-1000XM5.", accessedAt: '2026-12-31', sourceType: "support" }],
     relatedProducts: ['bose-qc-ultra-headphones', 'shure-aonic-50-gen2'],
   },
   {
@@ -874,6 +890,8 @@ The Q1 Pro supports Bluetooth, 2.4GHz wireless, and USB-C connectivity, plus QMK
       'Body': 'CNC Aluminum',
       'Weight': '3.1 lbs',
     },
+    modelIdentifier: "Q1 Pro",
+    researchSources: [{ label: "Keychron — Q1 Pro product specifications", url: "https://www.keychron.com/products/keychron-q1-pro-qmk-via-wireless-custom-mechanical-keyboard", supports: "Official Q1 Pro dimensions, assembled weight, battery, Bluetooth and wired connectivity, hot-swap support and layout details.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['ergotron-lx-monitor-arm', 'uplift-v2-standing-desk'],
   },
 
@@ -1000,6 +1018,8 @@ The three-size system (A for smaller frames, B for average, C for larger) is cru
       'Warranty': '12 Year Full',
       'Weight Capacity': '300 lbs',
     },
+    modelIdentifier: "Aeron (size A / B / C; configuration-dependent)",
+    researchSources: [{ label: "Herman Miller — Aeron Chair specifications", url: "https://www.hermanmiller.com/products/seating/office-chairs/aeron-chair/specs/", supports: "Official chair size and configuration dimensions; fit, dimensions and weight capacity differ by size and arm configuration.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
     relatedProducts: ['uplift-v2-standing-desk', 'ergotron-lx-monitor-arm'],
   },
   {
@@ -1250,6 +1270,8 @@ The build quality is good but not indestructible. The plastic dial mechanism wor
       'Warranty': '2 Year',
       'Weight (Pair)': '105 lbs total',
     },
+    modelIdentifier: "SelectTech 552",
+    researchSources: [{ label: "BowFlex — SelectTech 552 specifications", url: "https://help.bowflex.com/hc/en-us/articles/53710939645972-BowFlex-Results-Series-552-SelectTech-Dumbbells-General-Information", supports: "Official 15 weight settings per dumbbell, dimensions and stated warranty for the Results Series 552 version.", accessedAt: '2026-12-31', sourceType: "support" }],
     relatedProducts: ['theragun-pro-plus', 'garmin-venu-3'],
   },
 
