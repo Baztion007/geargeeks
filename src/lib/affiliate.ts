@@ -1,4 +1,4 @@
-import type { Merchant } from '@/lib/types';
+import type { Merchant, Product } from '@/lib/types';
 import { generateAffiliateUrl as generateUrl, getLinkAttributes as getConfigLinkAttributes, getMerchantConfig } from './affiliate-config';
 import { assetUrl } from '@/lib/utils';
 import { getCompliantAffiliateRel } from './affiliate-policy';
@@ -58,6 +58,19 @@ export function needsAmazonDestinationReview(product: {
   } catch {
     return true;
   }
+}
+
+/** Select one saved retailer destination consistently across every product CTA.
+ * Prefer the current priceUrl field, then the legacy affiliateUrl field. Invalid
+ * Amazon URLs are ignored so they cannot shadow a safe fallback destination. */
+export function getProductCustomAffiliateUrl(
+  product: Pick<Product, 'merchant' | 'priceUrl' | 'affiliateUrl'>,
+): string | undefined {
+  const candidates = [product.priceUrl, product.affiliateUrl]
+    .map((value) => typeof value === 'string' ? value.trim() : '')
+    .filter(Boolean);
+  if (product.merchant === 'amazon') return candidates.find(isAllowedAmazonAffiliateUrl);
+  return candidates[0];
 }
 
 /** Build a canonical Amazon destination for every product CTA. Invalid/missing ASINs
