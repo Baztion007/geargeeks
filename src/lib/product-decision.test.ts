@@ -1,0 +1,17 @@
+import { describe, expect, test } from 'bun:test';
+import type { Product } from '@/lib/types';
+import { buildProductComparisonRows, getProductResearchReadiness, rankGearFinderProducts } from '@/lib/product-decision';
+function product(overrides: Partial<Product> = {}): Product {
+  return { id:'1',slug:'travel-power-bank',title:'Portable Travel Power Bank',image:'',gallery:[],excerpt:'Compact battery for travel laptop charging',category:'Travel Gadgets',categorySlug:'travel-gadgets',subcategory:'Power Banks',brand:'Anker',brandSlug:'anker',features:{'USB-C Output':'140 W','Weight':'1.4 lb'},pros:[],cons:[],rating:0,ratingBreakdown:{overall:0,performance:0,easeOfUse:0,value:0,buildQuality:0,features:0},asin:'',merchant:'amazon',tags:['travel','portable','power bank'],updatedAt:'',publishedAt:'',authorSlug:'',reviewStatus:'new',bestFor:['Charging a laptop while travelling'],summary:'Portable battery with high output',fullReview:'',whoIsItFor:'',whoShouldSkip:'',specifications:{Capacity:'24,000 mAh',Weight:'1.4 lb'},relatedProducts:[],modelIdentifier:'A1234',researchSources:[{label:'Manufacturer specs',url:'https://example.com/specs',sourceType:'manufacturer'},{label:'Independent review',url:'https://example.org/review',sourceType:'independent'}],...overrides };
+}
+describe('product decision engine', () => {
+  test('ranks only selected-category products and prioritizes explicit use-case matches', () => {
+    const exact=product(), unrelated=product({id:'2',slug:'desk-lamp',categorySlug:'home-office',bestFor:['Desk lighting']}), weak=product({id:'3',slug:'travel-case',bestFor:['Protecting small accessories']});
+    const result=rankGearFinderProducts({category:'travel-gadgets',useCase:'Charging a laptop while travelling',priority:'portability'},[weak,unrelated,exact]);
+    expect(result.map((item)=>item.product.slug)).toEqual(['travel-power-bank','travel-case']); expect(result[0]?.matchScore).toBeGreaterThan(result[1]?.matchScore ?? 0); expect(result[0]?.explanation).toContain('use case');
+  });
+  test('honours preferred brand when matches exist',()=>{const result=rankGearFinderProducts({category:'travel-gadgets',useCase:'Charging a laptop while travelling',priority:'performance',brandPreference:'other'},[product(),product({id:'2',slug:'other',brand:'Other',brandSlug:'other'})]);expect(result).toHaveLength(1);expect(result[0]?.product.slug).toBe('other');});
+  test('does not award a high score from category membership alone',()=>{const result=rankGearFinderProducts({category:'travel-gadgets',useCase:'Photography in low light',priority:'performance'},[product({bestFor:[],tags:[]})]);expect(result[0]?.matchScore).toBeLessThan(50);});
+  test('comparison rows never infer that the largest numeric value is best',()=>{const rows=buildProductComparisonRows([product(),product({id:'2',features:{Weight:'2 lb',Battery:'20 hours'}})],'features');expect(rows.find((row)=>row.key==='Weight')?.differs).toBe(true);expect(rows.find((row)=>row.key==='Weight')).not.toHaveProperty('winnerIndex');expect(rows.find((row)=>row.key==='Battery')?.differs).toBe(true);});
+  test('reports missing comparison data and research readiness separately',()=>{const rows=buildProductComparisonRows([product(),product({id:'2',features:{}})],'features');expect(rows.find((row)=>row.key==='USB-C Output')?.missingCount).toBe(1);expect(getProductResearchReadiness(product()).status).toBe('documented');expect(getProductResearchReadiness(product({modelIdentifier:'',researchSources:[]})).status).toBe('limited');});
+});
