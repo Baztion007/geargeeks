@@ -1,5 +1,6 @@
 import type { Merchant } from '@/lib/types';
 import { resolveCampaignAttribution, type CampaignAttribution } from '@/lib/campaign-attribution';
+import { resolveTrackedPagePath } from '@/lib/site-pageviews';
 
 export type AffiliateClickPlacement =
   | 'affiliate-link'
@@ -87,7 +88,7 @@ export function trackAffiliateClick(
     merchant,
     productId: trackedProductId,
     placement,
-    pagePath: window.location.pathname,
+    pagePath: resolveTrackedPagePath(window.location.pathname, window.location.hash) || window.location.pathname,
     destinationUrl,
     attribution,
   });
@@ -102,7 +103,7 @@ export function trackAffiliateClick(
     merchant,
     productId: trackedProductId,
     placement,
-    pagePath: window.location.pathname,
+    pagePath: resolveTrackedPagePath(window.location.pathname, window.location.hash) || window.location.pathname,
     ...attribution,
   };
   try {
