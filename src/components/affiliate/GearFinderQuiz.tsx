@@ -233,13 +233,13 @@ export function GearFinderQuiz() {
     const categoryProducts = products.filter((p) => p.categorySlug === answers.category);
     const allBestFor = categoryProducts.flatMap((p) => p.bestFor);
     return [...new Set(allBestFor)];
-  }, [answers.category]);
+  }, [answers.category, products]);
 
   // Get brands for selected category
   const categoryBrands = useMemo(() => {
     if (!answers.category) return [];
     return brands.filter((b) => b.categories.includes(answers.category));
-  }, [answers.category]);
+  }, [answers.category, brands]);
 
   const handleAnswer = useCallback(
     (field: keyof QuizAnswers, value: string) => {

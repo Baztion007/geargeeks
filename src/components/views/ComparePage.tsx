@@ -445,6 +445,7 @@ export function ComparePage() {
                               differs
                             </Badge>
                           )}
+                          {(featureRows.find((row) => row.key === key)?.missingCount ?? 0) > 0 && <Badge variant="outline" className="ml-2 text-[10px]">{featureRows.find((row) => row.key === key)?.missingCount} missing</Badge>}
                         </TableCell>
                         {products.map((product) => (
                             <TableCell key={product.slug} className={`text-sm min-w-[250px] md:min-w-0 ${isDifferent ? 'text-amber-800 dark:text-amber-300 font-medium' : 'text-gray-600 dark:text-gray-400'}`}>
@@ -483,6 +484,7 @@ export function ComparePage() {
                               differs
                             </Badge>
                           )}
+                          {(specRows.find((row) => row.key === key)?.missingCount ?? 0) > 0 && <Badge variant="outline" className="ml-2 text-[10px]">{specRows.find((row) => row.key === key)?.missingCount} missing</Badge>}
                         </TableCell>
                         {products.map((product) => (
                             <TableCell key={product.slug} className={`text-sm min-w-[250px] md:min-w-0 ${isDifferent ? 'text-amber-800 dark:text-amber-300 font-medium' : 'text-gray-600 dark:text-gray-400'}`}>
@@ -601,6 +603,7 @@ export function ComparePage() {
                       <div className="space-y-2 text-xs text-gray-600 dark:text-gray-300">
                         <p><strong>Model / variant:</strong> {readiness.modelIdentified ? product.modelIdentifier : 'Not recorded'}</p>
                         <p><strong>Research references:</strong> {readiness.sourceCount}</p>
+                        <p><strong>Primary manufacturer/support reference:</strong> {readiness.primarySource ? 'Recorded' : 'Not recorded'}</p>
                         <p><strong>Independent reference:</strong> {readiness.independentSource ? 'Recorded' : 'Not recorded'}</p>
                         <p><strong>Specifications:</strong> {readiness.specificationCount} fields</p>
                         <p><strong>Evidence coverage:</strong> {readiness.status === 'documented' ? 'Multiple references, including independent coverage' : readiness.status === 'partial' ? 'Partial — further verification recommended' : 'Limited — verify details before purchase'}</p>
