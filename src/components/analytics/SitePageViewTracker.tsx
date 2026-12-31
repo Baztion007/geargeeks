@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { buildSitePageView } from '@/lib/site-pageviews';
+import { buildSitePageView, resolveTrackedPagePath } from '@/lib/site-pageviews';
 
 export function SitePageViewTracker() {
   const pathname = usePathname();
@@ -12,8 +12,7 @@ export function SitePageViewTracker() {
     const track = () => {
       const signature = window.location.pathname + window.location.hash + window.location.search;
       if (lastTracked.current === signature) return;
-      const hashPath = window.location.hash.replace(/^#\/?/, '');
-      const pagePath = hashPath ? '/' + hashPath : window.location.pathname;
+      const pagePath = resolveTrackedPagePath(window.location.pathname, window.location.hash);
       const event = buildSitePageView(pagePath, window.location.search, document.referrer, window.location.origin);
       if (!event) return;
       lastTracked.current = signature;
