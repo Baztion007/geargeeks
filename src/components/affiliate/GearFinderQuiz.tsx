@@ -16,7 +16,6 @@ import {
   Award,
   Sparkles,
   RotateCcw,
-  Loader2,
   Zap,
   ShieldCheck,
   Feather,
@@ -224,8 +223,6 @@ export function GearFinderQuiz() {
     brandPreference: '',
   });
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
-  const [llmLoading, setLlmLoading] = useState(false);
-  const [llmDone, setLlmDone] = useState(false);
   const goHome = useRouterStore((s) => s.goHome);
 
   const totalSteps = 4;
@@ -254,53 +251,19 @@ export function GearFinderQuiz() {
   const handleNext = useCallback(() => {
     if (step < totalSteps - 1) {
       setStep((prev) => prev + 1);
-    } else {
-      // Calculate recommendations
-      const recs = rankGearFinderProducts({ category: answers.category, useCase: answers.useCase, priority: answers.priority as 'performance' | 'portability' | 'durability' | 'value' | 'design', brandPreference: answers.brandPreference }, products).map(({ product, matchScore, explanation, label, reasons, evidence }) => ({ product, matchScore, explanation, label, reasons, evidence }));
-      setRecommendations(recs);
-      setStep(totalSteps); // Results step
-
-      // Fetch deterministic explanations from the same shared decision engine.
-      setLlmLoading(true);
-      fetch('/api/gear-finder', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          category: answers.category,
-          useCase: answers.useCase,
-          priority: answers.priority,
-          brandPreference: answers.brandPreference || undefined,
-        }),
-      })
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.recommendations) {
-            setRecommendations((prev) =>
-              prev.map((rec, idx) => {
-                const llmRec = data.recommendations.find(
-                  (r: { productSlug: string }) => r.productSlug === rec.product.slug
-                );
-                if (llmRec) {
-                  return {
-                    ...rec,
-                    explanation: llmRec.explanation || rec.explanation,
-                    // Preserve the shared local fit score and rank; the API supplies explanation only.
-                  };
-                }
-                return rec;
-              })
-            );
-          }
-        })
-        .catch(() => {
-          // The local deterministic recommendations remain available if the explanation request fails.
-        })
-        .finally(() => {
-          setLlmLoading(false);
-          setLlmDone(true);
-        });
+      return;
     }
-  }, [step, answers]);
+    const recs = rankGearFinderProducts({
+      category: answers.category,
+      useCase: answers.useCase,
+      priority: answers.priority as 'performance' | 'portability' | 'durability' | 'value' | 'design',
+      brandPreference: answers.brandPreference,
+    }, products).map(({ product, matchScore, explanation, label, reasons, evidence }) => ({
+      product, matchScore, explanation, label, reasons, evidence,
+    }));
+    setRecommendations(recs);
+    setStep(totalSteps);
+  }, [step, answers, products]);
 
   const handleBack = useCallback(() => {
     if (step > 0 && step <= totalSteps) {
@@ -312,8 +275,6 @@ export function GearFinderQuiz() {
     setStep(0);
     setAnswers({ category: '', useCase: '', priority: '', brandPreference: '' });
     setRecommendations([]);
-    setLlmLoading(false);
-    setLlmDone(false);
   }, []);
 
   const canProceed = useMemo(() => {
@@ -618,12 +579,7 @@ export function GearFinderQuiz() {
                   <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                     Preference-fit results based on recorded catalogue information
                   </p>
-                  {llmLoading && (
-                    <div className="flex items-center justify-center gap-2 mt-3 text-amber-600 dark:text-amber-400">
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span className="text-sm">Checking the product-match explanation...</span>
-                    </div>
-                  )}
+
                 </div>
 
                 <div className="space-y-4">
