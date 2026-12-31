@@ -20,7 +20,8 @@ for (const code of [
   'invalid-affiliate-url', 'invalid-slug-format', 'unknown-merchant', 'duplicate-related-product',
   'invalid-category-slug', 'missing-category-name', 'invalid-brand-slug', 'missing-brand-name',
   'duplicate-product-id', 'stale-brand-count', 'invalid-category-image', 'invalid-brand-image',
-  'missing-excerpt', 'missing-features', 'missing-summary', 'missing-research-body',\n  'missing-audience-guidance', 'missing-specifications', 'missing-gallery', 'missing-pros', 'missing-cons', 'missing-tags', 'duplicate-tags',
+  'missing-excerpt', 'missing-features', 'missing-summary', 'missing-research-body',
+  'missing-audience-guidance', 'missing-specifications', 'missing-gallery', 'missing-pros', 'missing-cons', 'missing-tags', 'duplicate-tags',
 ]) if (!codes.has(code)) throw new Error(`Catalogue quality audit missed ${code}`);
 if (report.totals.errors < 8 || report.totals.warnings < 8 || report.totals.score >= 100) throw new Error('Catalogue quality totals or score are incorrect.');
 if (report.byCode['amazon-search-fallback'] !== 2) throw new Error('Amazon fallback review count is incorrect.');
