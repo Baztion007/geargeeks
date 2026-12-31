@@ -38,7 +38,7 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
         <th colSpan={products.length + 1} className="p-3 text-left text-xs font-bold uppercase tracking-wide text-gray-600 dark:text-gray-300">{heading}</th>
       </tr>
       {rows.map((row, index) => (
-    <tr key={row.key} className={index % 2 === 0 ? 'bg-white dark:bg-gray-800' : 'bg-gray-50/50 dark:bg-gray-800/30'}>
+    <tr key={heading + ':' + row.key} className={index % 2 === 0 ? 'bg-white dark:bg-gray-800' : 'bg-gray-50/50 dark:bg-gray-800/30'}>
       <td className="p-3 text-sm font-medium text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 sticky left-0 z-[5] min-w-[140px]">
         {row.key}
         {row.differs && <Badge variant="outline" className="ml-1 text-[9px]">Differs</Badge>}
