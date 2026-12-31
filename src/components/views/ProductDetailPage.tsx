@@ -5,6 +5,8 @@ import type { Product } from '@/lib/types';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { useRouterStore } from '@/lib/router';
 import { rankRelatedProducts } from '@/lib/discovery';
+import { buyingGuides } from '@/data/buying-guides';
+import { getGuidesForProduct } from '@/lib/guide-discovery';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { EditorialIndependence, Disclosure } from '@/components/affiliate/Disclosure';
 import { CheckPriceButton, ViewLatestDealButton } from '@/components/affiliate/AffiliateLink';
@@ -414,6 +416,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
 
   // Prefer explicit editorial relationships, then shared brand/category/tags.
   const relatedProducts = rankRelatedProducts(product, products, 3);
+  const relatedBuyingGuides = getGuidesForProduct(product.slug, buyingGuides, products);
 
   // Check if there are recently viewed items (excluding current product)
   const hasRecentlyViewed = recentlyViewedItems
@@ -867,6 +870,22 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {relatedProducts.map((relatedProduct) => (
               <ProductCard key={relatedProduct.id} product={relatedProduct} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Research-led buying guides linked to this exact catalogue product. */}
+      {relatedBuyingGuides.length > 0 && (
+        <section className="mb-8" aria-labelledby="related-buying-guides-heading">
+          <h2 id="related-buying-guides-heading" className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-4">Buying guides featuring this product</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {relatedBuyingGuides.map((guide) => (
+              <a key={guide.slug} href={`/guides/${guide.slug}`} className="group rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 hover:border-amber-500 transition-colors">
+                <span className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">{guide.category}</span>
+                <h3 className="font-semibold text-gray-900 dark:text-white mt-1 group-hover:text-amber-700 dark:group-hover:text-amber-300">{guide.title}</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-2 line-clamp-2">{guide.excerpt}</p>
+              </a>
             ))}
           </div>
         </section>

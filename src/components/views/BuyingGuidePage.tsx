@@ -56,6 +56,7 @@ import { useSeoMeta } from '@/lib/use-seo-meta';
 import { getProductAffiliateUrl, getAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 import type { Merchant, Product } from '@/lib/types';
+import { buildProductComparisonRows } from '@/lib/product-decision';
 
 // Guide type badge configuration
 const guideTypeConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
@@ -200,7 +201,13 @@ export function BuyingGuidePage({ guideSlug }: BuyingGuidePageProps) {
   const author = getAuthorBySlug(guide.authorSlug);
   const recommendedProducts = guide.recommendedProducts
     .map((slug) => products.find((p) => p.slug === slug))
-    .filter(Boolean) as Product[];
+    .filter((product): product is Product => Boolean(product));
+  const featureComparisonRows = buildProductComparisonRows(recommendedProducts, 'features');
+  const specificationComparisonRows = buildProductComparisonRows(recommendedProducts, 'specifications');
+  const comparisonGroups = [
+    { title: 'Recorded features', rows: featureComparisonRows },
+    { title: 'Recorded specifications', rows: specificationComparisonRows },
+  ].filter((group) => group.rows.length > 0);
 
   const relatedArticleSlugs: Record<string, string[]> = {
     'best-travel-gadgets-2026': [
@@ -314,42 +321,49 @@ export function BuyingGuidePage({ guideSlug }: BuyingGuidePageProps) {
           </div>
         </div>
 
-        {/* Comparison Table — NO PRICES */}
-        {guide.comparisonData.length > 0 && (
+        {/* Live catalogue comparison: never rely on stale hand-entered comparison snapshots. */}
+        {recommendedProducts.length > 1 && comparisonGroups.length > 0 && (
           <div id="comparison" className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 md:p-8 mb-6 scroll-mt-4">
-            <div className="flex items-center gap-3 mb-6">
+            <div className="flex items-center gap-3 mb-4">
               <GitCompare className="w-6 h-6 text-[#c7511f]" />
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Comparison</h2>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Product comparison</h2>
             </div>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
-              Comparing features, specs, and ratings — check retailer sites for current pricing.
+            <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
+              Values below come from the current GearGeekz product records. Missing details are marked “Not recorded”; no automatic winner is assigned. Confirm model-specific details with the manufacturer before buying.
             </p>
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow className="bg-gray-50 dark:bg-gray-700">
-                    <TableHead className="font-bold text-gray-900 dark:text-white min-w-[120px]">Feature</TableHead>
-                    {Object.keys(guide.comparisonData[0].values).map((product) => (
-                      <TableHead key={product} className="font-bold text-gray-900 dark:text-white min-w-[130px]">
-                        {product}
-                      </TableHead>
-                    ))}
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {guide.comparisonData.map((row, index) => (
-                    <TableRow key={index} className={index % 2 === 0 ? 'bg-white dark:bg-gray-800' : 'bg-gray-50/50 dark:bg-gray-700/50'}>
-                      <TableCell className="font-medium text-gray-900 dark:text-white">{row.feature}</TableCell>
-                      {Object.values(row.values).map((value, vIndex) => (
-                        <TableCell key={vIndex} className="text-gray-700 dark:text-gray-300">
-                          {value}
-                        </TableCell>
+            {comparisonGroups.map((group) => (
+              <section key={group.title} className="mb-6 last:mb-0">
+                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">{group.title}</h3>
+                <div className="overflow-x-auto">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-gray-50 dark:bg-gray-700">
+                        <TableHead className="font-bold text-gray-900 dark:text-white min-w-[140px]">Detail</TableHead>
+                        {recommendedProducts.map((product) => (
+                          <TableHead key={product.slug} className="font-bold text-gray-900 dark:text-white min-w-[160px]">{product.title}</TableHead>
+                        ))}
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {group.rows.map((row) => (
+                        <TableRow key={group.title + ':' + row.key}>
+                          <TableCell className="font-medium text-gray-900 dark:text-white">
+                            {row.key}
+                            {row.differs && <span className="block text-[10px] text-amber-700 dark:text-amber-300">Values differ</span>}
+                            {row.missingCount > 0 && <span className="block text-[10px] text-gray-500">{row.missingCount} missing</span>}
+                          </TableCell>
+                          {row.values.map((value, index) => (
+                            <TableCell key={recommendedProducts[index]?.slug ?? index} className="text-gray-700 dark:text-gray-300">
+                              {value || <span className="text-gray-400">Not recorded</span>}
+                            </TableCell>
+                          ))}
+                        </TableRow>
                       ))}
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
+                    </TableBody>
+                  </Table>
+                </div>
+              </section>
+            ))}
           </div>
         )}
 

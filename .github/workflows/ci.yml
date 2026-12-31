@@ -79,6 +79,9 @@ jobs:
       - name: Test buyer decision and comparison integrity
         run: bun test src/lib/product-decision.test.ts
 
+      - name: Test buying guide integrity and discovery
+        run: bun test src/lib/guide-discovery.test.ts
+
       - name: Test safe product research source backfills
         run: bun test src/lib/product-research-backfill.test.ts
 
