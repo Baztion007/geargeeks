@@ -31,6 +31,7 @@ for (const invalid of [
   { ...validAmazonUpdate, baseUrl: 'https://amazon.com.attacker.example' },
   { ...validAmazonUpdate, baseUrl: 'http://www.amazon.com' },
   { ...validAmazonUpdate, urlTemplate: 'https://attacker.example/{productId}?tag={tag}' },
+  { ...validAmazonUpdate, urlTemplate: 'https://www.amazon.com/' },
   { ...validAmazonUpdate, affiliateTag: 'tag with spaces' },
   { ...validAmazonUpdate, priority: 0 },
   { ...validAmazonUpdate, enabled: 'yes' },
