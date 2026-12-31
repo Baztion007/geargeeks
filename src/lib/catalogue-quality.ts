@@ -33,7 +33,8 @@ export function buildCatalogueQualityReport(input: {
   const categorySlugs = new Set(categories.map((item) => item.slug));
   const brandSlugs = new Set(brands.map((item) => item.slug));
   const productSlugs = new Set(products.map((item) => item.slug).filter(Boolean));
-  const titleOwners = new Map<string, string>();\n  const idOwners = new Map<string, string>();\n  const brandCounts = new Map<string, number>();
+  const titleOwners = new Map<string, string>();
+  const idOwners = new Map<string, string>();\n  const brandCounts = new Map<string, number>();
   const slugOwners = new Map<string, string>();
   const asinOwners = new Map<string, string>();
   const categoryCounts = new Map<string, number>();
@@ -76,7 +77,8 @@ export function buildCatalogueQualityReport(input: {
 
     if (!categorySlugs.has(product.categorySlug)) add('missing-category', 'error', 'product', slug, `Category "${product.categorySlug}" does not exist.`);
     if (!brandSlugs.has(product.brandSlug)) add('missing-brand', 'warning', 'product', slug, `Brand "${product.brandSlug}" does not exist.`);
-    categoryCounts.set(product.categorySlug, (categoryCounts.get(product.categorySlug) ?? 0) + 1);\n    brandCounts.set(product.brandSlug, (brandCounts.get(product.brandSlug) ?? 0) + 1);
+    categoryCounts.set(product.categorySlug, (categoryCounts.get(product.categorySlug) ?? 0) + 1);
+    brandCounts.set(product.brandSlug, (brandCounts.get(product.brandSlug) ?? 0) + 1);
 
     if (!['amazon', 'walmart', 'bestbuy', 'target', 'rei', 'bhphoto'].includes(product.merchant)) add('unknown-merchant', 'error', 'product', slug, `Merchant "${product.merchant || '(empty)'}" is not supported by the affiliate configuration.`);
     if (product.merchant === 'amazon' && needsAmazonDestinationReview(product)) add('amazon-search-fallback', 'warning', 'product', slug, 'The effective Amazon CTA uses a title search; verify the exact product and variant before replacing it with a product link.');
