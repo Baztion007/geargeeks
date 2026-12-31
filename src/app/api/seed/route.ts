@@ -202,6 +202,17 @@ export async function GET(req: NextRequest) {
     info.blogPosts = { error: e instanceof Error ? e.message : String(e) };
   }
 
+  // Confirm the BlogPost schema includes the source metadata column used by current content records.
+  try {
+    const blogColumns = await db.$queryRaw<Array<Record<string, unknown>>>('PRAGMA table_info(BlogPost)');
+    info.blogPostColumns = {
+      hasSources: blogColumns.some((column) => column.name === 'sources'),
+      count: blogColumns.length,
+    };
+  } catch (e) {
+    info.blogPostColumns = { error: e instanceof Error ? e.message : String(e) };
+  }
+
   // Check if Product table has key columns (affiliateUrl, priceUrl)
   try {
     const testProduct = await db.product.findMany({ take: 1 });
