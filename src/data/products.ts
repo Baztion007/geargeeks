@@ -41,13 +41,13 @@ export const products: Product[] = [
     ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
     asin: 'B08V8HS2Z4',
     merchant: 'amazon',
-    tags: ['luggage', 'carry-on', 'spinner', 'polycarbonate', 'travel'],
+    tags: ['luggage', 'carry-on', 'spinner', 'polypropylene', 'travel'],
     updatedAt: '2026-12-31',
     publishedAt: '2025-08-01',
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Frequent flyers', 'Weekend travelers', 'Overhead bin compliance'],
-    summary: 'The Samsonite Freeform Carry-On is an option to compare if you want a lightweight spinner with a polypropylene shell and dimensions designed for carry-on use. The listed features include a polycarbonate shell and four multi-directional spinner wheels.',
+    summary: 'The Samsonite Freeform Carry-On is an option to compare if you want a lightweight spinner with a polypropylene shell and dimensions designed for carry-on use. The listed features include a polypropylene shell and four multi-directional spinner wheels.',
     fullReview: `The Samsonite Freeform is a testament to Samsonite's century-long expertise in luggage design. The product listing identifies a polypropylene shell and a lightweight design. Actual durability depends on handling, load, and product condition; consult current manufacturer documentation and owner feedback.
 
 The four multi-directional spinner wheels are designed for smooth movement. Their real-world performance can vary by surface, load, and product condition, so buyers should consult current owner feedback and product documentation. The telescoping handle extends to two positions, accommodating travelers of different heights, buyers should check current owner feedback for comments about handle movement.
@@ -1392,11 +1392,7 @@ The USB charging is best thought of as a bonus rather than a primary feature. At
     reviewStatus: 'verified',
     bestFor: ['Backpackers', 'Emergency kits', 'International travelers to remote areas'],
     summary: 'The LifeStraw Personal Water Filter is a compact, 46 g straw filter with a manufacturer-stated service life of up to 4,000 L. Check the manufacturer's contaminant-removal claims and usage instructions; it should not be treated as protection against contaminants outside its stated scope.',
-    fullReview: `At 1.6 ounces and the size of a large cigar, the LifeStraw is one of the most important pieces of safety gear you can carry in the backcountry. It requires no batteries, no pumping, and no setup — just uncap it, place the bottom in a water source, and sip through the mouthpiece.
-
-The 0.2-micron hollow fiber membrane removes 99.9999% of waterborne bacteria (including E. coli and Salmonella) and 99.9% of waterborne parasites (including Giardia and Cryptosporidium). This covers the most common threats in North American and European backcountry water sources. It does NOT filter viruses, heavy metals, or chemicals — for those, you need a more advanced system.
-
-The 1,000-gallon capacity means this will last the average person years of occasional use. The flow rate is about 9.5 ounces per minute, which is adequate but requires some suction. It gets harder to draw water as the filter ages and clogs, at which point it\'s time for a replacement.`,
+    fullReview: `The LifeStraw Personal Water Filter is a 0.2-micron membrane straw filter with a manufacturer-stated service life of up to 4,000 L (1,000 gallons). It requires no batteries or pumping. Review the manufacturer's contaminant-removal claims and use instructions carefully; this product should not be treated as protection against contaminants outside its stated scope.`,
     whoIsItFor: 'Backpackers, hikers, and campers who need an ultralight water purification solution. Anyone building an emergency preparedness kit. Travelers visiting areas with questionable water safety.',
     whoShouldSkip: 'Those who need to filter water for cooking or groups — consider a gravity filter instead. Anyone traveling to areas with viral water contamination. People who prefer a pump-style filter for filling bottles.',
     specifications: {
