@@ -22,17 +22,17 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, showAffiliate = true, hideDisclosure = false }: ProductCardProps) {
-  product = enrichKnownProduct(product);
+  const enrichedProduct = enrichKnownProduct(enrichedProduct);
   const goToProduct = useRouterStore((s) => s.goToProduct);
   const toggleWishlist = useWishlistStore((s) => s.toggleItem);
   const isInWishlist = useWishlistStore((s) => s.isInWishlist);
-  const isWishlisted = isInWishlist(product.slug);
+  const isWishlisted = isInWishlist(enrichedProduct.slug);
   const toggleCompare = useCompareStore((s) => s.toggleItem);
   const isInCompare = useCompareStore((s) => s.isInCompare);
-  const isCompared = isInCompare(product.slug);
+  const isCompared = isInCompare(enrichedProduct.slug);
   const addBookmark = useBookmarkStore((s) => s.addBookmark);
   const removeBookmark = useBookmarkStore((s) => s.removeBookmark);
-  const isBookmarked = useBookmarkStore((s) => s.isBookmarked(product.slug));
+  const isBookmarked = useBookmarkStore((s) => s.isBookmarked(enrichedProduct.slug));
   const [mounted, setMounted] = useState(false);
   const [imgError, setImgError] = useState(false);
   const [imgLoading, setImgLoading] = useState(true);
@@ -42,7 +42,7 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
   React.useEffect(() => {
     setImgError(false);
     setImgLoading(true);
-  }, [product.image]);
+  }, [enrichedProduct.image]);
 
   // Fix hydration mismatch - bookmark state from localStorage differs from SSR
   React.useEffect(() => { setMounted(true); }, []);
@@ -52,16 +52,16 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
       {/* Image */}
       <div
         className="relative cursor-pointer overflow-hidden bg-gray-50 dark:bg-gray-700 aspect-square image-shine"
-        onClick={() => goToProduct(product.slug)}
+        onClick={() => goToProduct(enrichedProduct.slug)}
       >
         {/* Skeleton loading state */}
-        {imgLoading && product.image && !imgError && (
+        {imgLoading && enrichedProduct.image && !imgError && (
           <div className="absolute inset-0 img-skeleton z-[1]" />
         )}
-        {product.image && !imgError ? (
+        {enrichedProduct.image && !imgError ? (
           <img
-            src={product.image}
-            alt={product.title}
+            src={enrichedProduct.image}
+            alt={enrichedProduct.title}
             width={400}
             height={300}
             className={`w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500 ${imgLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-300`}
@@ -85,8 +85,8 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
           <button
             onClick={(e) => {
               e.stopPropagation();
-              if (isBookmarked) removeBookmark(product.slug);
-              else addBookmark(product.slug);
+              if (isBookmarked) removeBookmark(enrichedProduct.slug);
+              else addBookmark(enrichedProduct.slug);
             }}
             className="w-10 h-10 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:shadow-md transition-all duration-200 hover:scale-110 min-w-[44px] min-h-[44px]"
             aria-label={mounted && isBookmarked ? 'Remove bookmark' : 'Add bookmark'}
@@ -99,7 +99,7 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
           <button
             onClick={(e) => {
               e.stopPropagation();
-              toggleWishlist(product.slug);
+              toggleWishlist(enrichedProduct.slug);
             }}
             className="w-10 h-10 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:shadow-md transition-all duration-200 hover:scale-110 min-w-[44px] min-h-[44px]"
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
@@ -116,19 +116,19 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
       {/* Content */}
       <CardContent className="p-4 sm:p-5 flex flex-col flex-1">
         {/* Category — colored left border accent */}
-        <a href={`/categories/${product.categorySlug}`} className="category-pill-accent mb-2 inline-block">
-          {product.category}
+        <a href={`/categories/${enrichedProduct.categorySlug}`} className="category-pill-accent mb-2 inline-block">
+          {enrichedProduct.category}
         </a>
 
         {/* Title — bolder, slightly larger */}
         <h3 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base leading-tight mb-2 transition-colors duration-200 line-clamp-2">
-          <a href={`/products/${product.slug}`} className="hover:text-amber-600 dark:hover:text-amber-400">{product.title}</a>
+          <a href={`/products/${enrichedProduct.slug}`} className="hover:text-amber-600 dark:hover:text-amber-400">{enrichedProduct.title}</a>
         </h3>
 
         {/* Best For Tags — compact and elegant */}
-        {product.bestFor && product.bestFor.length > 0 && (
+        {enrichedProduct.bestFor && enrichedProduct.bestFor.length > 0 && (
           <div className="flex flex-wrap gap-1 mb-2">
-            {product.bestFor.slice(0, 2).map((tag) => (
+            {enrichedProduct.bestFor.slice(0, 2).map((tag) => (
               <span
                 key={tag}
                 className="badge-chip bg-amber-100/80 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-900/50"
@@ -141,7 +141,7 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
         )}
 
         {/* Excerpt */}
-        <p className="text-[11px] sm:text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">{product.excerpt}</p>
+        <p className="text-[11px] sm:text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">{enrichedProduct.excerpt}</p>
 
         {/* Subtle divider */}
         <div className="border-t border-gray-100 dark:border-gray-700/50 my-3" />
@@ -151,7 +151,7 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
           <button
             onClick={(e) => {
               e.stopPropagation();
-              toggleCompare(product.slug);
+              toggleCompare(enrichedProduct.slug);
             }}
             className={`flex items-center gap-1.5 sm:mt-1 text-xs font-medium transition-colors duration-200 py-1.5 px-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 ${
               isCompared
@@ -182,10 +182,10 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
           <div className="mt-auto pt-3">
             {!hideDisclosure && <Disclosure compact />}
             <CheckPriceButton
-              merchant={product.merchant}
-              productId={product.asin}
-              productTitle={product.title}
-              customUrl={getProductCustomAffiliateUrl(product)}
+              merchant={enrichedProduct.merchant}
+              productId={enrichedProduct.asin}
+              productTitle={enrichedProduct.title}
+              customUrl={getProductCustomAffiliateUrl(enrichedProduct)}
               size="sm"
               className="w-full mt-2 cta-primary cta-sweep rounded-lg text-sm py-2.5 hover:shadow-lg hover:shadow-amber-500/25"
             />
@@ -195,7 +195,7 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
 
       {/* Quick View Modal */}
       <QuickViewModal
-        productSlug={product.slug}
+        productSlug={enrichedProduct.slug}
         isOpen={quickViewOpen}
         onClose={() => setQuickViewOpen(false)}
       />
