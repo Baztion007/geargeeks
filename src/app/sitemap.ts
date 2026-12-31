@@ -54,21 +54,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const allProducts = mergeCatalogueRecordsBySlug(
     products,
-    productResult.status === 'fulfilled' ? productResult.value as Product[] : [],
+    productResult.status === 'fulfilled' ? productResult.value as unknown as Product[] : [],
   ) as Product[];
   const indexableProducts = getSearchIndexableProducts(allProducts);
   const allCategories = mergeCatalogueRecordsBySlug(
     categories,
-    categoryResult.status === 'fulfilled' ? categoryResult.value as Category[] : [],
+    categoryResult.status === 'fulfilled' ? categoryResult.value as unknown as Category[] : [],
   ) as Category[];
   const allBrands = mergeCatalogueRecordsBySlug(
     brands,
-    brandResult.status === 'fulfilled' ? brandResult.value as Brand[] : [],
+    brandResult.status === 'fulfilled' ? brandResult.value as unknown as Brand[] : [],
   ) as Brand[];
   const catalogueBrands = buildCatalogueBrands(allBrands, indexableProducts);
   const allPosts = mergeCatalogueRecordsBySlug(
     blogPosts,
-    blogResult.status === 'fulfilled' ? blogResult.value as BlogPost[] : [],
+    blogResult.status === 'fulfilled' ? blogResult.value as unknown as BlogPost[] : [],
   ) as BlogPost[];
 
   const entries: SitemapEntry[] = [
