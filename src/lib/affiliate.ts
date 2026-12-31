@@ -50,7 +50,7 @@ export function needsAmazonDestinationReview(product: {
     merchant: 'amazon',
     productId: product.asin || '',
     productTitle: product.title || '',
-    customUrl: product.affiliateUrl || product.priceUrl || undefined,
+    customUrl: getProductCustomAffiliateUrl(product),
   });
   try {
     const url = new URL(destination);
@@ -64,7 +64,7 @@ export function needsAmazonDestinationReview(product: {
  * Prefer the current priceUrl field, then the legacy affiliateUrl field. Invalid
  * Amazon URLs are ignored so they cannot shadow a safe fallback destination. */
 export function getProductCustomAffiliateUrl(
-  product: Pick<Product, 'merchant' | 'priceUrl' | 'affiliateUrl'>,
+  product: { merchant: string; priceUrl?: string; affiliateUrl?: string },
 ): string | undefined {
   const candidates = [product.priceUrl, product.affiliateUrl]
     .map((value) => typeof value === 'string' ? value.trim() : '')
