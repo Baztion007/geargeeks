@@ -82,6 +82,9 @@ jobs:
       - name: Test buying guide integrity and discovery
         run: bun test src/lib/guide-discovery.test.ts
 
+      - name: Test organic growth content cluster integrity
+        run: bun test src/lib/content-clusters.test.ts
+
       - name: Test safe product research source backfills
         run: bun test src/lib/product-research-backfill.test.ts
 
