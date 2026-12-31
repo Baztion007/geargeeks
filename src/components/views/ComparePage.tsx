@@ -210,8 +210,6 @@ export function ComparePage() {
   const allSpecKeys = specRows.map((row) => row.key);
   const hasDifferingValues = (key: string, type: 'features' | 'specifications'): boolean =>
     (type === 'features' ? featureRows : specRows).find((row) => row.key === key)?.differs ?? false;
-  const getRowWinner = (_key: string, _type: 'features' | 'specifications'): number | null => null;
-  const overallWinnerIdx = -1;
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6 pb-24 md:pb-6">
@@ -303,45 +301,14 @@ export function ComparePage() {
         </Card>
       )}
 
-      {/* ─── Quick Verdict Banner with Animated Entrance ───────────────── */}
+      {/* A neutral decision summary: the data shows trade-offs, not a universal winner. */}
       {products.length >= 2 && (
-        <Card className="mb-6 border-amber-200 dark:border-amber-800/40 bg-gradient-to-r from-amber-50/80 to-orange-50/50 dark:from-amber-900/20 dark:to-orange-900/10 overflow-hidden verdict-entrance">
+        <Card className="mb-6 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
           <CardContent className="p-4">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shrink-0 shadow-lg shadow-amber-500/25 trophy-bounce">
-                <Trophy size={22} className="text-white" />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-bold text-amber-900 dark:text-amber-200 text-sm">Quick Verdict</h3>
-                  <Badge className="bg-amber-500 text-white text-[9px] font-bold uppercase tracking-wider border-0">
-                    <Crown className="w-3 h-3 mr-0.5" />
-                    Top Pick
-                  </Badge>
-                </div>
-                <p className="text-xs text-amber-800 dark:text-amber-300 mt-0.5">
-                  <span className="font-semibold">{products[overallWinnerIdx]!.title}</span> is our top pick
-                  {winCounts[overallWinnerIdx] > 0 && (
-                    <> — wins in {winCounts[overallWinnerIdx]} categor{winCounts[overallWinnerIdx] > 1 ? 'ies' : 'y'}</>
-                  )}
-                  {products[overallWinnerIdx]!.rating === maxRating && ' with the highest rating'}
-                </p>
-              </div>
-              <div className="hidden sm:flex items-center gap-2">
-                {products.map((product, idx) => (
-                  <div key={product!.slug} className="flex items-center gap-2">
-                    {idx > 0 && (
-                      <div className="vs-badge-glow w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0">
-                        VS
-                      </div>
-                    )}
-                    <div className={`text-center px-2 py-1 rounded-lg text-[10px] font-medium ${idx === overallWinnerIdx ? 'bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-400/30' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'}`}>
-                      {product!.modelIdentifier || 'Model details not recorded'}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <h3 className="font-bold text-gray-900 dark:text-white text-sm mb-1">Comparison notes</h3>
+            <p className="text-xs text-gray-600 dark:text-gray-300">
+              No automatic overall winner is assigned. Product specifications have different units and trade-offs, and a larger number is not always better. Review the differences, missing fields and source coverage below against your own requirements.
+            </p>
           </CardContent>
         </Card>
       )}
@@ -403,16 +370,7 @@ export function ComparePage() {
                   </div>
                 )}
 
-                <Card className={`relative ${idx === overallWinnerIdx && products.length > 1 ? 'ring-2 ring-amber-400 dark:ring-amber-500 shadow-lg shadow-amber-500/10' : ''} transition-all duration-300`}>
-                  {/* ─── Winner Crown/Trophy Highlight ────────────────────── */}
-                  {idx === overallWinnerIdx && products.length > 1 && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
-                      <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-amber-600 text-white text-[10px] font-bold uppercase tracking-wider shadow-lg shadow-amber-500/30 trophy-bounce">
-                        <Crown className="w-3 h-3" />
-                        Top Pick
-                      </div>
-                    </div>
-                  )}
+                <Card className="relative transition-all duration-300">
 
                   {/* Remove button */}
                   <button
@@ -478,7 +436,6 @@ export function ComparePage() {
                 <TableBody>
                   {allFeatureKeys.map((key, rowIdx) => {
                     const isDifferent = hasDifferingValues(key, 'features');
-                    const winnerIdx = getRowWinner(key, 'features');
                     return (
                       <TableRow key={key} className={`${isDifferent ? 'bg-amber-50/50 dark:bg-amber-900/10' : ''} ${rowIdx % 2 === 0 ? 'compare-row-even' : 'compare-row-odd'}`}>
                         <TableCell className="font-medium text-gray-700 dark:text-gray-300 w-[200px] min-w-[200px] text-sm sticky left-0 bg-white dark:bg-gray-800 z-[5]">
@@ -490,8 +447,8 @@ export function ComparePage() {
                           )}
                         </TableCell>
                         {products.map((product, pIdx) => {
-                          const isWinner = winnerIdx === pIdx;
-                          const isLoser = winnerIdx !== null && winnerIdx !== pIdx;
+                          const isWinner = false;
+                          const isLoser = false;
                           return (
                             <TableCell
                               key={product!.slug}
@@ -528,7 +485,6 @@ export function ComparePage() {
                 <TableBody>
                   {allSpecKeys.map((key, rowIdx) => {
                     const isDifferent = hasDifferingValues(key, 'specifications');
-                    const winnerIdx = getRowWinner(key, 'specifications');
                     return (
                       <TableRow key={key} className={`${isDifferent ? 'bg-amber-50/50 dark:bg-amber-900/10' : ''} ${rowIdx % 2 === 0 ? 'compare-row-even' : 'compare-row-odd'}`}>
                         <TableCell className="font-medium text-gray-700 dark:text-gray-300 w-[200px] min-w-[200px] text-sm sticky left-0 bg-white dark:bg-gray-800 z-[5]">
@@ -540,8 +496,8 @@ export function ComparePage() {
                           )}
                         </TableCell>
                         {products.map((product, pIdx) => {
-                          const isWinner = winnerIdx === pIdx;
-                          const isLoser = winnerIdx !== null && winnerIdx !== pIdx;
+                          const isWinner = false;
+                          const isLoser = false;
                           return (
                             <TableCell
                               key={product!.slug}
