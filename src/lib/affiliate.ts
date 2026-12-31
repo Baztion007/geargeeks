@@ -18,8 +18,8 @@ const ANKER_LAPTOP_POWER_BANK_AFFILIATE_URL = 'https://link.amazon/B000UjK8c';
 export function isAllowedAmazonAffiliateUrl(value: string): boolean {
   try {
     const url = new URL(value);
-    if (url.protocol !== 'https:') return false;
-    const host = url.hostname.toLowerCase();
+    if (url.protocol !== 'https:' || url.username || url.password || url.port) return false;
+    const host = url.hostname.toLowerCase().replace(/\\.$/, '');
     return host === 'amazon.com'
       || host.endsWith('.amazon.com')
       || host === 'amzn.to'
@@ -142,7 +142,7 @@ export function getAffiliateLinkProps(url: string) {
   return {
     href: url,
     target: attrs.target as '_blank',
-    rel: attrs.rel,
+    rel: [...new Set([...attrs.rel.split(/\\s+/).filter(Boolean), 'sponsored', 'nofollow', 'noopener', 'noreferrer'])].join(' '),
   };
 }
 
