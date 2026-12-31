@@ -2,6 +2,7 @@ import type { Merchant } from '@/lib/types';
 import { generateAffiliateUrl as generateUrl, getLinkAttributes as getConfigLinkAttributes, getMerchantConfig } from './affiliate-config';
 import { assetUrl } from '@/lib/utils';
 import { getCompliantAffiliateRel } from './affiliate-policy';
+import { SITE_URL, absoluteSiteUrl } from './site-config';
 
 const INVALID_ASIN_MARKERS = ['EXAMPLE', 'PLACEHOLDER', 'DUMMY', 'TEST', 'UNKNOWN'];
 const VERIFIED_ASIN_BY_TITLE: Record<string, string> = {
@@ -162,7 +163,7 @@ export function getAffiliateLinkProps(url: string) {
 
 export const siteData = {
   name: 'GearGeekz',
-  url: 'https://geargeekz.ridgepix.workers.dev',
+  url: SITE_URL,
   logo: assetUrl('/logo.svg'),
   tagline: 'Product Comparisons & Buying Guides',
   description: 'Research-led product comparisons and practical buying guides for everyday gear across home, work, technology, fitness, and the outdoors.',
@@ -174,7 +175,7 @@ export function generateOrganizationJsonLd() {
     '@type': 'Organization',
     name: siteData.name,
     url: siteData.url,
-    logo: new URL(siteData.logo, siteData.url).toString(),
+    logo: absoluteSiteUrl(siteData.logo.startsWith('/') ? siteData.logo : `/${siteData.logo}`),
     description: siteData.description,
   };
 }
