@@ -192,7 +192,7 @@ function TableOfContents() {
   const [activeSection, setActiveSection] = useState('');
 
   const sections = [
-    { id: 'verdict', label: 'Our Verdict', icon: '⚖️' },
+    { id: 'verdict', label: 'Research Summary', icon: '⚖️' },
     { id: 'features', label: 'Key Features', icon: '⭐' },
     { id: 'full-review', label: 'Research Overview', icon: '📖' },
     { id: 'pros-cons', label: 'Pros & Cons', icon: '✓✗' },
