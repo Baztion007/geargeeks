@@ -11,7 +11,7 @@ import { CheckPriceButton, ViewLatestDealButton } from '@/components/affiliate/A
 import { StarRating } from '@/components/affiliate/RatingBar';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { UserReviewsSection } from '@/components/affiliate/UserReviewsSection';
-import { getProductAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
+import { getProductCustomAffiliateUrl, getMerchantName } from '@/lib/affiliate';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -428,8 +428,6 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
   ];
 
   const merchantName = getMerchantName(product.merchant);
-  const affiliateUrl = getProductAffiliateUrl({ merchant: product.merchant, productId: product.asin, productTitle: product.title });
-  const affiliateLinkProps = getAffiliateLinkProps(affiliateUrl);
 
   return (
     <article className="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-6 pb-28 md:pb-6 relative">
@@ -535,7 +533,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
               merchant={product.merchant}
               productId={product.asin}
               productTitle={product.title}
-              customUrl={product.affiliateUrl || undefined}
+              customUrl={getProductCustomAffiliateUrl(product)}
               size="lg"
               className="w-full sm:w-auto cta-shimmer bg-gradient-to-r from-[#febd69] via-[#f3a847] to-[#febd69] hover:shadow-lg hover:shadow-amber-500/20 rounded-lg font-bold text-lg h-14 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
             />
@@ -820,7 +818,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
                 merchant={product.merchant}
                 productId={product.asin}
                 productTitle={product.title}
-                customUrl={product.priceUrl || product.affiliateUrl || undefined}
+                customUrl={getProductCustomAffiliateUrl(product)}
                 size="lg"
                 className="w-full sm:w-auto cta-shimmer bg-gradient-to-r from-[#febd69] via-[#f3a847] to-[#febd69] hover:shadow-lg hover:shadow-amber-500/20 rounded-lg font-bold text-lg h-14 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
               />
