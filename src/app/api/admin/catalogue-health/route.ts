@@ -33,6 +33,14 @@ function asStringRecord(value: unknown): Record<string, string> {
   const record = asRecord(parsed);
   return Object.fromEntries(Object.entries(record).filter((entry): entry is [string, string] => typeof entry[1] === 'string'));
 }
+function asResearchSources(value: unknown): CatalogueProductRecord['researchSources'] {
+  let parsed = value;
+  if (typeof parsed === 'string') { try { parsed = JSON.parse(parsed || '[]'); } catch { return []; } }
+  if (!Array.isArray(parsed)) return [];
+  return parsed.filter((item): item is Record<string, unknown> => !!item && typeof item === 'object' && !Array.isArray(item)).map((item) => ({
+    label: asString(item.label), url: asString(item.url), supports: asString(item.supports), accessedAt: asString(item.accessedAt),
+  }));
+}
 function asNumberRecord(value: unknown): Record<string, number> | undefined {
   const record = asRecord(value);
   const entries = Object.entries(record).filter((entry): entry is [string, number] => typeof entry[1] === 'number' && Number.isFinite(entry[1]));
@@ -51,6 +59,7 @@ function toProductRecord(value: unknown): CatalogueProductRecord {
     priceUrl: asString(row.priceUrl) || undefined, rating: asOptionalNumber(row.rating),
     ratingBreakdown: asNumberRecord(row.ratingBreakdown), image: asString(row.image) || undefined,
     gallery: asStringArray(row.gallery), relatedProducts: asStringArray(row.relatedProducts),
+    researchSources: asResearchSources(row.researchSources), ratingMethod: asString(row.ratingMethod),
   };
 }
 function toCategoryRecord(value: unknown): CatalogueCategoryRecord {
