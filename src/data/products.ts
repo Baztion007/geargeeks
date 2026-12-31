@@ -1071,7 +1071,7 @@ The three-size system (A for smaller frames, B for average, C for larger) is cru
     authorSlug: 'maya-chen',
     reviewStatus: 'verified',
     bestFor: ['Desk workers', 'Dual-monitor setups', 'Small desk spaces'],
-    summary: 'The Ergotron LX Desk Monitor Arm is a configurable monitor mount. Check the monitor's weight, depth, VESA pattern and desk thickness against the exact arm and clamp configuration before buying.',
+    summary: "The Ergotron LX Desk Monitor Arm is a configurable monitor mount. Check the monitor's weight, depth, VESA pattern and desk thickness against the exact arm and clamp configuration before buying.",
     fullReview: `The LX Desk Monitor Arm (45-241) supports compatible monitors weighing 7–25 lb, with up to 13 inches of lift and 25 inches of extension. Actual movement range can be reduced for heavier or deeper monitors. Confirm the VESA pattern and desk-clamp or grommet requirements before purchase.
 
 The constant force technology is what sets the LX apart from cheaper alternatives. The arm holds its position at any point in its range without needing to tighten knobs or levers. Push your monitor up, and it stays. Pull it toward you, and it stays. The movement is butter-smooth with no jerking or sudden drops.
@@ -1391,7 +1391,7 @@ The USB charging is best thought of as a bonus rather than a primary feature. At
     authorSlug: 'maya-chen',
     reviewStatus: 'verified',
     bestFor: ['Backpackers', 'Emergency kits', 'International travelers to remote areas'],
-    summary: 'The LifeStraw Personal Water Filter is a compact, 46 g straw filter with a manufacturer-stated service life of up to 4,000 L. Check the manufacturer's contaminant-removal claims and usage instructions; it should not be treated as protection against contaminants outside its stated scope.',
+    summary: "The LifeStraw Personal Water Filter is a compact, 46 g straw filter with a manufacturer-stated service life of up to 4,000 L. Check the manufacturer's contaminant-removal claims and usage instructions; it should not be treated as protection against contaminants outside its stated scope.",
     fullReview: `The LifeStraw Personal Water Filter is a 0.2-micron membrane straw filter with a manufacturer-stated service life of up to 4,000 L (1,000 gallons). It requires no batteries or pumping. Review the manufacturer's contaminant-removal claims and use instructions carefully; this product should not be treated as protection against contaminants outside its stated scope.`,
     whoIsItFor: 'Backpackers, hikers, and campers who need an ultralight water purification solution. Anyone building an emergency preparedness kit. Travelers visiting areas with questionable water safety.',
     whoShouldSkip: 'Those who need to filter water for cooking or groups — consider a gravity filter instead. Anyone traveling to areas with viral water contamination. People who prefer a pump-style filter for filling bottles.',
