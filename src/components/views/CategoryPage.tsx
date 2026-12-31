@@ -120,6 +120,7 @@ export function CategoryPage({ categorySlug, initialCategory }: CategoryPageProp
     () => products.filter((p) => p.categorySlug === categorySlug),
     [products, categorySlug]
   );
+  const categoryProductCount = categoryProducts.length;
 
   // Get brands for this category
   const categoryBrands = useMemo(
@@ -276,7 +277,7 @@ export function CategoryPage({ categorySlug, initialCategory }: CategoryPageProp
               <div className="px-4 sm:px-6 md:px-10 max-w-2xl">
                 <Badge className="mb-3 text-xs font-semibold pulse-badge-enhanced" style={{ background: 'var(--accent-light, rgba(251, 191, 36, 0.2))', color: 'var(--accent-color, #f59e0b)', borderColor: 'var(--accent-glow, rgba(251, 191, 36, 0.25))', borderWidth: '1px' }}>
                   <Package className="w-3 h-3 mr-1" />
-                  {category.productCount} Product{category.productCount !== 1 ? 's' : ''}
+                  {categoryProductCount} Product{categoryProductCount !== 1 ? 's' : ''}
                 </Badge>
                 <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-extrabold text-white mb-3 tracking-tight">
                   {category.name}

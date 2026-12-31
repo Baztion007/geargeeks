@@ -9,6 +9,7 @@ import { getAffiliateLinkProps } from '@/lib/affiliate';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { LqipImage } from '@/components/ui/lqip-image';
 import { assetUrl } from '@/lib/utils';
+import { buildCatalogueCategories } from '@/lib/catalogue-categories';
 
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
@@ -331,7 +332,8 @@ function HeroSection() {
 function CategoriesSection() {
   const goToCategory = useRouterStore((s) => s.goToCategory);
   const categories = useDataStore((s) => s.categories);
-  const featuredCats = getFeaturedCategories(categories);
+  const products = useDataStore((s) => s.products);
+  const featuredCats = buildCatalogueCategories(getFeaturedCategories(categories), products);
 
   return (
     <section className="py-16 sm:py-20 bg-white dark:bg-gray-900 section-divider-wave">
@@ -787,6 +789,8 @@ function TrustBlock() {
 function BrowseAllCategoriesSection() {
   const goToCategory = useRouterStore((s) => s.goToCategory);
   const categories = useDataStore((s) => s.categories);
+  const products = useDataStore((s) => s.products);
+  const liveCategories = buildCatalogueCategories(categories, products);
 
   const allCategoryIcons: Record<string, React.ReactNode> = {
     'travel-gear': <Luggage className="w-6 h-6" />,
@@ -819,12 +823,12 @@ function BrowseAllCategoriesSection() {
             Browse All Categories
           </h2>
           <p className="text-gray-500 dark:text-gray-400 mt-2 text-sm">
-            Explore all {categories.length} product categories on GearGeekz
+            Explore all {liveCategories.length} product categories on GearGeekz
           </p>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 stagger-children">
-          {categories.map((cat) => (
+          {liveCategories.map((cat) => (
             <Card
               key={cat.id}
               className="group cursor-pointer overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 card-hover-lift rounded-xl"
