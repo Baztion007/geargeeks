@@ -1,6 +1,7 @@
 import type { Merchant } from '@/lib/types';
 import { generateAffiliateUrl as generateUrl, getLinkAttributes as getConfigLinkAttributes, getMerchantConfig } from './affiliate-config';
 import { assetUrl } from '@/lib/utils';
+import { getCompliantAffiliateRel } from './affiliate-policy';
 
 const INVALID_ASIN_MARKERS = ['EXAMPLE', 'PLACEHOLDER', 'DUMMY', 'TEST', 'UNKNOWN'];
 const VERIFIED_ASIN_BY_TITLE: Record<string, string> = {
@@ -142,7 +143,7 @@ export function getAffiliateLinkProps(url: string) {
   return {
     href: url,
     target: attrs.target as '_blank',
-    rel: [...new Set([...attrs.rel.split(/\s+/).filter(Boolean), 'sponsored', 'nofollow', 'noopener', 'noreferrer'])].join(' '),
+    rel: getCompliantAffiliateRel(attrs.rel),
   };
 }
 
