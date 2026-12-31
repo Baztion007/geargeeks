@@ -17,7 +17,7 @@ for (const code of [
   'duplicate-title', 'missing-category', 'missing-brand', 'duplicate-asin', 'rating-out-of-range',
   'rating-breakdown-out-of-range', 'invalid-image', 'missing-related-product', 'stale-category-count',
   'missing-brand-category', 'duplicate-slug', 'missing-title', 'missing-image', 'amazon-search-fallback',
-  'invalid-affiliate-url', 'invalid-slug-format', 'unknown-merchant', 'duplicate-related-product',
+  'invalid-affiliate-url', 'invalid-asin', 'invalid-slug-format', 'unknown-merchant', 'duplicate-related-product',
   'invalid-category-slug', 'missing-category-name', 'invalid-brand-slug', 'missing-brand-name',
   'duplicate-product-id', 'stale-brand-count', 'invalid-category-image', 'invalid-brand-image',
   'missing-excerpt', 'missing-features', 'missing-summary', 'missing-research-body',
