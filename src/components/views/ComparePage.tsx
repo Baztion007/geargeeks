@@ -5,7 +5,7 @@ import { useCompareStore } from '@/lib/compare';
 import { useRouterStore } from '@/lib/router';
 import { useDataStore, useEnsureData, searchProducts } from '@/lib/data-store';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
-import { StarRating, RatingBreakdownDisplay } from '@/components/affiliate/RatingBar';
+
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/table';
 import { X, Check, Package, ShoppingBag, BarChart3, Plus, ChevronLeft, ChevronRight, ArrowLeftRight, Search, Trophy, CheckCircle, XCircle, Crown, Sparkles } from 'lucide-react';
 import { ComparisonTable } from '@/components/affiliate/ComparisonTable';
-import { ScoreBadge } from '@/components/affiliate/ScoreBadge';
+import { buildProductComparisonRows, getProductResearchReadiness } from '@/lib/product-decision';
 
 export function ComparePage() {
   useEnsureData();
@@ -34,7 +34,7 @@ export function ComparePage() {
 
   const products = items
     .map((slug) => allProducts.find((p) => p.slug === slug))
-    .filter(Boolean);
+    .filter((product): product is NonNullable<typeof product> => Boolean(product));
 
   // Scroll refs and state for mobile scroll indicators
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -102,7 +102,7 @@ export function ComparePage() {
           </div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Compare Products</h1>
           <p className="text-gray-500 dark:text-gray-400 mb-6 max-w-md mx-auto">
-            Add at least 2 products to compare their features, specifications, and ratings side by side.
+            Add products to compare recorded features, specifications, and research coverage side by side.
           </p>
           <div className="flex items-center justify-center gap-3">
             <Button
@@ -127,7 +127,7 @@ export function ComparePage() {
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Compare Products</h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">1 product selected — add 1 more to start comparing</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">1 product selected — add another product to compare the recorded details</p>
           </div>
           <Button variant="outline" size="sm" onClick={clearCompare} className="text-gray-500 hover:text-red-600">Clear All</Button>
         </div>
@@ -144,7 +144,7 @@ export function ComparePage() {
                 )}
               </div>
               <h3 className="font-semibold text-gray-900 dark:text-white mb-2">{product.title}</h3>
-              <div className="flex justify-center mb-2"><ScoreBadge rating={product.rating} size="sm" /></div>
+              <div className="flex justify-center mb-2"><span className="text-xs text-gray-500">Research overview</span></div>
               <CheckPriceButton merchant={product.merchant} productId={product.asin} customUrl={product.priceUrl || product.affiliateUrl || undefined} size="sm" className="w-full" />
               <Button variant="ghost" size="sm" className="mt-2 text-gray-400 hover:text-red-500" onClick={() => removeItem(product.slug)}>Remove</Button>
             </CardContent>
@@ -183,7 +183,7 @@ export function ComparePage() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-medium text-gray-900 dark:text-white line-clamp-1">{p.title}</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">{p.category} · {p.rating.toFixed(1)}★</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">{p.category} · {p.modelIdentifier || 'Model details not recorded'}</p>
                       </div>
                       <Plus size={16} className="text-amber-600 shrink-0" />
                     </button>
@@ -203,55 +203,15 @@ export function ComparePage() {
     );
   }
 
-  // Collect all feature and specification keys across products
-  const allFeatureKeys = Array.from(
-    new Set(products.flatMap((p) => Object.keys(p!.features)))
-  );
-  const allSpecKeys = Array.from(
-    new Set(products.flatMap((p) => Object.keys(p!.specifications)))
-  );
-
-  // Check if a row has differing values
-  const hasDifferingValues = (key: string, type: 'features' | 'specifications'): boolean => {
-    const values = products.map((p) => p![type][key] ?? 'N/A');
-    return new Set(values).size > 1;
-  };
-
-  // Determine winner for a feature/spec row
-  const getRowWinner = (key: string, type: 'features' | 'specifications'): number | null => {
-    if (products.length < 2) return null;
-    const values = products.map((p) => p![type][key] ?? '');
-    if (new Set(values).size <= 1) return null;
-    // Try numeric comparison
-    const numericValues = values.map((v) => parseFloat(v.replace(/[^0-9.-]/g, '')));
-    const hasNumeric = numericValues.some((v) => !isNaN(v));
-    if (hasNumeric) {
-      const validEntries = numericValues.map((v, i) => ({ v, i })).filter((x) => !isNaN(x.v));
-      if (validEntries.length > 1) {
-        const maxVal = Math.max(...validEntries.map((x) => x.v));
-        return validEntries.find((x) => x.v === maxVal)?.i ?? null;
-      }
-    }
-    return null;
-  };
-
-  // Compute overall winner based on most wins
-  const winCounts = products.map(() => 0);
-  [...allFeatureKeys, ...allSpecKeys].forEach((key) => {
-    const type = allFeatureKeys.includes(key) ? 'features' : 'specifications';
-    const winnerIdx = getRowWinner(key, type);
-    if (winnerIdx !== null) winCounts[winnerIdx]++;
-  });
-  // Add rating advantage
-  const maxRating = Math.max(...products.map((p) => p!.rating));
-  products.forEach((p, i) => {
-    if (p!.rating === maxRating) winCounts[i] += 2;
-  });
-  const overallWinnerIdx = winCounts.reduce((best, count, idx) => {
-    if (count > winCounts[best]) return idx;
-    if (count === winCounts[best] && products[idx]!.rating > products[best]!.rating) return idx;
-    return best;
-  }, 0);
+  // Neutral comparison matrices. Numeric maximums are never assumed to be better.
+  const featureRows = buildProductComparisonRows(products, 'features');
+  const specRows = buildProductComparisonRows(products, 'specifications');
+  const allFeatureKeys = featureRows.map((row) => row.key);
+  const allSpecKeys = specRows.map((row) => row.key);
+  const hasDifferingValues = (key: string, type: 'features' | 'specifications'): boolean =>
+    (type === 'features' ? featureRows : specRows).find((row) => row.key === key)?.differs ?? false;
+  const getRowWinner = (_key: string, _type: 'features' | 'specifications'): number | null => null;
+  const overallWinnerIdx = -1;
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6 pb-24 md:pb-6">
@@ -376,7 +336,7 @@ export function ComparePage() {
                       </div>
                     )}
                     <div className={`text-center px-2 py-1 rounded-lg text-[10px] font-medium ${idx === overallWinnerIdx ? 'bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-400/30' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'}`}>
-                      {product!.rating.toFixed(1)}★
+                      {product!.modelIdentifier || 'Model details not recorded'}
                     </div>
                   </div>
                 ))}
@@ -413,6 +373,12 @@ export function ComparePage() {
         >
           <ChevronRight size={20} />
         </button>
+      )}
+
+      {new Set(products.map((product) => product.categorySlug)).size > 1 && (
+        <div className="mb-5 rounded-lg border border-amber-200 dark:border-amber-800/50 bg-amber-50/60 dark:bg-amber-900/10 p-3 text-sm text-amber-900 dark:text-amber-200">
+          These products are from different categories. Compare only specifications relevant to your intended use; unlike units and product types are not ranked against each other.
+        </div>
       )}
 
       {/* Comparison Table - horizontally scrollable on mobile with snap scrolling */}
@@ -486,7 +452,7 @@ export function ComparePage() {
 
                     {/* Score Badge */}
                     <div className="flex justify-center mb-2">
-                      <ScoreBadge rating={product!.rating} size="sm" />
+                      <span className="text-xs text-gray-500">Research overview</span>
                     </div>
 
                     {/* CTA */}
@@ -688,41 +654,29 @@ export function ComparePage() {
 
           <Separator className="my-6" />
 
-          {/* Rating Breakdown Section */}
+          {/* Research evidence profile: source coverage, not a star score. */}
           <div className="mb-6">
-            <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">Rating Breakdown</h2>
-            {/* Mobile: stacked vertically */}
-            <div className="md:hidden space-y-4">
-              {products.map((product) => (
-                <Card key={product!.slug}>
-                  <CardContent className="p-4">
-                    <h3 className="font-semibold text-gray-900 dark:text-white text-sm mb-3 line-clamp-2">{product!.title}</h3>
-                    <div className="flex flex-col items-center mb-3">
-                      <ScoreBadge rating={product!.rating} size="md" />
-                    </div>
-                    <RatingBreakdownDisplay breakdown={product!.ratingBreakdown} />
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-            {/* Desktop: grid layout */}
-            <div className="hidden md:grid gap-4" style={{ gridTemplateColumns: `200px repeat(${products.length}, 1fr)` }}>
-              <div /> {/* Spacer */}
-
-              {products.map((product) => (
-                <Card key={product!.slug}>
-                  <CardContent className="p-4">
-                    <div className="flex flex-col items-center mb-3">
-                      <ScoreBadge rating={product!.rating} size="md" />
-                    </div>
-                    <RatingBreakdownDisplay breakdown={product!.ratingBreakdown} />
-                  </CardContent>
-                </Card>
-              ))}
+            <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">Research evidence and specification coverage</h2>
+            <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${products.length}, minmax(0, 1fr))` }}>
+              {products.map((product) => {
+                const readiness = getProductResearchReadiness(product);
+                return (
+                  <Card key={product.slug}>
+                    <CardContent className="p-4">
+                      <h3 className="font-semibold text-sm text-gray-900 dark:text-white mb-3">{product.title}</h3>
+                      <div className="space-y-2 text-xs text-gray-600 dark:text-gray-300">
+                        <p><strong>Model / variant:</strong> {readiness.modelIdentified ? product.modelIdentifier : 'Not recorded'}</p>
+                        <p><strong>Research references:</strong> {readiness.sourceCount}</p>
+                        <p><strong>Independent reference:</strong> {readiness.independentSource ? 'Recorded' : 'Not recorded'}</p>
+                        <p><strong>Specifications:</strong> {readiness.specificationCount} fields</p>
+                        <p><strong>Evidence coverage:</strong> {readiness.status === 'documented' ? 'Multiple references, including independent coverage' : readiness.status === 'partial' ? 'Partial — further verification recommended' : 'Limited — verify details before purchase'}</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
             </div>
           </div>
-
-          <Separator className="my-6" />
 
           {/* Quick Comparison Table */}
           <div className="mb-6">
