@@ -49,7 +49,7 @@ export function QuickViewModal({ productSlug, isOpen, onClose }: QuickViewModalP
       <DialogContent className="sm:max-w-3xl max-h-[95vh] sm:max-h-[90vh] overflow-y-auto p-0 gap-0 bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 shadow-2xl">
         <DialogTitle className="sr-only">Quick View: {product.title}</DialogTitle>
         <DialogDescription className="sr-only">
-          Quick overview of {product.title} including rating, pros, and cons.
+          Quick overview of {product.title} including product summary, pros, and cons.
         </DialogDescription>
 
         <div className="flex flex-col md:flex-row">
@@ -147,7 +147,7 @@ export function QuickViewModal({ productSlug, isOpen, onClose }: QuickViewModalP
                 className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-[#007185] dark:text-[#5cc7d4] border border-[#007185]/30 dark:border-[#5cc7d4]/30 rounded-lg hover:bg-[#007185]/5 dark:hover:bg-[#5cc7d4]/10 transition-colors"
               >
                 <BookOpen size={16} />
-                Read Full Review
+                Read Research Overview
               </button>
             </div>
           </div>
