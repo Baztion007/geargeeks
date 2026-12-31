@@ -156,6 +156,8 @@ function parseProduct(raw: Record<string, unknown>): Product {
     whoShouldSkip: String(raw.whoShouldSkip ?? ''),
     specifications: parseJsonObj(raw.specifications),
     relatedProducts: parseJsonArray(raw.relatedProducts),
+    researchSources: parseResearchSources(raw.researchSources),
+    ratingMethod: String(raw.ratingMethod ?? ''),
   };
 }
 
