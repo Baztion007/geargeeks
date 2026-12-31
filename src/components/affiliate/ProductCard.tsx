@@ -22,7 +22,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, showAffiliate = true, hideDisclosure = false }: ProductCardProps) {
-  const enrichedProduct = enrichKnownProduct(enrichedProduct);
+  const enrichedProduct = enrichKnownProduct(product);
   const goToProduct = useRouterStore((s) => s.goToProduct);
   const toggleWishlist = useWishlistStore((s) => s.toggleItem);
   const isInWishlist = useWishlistStore((s) => s.isInWishlist);
