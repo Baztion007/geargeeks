@@ -3,7 +3,8 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { useRouterStore } from '@/lib/router';
-import { getBuyingGuidesByCategory } from '@/data/buying-guides';
+import { buyingGuides } from '@/data/buying-guides';
+import { getGuidesForCategory } from '@/lib/guide-discovery';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
@@ -136,7 +137,7 @@ export function CategoryPage({ categorySlug, initialCategory }: CategoryPageProp
 
   // Get buying guides for this category
   const categoryGuides = useMemo(
-    () => getBuyingGuidesByCategory(categorySlug),
+    () => getGuidesForCategory(categorySlug, buyingGuides, products),
     [categorySlug]
   );
 
