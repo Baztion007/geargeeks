@@ -1,8 +1,8 @@
 import { strict as assert } from 'node:assert';
 import { buildCatalogueCategories } from './catalogue-categories';
 import type { Category, Product } from './types';
-import { categories as liveCategoryRecords } from '@/data/categories';
-import { products as liveProductRecords } from '@/data/products';
+import { categories as liveCategoryRecords } from '../data/categories';
+import { products as liveProductRecords } from '../data/products';
 
 const categories = [
   { id: '1', slug: 'travel', name: 'Travel', description: 'Travel gear.', image: '/travel.jpg', productCount: 99 },
