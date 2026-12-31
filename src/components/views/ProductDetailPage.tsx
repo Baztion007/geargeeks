@@ -802,13 +802,14 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
                         </li>
                       ))}
                     </ul>
-                    {product.ratingMethod?.trim() && <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">Rating methodology: {product.ratingMethod}</p>}
+                    
                   </div>
                 ) : (
                   <p className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700 text-xs text-amber-700 dark:text-amber-400">
                     No source references have been recorded for this product yet. Treat detailed specifications as preliminary and verify them with the manufacturer before purchasing.
                   </p>
                 )}
+                {product.ratingMethod?.trim() && <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">Rating methodology: {product.ratingMethod}</p>}
                 <div className="mt-3">
                   <EditorialIndependence />
                 </div>
@@ -882,7 +883,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
           <div>
             <p className="text-sm font-bold text-gray-900 dark:text-white line-clamp-1">{product.title}</p>
-            {product.ratingMethod?.trim() ? <StarRating rating={product.rating} size="sm" showValue /> : <p className="text-[10px] text-gray-500">Rating not independently substantiated</p>}
+            {product.rating > 0 && product.ratingMethod?.trim() ? <StarRating rating={product.rating} size="sm" showValue /> : <p className="text-[10px] text-gray-500">{product.rating > 0 ? "Rating hidden — no documented methodology" : "No editorial rating"}</p>}
           </div>
           <CheckPriceButton
             merchant={product.merchant}
