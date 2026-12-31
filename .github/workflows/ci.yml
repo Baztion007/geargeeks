@@ -73,6 +73,12 @@ jobs:
       - name: Test catalogue quality operations
         run: bun test src/lib/catalogue-quality.test.ts
 
+      - name: Test live catalogue category counts
+        run: bun test src/lib/catalogue-categories.test.ts
+
+      - name: Test canonical site origin configuration
+        run: bun test src/lib/site-config.test.ts
+
       - name: Test additive database migrations
         run: bun test src/lib/database-migrations.test.ts
 

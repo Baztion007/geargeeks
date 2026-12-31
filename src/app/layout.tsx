@@ -46,12 +46,12 @@ export const metadata: Metadata = {
     "outdoor gear",
     "GearGeekz",
   ],
-  authors: [{ name: "GearGeekz", url: "https://geargeekz.ridgepix.workers.dev" }],
+  authors: [{ name: "GearGeekz", url: siteData.url }],
   creator: "GearGeekz",
   publisher: "GearGeekz",
-  metadataBase: new URL("https://geargeekz.ridgepix.workers.dev"),
+  metadataBase: new URL(siteData.url),
   alternates: {
-    canonical: "https://geargeekz.ridgepix.workers.dev/",
+    canonical: `${siteData.url}/`,
     types: {
       "application/rss+xml": RSS_FEED_URL,
     },
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
       "Research-led product comparisons and practical buying guides for choosing useful gear with confidence.",
     siteName: "GearGeekz",
     type: "website",
-    url: "https://geargeekz.ridgepix.workers.dev",
+    url: siteData.url,
     locale: "en_US",
 
   },

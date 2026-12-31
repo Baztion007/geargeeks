@@ -19,4 +19,7 @@ assert(xml.includes('/blog/sample-guide'), 'Items should use canonical article U
 assert(xml.includes('<category>Travel Gear</category>'), 'Available categories should be included');
 assert(!xml.includes('Invalid Date'), 'Invalid publication dates should be omitted');
 assert(xml.includes('</channel></rss>'), 'Feed should close its document elements');
+const customDomainFeed = buildRssFeed([{ slug: 'domain-test', title: 'Domain Test', excerpt: 'Origin migration check.', publishedAt: '2026-12-30' }], 'https://geargeekz.com');
+assert(customDomainFeed.includes('https://geargeekz.com/blog/domain-test'), 'RSS item links must follow the configured domain.');
+assert(customDomainFeed.includes('<link>https://geargeekz.com/</link>'), 'RSS channel link must follow the configured domain.');
 console.log('RSS feed tests passed.');

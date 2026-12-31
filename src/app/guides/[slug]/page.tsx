@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { buyingGuides, getBuyingGuideBySlug } from '@/data/buying-guides';
@@ -5,7 +6,6 @@ import { BuyingGuidePage } from '@/components/views/BuyingGuidePage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createArticleStructuredData, createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
-const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 
 export function generateStaticParams() {
   return buyingGuides.map((guide) => ({ slug: guide.slug }));

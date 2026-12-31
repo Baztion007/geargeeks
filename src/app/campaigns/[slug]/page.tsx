@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -5,7 +6,6 @@ import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { campaignPages, getCampaignPage } from '@/data/campaign-pages';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
-const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 
 type CampaignRouteProps = {
   params: Promise<{ slug: string }>;

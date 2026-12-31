@@ -1,9 +1,9 @@
+import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { getCatalogHubData } from '@/lib/catalog-pages';
 
-const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 export const metadata: Metadata = {
   title: 'Brands & Manufacturers | GearGeekz',
   description: 'Browse brands featured in the GearGeekz catalogue and explore related product information and buying guides.',

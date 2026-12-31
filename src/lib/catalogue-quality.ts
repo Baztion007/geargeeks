@@ -1,4 +1,4 @@
-import { isAllowedAmazonAffiliateUrl, needsAmazonDestinationReview } from '@/lib/affiliate';
+import { isAllowedAmazonAffiliateUrl, isUsableAmazonAsin, needsAmazonDestinationReview } from '@/lib/affiliate';
 
 export interface CatalogueProductRecord {
   id?: string; slug: string; title: string; categorySlug: string; brandSlug: string; merchant: string;
@@ -92,7 +92,7 @@ export function buildCatalogueQualityReport(input: {
     if (!['amazon', 'walmart', 'bestbuy', 'target', 'rei', 'bhphoto'].includes(product.merchant)) add('unknown-merchant', 'error', 'product', slug, `Merchant "${product.merchant || '(empty)'}" is not supported by the affiliate configuration.`);
     if (product.merchant === 'amazon' && needsAmazonDestinationReview(product)) add('amazon-search-fallback', 'warning', 'product', slug, 'The effective Amazon CTA uses a title search; verify the exact product and variant before replacing it with a product link.');
     if (product.merchant === 'amazon' && [product.affiliateUrl, product.priceUrl].some((value) => !!value?.trim() && !isAllowedAmazonAffiliateUrl(value.trim()))) add('invalid-affiliate-url', 'error', 'product', slug, 'Saved Amazon destination is not an approved HTTPS Amazon or Amazon short-link URL.');
-    if (product.merchant === 'amazon' && product.asin?.trim() && !/^[A-Z0-9]{10}$/.test(product.asin.trim().toUpperCase())) add('malformed-asin', 'warning', 'product', slug, 'Amazon identifier is not a 10-character ASIN; verify the product destination.');
+    if (product.merchant === 'amazon' && product.asin?.trim() && !isUsableAmazonAsin(product.asin)) add('invalid-asin', 'error', 'product', slug, 'Amazon identifier is malformed or contains a placeholder marker; remove it until the exact product identifier is verified.');
     const asin = product.merchant === 'amazon' ? product.asin?.trim().toUpperCase() : '';
     if (asin && !/EXAMPLE|PLACEHOLDER|DUMMY|TEST|UNKNOWN/.test(asin)) {
       const previous = asinOwners.get(asin);

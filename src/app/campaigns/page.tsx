@@ -1,9 +1,9 @@
+import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { campaignPages } from '@/data/campaign-pages';
 
-const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 
 export const metadata: Metadata = {
   title: 'Topic Collections & Campaign Guides | GearGeekz',

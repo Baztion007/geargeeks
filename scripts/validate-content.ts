@@ -4,7 +4,7 @@ import { brands } from '../src/data/brands';
 import { buyingGuides } from '../src/data/buying-guides';
 import { categories } from '../src/data/categories';
 import { products } from '../src/data/products';
-import { getProductAffiliateUrl, getProductCustomAffiliateUrl, isAllowedAmazonAffiliateUrl } from '../src/lib/affiliate';
+import { getProductAffiliateUrl, getProductCustomAffiliateUrl, isAllowedAmazonAffiliateUrl, isUsableAmazonAsin } from '../src/lib/affiliate';
 
 type SlugRecord = { slug: string; title?: string; name?: string };
 
@@ -80,6 +80,7 @@ for (const product of products) {
   if (!product.gallery.some((image) => typeof image === 'string' && image.trim())) warn(`Product "${product.slug}" is missing a usable gallery image reference.`);
   if (!Object.values(product.specifications ?? {}).some((value) => typeof value === 'string' && value.trim())) warn(`Product "${product.slug}" is missing model-specific specifications.`);
   if (product.merchant === 'amazon') {
+    if (product.asin?.trim() && !isUsableAmazonAsin(product.asin)) warn(`Product \"${product.slug}\" has a malformed or placeholder ASIN; remove it until the exact product is verified.`);
     const destination = getProductAffiliateUrl({ merchant: 'amazon', productId: product.asin, productTitle: product.title, customUrl: getProductCustomAffiliateUrl(product) });
     if (!isAllowedAmazonAffiliateUrl(destination)) warn(`Product "${product.slug}" resolves to a non-Amazon affiliate destination.`);
     try {

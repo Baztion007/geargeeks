@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
@@ -9,7 +10,6 @@ import { campaignPages } from '@/data/campaign-pages';
 import { categories } from '@/data/categories';
 import { getCatalogHubData } from '@/lib/catalog-pages';
 
-const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 
 export const metadata: Metadata = {
   title: 'Site Directory | GearGeekz',

@@ -1,4 +1,4 @@
-const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
+import { SITE_URL } from './site-config';
 
 export interface BreadcrumbItem {
   name: string;

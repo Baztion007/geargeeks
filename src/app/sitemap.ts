@@ -8,8 +8,7 @@ import { blogPosts } from '@/data/blog-posts';
 import { campaignPages } from '@/data/campaign-pages';
 import { buildCatalogueBrands } from '@/lib/catalog-pages';
 import { createCampaignSitemapEntries, mergeSitemapEntries, type SitemapEntry } from '@/lib/sitemap-utils';
-
-const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
+import { SITE_URL } from '@/lib/site-config';
 
 // Read the database at request time so content created in the admin panel is discoverable.
 // Static catalogue data remains the fallback if the database is temporarily unavailable.

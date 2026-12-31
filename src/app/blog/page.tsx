@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import { db } from '@/lib/db';
 import { ensureSeeded } from '@/lib/auto-seed';
@@ -6,7 +7,6 @@ import type { BlogPost } from '@/lib/types';
 import { BlogPage } from '@/components/views/BlogPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 
-const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 
 export const metadata: Metadata = {
   title: 'Blog: Buying Guides & Gear Advice',
