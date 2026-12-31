@@ -752,6 +752,7 @@ export async function ensureSeeded(): Promise<void> {
       const migrations = await applyDatabaseMigrations((sql) => db.$executeRawUnsafe(sql));
       if (migrations.errors.length) throw new Error(migrations.errors.join('; '));
       if (migrations.applied.length) console.log('[auto-seed] Applied schema migrations:', migrations.applied);
+      await backfillProductResearchEvidence();
       await backfillBlogPostSources();
       _autoSeedCompleted = true;
       _lastAutoSeedError = null;
