@@ -16,7 +16,6 @@ import {
   Award,
   Sparkles,
   RotateCcw,
-  Loader2,
   Zap,
   ShieldCheck,
   Feather,
@@ -31,110 +30,20 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Product } from '@/lib/types';
+import { rankGearFinderProducts } from '@/lib/product-decision';
 
 // ─── Types ──────────────────────────────────────────────────────────────────
-interface QuizAnswers {
-  category: string;
-  useCase: string;
-  priority: string;
-  brandPreference: string;
-}
-
-interface Recommendation {
-  product: Product;
-  matchScore: number;
-  explanation: string;
-  label: string;
-}
+interface QuizAnswers { category: string; useCase: string; priority: 'performance' | 'portability' | 'durability' | 'value' | 'design' | ''; brandPreference: string; }
+interface Recommendation { product: Product; matchScore: number; explanation: string; label: 'Best Match' | 'Runner Up' | 'Also Consider'; reasons?: string[]; evidence?: { modelIdentified: boolean; sourceCount: number; independentSource: boolean; specificationCount: number }; }
 
 // ─── Priority options ──────────────────────────────────────────────────────
 const PRIORITIES = [
-  { id: 'performance', label: 'Performance', icon: Zap, description: 'Top-tier specs & power' },
-  { id: 'portability', label: 'Portability', icon: Feather, description: 'Light & compact' },
-  { id: 'durability', label: 'Durability', icon: ShieldCheck, description: 'Built to last' },
-  { id: 'value', label: 'Value', icon: DollarSign, description: 'Best bang for buck' },
-  { id: 'design', label: 'Design', icon: Palette, description: 'Looks & aesthetics' },
+  { id: 'performance', label: 'Performance', icon: Zap, description: 'Output, capacity & capability' },
+  { id: 'portability', label: 'Portability', icon: Feather, description: 'Weight, size & travel suitability' },
+  { id: 'durability', label: 'Durability', icon: ShieldCheck, description: 'Materials, protection & warranty' },
+  { id: 'value', label: 'Practical value', icon: DollarSign, description: 'Useful features, longevity & included items' },
+  { id: 'design', label: 'Design', icon: Palette, description: 'Materials, finish & form factor' },
 ];
-
-// ─── Local matching algorithm ──────────────────────────────────────────────
-function calculateMatch(product: Product, answers: QuizAnswers): number {
-  let score = 0;
-  let maxScore = 0;
-
-  // Category match (40 points)
-  maxScore += 40;
-  if (product.categorySlug === answers.category) {
-    score += 40;
-  }
-
-  // Use case match via bestFor (25 points)
-  maxScore += 25;
-  const useCaseLower = answers.useCase.toLowerCase();
-  const bestForMatch = product.bestFor.some((bf) =>
-    bf.toLowerCase().includes(useCaseLower) || useCaseLower.includes(bf.toLowerCase())
-  );
-  if (bestForMatch) {
-    score += 25;
-  } else {
-    // Partial match
-    const tagsMatch = product.tags.some((t) =>
-      t.toLowerCase().includes(useCaseLower) || useCaseLower.includes(t.toLowerCase())
-    );
-    if (tagsMatch) {
-      score += 15;
-    }
-  }
-
-  // Priority alignment (20 points)
-  maxScore += 20;
-  const priorityMap: Record<string, string[]> = {
-    performance: ['performance', 'power', 'speed', 'fast', 'high-end'],
-    portability: ['portable', 'lightweight', 'compact', 'travel', 'mini'],
-    durability: ['durable', 'rugged', 'water-resistant', 'military', 'tough'],
-    value: ['value', 'affordable', 'budget', 'best-bang', 'reliable'],
-    design: ['design', 'premium', 'elegant', 'sleek', 'aesthetic'],
-  };
-  const priorityKeywords = priorityMap[answers.priority] || [];
-  const productText = `${product.title} ${product.excerpt} ${product.tags.join(' ')} ${product.bestFor.join(' ')}`.toLowerCase();
-  const priorityHits = priorityKeywords.filter((kw) => productText.includes(kw)).length;
-  score += Math.min(20, priorityHits * 7);
-
-  // Brand preference (15 points)
-  maxScore += 15;
-  if (answers.brandPreference && answers.brandPreference !== 'any') {
-    if (product.brandSlug === answers.brandPreference) {
-      score += 15;
-    }
-  } else {
-    // No preference = full score (neutral)
-    score += 15;
-  }
-
-  return Math.round((score / maxScore) * 100);
-}
-
-function getLocalRecommendations(answers: QuizAnswers, products: Product[]): Recommendation[] {
-  const categoryProducts = answers.category
-    ? products.filter((p) => p.categorySlug === answers.category)
-    : products;
-
-  const scored = categoryProducts.map((product) => ({
-    product,
-    matchScore: calculateMatch(product, answers),
-  }));
-
-  scored.sort((a, b) => b.matchScore - a.matchScore);
-
-  const top3 = scored.slice(0, 3);
-  const labels = ['Best Match', 'Runner Up', 'Also Consider'];
-
-  return top3.map((item, idx) => ({
-    product: item.product,
-    matchScore: item.matchScore,
-    explanation: '',
-    label: labels[idx],
-  }));
-}
 
 // ─── Step indicator ────────────────────────────────────────────────────────
 function StepIndicator({ current, total }: { current: number; total: number }) {
@@ -232,6 +141,7 @@ function RecommendationCard({ rec, index }: { rec: Recommendation; index: number
             {/* Match circle */}
             <div className="flex-shrink-0">
               <MatchCircle score={rec.matchScore} size={90} />
+              <p className="text-[10px] text-gray-400 text-center mt-1">Preference fit</p>
             </div>
 
             {/* Product info */}
@@ -269,6 +179,11 @@ function RecommendationCard({ rec, index }: { rec: Recommendation; index: number
                 </div>
               )}
 
+              {rec.evidence && (
+                <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
+                  Research record: {rec.evidence.modelIdentified ? 'model identified' : 'model not identified'} · {rec.evidence.sourceCount} source{rec.evidence.sourceCount === 1 ? '' : 's'} · {rec.evidence.specificationCount} recorded specifications{rec.evidence.independentSource ? ' · independent reference included' : ''}
+                </p>
+              )}
               <div className="flex items-center gap-2">
                 <CheckPriceButton
                   merchant={rec.product.merchant}
@@ -308,8 +223,6 @@ export function GearFinderQuiz() {
     brandPreference: '',
   });
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
-  const [llmLoading, setLlmLoading] = useState(false);
-  const [llmDone, setLlmDone] = useState(false);
   const goHome = useRouterStore((s) => s.goHome);
 
   const totalSteps = 4;
@@ -320,13 +233,13 @@ export function GearFinderQuiz() {
     const categoryProducts = products.filter((p) => p.categorySlug === answers.category);
     const allBestFor = categoryProducts.flatMap((p) => p.bestFor);
     return [...new Set(allBestFor)];
-  }, [answers.category]);
+  }, [answers.category, products]);
 
   // Get brands for selected category
   const categoryBrands = useMemo(() => {
     if (!answers.category) return [];
     return brands.filter((b) => b.categories.includes(answers.category));
-  }, [answers.category]);
+  }, [answers.category, brands]);
 
   const handleAnswer = useCallback(
     (field: keyof QuizAnswers, value: string) => {
@@ -338,54 +251,19 @@ export function GearFinderQuiz() {
   const handleNext = useCallback(() => {
     if (step < totalSteps - 1) {
       setStep((prev) => prev + 1);
-    } else {
-      // Calculate recommendations
-      const recs = getLocalRecommendations(answers, products);
-      setRecommendations(recs);
-      setStep(totalSteps); // Results step
-
-      // Then fetch LLM explanations
-      setLlmLoading(true);
-      fetch('/api/gear-finder', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          category: answers.category,
-          useCase: answers.useCase,
-          priority: answers.priority,
-          brandPreference: answers.brandPreference || undefined,
-        }),
-      })
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.recommendations) {
-            setRecommendations((prev) =>
-              prev.map((rec, idx) => {
-                const llmRec = data.recommendations.find(
-                  (r: { productSlug: string }) => r.productSlug === rec.product.slug
-                );
-                if (llmRec) {
-                  return {
-                    ...rec,
-                    explanation: llmRec.explanation || rec.explanation,
-                    matchScore: llmRec.matchScore || rec.matchScore,
-                    label: llmRec.label || rec.label,
-                  };
-                }
-                return rec;
-              })
-            );
-          }
-        })
-        .catch(() => {
-          // LLM failed, keep local recommendations
-        })
-        .finally(() => {
-          setLlmLoading(false);
-          setLlmDone(true);
-        });
+      return;
     }
-  }, [step, answers]);
+    const recs = rankGearFinderProducts({
+      category: answers.category,
+      useCase: answers.useCase,
+      priority: answers.priority as 'performance' | 'portability' | 'durability' | 'value' | 'design',
+      brandPreference: answers.brandPreference,
+    }, products).map(({ product, matchScore, explanation, label, reasons, evidence }) => ({
+      product, matchScore, explanation, label, reasons, evidence,
+    }));
+    setRecommendations(recs);
+    setStep(totalSteps);
+  }, [step, answers, products]);
 
   const handleBack = useCallback(() => {
     if (step > 0 && step <= totalSteps) {
@@ -397,8 +275,6 @@ export function GearFinderQuiz() {
     setStep(0);
     setAnswers({ category: '', useCase: '', priority: '', brandPreference: '' });
     setRecommendations([]);
-    setLlmLoading(false);
-    setLlmDone(false);
   }, []);
 
   const canProceed = useMemo(() => {
@@ -701,14 +577,9 @@ export function GearFinderQuiz() {
                     Your Gear Recommendations
                   </h2>
                   <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                    Based on your preferences, here are our top picks
+                    Preference-fit results based on recorded catalogue information
                   </p>
-                  {llmLoading && (
-                    <div className="flex items-center justify-center gap-2 mt-3 text-amber-600 dark:text-amber-400">
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span className="text-sm">Getting AI-powered insights...</span>
-                    </div>
-                  )}
+
                 </div>
 
                 <div className="space-y-4">
@@ -752,7 +623,7 @@ export function GearFinderQuiz() {
         {/* Affiliate disclosure */}
         <div className="mt-6 text-center">
           <p className="text-[11px] text-gray-400 dark:text-gray-500">
-            Recommendations are based on our editorial reviews and your preferences.
+            Fit percentages reflect recorded preference alignment, not product quality, testing results, or a guarantee of suitability.
             GearGeekz earns commissions from qualifying purchases through affiliate links.
           </p>
         </div>
