@@ -97,7 +97,7 @@ The Barista Express is worth comparing if you want an integrated grinder and han
 // source for static and database-backed product records. Older database rows may
 // still contain the previous local image; always normalize them before rendering.
 const ANKER_737_SLUG = 'anker-737-power-bank';
-const ANKER_737_IMAGE = 'https://cdn.shopify.com/s/files/1/1034/7603/5955/files/A1695H11_TD01_V1_3840x.png?v=1796798005';
+export const ANKER_737_PRODUCT_IMAGE = 'https://cdn.shopify.com/s/files/1/1034/7603/5955/files/A1695H11_TD01_V1_3840x.png?v=1796798005';
 
 const TRIPPED_PACKING_CUBES_SLUG = 'tripped-travel-gear-large-compression-packing-cubes-7-piece-set-for-travel';
 const TRIPPED_PACKING_CUBES_IMAGE =
@@ -105,7 +105,7 @@ const TRIPPED_PACKING_CUBES_IMAGE =
 
 export function enrichKnownProduct<T extends Product>(product: T): T {
   if (product.slug === ANKER_737_SLUG) {
-    return { ...product, image: ANKER_737_IMAGE, gallery: [ANKER_737_IMAGE] };
+    return { ...product, image: ANKER_737_PRODUCT_IMAGE, gallery: [ANKER_737_PRODUCT_IMAGE] };
   }
 
   if (product.slug === TRIPPED_PACKING_CUBES_SLUG) {
