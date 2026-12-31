@@ -95,6 +95,6 @@ describe('campaign funnel aggregation', () => {
     const funnel = buildCampaignFunnel(visits, []);
     expect(funnel).toHaveLength(20);
     expect(funnel[0].visits).toBe(25);
-    expect(funnel.at(-1)?.visits).toBe(6);
+    expect(funnel[19]?.visits).toBe(6);
   });
 });
