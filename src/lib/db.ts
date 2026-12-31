@@ -1003,7 +1003,7 @@ const affiliateGlobalSettingsTable = {
 
 // ─── Table: BlogPost ────────────────────────────────────────────────────────────
 
-const BLOG_JSON_ARRAY_FIELDS = ['tags'] as const
+const BLOG_JSON_ARRAY_FIELDS = ['tags', 'sources'] as const
 
 function parseBlogPostRow(row: DbRow): DbRow {
   const parsed = { ...row }

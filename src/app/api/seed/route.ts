@@ -8,7 +8,8 @@ import { products } from '@/data/products';
 import { blogPosts } from '@/data/blog-posts';
 
 // Import auto-seed module to reset its flag after manual seeding
-import { resetAutoSeedFlag } from '@/lib/auto-seed';
+import { backfillBlogPostSources, resetAutoSeedFlag } from '@/lib/auto-seed';
+import { applyDatabaseMigrations } from '@/lib/database-migrations';
 import { requireAdminSession } from '@/lib/require-admin-session';
 
 // ─── Table creation SQL (all tables needed by the app) ────────────────────────
@@ -160,53 +161,6 @@ const CREATE_TABLES_SQL = [
   )`,
 ];
 
-// ─── Migration SQL: Add missing columns to existing tables ──────────────────────
-// These ALTER TABLE statements add columns that may not exist on older databases.
-// Each uses "ADD COLUMN" and will be skipped if the column already exists (Turso/libsql
-// will throw "duplicate column name" which we catch and ignore).
-
-const MIGRATION_SQL = [
-  // Product table — columns added in later versions
-  'ALTER TABLE Product ADD COLUMN affiliateUrl TEXT DEFAULT ""',
-  'ALTER TABLE Product ADD COLUMN priceUrl TEXT DEFAULT ""',
-  'ALTER TABLE Product ADD COLUMN subcategory TEXT DEFAULT ""',
-  'ALTER TABLE Product ADD COLUMN bestFor TEXT DEFAULT "[]"',
-  'ALTER TABLE Product ADD COLUMN summary TEXT DEFAULT ""',
-  'ALTER TABLE Product ADD COLUMN fullReview TEXT DEFAULT ""',
-  'ALTER TABLE Product ADD COLUMN whoIsItFor TEXT DEFAULT ""',
-  'ALTER TABLE Product ADD COLUMN whoShouldSkip TEXT DEFAULT ""',
-  'ALTER TABLE Product ADD COLUMN specifications TEXT DEFAULT "{}"',
-  'ALTER TABLE Product ADD COLUMN relatedProducts TEXT DEFAULT "[]"',
-  'ALTER TABLE Product ADD COLUMN authorSlug TEXT DEFAULT "alex-rivera"',
-  'ALTER TABLE Product ADD COLUMN reviewStatus TEXT DEFAULT "new"',
-  'ALTER TABLE Product ADD COLUMN gallery TEXT DEFAULT "[]"',
-  'ALTER TABLE Product ADD COLUMN features TEXT DEFAULT "{}"',
-  'ALTER TABLE Product ADD COLUMN pros TEXT DEFAULT "[]"',
-  'ALTER TABLE Product ADD COLUMN cons TEXT DEFAULT "[]"',
-  'ALTER TABLE Product ADD COLUMN ratingBreakdown TEXT DEFAULT "{}"',
-  'ALTER TABLE Product ADD COLUMN tags TEXT DEFAULT "[]"',
-  'ALTER TABLE Product ADD COLUMN asin TEXT DEFAULT ""',
-  'ALTER TABLE Product ADD COLUMN merchant TEXT DEFAULT "amazon"',
-  'ALTER TABLE Product ADD COLUMN publishedAt TEXT DEFAULT ""',
-  'ALTER TABLE Product ADD COLUMN updatedAt TEXT DEFAULT ""',
-
-  // BrandDB table
-  'ALTER TABLE BrandDB ADD COLUMN founded TEXT',
-  'ALTER TABLE BrandDB ADD COLUMN headquarters TEXT',
-  'ALTER TABLE BrandDB ADD COLUMN website TEXT',
-  'ALTER TABLE BrandDB ADD COLUMN categories TEXT DEFAULT "[]"',
-  'ALTER TABLE BrandDB ADD COLUMN productCount INTEGER DEFAULT 0',
-
-  // BlogPost table
-  'ALTER TABLE BlogPost ADD COLUMN authorSlug TEXT DEFAULT ""',
-  'ALTER TABLE BlogPost ADD COLUMN tags TEXT DEFAULT "[]"',
-  'ALTER TABLE BlogPost ADD COLUMN readingTime INTEGER DEFAULT 5',
-  'ALTER TABLE BlogPost ADD COLUMN sources TEXT DEFAULT "[]"',
-
-  // contact_messages table
-  'ALTER TABLE contact_messages ADD COLUMN ip_address TEXT',
-];
-
 // GET /api/seed — Diagnostics: check current DB status
 export async function GET(req: NextRequest) {
   const unauthorized = await requireAdminSession(req);
@@ -246,6 +200,17 @@ export async function GET(req: NextRequest) {
     info.blogPosts = { count: blogCount };
   } catch (e) {
     info.blogPosts = { error: e instanceof Error ? e.message : String(e) };
+  }
+
+  // Confirm the BlogPost schema includes the source metadata column used by current content records.
+  try {
+    const blogColumns = await db.$queryRaw<Array<Record<string, unknown>>>('PRAGMA table_info(BlogPost)');
+    info.blogPostColumns = {
+      hasSources: blogColumns.some((column) => column.name === 'sources'),
+      count: blogColumns.length,
+    };
+  } catch (e) {
+    info.blogPostColumns = { error: e instanceof Error ? e.message : String(e) };
   }
 
   // Check if Product table has key columns (affiliateUrl, priceUrl)
@@ -295,26 +260,14 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // ─── Step 1.5: Run migrations — add missing columns ─────────────────────────
-    // Migrations add missing columns in place; existing data is preserved.
-    for (const sql of MIGRATION_SQL) {
-      try {
-        await db.$executeRawUnsafe(sql);
-        // If it succeeded, the column was actually missing → schema was outdated
-        const match = sql.match(/ALTER TABLE (\w+) ADD COLUMN (\w+)/);
-        if (match) {
-          migrationResults.push(`Added ${match[2]} to ${match[1]}`);
-        }
-      } catch (e) {
-        // "duplicate column name" or "already exists" is expected if column exists
-        const msg = e instanceof Error ? e.message : String(e);
-        if (!msg.includes('duplicate column') && !msg.includes('already exists')) {
-          console.error('Migration error:', msg);
-        }
-      }
+    // ─── Step 1.5: Run shared additive migrations ───────────────────────────────
+    // Existing data is preserved; duplicate-column responses are idempotent no-ops.
+    const migrationReport = await applyDatabaseMigrations((sql) => db.$executeRawUnsafe(sql));
+    migrationResults.push(...migrationReport.applied.map((label) => 'Added ' + label));
+    if (migrationReport.errors.length) {
+      errors.push(...migrationReport.errors.map((message) => 'Migration failed: ' + message));
     }
-
-    // Migrations only add missing columns; existing tables and data are preserved.
+    await backfillBlogPostSources();
 
     const result = {
       products: { seeded: 0, skipped: 0, errors: 0 },

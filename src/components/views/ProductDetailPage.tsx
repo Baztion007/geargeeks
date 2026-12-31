@@ -11,7 +11,7 @@ import { CheckPriceButton, ViewLatestDealButton } from '@/components/affiliate/A
 import { StarRating } from '@/components/affiliate/RatingBar';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { UserReviewsSection } from '@/components/affiliate/UserReviewsSection';
-import { getProductAffiliateUrl, getAffiliateLinkProps, getMerchantName } from '@/lib/affiliate';
+import { getProductCustomAffiliateUrl, getMerchantName } from '@/lib/affiliate';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -77,14 +77,14 @@ function getReviewStatusBadge(status: string) {
       return (
         <Badge className="bg-sky-100 text-sky-700 hover:bg-sky-200 dark:bg-sky-900/30 dark:text-sky-300 text-xs font-semibold">
           <Clock size={12} className="mr-1" />
-          Updated Review
+          Updated research
         </Badge>
       );
     case 'new':
       return (
         <Badge className="bg-violet-100 text-violet-700 hover:bg-violet-200 dark:bg-violet-900/30 dark:text-violet-300 text-xs font-semibold">
           <BookOpen size={12} className="mr-1" />
-          New Review
+          New research
         </Badge>
       );
     default:
@@ -98,7 +98,7 @@ function SocialShareButtons({ title }: { title: string }) {
   const canShare = typeof navigator !== 'undefined' && !!navigator.share;
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
-  const shareText = `Check out this review: ${title} — GearGeekz`;
+  const shareText = `Explore this product research overview: ${title} — GearGeekz`;
 
   const handleCopyLink = async () => {
     try {
@@ -124,8 +124,8 @@ function SocialShareButtons({ title }: { title: string }) {
   };
 
   const handleEmailShare = () => {
-    const subject = encodeURIComponent(`${title} — GearGeekz Review`);
-    const body = encodeURIComponent(`Check out this review: ${shareUrl}`);
+    const subject = encodeURIComponent(`${title} — GearGeekz Product Research`);
+    const body = encodeURIComponent(`Explore this product research overview: ${shareUrl}`);
     window.open(`mailto:?subject=${subject}&body=${body}`);
   };
 
@@ -192,9 +192,9 @@ function TableOfContents() {
   const [activeSection, setActiveSection] = useState('');
 
   const sections = [
-    { id: 'verdict', label: 'Our Verdict', icon: '⚖️' },
+    { id: 'verdict', label: 'Research Summary', icon: '⚖️' },
     { id: 'features', label: 'Key Features', icon: '⭐' },
-    { id: 'full-review', label: 'Full Review', icon: '📖' },
+    { id: 'full-review', label: 'Research Overview', icon: '📖' },
     { id: 'pros-cons', label: 'Pros & Cons', icon: '✓✗' },
     { id: 'specifications', label: 'Specifications', icon: '📋' },
     { id: 'who-is-it-for', label: 'Is This Right for You?', icon: '🎯' },
@@ -428,8 +428,6 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
   ];
 
   const merchantName = getMerchantName(product.merchant);
-  const affiliateUrl = getProductAffiliateUrl({ merchant: product.merchant, productId: product.asin, productTitle: product.title });
-  const affiliateLinkProps = getAffiliateLinkProps(affiliateUrl);
 
   return (
     <article className="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-6 pb-28 md:pb-6 relative">
@@ -535,7 +533,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
               merchant={product.merchant}
               productId={product.asin}
               productTitle={product.title}
-              customUrl={product.affiliateUrl || undefined}
+              customUrl={getProductCustomAffiliateUrl(product)}
               size="lg"
               className="w-full sm:w-auto cta-shimmer bg-gradient-to-r from-[#febd69] via-[#f3a847] to-[#febd69] hover:shadow-lg hover:shadow-amber-500/20 rounded-lg font-bold text-lg h-14 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
             />
@@ -565,7 +563,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
                   <Award size={18} className="text-white" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-base sm:text-lg font-bold text-amber-900 dark:text-amber-200 mb-2">Our Verdict</h2>
+                  <h2 className="text-base sm:text-lg font-bold text-amber-900 dark:text-amber-200 mb-2">Research Summary</h2>
                   <p className="text-amber-800 dark:text-amber-300 leading-relaxed">{product.summary}</p>
                 </div>
               </div>
@@ -601,7 +599,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
 
           {/* Full Review Content */}
           <section id="full-review" className="mb-8 section-entrance">
-            <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-4">Full Review</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-4">Product Research</h2>
             <div className="prose prose-gray max-w-none">
               {product.fullReview.split('\n\n').map((paragraph, index) => (
                 <p key={index} className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
@@ -732,7 +730,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
 
       <Separator className="my-8" />
 
-      {/* Review Transparency Box */}
+      {/* Research Transparency Box */}
       <section className="mb-8">
         <Card className="bg-gray-50 dark:bg-gray-800/50 border-gray-200 dark:border-gray-700 rounded-xl">
           <CardContent className="p-5">
@@ -741,7 +739,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
                 <BookOpen size={18} className="text-white" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-gray-900 dark:text-white mb-3">Review Transparency</h3>
+                <h3 className="font-bold text-gray-900 dark:text-white mb-3">Research Transparency</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                   <div className="flex items-center gap-2">
                     <BookOpen size={14} className="text-gray-500 dark:text-gray-400 shrink-0" />
@@ -765,7 +763,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
                     <BookOpen size={14} className="text-gray-500 dark:text-gray-400 shrink-0" />
                     <span className="text-gray-600 dark:text-gray-400">
                       Status:{' '}
-                      <span className="font-medium">{product.reviewStatus === 'verified' ? 'Research-based' : product.reviewStatus}</span>
+                      <span className="font-medium">{product.reviewStatus === 'verified' ? 'Research-led' : product.reviewStatus === 'updated' ? 'Updated research' : 'New research'}</span>
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -820,7 +818,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
                 merchant={product.merchant}
                 productId={product.asin}
                 productTitle={product.title}
-                customUrl={product.priceUrl || product.affiliateUrl || undefined}
+                customUrl={getProductCustomAffiliateUrl(product)}
                 size="lg"
                 className="w-full sm:w-auto cta-shimmer bg-gradient-to-r from-[#febd69] via-[#f3a847] to-[#febd69] hover:shadow-lg hover:shadow-amber-500/20 rounded-lg font-bold text-lg h-14 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
               />
@@ -865,7 +863,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
             merchant={product.merchant}
             productId={product.asin}
             productTitle={product.title}
-            customUrl={product.priceUrl || product.affiliateUrl || undefined}
+            customUrl={getProductCustomAffiliateUrl(product)}
             size="sm"
             className="shrink-0"
           />

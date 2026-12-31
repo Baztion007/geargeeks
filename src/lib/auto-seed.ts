@@ -23,6 +23,8 @@ import { categories } from '@/data/categories';
 import { brands } from '@/data/brands';
 import { products } from '@/data/products';
 import { blogPosts } from '@/data/blog-posts';
+import { applyDatabaseMigrations } from '@/lib/database-migrations';
+import { getBlogSourceBackfills } from '@/lib/blog-source-backfill';
 
 // Track whether auto-seed has been fully completed (all entity types present)
 let _autoSeedCompleted = false;
@@ -227,6 +229,19 @@ const CREATE_TABLES_SQL = [
     updatedAt TEXT DEFAULT ''
   )`,
 ];
+
+async function ensureTablesExist(): Promise<void> {
+  const errors: string[] = [];
+  for (const sql of CREATE_TABLES_SQL) {
+    try {
+      await db.$executeRawUnsafe(sql);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (!message.toLowerCase().includes('already exists')) errors.push(message);
+    }
+  }
+  if (errors.length) throw new Error('Database table setup failed: ' + errors.join('; '));
+}
 
 /**
  * Check counts for each entity type individually.
@@ -510,7 +525,27 @@ async function seedProducts(): Promise<number> {
 /**
  * Seed blog posts if the table is empty or partially seeded.
  */
+export async function backfillBlogPostSources(): Promise<number> {
+  const existingRows = await db.blogPost.findMany();
+  const backfills = getBlogSourceBackfills(
+    existingRows.map((row) => ({ slug: String(row.slug ?? ''), sources: row.sources })),
+    blogPosts,
+  );
+  let updated = 0;
+  for (const post of backfills) {
+    try {
+      await db.blogPost.update({ where: { slug: post.slug }, data: { sources: post.sources } });
+      updated++;
+    } catch (error) {
+      console.warn('[auto-seed] Source backfill skipped for ' + post.slug + ':', error instanceof Error ? error.message?.substring(0, 100) : String(error));
+    }
+  }
+  if (updated) console.log('[auto-seed] Restored source references for ' + updated + ' existing blog posts.');
+  return updated;
+}
+
 async function seedBlogPosts(): Promise<number> {
+  await backfillBlogPostSources();
   const count = await db.blogPost.count().catch(() => 0);
   if (count >= blogPosts.length) return count; // Fully seeded
 
@@ -602,20 +637,15 @@ async function runAutoSeed(): Promise<void> {
   }
 
   try {
-    // Step 1: Create all tables (idempotent — skips if exists)
-    let tableErrors = 0;
-    for (const sql of CREATE_TABLES_SQL) {
-      try {
-        await db.$executeRawUnsafe(sql);
-      } catch (e) {
-        const msg = e instanceof Error ? e.message : String(e);
-        if (!msg.includes('already exists')) {
-          console.warn('[auto-seed] Table creation warning:', msg.substring(0, 100));
-          tableErrors++;
-        }
-      }
-    }
+    // Step 1: Create all tables, including auxiliary tables used by migrations.
+    await ensureTablesExist();
     console.log('[auto-seed] Tables created successfully');
+
+    // Upgrade older existing tables before inserting records that use newer columns.
+    const migrations = await applyDatabaseMigrations((sql) => db.$executeRawUnsafe(sql));
+    if (migrations.errors.length) throw new Error('Database migrations incomplete: ' + migrations.errors.join('; '));
+    if (migrations.applied.length) console.log('[auto-seed] Applied schema migrations:', migrations.applied);
+    if (migrations.skipped.length) console.log('[auto-seed] Existing schema columns verified:', migrations.skipped.length);
 
     // Step 2: Seed each entity type individually (only if missing rows)
     // This is the key fix: each type is checked separately, so if products
@@ -691,9 +721,19 @@ export async function ensureSeeded(): Promise<void> {
   }
 
   if (!counts.needsAnySeeding) {
-    // All entity types have data
-    _autoSeedCompleted = true;
-    _lastAutoSeedError = null;
+    // Existing populated databases still need table/column upgrades and source backfills.
+    try {
+      await ensureTablesExist();
+      const migrations = await applyDatabaseMigrations((sql) => db.$executeRawUnsafe(sql));
+      if (migrations.errors.length) throw new Error(migrations.errors.join('; '));
+      if (migrations.applied.length) console.log('[auto-seed] Applied schema migrations:', migrations.applied);
+      await backfillBlogPostSources();
+      _autoSeedCompleted = true;
+      _lastAutoSeedError = null;
+    } catch (error) {
+      _lastAutoSeedError = error instanceof Error ? error.message : String(error);
+      console.error('[auto-seed] Schema upgrade failed; will retry:', _lastAutoSeedError);
+    }
     return;
   }
 

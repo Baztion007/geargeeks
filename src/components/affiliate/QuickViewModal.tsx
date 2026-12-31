@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
 import { StarRating } from '@/components/affiliate/RatingBar';
+import { getProductCustomAffiliateUrl } from '@/lib/affiliate';
 import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useRouterStore } from '@/lib/router';
 import {
@@ -48,7 +49,7 @@ export function QuickViewModal({ productSlug, isOpen, onClose }: QuickViewModalP
       <DialogContent className="sm:max-w-3xl max-h-[95vh] sm:max-h-[90vh] overflow-y-auto p-0 gap-0 bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 shadow-2xl">
         <DialogTitle className="sr-only">Quick View: {product.title}</DialogTitle>
         <DialogDescription className="sr-only">
-          Quick overview of {product.title} including rating, pros, and cons.
+          Quick overview of {product.title} including product summary, pros, and cons.
         </DialogDescription>
 
         <div className="flex flex-col md:flex-row">
@@ -140,13 +141,13 @@ export function QuickViewModal({ productSlug, isOpen, onClose }: QuickViewModalP
 
             {/* CTA Buttons */}
             <div className="flex flex-col gap-2 mt-1">
-              <CheckPriceButton merchant={product.merchant} productId={product.asin} productTitle={product.title} customUrl={product.priceUrl || product.affiliateUrl || undefined} size="md" className="w-full" />
+              <CheckPriceButton merchant={product.merchant} productId={product.asin} productTitle={product.title} customUrl={getProductCustomAffiliateUrl(product)} size="md" className="w-full" />
               <button
                 onClick={handleReadFullReview}
                 className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-[#007185] dark:text-[#5cc7d4] border border-[#007185]/30 dark:border-[#5cc7d4]/30 rounded-lg hover:bg-[#007185]/5 dark:hover:bg-[#5cc7d4]/10 transition-colors"
               >
                 <BookOpen size={16} />
-                Read Full Review
+                Read Research Overview
               </button>
             </div>
           </div>

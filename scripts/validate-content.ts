@@ -4,7 +4,7 @@ import { brands } from '../src/data/brands';
 import { buyingGuides } from '../src/data/buying-guides';
 import { categories } from '../src/data/categories';
 import { products } from '../src/data/products';
-import { getProductAffiliateUrl, isAllowedAmazonAffiliateUrl } from '../src/lib/affiliate';
+import { getProductAffiliateUrl, getProductCustomAffiliateUrl, isAllowedAmazonAffiliateUrl } from '../src/lib/affiliate';
 
 type SlugRecord = { slug: string; title?: string; name?: string };
 
@@ -58,7 +58,7 @@ checkUniqueSlugs('Brands', brands);
 checkUniqueSlugs('Buying guides', buyingGuides);
 checkUniqueSlugs('Blog posts', blogPosts);
 
-checkRequired('Product', products as unknown as Array<Record<string, unknown>>, ['title', 'excerpt', 'summary', 'image']);
+checkRequired('Product', products as unknown as Array<Record<string, unknown>>, ['title', 'excerpt', 'summary', 'image', 'fullReview', 'whoIsItFor', 'whoShouldSkip']);
 checkRequired('Category', categories as unknown as Array<Record<string, unknown>>, ['name', 'description', 'image']);
 checkRequired('Brand', brands as unknown as Array<Record<string, unknown>>, ['name', 'description', 'logo']);
 checkRequired('Buying guide', buyingGuides as unknown as Array<Record<string, unknown>>, ['title', 'excerpt', 'introduction', 'image']);
@@ -77,8 +77,10 @@ for (const product of products) {
   checkDate('Product', product.slug, product.publishedAt);
   checkImage('Product', product.slug, product.image);
   for (const image of product.gallery) checkImage('Product gallery', product.slug, image);
+  if (!product.gallery.some((image) => typeof image === 'string' && image.trim())) warn(`Product "${product.slug}" is missing a usable gallery image reference.`);
+  if (!Object.values(product.specifications ?? {}).some((value) => typeof value === 'string' && value.trim())) warn(`Product "${product.slug}" is missing model-specific specifications.`);
   if (product.merchant === 'amazon') {
-    const destination = getProductAffiliateUrl({ merchant: 'amazon', productId: product.asin, productTitle: product.title, customUrl: product.affiliateUrl || product.priceUrl });
+    const destination = getProductAffiliateUrl({ merchant: 'amazon', productId: product.asin, productTitle: product.title, customUrl: getProductCustomAffiliateUrl(product) });
     if (!isAllowedAmazonAffiliateUrl(destination)) warn(`Product "${product.slug}" resolves to a non-Amazon affiliate destination.`);
     try {
       const url = new URL(destination);

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Product } from '@/lib/types';
 import { useRouterStore } from '@/lib/router';
 import { Disclosure } from './Disclosure';
+import { getProductCustomAffiliateUrl } from '@/lib/affiliate';
 import { CheckPriceButton } from './AffiliateLink';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
@@ -176,7 +177,7 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
               merchant={product.merchant}
               productId={product.asin}
               productTitle={product.title}
-              customUrl={product.priceUrl || product.affiliateUrl || undefined}
+              customUrl={getProductCustomAffiliateUrl(product)}
               size="sm"
               className="w-full mt-2 cta-primary cta-sweep rounded-lg text-sm py-2.5 hover:shadow-lg hover:shadow-amber-500/25"
             />
