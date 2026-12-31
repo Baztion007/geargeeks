@@ -39,6 +39,7 @@ function asResearchSources(value: unknown): CatalogueProductRecord['researchSour
   if (!Array.isArray(parsed)) return [];
   return parsed.filter((item): item is Record<string, unknown> => !!item && typeof item === 'object' && !Array.isArray(item)).map((item) => ({
     label: asString(item.label), url: asString(item.url), supports: asString(item.supports), accessedAt: asString(item.accessedAt),
+    sourceType: asString(item.sourceType) as 'manufacturer' | 'support' | 'independent' | 'retailer' | undefined,
   }));
 }
 function asNumberRecord(value: unknown): Record<string, number> | undefined {
