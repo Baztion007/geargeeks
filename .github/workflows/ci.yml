@@ -73,6 +73,9 @@ jobs:
       - name: Test catalogue quality operations
         run: bun test src/lib/catalogue-quality.test.ts
 
+      - name: Test product research evidence and editorial integrity
+        run: bun test src/lib/product-research-evidence.test.ts
+
       - name: Test live catalogue category counts
         run: bun test src/lib/catalogue-categories.test.ts
 
