@@ -5,6 +5,7 @@ import { Product } from '@/lib/types';
 import { useRouterStore } from '@/lib/router';
 import { Disclosure } from './Disclosure';
 import { getProductCustomAffiliateUrl } from '@/lib/affiliate';
+import { enrichKnownProduct } from '@/lib/product-enrichments';
 import { CheckPriceButton } from './AffiliateLink';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
@@ -21,6 +22,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, showAffiliate = true, hideDisclosure = false }: ProductCardProps) {
+  product = enrichKnownProduct(product);
   const goToProduct = useRouterStore((s) => s.goToProduct);
   const toggleWishlist = useWishlistStore((s) => s.toggleItem);
   const isInWishlist = useWishlistStore((s) => s.isInWishlist);
