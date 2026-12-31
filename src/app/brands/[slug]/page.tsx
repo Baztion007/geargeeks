@@ -26,7 +26,7 @@ async function findBrand(slug: string) {
     if (productRows.length > 0) {
       return buildCatalogueBrands(
         fallback ? [fallback] : [],
-        productRows as Pick<Product, 'brandSlug' | 'brand' | 'categorySlug'>[],
+        productRows as unknown as Pick<Product, 'brandSlug' | 'brand' | 'categorySlug'>[],
       ).find((brand) => brand.slug === slug);
     }
   } catch {
@@ -42,7 +42,7 @@ async function hasIndexableBrandInventory(slug: string): Promise<boolean> {
   if (slug === 'unknown') return false;
   try {
     const rows = await db.product.findMany();
-    const products = mergeCatalogueRecordsBySlug(staticProducts, rows as Product[]) as Product[];
+    const products = mergeCatalogueRecordsBySlug(staticProducts, rows as unknown as Product[]) as Product[];
     return getSearchIndexableProducts(products).some((product) => product.brandSlug === slug);
   } catch {
     return getSearchIndexableProducts(staticProducts).some((product) => product.brandSlug === slug);
