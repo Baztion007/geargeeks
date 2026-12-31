@@ -130,6 +130,9 @@ jobs:
       - name: Test analytics event safety, idempotency, and funnel aggregation
         run: bun test src/lib/analytics-events.test.ts
 
+      - name: Test privacy-minimal sitewide page view measurement
+        run: bun test src/lib/site-pageviews.test.ts
+
       - name: Run ESLint
         run: bun run lint
 
