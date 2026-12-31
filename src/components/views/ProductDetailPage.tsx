@@ -12,6 +12,7 @@ import { StarRating } from '@/components/affiliate/RatingBar';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { UserReviewsSection } from '@/components/affiliate/UserReviewsSection';
 import { getProductCustomAffiliateUrl, getMerchantName } from '@/lib/affiliate';
+import { enrichKnownProduct } from '@/lib/product-enrichments';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -366,7 +367,10 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
   const products = useDataStore((s) => s.products);
   const brands = useDataStore((s) => s.brands);
   const categories = useDataStore((s) => s.categories);
-  const product = products.find((p) => p.slug === productSlug) ?? initialProduct;
+  const storedProduct = products.find((p) => p.slug === productSlug);
+  const product = storedProduct
+    ? enrichKnownProduct(storedProduct)
+    : initialProduct ? enrichKnownProduct(initialProduct) : undefined;
 
   // Update SEO meta tags for this product
   useSeoMeta(product ? generateProductMeta(product) : undefined);
