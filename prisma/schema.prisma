@@ -126,6 +126,22 @@ model Product {
   relatedProducts String   @default("[]")
 }
 
+model BlogPost {
+  id         String @id @default(cuid())
+  slug       String @unique
+  title      String
+  excerpt    String @default("")
+  image      String @default("")
+  category   String @default("")
+  content    String @default("")
+  publishedAt String @default("")
+  updatedAt  String @default("")
+  authorSlug String @default("")
+  tags       String @default("[]")
+  sources    String @default("[]")
+  readingTime Int   @default(5)
+}
+
 model CategoryDB {
   id           String  @id @default(cuid())
   slug         String  @unique
