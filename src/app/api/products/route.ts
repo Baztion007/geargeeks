@@ -7,7 +7,7 @@ import type { Product } from '@/lib/types';
 import { parsePaginationParams } from '@/lib/api-pagination';
 
 // JSON string fields that need parsing when reading from DB
-const JSON_ARRAY_FIELDS = ['gallery', 'pros', 'cons', 'tags', 'bestFor', 'relatedProducts'] as const;
+const JSON_ARRAY_FIELDS = ['gallery', 'pros', 'cons', 'tags', 'bestFor', 'relatedProducts', 'researchSources'] as const;
 const JSON_OBJECT_FIELDS = ['features', 'ratingBreakdown', 'specifications'] as const;
 
 function parseProduct(raw: Record<string, unknown>) {
