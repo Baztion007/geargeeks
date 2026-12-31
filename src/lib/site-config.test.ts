@@ -8,7 +8,7 @@ for (const invalid of ['http://example.com', 'https://user:pass@example.com', 'h
 }
 assert.equal(absoluteSiteUrl('/products/example', 'https://geargeekz.com'), 'https://geargeekz.com/products/example');
 assert.equal(absoluteSiteUrl('/', 'https://geargeekz.com'), 'https://geargeekz.com/');
-for (const unsafe of ['//attacker.example/path', '/products/item?utm_source=x', '/products/item#reviews', '/bad\\\\path']) {
+for (const unsafe of ['//attacker.example/path', '/products/item?utm_source=x', '/products/item#reviews', '/products/%2Fadmin', '/products/%2e%2e/admin', '/bad\\path']) {
   assert.throws(() => absoluteSiteUrl(unsafe, 'https://geargeekz.com'));
 }
 console.log('Canonical site origin tests passed.');
