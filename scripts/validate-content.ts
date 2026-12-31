@@ -4,7 +4,7 @@ import { brands } from '../src/data/brands';
 import { buyingGuides } from '../src/data/buying-guides';
 import { categories } from '../src/data/categories';
 import { products } from '../src/data/products';
-import { getProductAffiliateUrl, isAllowedAmazonAffiliateUrl } from '../src/lib/affiliate';
+import { getProductAffiliateUrl, getProductCustomAffiliateUrl, isAllowedAmazonAffiliateUrl } from '../src/lib/affiliate';
 
 type SlugRecord = { slug: string; title?: string; name?: string };
 
