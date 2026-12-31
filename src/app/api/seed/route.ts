@@ -8,7 +8,7 @@ import { products } from '@/data/products';
 import { blogPosts } from '@/data/blog-posts';
 
 // Import auto-seed module to reset its flag after manual seeding
-import { resetAutoSeedFlag } from '@/lib/auto-seed';
+import { backfillBlogPostSources, resetAutoSeedFlag } from '@/lib/auto-seed';
 import { applyDatabaseMigrations } from '@/lib/database-migrations';
 import { requireAdminSession } from '@/lib/require-admin-session';
 
@@ -256,6 +256,7 @@ export async function POST(req: NextRequest) {
     if (migrationReport.errors.length) {
       errors.push(...migrationReport.errors.map((message) => 'Migration failed: ' + message));
     }
+    await backfillBlogPostSources();
 
     const result = {
       products: { seeded: 0, skipped: 0, errors: 0 },
