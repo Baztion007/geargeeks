@@ -44,7 +44,7 @@ const categories: Category[] = [
   { id: 'c2', slug: 'empty-category', name: 'Empty Category', description: 'A category with no currently eligible catalogue inventory and useful details.', image: '/images/empty.jpg', productCount: 0 },
 ];
 const brands: Brand[] = [
-  { slug: 'example-brand', name: 'Example Brand', logo: '', description: 'Browse product research for this brand.', categories: ['travel-gear'], productCount: 1 },
+  { slug: 'example-brand', name: 'Example Brand', logo: '', description: 'Browse detailed product research and practical comparison notes for this brand.', categories: ['travel-gear'], productCount: 1 },
   { slug: 'unknown', name: 'Unknown', logo: '', description: 'Placeholder brand record.', categories: [], productCount: 1 },
 ];
 if (getSearchIndexableCategories(categories, [product]).map((entry) => entry.slug).join() !== 'travel-gear') {
