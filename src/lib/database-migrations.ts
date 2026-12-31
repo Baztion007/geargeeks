@@ -9,6 +9,8 @@ export const DATABASE_MIGRATIONS = [
   'ALTER TABLE Product ADD COLUMN whoShouldSkip TEXT DEFAULT ""',
   'ALTER TABLE Product ADD COLUMN specifications TEXT DEFAULT "{}"',
   'ALTER TABLE Product ADD COLUMN relatedProducts TEXT DEFAULT "[]"',
+  'ALTER TABLE Product ADD COLUMN researchSources TEXT DEFAULT "[]"',
+  'ALTER TABLE Product ADD COLUMN ratingMethod TEXT DEFAULT ""',
   'ALTER TABLE Product ADD COLUMN authorSlug TEXT DEFAULT "alex-rivera"',
   'ALTER TABLE Product ADD COLUMN reviewStatus TEXT DEFAULT "new"',
   'ALTER TABLE Product ADD COLUMN gallery TEXT DEFAULT "[]"',
