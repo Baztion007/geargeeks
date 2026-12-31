@@ -1,5 +1,5 @@
 import type { Product } from '@/lib/types';
-import { enrichKnownProduct } from './product-enrichments';
+import { ANKER_737_PRODUCT_IMAGE, enrichKnownProduct } from './product-enrichments';
 
 function product(overrides: Partial<Product> = {}): Product {
   return {
@@ -43,7 +43,7 @@ const anker = enrichKnownProduct(product({
   image: '/images/anker-737-power-bank.jpg',
   gallery: ['/images/anker-737-power-bank.jpg', 'https://old.example/anker.jpg'],
 }));
-const canonicalAnkerImage = 'https://cdn.shopify.com/s/files/1/1034/7603/5955/files/A1695H11_TD01_V1_3840x.png?v=1796798005';
+const canonicalAnkerImage = ANKER_737_PRODUCT_IMAGE;
 if (anker.image !== canonicalAnkerImage) throw new Error('Anker 737 should always use the canonical A1695 product image.');
 if (anker.gallery.length !== 1 || anker.gallery[0] !== canonicalAnkerImage) throw new Error('Anker 737 gallery should not retain stale database images.');
 if (anker.title !== 'Anker 737 Power Bank (legacy database title)') throw new Error('Anker media normalization should preserve the database title.');
