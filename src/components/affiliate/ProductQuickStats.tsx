@@ -17,21 +17,21 @@ function getReviewStatusBadge(status: string) {
       return (
         <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 text-[10px] font-semibold px-1.5 py-0">
           <Award size={10} className="mr-0.5" />
-          Verified
+          Research-led
         </Badge>
       );
     case 'updated':
       return (
         <Badge className="bg-sky-100 text-sky-700 hover:bg-sky-200 dark:bg-sky-900/30 dark:text-sky-300 text-[10px] font-semibold px-1.5 py-0">
           <Clock size={10} className="mr-0.5" />
-          Updated
+          Updated research
         </Badge>
       );
     case 'new':
       return (
         <Badge className="bg-violet-100 text-violet-700 hover:bg-violet-200 dark:bg-violet-900/30 dark:text-violet-300 text-[10px] font-semibold px-1.5 py-0">
           <BookOpen size={10} className="mr-0.5" />
-          New
+          New research
         </Badge>
       );
     default:
@@ -62,12 +62,13 @@ export function ProductQuickStats({ product }: ProductQuickStatsProps) {
   return (
     <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-sm overflow-hidden">
       <div className="flex items-center gap-2 sm:gap-4 px-3 sm:px-4 py-2.5 overflow-x-auto custom-scrollbar">
-        {/* Star rating */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          <StarRating rating={product.rating} size="sm" />
-        </div>
-
-        <div className="w-px h-5 bg-gray-200 dark:bg-gray-700 shrink-0" />
+        {/* Only show a rating when a documented score exists. */}
+        {product.rating > 0 && <>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <StarRating rating={product.rating} size="sm" />
+          </div>
+          <div className="w-px h-5 bg-gray-200 dark:bg-gray-700 shrink-0" />
+        </>}
 
         {/* Review status */}
         {getReviewStatusBadge(product.reviewStatus)}
