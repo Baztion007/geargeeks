@@ -788,6 +788,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
                     This product overview is based on desk research, including published manufacturer specifications, product documentation, independent coverage, and customer feedback where available. GearGeekz has not physically tested this product unless explicitly stated in the article.
                   </p>
                 </div>
+                {product.modelIdentifier?.trim() && <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">Manufacturer model / variant: <span className="font-semibold text-gray-700 dark:text-gray-300">{product.modelIdentifier}</span></p>}
                 {product.researchSources?.length ? (
                   <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
                     <h4 className="text-xs font-semibold text-gray-700 dark:text-gray-300 mb-2">Research sources</h4>
@@ -797,6 +798,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
                           <a href={source.url} target="_blank" rel="noopener noreferrer nofollow" className="font-medium text-sky-700 dark:text-sky-400 hover:underline">
                             {source.label}
                           </a>
+                          {source.sourceType && <span className="ml-2 rounded bg-gray-100 dark:bg-gray-700 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-300">{source.sourceType === 'support' ? 'Official support' : source.sourceType}</span>}
                           {source.supports?.trim() && <p className="text-gray-500 dark:text-gray-400 mt-0.5">{source.supports}</p>}
                           {source.accessedAt && <p className="text-gray-400 dark:text-gray-500 mt-0.5">Accessed {source.accessedAt}</p>}
                         </li>

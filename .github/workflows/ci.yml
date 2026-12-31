@@ -76,6 +76,9 @@ jobs:
       - name: Test product research evidence and editorial integrity
         run: bun test src/lib/product-research-evidence.test.ts
 
+      - name: Test safe product research source backfills
+        run: bun test src/lib/product-research-backfill.test.ts
+
       - name: Test live catalogue category counts
         run: bun test src/lib/catalogue-categories.test.ts
 

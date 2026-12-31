@@ -52,7 +52,8 @@ function researchIntegrityError(record: Record<string, unknown>): string | null 
     typeof (source as Record<string, unknown>).label !== 'string' ||
     typeof (source as Record<string, unknown>).url !== 'string' ||
     ((source as Record<string, unknown>).supports !== undefined && typeof (source as Record<string, unknown>).supports !== 'string') ||
-    ((source as Record<string, unknown>).accessedAt !== undefined && typeof (source as Record<string, unknown>).accessedAt !== 'string')
+    ((source as Record<string, unknown>).accessedAt !== undefined && typeof (source as Record<string, unknown>).accessedAt !== 'string') ||
+    ((source as Record<string, unknown>).sourceType !== undefined && !['manufacturer', 'support', 'independent', 'retailer'].includes(String((source as Record<string, unknown>).sourceType)))
   ))) return 'Research sources must be an array of labelled HTTPS source records.';
   const findings = auditProductResearch({
     slug: String(record.slug ?? ''),
@@ -61,6 +62,7 @@ function researchIntegrityError(record: Record<string, unknown>): string | null 
     summary: String(record.summary ?? ''),
     fullReview: String(record.fullReview ?? ''),
     researchSources: Array.isArray(rawSources) ? rawSources as ProductResearchSource[] : [],
+    modelIdentifier: String(record.modelIdentifier ?? ''),
     rating: Number(record.rating ?? 0),
     ratingMethod: String(record.ratingMethod ?? ''),
   });
@@ -240,6 +242,7 @@ export async function POST(req: NextRequest) {
         whoShouldSkip: String(stringified.whoShouldSkip ?? ''),
         specifications: String(stringified.specifications || '{}'),
         relatedProducts: String(stringified.relatedProducts || '[]'),
+        modelIdentifier: String(body.modelIdentifier ?? ''),
         researchSources: String(stringified.researchSources || '[]'),
         ratingMethod: String(stringified.ratingMethod ?? ''),
         publishedAt: typeof body.publishedAt === 'string' ? new Date(body.publishedAt).toISOString() : undefined,
@@ -283,7 +286,7 @@ export async function PATCH(req: NextRequest) {
       'subcategory', 'brand', 'brandSlug', 'features', 'pros', 'cons',
       'rating', 'ratingBreakdown', 'asin', 'merchant', 'affiliateUrl', 'priceUrl',
       'tags', 'authorSlug', 'reviewStatus', 'bestFor', 'summary', 'fullReview',
-      'whoIsItFor', 'whoShouldSkip', 'specifications', 'relatedProducts', 'researchSources', 'ratingMethod',
+      'whoIsItFor', 'whoShouldSkip', 'specifications', 'relatedProducts', 'researchSources', 'ratingMethod', 'modelIdentifier',
     ];
 
     for (const field of allowedFields) {

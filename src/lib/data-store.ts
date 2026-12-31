@@ -10,7 +10,7 @@
 import React, { useEffect } from 'react';
 import { matchesSearchQuery } from '@/lib/search-utils';
 import { create } from 'zustand';
-import type { Product, Category, Brand, BlogPost } from '@/lib/types';
+import type { Product, Category, Brand, BlogPost, ProductResearchSourceType } from '@/lib/types';
 import { products as initialProducts } from '@/data/products';
 import { categories as initialCategories } from '@/data/categories';
 import { brands as initialBrands } from '@/data/brands';
@@ -156,6 +156,7 @@ function parseProduct(raw: Record<string, unknown>): Product {
     whoShouldSkip: String(raw.whoShouldSkip ?? ''),
     specifications: parseJsonObj(raw.specifications),
     relatedProducts: parseJsonArray(raw.relatedProducts),
+    modelIdentifier: String(raw.modelIdentifier ?? ''),
     researchSources: parseResearchSources(raw.researchSources),
     ratingMethod: String(raw.ratingMethod ?? ''),
   };
@@ -195,7 +196,7 @@ function parseResearchSources(val: unknown): Product['researchSources'] {
   if (!Array.isArray(sources)) return [];
   return sources
     .filter((source): source is Record<string, unknown> => !!source && typeof source === 'object')
-    .map((source) => ({ label: String(source.label ?? ''), url: String(source.url ?? ''), supports: String(source.supports ?? ''), accessedAt: String(source.accessedAt ?? '') }))
+    .map((source) => ({ label: String(source.label ?? ''), url: String(source.url ?? ''), supports: String(source.supports ?? ''), accessedAt: String(source.accessedAt ?? ''), sourceType: String(source.sourceType ?? '') as ProductResearchSourceType }))
     .filter((source) => source.label.trim().length > 0 && source.url.trim().length > 0);
 }
 

@@ -8,7 +8,7 @@ export interface CatalogueProductRecord {
   pros?: string[]; cons?: string[]; tags?: string[];
   asin?: string; affiliateUrl?: string; priceUrl?: string; rating?: number;
   ratingBreakdown?: Record<string, number>; image?: string; gallery?: string[];
-  relatedProducts?: string[]; researchSources?: ProductResearchSource[]; ratingMethod?: string;
+  relatedProducts?: string[]; modelIdentifier?: string; researchSources?: ProductResearchSource[]; ratingMethod?: string;
 }
 export interface CatalogueCategoryRecord { slug: string; name: string; productCount?: number; image?: string; }
 export interface CatalogueBrandRecord { slug: string; name: string; categories?: string[]; productCount?: number; logo?: string; }

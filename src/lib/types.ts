@@ -34,17 +34,22 @@ export interface Product {
   whoShouldSkip: string;
   specifications: Record<string, string>;
   relatedProducts: string[];
+  /** Manufacturer model, SKU or exact product variant used to scope specifications. */
+  modelIdentifier?: string;
   /** Primary-source references used for desk research; never imply hands-on testing. */
   researchSources?: ProductResearchSource[];
   /** Plain-language basis for any displayed editorial rating; omit when no defensible method exists. */
   ratingMethod?: string;
 }
 
+export type ProductResearchSourceType = 'manufacturer' | 'support' | 'independent' | 'retailer';
+
 export interface ProductResearchSource {
   label: string;
   url: string;
   supports?: string;
   accessedAt?: string;
+  sourceType?: ProductResearchSourceType;
 }
 
 export type Merchant = 'amazon' | 'walmart' | 'bestbuy' | 'target' | 'rei' | 'bhphoto';

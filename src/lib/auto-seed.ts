@@ -25,6 +25,7 @@ import { products } from '@/data/products';
 import { blogPosts } from '@/data/blog-posts';
 import { applyDatabaseMigrations } from '@/lib/database-migrations';
 import { getBlogSourceBackfills } from '@/lib/blog-source-backfill';
+import { getProductResearchBackfills } from '@/lib/product-research-backfill';
 
 // Track whether auto-seed has been fully completed (all entity types present)
 let _autoSeedCompleted = false;
@@ -424,11 +425,33 @@ async function seedBrands(): Promise<number> {
   return seeded;
 }
 
+
+/** Backfill verified static product research metadata into already-seeded rows. */
+export async function backfillProductResearchEvidence(): Promise<number> {
+  const rows = await db.product.findMany();
+  const updates = getProductResearchBackfills(rows as Array<{ slug: string; modelIdentifier?: unknown; researchSources?: unknown }>, products);
+  let updated = 0;
+  for (const item of updates) {
+    try {
+      await db.product.update({ where: { slug: item.slug }, data: {
+        ...(item.modelIdentifier ? { modelIdentifier: item.modelIdentifier } : {}),
+        ...(item.researchSources ? { researchSources: JSON.stringify(item.researchSources) } : {}),
+      } });
+      updated++;
+    } catch (error) {
+      console.warn('[auto-seed] Product research backfill skipped for ' + item.slug + ':', error instanceof Error ? error.message?.substring(0, 100) : String(error));
+    }
+  }
+  if (updated) console.log('[auto-seed] Added research identity and source metadata to ' + updated + ' existing products.');
+  return updated;
+}
+
 /**
  * Seed products if the table is empty or partially seeded.
  */
 async function seedProducts(): Promise<number> {
   const count = await db.product.count().catch(() => 0);
+  await backfillProductResearchEvidence();
 
   // Helper to build product data from a product object
   function buildProductData(product: typeof products[number]): Record<string, unknown> {
@@ -462,6 +485,8 @@ async function seedProducts(): Promise<number> {
       whoShouldSkip: product.whoShouldSkip || '',
       specifications: JSON.stringify(product.specifications || {}),
       relatedProducts: JSON.stringify(product.relatedProducts || []),
+      modelIdentifier: product.modelIdentifier || '',
+      researchSources: JSON.stringify(product.researchSources || []),
       publishedAt: product.publishedAt || new Date().toISOString(),
     };
   }
@@ -727,6 +752,7 @@ export async function ensureSeeded(): Promise<void> {
       const migrations = await applyDatabaseMigrations((sql) => db.$executeRawUnsafe(sql));
       if (migrations.errors.length) throw new Error(migrations.errors.join('; '));
       if (migrations.applied.length) console.log('[auto-seed] Applied schema migrations:', migrations.applied);
+      await backfillProductResearchEvidence();
       await backfillBlogPostSources();
       _autoSeedCompleted = true;
       _lastAutoSeedError = null;
