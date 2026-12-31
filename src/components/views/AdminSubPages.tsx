@@ -33,7 +33,8 @@ import {
 import { useRouterStore, type SimplePage } from '@/lib/router';
 import { useAdminAuth } from '@/lib/admin-auth';
 import { useDataStore } from '@/lib/data-store';
-import { needsAmazonDestinationReview } from '@/lib/affiliate';
+import { getAffiliateLinkProps, getProductAffiliateUrl, getProductCustomAffiliateUrl, needsAmazonDestinationReview } from '@/lib/affiliate';
+import type { Merchant } from '@/lib/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -74,6 +75,15 @@ interface ProductItem {
   whoShouldSkip: string;
   specifications: Record<string, string>;
   relatedProducts: string[];
+}
+
+function getAdminProductDestination(product: ProductItem): string {
+  return getProductAffiliateUrl({
+    merchant: product.merchant as Merchant,
+    productId: product.asin || '',
+    productTitle: product.title,
+    customUrl: getProductCustomAffiliateUrl(product),
+  });
 }
 
 interface CategoryItem {
@@ -711,13 +721,14 @@ function ProductsContent() {
                 <th className="text-left py-3 px-4 text-gray-300 font-medium">Brand</th>
                 <th className="text-left py-3 px-4 text-gray-300 font-medium">Rating</th>
                 <th className="text-left py-3 px-4 text-gray-300 font-medium">Merchant</th>
+                <th className="text-left py-3 px-4 text-gray-300 font-medium">Effective destination</th>
                 <th className="text-left py-3 px-4 text-gray-300 font-medium">Status</th>
                 <th className="text-left py-3 px-4 text-gray-300 font-medium">Actions</th>
               </tr>
             </thead>
             <tbody>
               {paginated.length === 0 ? (
-                <tr><td colSpan={9} className="py-8 text-center text-gray-400">No products found. Seed the database or add a product.</td></tr>
+                <tr><td colSpan={10} className="py-8 text-center text-gray-400">No products found. Seed the database or add a product.</td></tr>
               ) : (
                 paginated.map((product, idx) => (
                   <tr key={product.id} className={`border-b border-gray-800/50 hover:bg-gray-800/30 transition-colors ${idx % 2 === 0 ? 'bg-gray-900/30' : ''} ${selectedIds.has(product.id) ? 'bg-amber-500/5' : ''}`}>
@@ -728,6 +739,24 @@ function ProductsContent() {
                     <td className="py-2.5 px-4 text-gray-400">{product.brand}</td>
                     <td className="py-2.5 px-4"><div className="flex items-center gap-1"><Star size={12} className="text-amber-500 fill-amber-500" /><span className="text-white">{product.rating}</span></div></td>
                     <td className="py-2.5 px-4"><Badge variant="outline" className="text-[10px] border-gray-600 text-gray-300 capitalize">{product.merchant}</Badge>{(product.affiliateUrl || product.priceUrl) && <div className="mt-0.5"><Badge variant="outline" className="text-[9px] border-amber-500/30 text-amber-400">Custom Link</Badge></div>}</td>
+                    <td className="py-2.5 px-4">
+                      {(() => {
+                        const destination = getAdminProductDestination(product);
+                        const needsReview = needsAmazonDestinationReview(product);
+                        const linkProps = getAffiliateLinkProps(destination);
+                        return (
+                          <div className="min-w-[150px]">
+                            <a {...linkProps} href={destination} target="_blank" className="inline-flex items-center gap-1 text-xs text-sky-400 hover:text-sky-300 hover:underline">
+                              {needsReview ? 'Review Amazon search' : 'Open retailer destination'}
+                              <ExternalLink size={11} />
+                            </a>
+                            <div className={`mt-1 text-[10px] ${needsReview ? 'text-amber-400' : 'text-emerald-400'}`}>
+                              {needsReview ? 'Exact product link not confirmed' : 'Resolved destination'}
+                            </div>
+                          </div>
+                        );
+                      })()}
+                    </td>
                     <td className="py-2.5 px-4"><Badge variant="outline" className={`text-[10px] ${product.reviewStatus === 'verified' ? 'border-green-500/30 text-green-400' : product.reviewStatus === 'updated' ? 'border-amber-500/30 text-amber-400' : 'border-blue-500/30 text-blue-400'}`}>{product.reviewStatus}</Badge>{needsAmazonDestinationReview(product) && <div className="mt-1"><Badge variant="outline" className="text-[9px] border-amber-500/30 text-amber-400">Needs destination review</Badge></div>}</td>
                     <td className="py-2.5 px-4"><div className="flex items-center gap-1"><Button variant="ghost" size="sm" className="h-7 px-2 text-gray-400 hover:text-amber-400" onClick={() => { setEditingProduct(product); setShowForm(true); }}>Edit</Button><Button variant="ghost" size="sm" className="h-7 px-2 text-gray-400 hover:text-green-400" onClick={() => handleRefetch(product, refetchOverwrite)} disabled={refetching === product.id} title={refetchOverwrite ? "Re-fetch from Amazon (overwrite ALL fields)" : "Re-fetch from Amazon (fill empty fields only)"}>{refetching === product.id ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />}</Button><Button variant="ghost" size="sm" className="h-7 px-2 text-gray-400 hover:text-blue-400" onClick={() => handleDuplicate(product)} disabled={duplicating === product.id}>{duplicating === product.id ? <Loader2 size={12} className="animate-spin" /> : <Copy size={12} />}</Button><Button variant="ghost" size="sm" className="h-7 px-2 text-gray-400 hover:text-red-400" onClick={() => setDeleteTarget(product)}>Delete</Button></div></td>
                   </tr>
