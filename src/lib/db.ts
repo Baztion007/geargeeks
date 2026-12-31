@@ -209,7 +209,7 @@ function escapeLike(str: string): string {
 
 // ─── Product helpers ────────────────────────────────────────────────────────────
 
-const PRODUCT_JSON_ARRAY_FIELDS = ['gallery', 'pros', 'cons', 'tags', 'bestFor', 'relatedProducts'] as const
+const PRODUCT_JSON_ARRAY_FIELDS = ['gallery', 'pros', 'cons', 'tags', 'bestFor', 'relatedProducts', 'researchSources'] as const
 const PRODUCT_JSON_OBJECT_FIELDS = ['features', 'ratingBreakdown', 'specifications'] as const
 
 function parseProductRow(row: DbRow): DbRow {
