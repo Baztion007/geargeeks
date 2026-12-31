@@ -170,10 +170,11 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
               setQuickViewOpen(true);
             }}
             className="flex items-center gap-1.5 sm:mt-1.5 text-xs font-medium text-gray-400 hover:text-[#007185] dark:hover:text-[#5cc7d4] transition-colors duration-200 py-1.5 px-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700"
-            aria-label="Quick view"
+            aria-label="Show product overview"
+            title="Show product overview"
           >
             <Eye size={14} />
-            Quick View
+            Show product overview
           </button>
         </div>
 
