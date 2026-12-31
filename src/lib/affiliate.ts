@@ -1,6 +1,7 @@
 import type { Merchant } from '@/lib/types';
 import { generateAffiliateUrl as generateUrl, getLinkAttributes as getConfigLinkAttributes, getMerchantConfig } from './affiliate-config';
 import { assetUrl } from '@/lib/utils';
+import { getCompliantAffiliateRel } from './affiliate-policy';
 
 const INVALID_ASIN_MARKERS = ['EXAMPLE', 'PLACEHOLDER', 'DUMMY', 'TEST', 'UNKNOWN'];
 const VERIFIED_ASIN_BY_TITLE: Record<string, string> = {
@@ -18,8 +19,8 @@ const ANKER_LAPTOP_POWER_BANK_AFFILIATE_URL = 'https://link.amazon/B000UjK8c';
 export function isAllowedAmazonAffiliateUrl(value: string): boolean {
   try {
     const url = new URL(value);
-    if (url.protocol !== 'https:') return false;
-    const host = url.hostname.toLowerCase();
+    if (url.protocol !== 'https:' || url.username || url.password || url.port) return false;
+    const host = url.hostname.toLowerCase().replace(/\.$/, '');
     return host === 'amazon.com'
       || host.endsWith('.amazon.com')
       || host === 'amzn.to'
@@ -142,7 +143,7 @@ export function getAffiliateLinkProps(url: string) {
   return {
     href: url,
     target: attrs.target as '_blank',
-    rel: attrs.rel,
+    rel: getCompliantAffiliateRel(attrs.rel),
   };
 }
 

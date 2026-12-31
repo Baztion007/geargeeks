@@ -1,33 +1,55 @@
+/// <reference types="bun-types" />
+import { describe, expect, test } from 'bun:test';
 import { escapeEmailHtml, sendContactNotification } from './contact-notification';
 
-function assert(condition: unknown, message: string): asserts condition {
-  if (!condition) throw new Error(message);
-}
+describe('contact notification formatting and delivery', () => {
+  test('escapes every HTML-sensitive character', () => {
+    expect(escapeEmailHtml("A & B < \"C\" > 'D'")).toBe('A &amp; B &lt; &quot;C&quot; &gt; &#39;D&#39;');
+  });
 
-assert(escapeEmailHtml(`A & B < "C" > 'D'`) === 'A &amp; B &lt; &quot;C&quot; &gt; &#39;D&#39;', 'Email HTML must escape user-supplied content');
+  test('skips provider calls when configuration is incomplete', async () => {
+    let called = false;
+    const sent = await sendContactNotification(
+      { name: 'Taylor', email: 'taylor@example.com', subject: '', message: 'Hello there, this is a test.' },
+      {},
+      async () => {
+        called = true;
+        throw new Error('Fetch must not run without complete configuration');
+      },
+    );
+    expect(sent).toBe(false);
+    expect(called).toBe(false);
+  });
 
-const skipped = await sendContactNotification(
-  { name: 'Taylor', email: 'taylor@example.com', subject: '', message: 'Hello there, this is a test.' },
-  {},
-  async () => { throw new Error('Fetch must not run without complete configuration'); },
-);
-assert(!skipped, 'Notification should be skipped when configuration is incomplete');
+  test('sends escaped HTML, readable plain text, and the visitor reply address', async () => {
+    let requestBody: Record<string, unknown> | undefined;
+    let requestHeaders: HeadersInit | undefined;
+    const sent = await sendContactNotification(
+      { name: '<Taylor>', email: 'taylor@example.com', subject: 'Question', message: 'Line one\n<script>alert(1)</script>' },
+      { apiKey: 'test-key', from: 'GearGeekz <alerts@example.com>', to: 'owner@example.com' },
+      async (_input, init) => {
+        requestBody = JSON.parse(String(init?.body)) as Record<string, unknown>;
+        requestHeaders = init?.headers;
+        return new Response(JSON.stringify({ id: 'test-email-id' }), { status: 200 });
+      },
+    );
 
-let requestBody: Record<string, unknown> | undefined;
-let requestHeaders: HeadersInit | undefined;
-const sent = await sendContactNotification(
-  { name: '<Taylor>', email: 'taylor@example.com', subject: 'Question', message: 'Line one\n<script>alert(1)</script>' },
-  { apiKey: 'test-key', from: 'GearGeekz <alerts@example.com>', to: 'owner@example.com' },
-  async (_input, init) => {
-    requestBody = JSON.parse(String(init?.body)) as Record<string, unknown>;
-    requestHeaders = init?.headers;
-    return new Response(JSON.stringify({ id: 'test-email-id' }), { status: 200 });
-  },
-);
-assert(sent, 'Successful Resend response should return true');
-assert((requestHeaders as Record<string, string>).Authorization === 'Bearer test-key', 'API key should be sent as bearer auth');
-assert(Array.isArray(requestBody?.to) && requestBody?.to[0] === 'owner@example.com', 'Notification should target configured inbox');
-assert(String(requestBody?.html).includes('&lt;Taylor&gt;'), 'HTML body must escape contact name');
-assert(String(requestBody?.html).includes('&lt;script&gt;'), 'HTML body must escape contact message');
-assert(requestBody?.reply_to === 'taylor@example.com', 'Reply-To should point to the visitor');
-console.log('Contact notification tests passed.');
+    expect(sent).toBe(true);
+    expect((requestHeaders as Record<string, string>).Authorization).toBe('Bearer test-key');
+    expect(requestBody?.to).toEqual(['owner@example.com']);
+    expect(String(requestBody?.html)).toContain('&lt;Taylor&gt;');
+    expect(String(requestBody?.html)).toContain('&lt;script&gt;');
+    expect(String(requestBody?.html)).toContain('Line one<br />&lt;script&gt;');
+    expect(requestBody?.reply_to).toBe('taylor@example.com');
+    expect(String(requestBody?.text)).toContain('Line one\n<script>alert(1)</script>');
+  });
+
+  test('reports provider rejection without throwing away the persisted contact message', async () => {
+    const sent = await sendContactNotification(
+      { name: 'Taylor', email: 'taylor@example.com', subject: '', message: 'A sufficiently long test message.' },
+      { apiKey: 'test-key', from: 'alerts@example.com', to: 'owner@example.com' },
+      async () => new Response('rate limited', { status: 429 }),
+    );
+    expect(sent).toBe(false);
+  });
+});

@@ -1,4 +1,4 @@
-import { getProductAffiliateUrl, isUsableAmazonAsin, needsAmazonDestinationReview } from './affiliate';
+import { getAffiliateLinkProps, getProductAffiliateUrl, isAllowedAmazonAffiliateUrl, isUsableAmazonAsin, needsAmazonDestinationReview } from './affiliate';
 import { products } from '../data/products';
 
 function assertEqual(actual: string | number | boolean, expected: string | number | boolean, label: string) {
@@ -60,4 +60,17 @@ for (const product of products.filter((item) => item.merchant === 'amazon')) {
   } else {
     assertEqual(url.pathname, `/dp/${product.asin}`, `${product.title} uses its ASIN product page`);
   }
+}
+
+
+// Reject lookalike, credential-bearing, and non-standard-port destinations.
+assertEqual(isAllowedAmazonAffiliateUrl('https://amazon.com.evil.example/dp/B012345678'), false, 'rejects Amazon lookalike hosts');
+assertEqual(isAllowedAmazonAffiliateUrl('https://amazon.com@evil.example/dp/B012345678'), false, 'rejects credential-based host confusion');
+assertEqual(isAllowedAmazonAffiliateUrl('https://user:pass@amazon.com/dp/B012345678'), false, 'rejects credential-bearing destinations');
+assertEqual(isAllowedAmazonAffiliateUrl('https://amazon.com:8443/dp/B012345678'), false, 'rejects non-standard ports');
+assertEqual(isAllowedAmazonAffiliateUrl('javascript:alert(1)'), false, 'rejects non-HTTPS protocols');
+
+const safeLinkProps = getAffiliateLinkProps('https://www.amazon.com/dp/B012345678?tag=productreview0b-20');
+for (const requiredRel of ['sponsored', 'nofollow', 'noopener', 'noreferrer']) {
+  assertEqual(safeLinkProps.rel.split(/\s+/).includes(requiredRel), true, 'affiliate CTA includes rel=' + requiredRel);
 }

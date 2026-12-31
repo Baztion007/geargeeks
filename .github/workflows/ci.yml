@@ -49,6 +49,9 @@ jobs:
       - name: Test Amazon affiliate URL integrity
         run: bun test src/lib/affiliate-url.test.ts
 
+      - name: Test affiliate disclosure and outbound link policy
+        run: bun test src/lib/affiliate-policy.test.ts
+
       - name: Test affiliate GA4 conversion event parameters
         run: bun test src/lib/affiliate-tracking.test.ts
 
