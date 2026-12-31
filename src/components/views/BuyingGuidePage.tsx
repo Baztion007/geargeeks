@@ -8,6 +8,7 @@ import { ProductCard } from '@/components/affiliate/ProductCard';
 import { StarRating } from '@/components/affiliate/RatingBar';
 import { getBuyingGuideBySlug } from '@/data/buying-guides';
 import { blogPosts } from '@/data/blog-posts';
+import { getRelatedBlogPostsForGuide } from '@/lib/content-clusters';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { getAuthorBySlug } from '@/data/authors';
 import { useRouterStore } from '@/lib/router';
@@ -209,36 +210,7 @@ export function BuyingGuidePage({ guideSlug }: BuyingGuidePageProps) {
     { title: 'Recorded specifications', rows: specificationComparisonRows },
   ].filter((group) => group.rows.length > 0);
 
-  const relatedArticleSlugs: Record<string, string[]> = {
-    'best-travel-gadgets-2026': [
-      'ultimate-travel-tech-packing-list-2026',
-      'how-to-choose-a-travel-power-bank',
-      'travel-adapter-vs-voltage-converter',
-    ],
-    'best-carry-on-luggage': [
-      'carry-on-luggage-size-guide',
-      'ultimate-travel-tech-packing-list-2026',
-    ],
-    'best-noise-cancelling-headphones': [
-      'wireless-earbuds-vs-headphones',
-      'wireless-headphones-buying-checklist',
-    ],
-    'sony-vs-bose-headphones': [
-      'wireless-earbuds-vs-headphones',
-      'wireless-headphones-buying-checklist',
-    ],
-    'how-to-choose-travel-backpack': [
-      'carry-on-luggage-size-guide',
-      'ultimate-travel-tech-packing-list-2026',
-    ],
-    'is-anker-worth-it': [
-      'how-to-choose-a-travel-power-bank',
-      'ultimate-travel-tech-packing-list-2026',
-    ],
-  };
-  const relatedArticles = (relatedArticleSlugs[guide.slug] || [])
-    .map((slug) => blogPosts.find((post) => post.slug === slug))
-    .filter((post): post is (typeof blogPosts)[number] => Boolean(post));
+  const relatedArticles = getRelatedBlogPostsForGuide(guide, blogPosts, products, 3);
 
   const typeConfig = guideTypeConfig[guide.guideType];
   const TypeIcon = typeConfig?.icon || BookOpen;

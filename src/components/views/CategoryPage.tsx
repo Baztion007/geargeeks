@@ -5,6 +5,7 @@ import { useDataStore, useEnsureData } from '@/lib/data-store';
 import { useRouterStore } from '@/lib/router';
 import { buyingGuides } from '@/data/buying-guides';
 import { getGuidesForCategory } from '@/lib/guide-discovery';
+import { getRelatedBlogPostsForCategory } from '@/lib/content-clusters';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { ProductCard } from '@/components/affiliate/ProductCard';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
@@ -142,12 +143,10 @@ export function CategoryPage({ categorySlug, initialCategory }: CategoryPageProp
   );
 
   // Match editorial articles to this category without arbitrary fallback links.
-  const categoryArticles = useMemo(() => {
-    return blogPosts
-      .filter((post) => post.category.toLowerCase() === category?.name.toLowerCase())
-      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-      .slice(0, 3);
-  }, [blogPosts, category?.name]);
+  const categoryArticles = useMemo(
+    () => category ? getRelatedBlogPostsForCategory(categorySlug, category.name, blogPosts, products, 4) : [],
+    [blogPosts, category, categorySlug, products]
+  );
 
   // Show only categories with a real shared brand or product-topic signal.
   const relatedCategories = useMemo(
