@@ -287,7 +287,7 @@ export function ComparePage() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium text-gray-900 dark:text-white line-clamp-1">{product.title}</p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">{product.category} · {product.rating.toFixed(1)}★</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{product.category} · {product.modelIdentifier || 'Model details not recorded'}</p>
                     </div>
                     <Plus size={16} className="text-amber-600 shrink-0" />
                   </button>
