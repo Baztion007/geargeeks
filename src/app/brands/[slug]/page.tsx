@@ -9,6 +9,7 @@ import type { Brand, Product } from '@/lib/types';
 import { BrandPage } from '@/components/views/BrandPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
+import { getSearchIndexableProducts, mergeCatalogueRecordsBySlug } from '@/lib/search-indexability';
 
 export const dynamicParams = true;
 
@@ -37,13 +38,24 @@ async function findBrand(slug: string) {
   ).find((brand) => brand.slug === slug);
 }
 
+async function hasIndexableBrandInventory(slug: string): Promise<boolean> {
+  if (slug === 'unknown') return false;
+  try {
+    const rows = await db.product.findMany();
+    const products = mergeCatalogueRecordsBySlug(staticProducts, rows as Product[]) as Product[];
+    return getSearchIndexableProducts(products).some((product) => product.brandSlug === slug);
+  } catch {
+    return getSearchIndexableProducts(staticProducts).some((product) => product.brandSlug === slug);
+  }
+}
+
 export function generateStaticParams() {
   return brands.map((brand) => ({ slug: brand.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const brand = await findBrand(slug);
+  const [brand, hasInventory] = await Promise.all([findBrand(slug), hasIndexableBrandInventory(slug)]);
   if (!brand) return { title: 'Brand Not Found', robots: { index: false, follow: false } };
   const name = textValue(brand.name, 'GearGeekz');
   const title = `${name} Products & Guides`;
@@ -52,6 +64,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const logo = textValue(brand.logo);
   return {
     title, description, alternates: { canonical: url },
+    robots: hasInventory ? undefined : { index: false, follow: true },
     openGraph: { type: 'website', title, description, url, images: logo ? [logo] : [] },
     twitter: { card: 'summary_large_image', title, description, images: logo ? [logo] : [] },
   };
