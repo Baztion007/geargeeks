@@ -36,6 +36,12 @@ export function ProductCard({ product, showAffiliate = true, hideDisclosure = fa
   const [imgLoading, setImgLoading] = useState(true);
   const [quickViewOpen, setQuickViewOpen] = useState(false);
 
+  // Clear stale image failure/loading state when a reused card receives new media.
+  React.useEffect(() => {
+    setImgError(false);
+    setImgLoading(true);
+  }, [product.image]);
+
   // Fix hydration mismatch - bookmark state from localStorage differs from SSR
   React.useEffect(() => { setMounted(true); }, []);
 
