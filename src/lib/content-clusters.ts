@@ -1,7 +1,7 @@
 import type { BlogPost, BuyingGuide, Category, Product } from '@/lib/types';
 
 function normalized(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\\s+/g, ' ');
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
 }
 function tagSet(values: string[]): Set<string> {
   return new Set(values.map(normalized).filter((value) => value.length > 1));
