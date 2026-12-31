@@ -863,7 +863,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
             merchant={product.merchant}
             productId={product.asin}
             productTitle={product.title}
-            customUrl={product.priceUrl || product.affiliateUrl || undefined}
+            customUrl={getProductCustomAffiliateUrl(product)}
             size="sm"
             className="shrink-0"
           />
