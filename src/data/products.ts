@@ -174,7 +174,7 @@ Interior features include mesh pockets, compression straps, and compatibility wi
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Organized packers', 'Frequent travelers', 'Couples sharing luggage'],
-    summary: 'Away\'s Packing Cubes Set is a standard four-piece organizer with a water-repellent nylon body and mesh tops. It is designed to fit inside Away luggage and is distinct from Away's separately sold Compression Packing Cubes.',
+    summary: 'Away\'s Packing Cubes Set is a standard four-piece organizer with a water-repellent nylon body and mesh tops. It is designed to fit inside Away luggage and is distinct from the separately sold Compression Packing Cubes.',
     fullReview: `Packing cubes are one of those travel accessories you don\'t realize you need until you try them. Away\'s set elevates the concept with premium materials and smart design touches that make a real difference on the road.
 
 The translucent mesh top panel allows contents to be viewed without opening each cube. The standard set does not have compression zippers. Away lists four different cube sizes and a combined set weight of 0.5 lb. Check the dimensions against your suitcase and packing style.
