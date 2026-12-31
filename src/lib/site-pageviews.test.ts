@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { buildSitePageView } from './site-pageviews';
+import { buildSitePageView, resolveTrackedPagePath } from './site-pageviews';
 
 describe('privacy-minimal site page views', () => {
   test('normalizes page paths and records UTM attribution', () => {
@@ -15,6 +15,12 @@ describe('privacy-minimal site page views', () => {
     expect(buildSitePageView('/admin-products', '', '', 'https://geargeekz.ridgepix.workers.dev')).toBeNull();
     expect(buildSitePageView('/api/affiliate/track', '', '', 'https://geargeekz.ridgepix.workers.dev')).toBeNull();
     expect(buildSitePageView('//evil.example', '', '', 'https://geargeekz.ridgepix.workers.dev')).toBeNull();
+  });
+  test('resolves crawlable paths and legacy hash routes consistently', () => {
+    expect(resolveTrackedPagePath('/products/travel-pack', '')).toBe('/products/travel-pack');
+    expect(resolveTrackedPagePath('/', '#/product/travel-pack')).toBe('/product/travel-pack');
+    expect(resolveTrackedPagePath('/', '#/search/private%20question')).toBe('/search');
+    expect(resolveTrackedPagePath('/', '#/admin')).toBe('/admin');
   });
   test('removes free-text search terms from tracked page paths', () => {
     expect(buildSitePageView('/search/private%20medical%20question', '', '', 'https://geargeekz.ridgepix.workers.dev')?.pagePath).toBe('/search');
