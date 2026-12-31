@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const image = textValue(category.image);
   return {
     title, description, alternates: { canonical: url },
-    robots: hasInventory ? undefined : { index: false, follow: true },
+    robots: hasInventory && textValue(category.description).length >= 40 ? undefined : { index: false, follow: true },
     openGraph: { type: 'website', title, description, url, images: image ? [image] : [] },
     twitter: { card: 'summary_large_image', title, description, images: image ? [image] : [] },
   };
