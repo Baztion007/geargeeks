@@ -26,20 +26,20 @@ export async function GET(request: NextRequest) {
     ]);
     const allProducts = mergeCatalogueRecordsBySlug(
       staticProducts,
-      productResult.status === 'fulfilled' ? productResult.value as Product[] : [],
+      productResult.status === 'fulfilled' ? productResult.value as unknown as Product[] : [],
     ) as Product[];
     const allCategories = mergeCatalogueRecordsBySlug(
       staticCategories,
-      categoryResult.status === 'fulfilled' ? categoryResult.value as Category[] : [],
+      categoryResult.status === 'fulfilled' ? categoryResult.value as unknown as Category[] : [],
     ) as Category[];
     const allBrands = mergeCatalogueRecordsBySlug(
       staticBrands,
-      brandResult.status === 'fulfilled' ? brandResult.value as Brand[] : [],
+      brandResult.status === 'fulfilled' ? brandResult.value as unknown as Brand[] : [],
     ) as Brand[];
     const catalogueBrands = buildCatalogueBrands(allBrands, allProducts);
     const allPosts = mergeCatalogueRecordsBySlug(
       staticPosts,
-      postResult.status === 'fulfilled' ? postResult.value as BlogPost[] : [],
+      postResult.status === 'fulfilled' ? postResult.value as unknown as BlogPost[] : [],
     ) as BlogPost[];
 
     return NextResponse.json(buildSearchIndexabilityReport({
