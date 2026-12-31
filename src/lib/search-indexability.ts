@@ -61,7 +61,7 @@ export function getProductIndexabilityReasons(product: Partial<Product>): string
   return reasons;
 }
 
-export function getSearchIndexableProducts(products: Product[]): Product[] {
+export function isSearchIndexableProduct(product: Partial<Product>): boolean {\n  return getProductIndexabilityReasons(product).length === 0;\n}\n\nexport function getSearchIndexableProducts(products: Product[]): Product[] {
   const result: Product[] = [];
   const slugs = new Set<string>();
   const identities = new Set<string>();
