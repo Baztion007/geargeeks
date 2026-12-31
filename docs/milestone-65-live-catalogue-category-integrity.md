@@ -5,6 +5,7 @@
 - Use live totals in both the Popular Categories cards and the full Browse All Categories grid.
 - Use the actual filtered product inventory count on each category hub hero, including database-backed category records.
 - Rename the product-card Quick View action to the clearer “Show product overview” label and accessible name so the action describes the product-information panel rather than implying a retailer purchase.
+- Add an authenticated admin product-table destination column that opens the same effective retailer URL selected by customer-facing CTA resolution, and clearly distinguishes resolved retailer destinations from Amazon title-search fallbacks.
 - Extend the catalogue category regression test to compare every published category total with the current bundled product records and ensure every product resolves to a real category.
 - Explicitly guard against exposing an empty Kitchen & Dining category until real products are assigned to it.
 
