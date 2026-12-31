@@ -809,7 +809,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
                     Source references have not yet been added to this product page. Verify model-specific details with the manufacturer before purchasing.
                   </p>
                 )}
-                {product.ratingMethod?.trim() && <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">Rating methodology: {product.ratingMethod}</p>}
+                {product.rating > 0 && product.ratingMethod?.trim() && <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">Rating methodology: {product.ratingMethod}</p>}
                 <div className="mt-3">
                   <EditorialIndependence />
                 </div>
