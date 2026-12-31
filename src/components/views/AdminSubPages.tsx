@@ -1221,6 +1221,15 @@ function ProductFormModal({ product, categories, brands, onClose, saving, setSav
     const prosArray = form.pros.split('\n').map((s) => s.trim()).filter(Boolean);
     const consArray = form.cons.split('\n').map((s) => s.trim()).filter(Boolean);
     const tagsArray = form.tags.split(',').map((s) => s.trim()).filter(Boolean);
+    const researchLines = form.researchSources.split('\\n').map((line) => line.trim()).filter(Boolean);
+    if (researchLines.some((line) => {
+      const parts = line.split('|').map((part) => part.trim());
+      return parts.length < 2 || !parts[0] || !parts[1];
+    })) {
+      setSaveError('Each research source line must include a descriptive label and an HTTPS URL, separated by |.');
+      setSaving(false);
+      return;
+    }
 
     // Find the category and brand names from slugs
     const categoryObj = categories.find((c) => c.slug === form.categorySlug);
@@ -1402,7 +1411,7 @@ function ProductFormModal({ product, categories, brands, onClose, saving, setSav
             <div className="space-y-3">
               <div><label className="text-xs text-gray-300 mb-1 block">Excerpt</label><textarea value={form.excerpt} onChange={(e) => setForm((f) => ({ ...f, excerpt: e.target.value }))} rows={2} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
               <div><label className="text-xs text-gray-300 mb-1 block">Summary</label><textarea value={form.summary} onChange={(e) => setForm((f) => ({ ...f, summary: e.target.value }))} rows={3} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
-              <div><label className="text-xs text-gray-300 mb-1 block">Full Review</label><textarea value={form.fullReview} onChange={(e) => setForm((f) => ({ ...f, fullReview: e.target.value }))} rows={6} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
+              <div><label className="text-xs text-gray-300 mb-1 block">Research Overview</label><textarea value={form.fullReview} onChange={(e) => setForm((f) => ({ ...f, fullReview: e.target.value }))} rows={6} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
               <div className="grid sm:grid-cols-2 gap-3">
                 <div><label className="text-xs text-gray-300 mb-1 block">Who Is It For</label><textarea value={form.whoIsItFor} onChange={(e) => setForm((f) => ({ ...f, whoIsItFor: e.target.value }))} rows={3} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
                 <div><label className="text-xs text-gray-300 mb-1 block">Who Should Skip</label><textarea value={form.whoShouldSkip} onChange={(e) => setForm((f) => ({ ...f, whoShouldSkip: e.target.value }))} rows={3} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
