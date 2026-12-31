@@ -4,7 +4,7 @@ import { escapeEmailHtml, sendContactNotification } from './contact-notification
 
 describe('contact notification formatting and delivery', () => {
   test('escapes every HTML-sensitive character', () => {
-    expect(escapeEmailHtml(\`A & B < "C" > 'D'\`)).toBe('A &amp; B &lt; &quot;C&quot; &gt; &#39;D&#39;');
+    expect(escapeEmailHtml("A & B < \"C\" > 'D'")).toBe('A &amp; B &lt; &quot;C&quot; &gt; &#39;D&#39;');
   });
 
   test('skips provider calls when configuration is incomplete', async () => {
