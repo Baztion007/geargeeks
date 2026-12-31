@@ -11,6 +11,14 @@ type ContactEmailConfig = {
   to?: string;
 };
 
+// Keep this injectable fetch contract structural: the DOM/Bun global fetch type
+// includes runtime-specific properties (such as preconnect) that test doubles
+// do not need to implement.
+type ContactNotificationFetcher = (
+  input: RequestInfo | URL,
+  init?: RequestInit,
+) => Promise<Response>;
+
 export function escapeEmailHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => {
     const entities: Record<string, string> = {
@@ -32,7 +40,7 @@ export function escapeEmailHtml(value: string): string {
 export async function sendContactNotification(
   input: ContactNotificationInput,
   config: ContactEmailConfig,
-  fetcher: typeof fetch = fetch,
+  fetcher: ContactNotificationFetcher = fetch,
 ): Promise<boolean> {
   const apiKey = config.apiKey?.trim();
   const from = config.from?.trim();
@@ -43,7 +51,7 @@ export async function sendContactNotification(
   const safeName = escapeEmailHtml(input.name);
   const safeEmail = escapeEmailHtml(input.email);
   const safeSubject = escapeEmailHtml(input.subject || 'No subject');
-  const safeMessage = escapeEmailHtml(input.message).replace(/\r?\n/g, '<br />');
+  const safeMessage = escapeEmailHtml(input.message).replace(/\\r?\\n/g, '<br />');
 
   const response = await fetcher('https://api.resend.com/emails', {
     method: 'POST',
@@ -66,7 +74,7 @@ export async function sendContactNotification(
         input.message,
         '',
         'Admin inbox: https://geargeekz.ridgepix.workers.dev/#/admin/messages',
-      ].join('\n'),
+      ].join('\\n'),
     }),
   });
 
