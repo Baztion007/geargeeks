@@ -293,7 +293,7 @@ export function GearFinderQuiz() {
           }
         })
         .catch(() => {
-          // LLM failed, keep local recommendations
+          // The local deterministic recommendations remain available if the explanation request fails.
         })
         .finally(() => {
           setLlmLoading(false);

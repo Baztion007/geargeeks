@@ -446,22 +446,11 @@ export function ComparePage() {
                             </Badge>
                           )}
                         </TableCell>
-                        {products.map((product, pIdx) => {
-                          const isWinner = false;
-                          const isLoser = false;
-                          return (
-                            <TableCell
-                              key={product!.slug}
-                              className={`text-sm min-w-[250px] md:min-w-0 ${isWinner ? 'text-emerald-700 dark:text-emerald-400 font-semibold bg-emerald-50/30 dark:bg-emerald-900/10' : isDifferent ? 'text-amber-800 dark:text-amber-300 font-medium' : 'text-gray-600 dark:text-gray-400'}`}
-                            >
-                              <div className="flex items-center gap-1.5">
-                                {isWinner && <CheckCircle className="w-3.5 h-3.5 text-emerald-500 shrink-0" />}
-                                {isLoser && winnerIdx !== null && <XCircle className="w-3.5 h-3.5 text-red-400 shrink-0 opacity-40" />}
-                                <span>{product!.features[key] ?? '—'}</span>
-                              </div>
-                            </TableCell>
-                          );
-                        })}
+                        {products.map((product) => (
+                            <TableCell key={product.slug} className={`text-sm min-w-[250px] md:min-w-0 ${isDifferent ? 'text-amber-800 dark:text-amber-300 font-medium' : 'text-gray-600 dark:text-gray-400'}`}>
+                            <span>{product.features[key] || 'Not recorded'}</span>
+                          </TableCell>
+                        ))}
                       </TableRow>
                     );
                   })}
@@ -495,22 +484,11 @@ export function ComparePage() {
                             </Badge>
                           )}
                         </TableCell>
-                        {products.map((product, pIdx) => {
-                          const isWinner = false;
-                          const isLoser = false;
-                          return (
-                            <TableCell
-                              key={product!.slug}
-                              className={`text-sm min-w-[250px] md:min-w-0 ${isWinner ? 'text-emerald-700 dark:text-emerald-400 font-semibold bg-emerald-50/30 dark:bg-emerald-900/10' : isDifferent ? 'text-amber-800 dark:text-amber-300 font-medium' : 'text-gray-600 dark:text-gray-400'}`}
-                            >
-                              <div className="flex items-center gap-1.5">
-                                {isWinner && <CheckCircle className="w-3.5 h-3.5 text-emerald-500 shrink-0" />}
-                                {isLoser && winnerIdx !== null && <XCircle className="w-3.5 h-3.5 text-red-400 shrink-0 opacity-40" />}
-                                <span>{product!.specifications[key] ?? '—'}</span>
-                              </div>
-                            </TableCell>
-                          );
-                        })}
+                        {products.map((product) => (
+                            <TableCell key={product.slug} className={`text-sm min-w-[250px] md:min-w-0 ${isDifferent ? 'text-amber-800 dark:text-amber-300 font-medium' : 'text-gray-600 dark:text-gray-400'}`}>
+                            <span>{product.specifications[key] || 'Not recorded'}</span>
+                          </TableCell>
+                        ))}
                       </TableRow>
                     );
                   })}
