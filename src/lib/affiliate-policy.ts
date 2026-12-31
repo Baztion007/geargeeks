@@ -44,7 +44,7 @@ export function isValidAffiliateMerchantUpdate(merchantId: unknown, updates: unk
     if (key === 'affiliateTag' && (typeof value !== 'string' || !/^[A-Za-z0-9_-]{1,120}$/.test(value))) return false;
     if (key === 'baseUrl' && (typeof value !== 'string' || !isSafeHttpsUrl(value, hosts))) return false;
     if (key === 'urlTemplate') {
-      if (typeof value !== 'string' || value.length > 500) return false;
+      if (typeof value !== 'string' || value.length > 500 || !value.includes('{productId}')) return false;
       const resolved = value.replace('{productId}', 'TESTPRODUCT123').replace('{tag}', 'test-tag');
       if (/[{}]/.test(resolved) || !isSafeHttpsUrl(resolved, hosts)) return false;
     }
