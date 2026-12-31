@@ -30,7 +30,7 @@ async function findCategory(slug: string) {
 async function hasIndexableCategoryInventory(slug: string): Promise<boolean> {
   try {
     const rows = await db.product.findMany();
-    const products = mergeCatalogueRecordsBySlug(staticProducts, rows as Product[]) as Product[];
+    const products = mergeCatalogueRecordsBySlug(staticProducts, rows as unknown as Product[]) as Product[];
     return getSearchIndexableProducts(products).some((product) => product.categorySlug === slug);
   } catch {
     return getSearchIndexableProducts(staticProducts).some((product) => product.categorySlug === slug);
