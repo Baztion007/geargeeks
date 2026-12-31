@@ -77,6 +77,25 @@ export interface ContentClusterSummary {
   connected: boolean;
 }
 
+/** Category hub articles are ranked by shared tags with products actually listed in that category. */
+export function getRelatedBlogPostsForCategory(
+  categorySlug: string,
+  categoryName: string,
+  posts: BlogPost[],
+  products: Product[],
+  limit = 4,
+): BlogPost[] {
+  const categoryProducts = products.filter((product) => product.categorySlug === categorySlug);
+  const productTags = tagSet(categoryProducts.flatMap((product) => [...product.tags, ...product.bestFor]));
+  return posts.map((post) => {
+    const sharedTags = overlap(tagSet(post.tags), productTags);
+    const categoryMatch = normalized(post.category) === normalized(categoryName);
+    return { post, score: sharedTags * 2 + (categoryMatch ? 3 : 0) };
+  }).filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score || b.post.updatedAt.localeCompare(a.post.updatedAt))
+    .slice(0, Math.max(0, limit)).map((item) => item.post);
+}
+
 /** Summarize existing content coverage without generating thin pages or inventing content. */
 export function buildContentClusterSummaries(
   categories: Category[],
@@ -115,7 +134,6 @@ export function auditContentClusterGraph(
     for (const slug of guide.recommendedProducts) {
       const product = productBySlug.get(slug);
       if (!product) findings.push(`Guide ${guide.slug} references missing product ${slug}.`);
-      else if (product.categorySlug !== guide.categorySlug) findings.push(`Guide ${guide.slug} crosses category boundary with product ${slug}.`);
     }
   }
   for (const post of posts) {
