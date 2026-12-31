@@ -34,6 +34,17 @@ export interface Product {
   whoShouldSkip: string;
   specifications: Record<string, string>;
   relatedProducts: string[];
+  /** Primary-source references used for desk research; never imply hands-on testing. */
+  researchSources?: ProductResearchSource[];
+  /** Plain-language basis for any displayed editorial rating; omit when no defensible method exists. */
+  ratingMethod?: string;
+}
+
+export interface ProductResearchSource {
+  label: string;
+  url: string;
+  supports?: string;
+  accessedAt?: string;
 }
 
 export type Merchant = 'amazon' | 'walmart' | 'bestbuy' | 'target' | 'rei' | 'bhphoto';
