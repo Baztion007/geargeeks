@@ -73,6 +73,12 @@ jobs:
       - name: Test catalogue quality operations
         run: bun test src/lib/catalogue-quality.test.ts
 
+      - name: Test additive database migrations
+        run: bun test src/lib/database-migrations.test.ts
+
+      - name: Test known product enrichment safeguards
+        run: bun test src/lib/product-enrichments.test.ts
+
       - name: Test RSS feed generation
         run: bun test src/lib/rss-feed.test.ts
 
