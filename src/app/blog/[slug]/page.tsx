@@ -19,7 +19,7 @@ async function findBlogPost(slug: string) {
   const fallback = getBlogPostBySlug(slug);
   try {
     const record = await db.blogPost.findUnique({ where: { slug } });
-    if (record) return { ...fallback, ...record };
+    if (record) return { ...(fallback ?? {}), ...record } as unknown as BlogPost;
   } catch {
     // The API initializes the blog table; static editorial pages remain available on DB errors.
   }
