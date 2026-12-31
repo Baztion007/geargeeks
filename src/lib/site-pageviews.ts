@@ -10,6 +10,14 @@ export interface SitePageView {
   utmContent: string;
 }
 
+/** Resolve crawlable and legacy hash-router locations to a stable, privacy-safe path. */
+export function resolveTrackedPagePath(pathname: string, hash: string): string | null {
+  const route = hash.replace(/^#\/?/, '');
+  if (!route) return normalizeAnalyticsPagePath(pathname);
+  const hashPath = '/' + route;
+  return normalizeAnalyticsPagePath(hashPath.startsWith('/search/') ? '/search' : hashPath);
+}
+
 /** Build a privacy-minimal page-view event: no IP, cookie, user ID, full referrer URL or search text. */
 export function buildSitePageView(pagePath: unknown, search: string, referrer: string, siteOrigin: string): SitePageView | null {
   if (typeof pagePath !== 'string') return null;
