@@ -470,7 +470,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
       {/* 2. Product Header - Image Gallery + Details */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         {/* Image Gallery */}
-        <ImageGallery gallery={product.gallery} title={product.title} />
+        <ImageGallery key={product.slug} gallery={product.gallery} title={product.title} />
 
         {/* Product Details */}
         <div className="flex flex-col justify-center">
