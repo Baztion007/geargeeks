@@ -27,7 +27,7 @@ describe('analytics event validation', () => {
   });
 
   test('strips control characters and bounds campaign tags', () => {
-    expect(normalizeAnalyticsTag('  Pinterest\\u0000 ')).toBe('Pinterest');
+    expect(normalizeAnalyticsTag('  Pinterest' + String.fromCharCode(0) + ' ')).toBe('Pinterest');
     expect(normalizeAnalyticsTag('x'.repeat(140))).toHaveLength(120);
     expect(normalizeAnalyticsTag(null)).toBe('');
   });
