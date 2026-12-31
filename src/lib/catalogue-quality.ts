@@ -2,7 +2,9 @@ import { isAllowedAmazonAffiliateUrl, needsAmazonDestinationReview } from '@/lib
 
 export interface CatalogueProductRecord {
   id?: string; slug: string; title: string; categorySlug: string; brandSlug: string; merchant: string;
-  excerpt?: string; features?: string[]; pros?: string[]; cons?: string[]; tags?: string[];
+  excerpt?: string; summary?: string; fullReview?: string; whoIsItFor?: string; whoShouldSkip?: string;
+  features?: string[] | Record<string, string>; specifications?: Record<string, string>;
+  pros?: string[]; cons?: string[]; tags?: string[];
   asin?: string; affiliateUrl?: string; priceUrl?: string; rating?: number;
   ratingBreakdown?: Record<string, number>; image?: string; gallery?: string[];
   relatedProducts?: string[];
@@ -64,7 +66,13 @@ export function buildCatalogueQualityReport(input: {
     }
     if (!product.excerpt?.trim()) add('missing-excerpt', 'warning', 'product', slug, 'Add a concise product summary to support useful product-page content and search snippets.');
     else if (product.excerpt.trim().length < 40) add('short-excerpt', 'warning', 'product', slug, 'Product summary is under 40 characters; add useful context rather than keyword repetition.');
-    if (!product.features?.some((value) => value.trim())) add('missing-features', 'warning', 'product', slug, 'Add meaningful product features to make the overview useful.');
+    const featureValues = Array.isArray(product.features) ? product.features : Object.values(product.features ?? {});
+    if (!featureValues.some((value) => typeof value === 'string' && value.trim())) add('missing-features', 'warning', 'product', slug, 'Add meaningful product features to make the overview useful.');
+    if (!product.summary?.trim()) add('missing-summary', 'warning', 'product', slug, 'Add a concise research summary so shoppers can understand the product at a glance.');
+    if (!product.fullReview?.trim()) add('missing-research-body', 'warning', 'product', slug, 'Add the research overview or remove the product from editorial discovery until it is ready.');
+    if (!product.whoIsItFor?.trim() || !product.whoShouldSkip?.trim()) add('missing-audience-guidance', 'warning', 'product', slug, 'Explain who the product may suit and who should consider another option.');
+    if (!Object.values(product.specifications ?? {}).some((value) => typeof value === 'string' && value.trim())) add('missing-specifications', 'warning', 'product', slug, 'Add model-specific specifications or clearly state when details are unavailable.');
+    if (!product.gallery?.some((value) => typeof value === 'string' && value.trim())) add('missing-gallery', 'warning', 'product', slug, 'Add at least one usable gallery image reference.');
     if (!product.pros?.some((value) => value.trim())) add('missing-pros', 'warning', 'product', slug, 'Add evidence-based strengths or remove the empty pros section.');
     if (!product.cons?.some((value) => value.trim())) add('missing-cons', 'warning', 'product', slug, 'Add balanced limitations or remove the empty cons section.');
     const tagValues = (product.tags ?? []).map(normalize).filter(Boolean);
