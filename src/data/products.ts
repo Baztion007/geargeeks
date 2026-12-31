@@ -21,7 +21,7 @@ export const products: Product[] = [
       'Wheels': '4 Multi-directional Spinners',
       'Handle': 'Telescoping Push-Button',
       'TSA Lock': 'Yes — Built-in',
-      'Capacity': '21.8" x 15.5" x 9.2"',
+      'Dimensions': '23" x 15" x 9.8"',
       'Weight': '6.5 lbs',
     },
     pros: [
@@ -47,8 +47,8 @@ export const products: Product[] = [
     authorSlug: 'alex-rivera',
     reviewStatus: 'verified',
     bestFor: ['Frequent flyers', 'Weekend travelers', 'Overhead bin compliance'],
-    summary: 'The Samsonite Freeform Carry-On is an option to compare if you want a lightweight spinner with a polycarbonate shell and dimensions designed for carry-on use. The listed features include a polycarbonate shell and four multi-directional spinner wheels.',
-    fullReview: `The Samsonite Freeform is a testament to Samsonite's century-long expertise in luggage design. The product listing identifies a polycarbonate shell and a lightweight design. Actual durability depends on handling, load, and product condition; consult current manufacturer documentation and owner feedback.
+    summary: 'The Samsonite Freeform Carry-On is an option to compare if you want a lightweight spinner with a polypropylene shell and dimensions designed for carry-on use. The listed features include a polycarbonate shell and four multi-directional spinner wheels.',
+    fullReview: `The Samsonite Freeform is a testament to Samsonite's century-long expertise in luggage design. The product listing identifies a polypropylene shell and a lightweight design. Actual durability depends on handling, load, and product condition; consult current manufacturer documentation and owner feedback.
 
 The four multi-directional spinner wheels are designed for smooth movement. Their real-world performance can vary by surface, load, and product condition, so buyers should consult current owner feedback and product documentation. The telescoping handle extends to two positions, accommodating travelers of different heights, buyers should check current owner feedback for comments about handle movement.
 
@@ -58,8 +58,8 @@ Interior organization includes a divider panel with zippered pockets and cross-s
     specifications: {
       'Brand': 'Samsonite',
       'Model': 'Freeform',
-      'Material': 'Polycarbonate',
-      'Dimensions': '21.8" x 15.5" x 9.2"',
+      'Material': 'Polypropylene',
+      'Dimensions': '23" x 15" x 9.8"',
       'Weight': '6.5 lbs',
       'Warranty': '10-Year Limited',
     },
@@ -914,7 +914,7 @@ The Q1 Pro supports Bluetooth, 2.4GHz wireless, and USB-C connectivity, plus QMK
     brandSlug: 'uplift',
     features: {
       'Motors': 'Dual (Quiet, 3-Stage)',
-      'Height Range': '25.3" – 50.9"',
+      'Height Range': '24.3" – 49.9"',
       'Weight Capacity': '355 lbs',
       'Memory Presets': '4 Positions',
       'Desktop Options': '30+ Finishes and Sizes',
@@ -955,7 +955,7 @@ Uplift offers over 30 desktop options in various materials, sizes, and colors. T
       'Brand': 'Uplift',
       'Model': 'V2',
       'Motors': 'Dual 3-Stage',
-      'Height Range': '25.3" – 50.9"',
+      'Height Range': '24.3" – 49.9"',
       'Weight Capacity': '355 lbs',
       'Presets': '4',
       'Frame Warranty': '15 Year',
@@ -1138,11 +1138,7 @@ Cable management is integrated directly into the arm, with channels that route y
     reviewStatus: 'updated',
     bestFor: ['Fitness enthusiasts', 'Runners and cyclists', 'Sleep optimization seekers'],
     summary: 'The Garmin Venu 3 (45 mm) combines an AMOLED display, fitness and wellness features, 5 ATM water rating and manufacturer-stated battery estimates. Battery life varies by settings: always-on display and GPS use reduce the maximum smartwatch-mode estimate.',
-    fullReview: `Garmin has always led in fitness tracking, but the Venu 3 finally pairs that expertise with a display that rivals the Apple Watch. The 1.4" AMOLED screen is vibrant and crisp, with an always-on mode that doesn\'t destroy battery life. In fact, the 14-day battery life in smartwatch mode (26 hours with GPS) puts every other smartwatch to shame.
-
-Garmin lists an optical heart-rate sensor, GPS features, multiple activity profiles, Sleep Coach, and nap detection for the Venu 3. Sensor readings and GPS results can vary by wearer, activity, settings, and environment; they are not a substitute for medical-grade measurements.
-
-Garmin\'s Body Battery metric — which estimates your energy reserves based on sleep, stress, and activity — remains one of the most useful wellness features on any wearable. It\'s remarkably accurate at predicting when you should push hard and when you should rest.`,
+    fullReview: `The Venu 3 has a 1.4-inch AMOLED display, built-in speaker and microphone, a 5 ATM water rating and multiple health and fitness tracking features. Garmin lists up to 14 days in smartwatch mode, up to 5 days with always-on display, and up to 26 hours in GPS-only mode. These are manufacturer maximum estimates; actual runtime varies with settings and usage.`,
     whoIsItFor: 'Fitness enthusiasts comparing health and activity tracking features. Runners, cyclists, and swimmers who need reliable GPS and multi-sport support. Anyone who values long battery life over third-party apps.',
     whoShouldSkip: 'People who want a full smartwatch experience with apps, messaging, and cellular. iPhone users who are deeply embedded in the Apple ecosystem. Those who find Garmin\'s interface unintuitive.',
     specifications: {
@@ -1409,7 +1405,7 @@ The 1,000-gallon capacity means this will last the average person years of occas
       'Filter': '0.2 Micron Hollow Fiber',
       'Capacity': '1,000 Gallons',
       'Bacteria Removal': '99.9999%',
-      'Weight': '2 oz',
+      'Weight': '1.6 oz (46 g)',
       'Shelf Life': '5 Years',
     },
     modelIdentifier: "LSRF017",
@@ -1472,11 +1468,11 @@ The manufacturer-stated IP67 rating describes dust protection and defined immers
     specifications: {
       'Brand': 'JBL',
       'Model': 'Charge 5',
-      'Output': '30W RMS',
+      'Output': '40W total (30W woofer + 10W tweeter)',
       'Battery': '20 Hours',
       'Waterproof': 'IP67',
       'Power Bank': '7,500 mAh',
-      'Weight': '2.1 lbs',
+      'Weight': '2.11 lbs (0.96 kg)',
     },
     modelIdentifier: "Charge 5",
     researchSources: [{ label: "JBL Philippines — Charge 5 specifications", url: "https://www.jbl.com.ph/bluetooth-portables/CHARGE5-.html", supports: "Official Charge 5 40 W total output (30 W woofer plus 10 W tweeter), 20-hour stated playback, IP67 rating, 27 Wh battery and 0.96 kg weight.", accessedAt: '2026-12-31', sourceType: "manufacturer" }],
@@ -1566,7 +1562,7 @@ The adjustable ANC is good but not class-leading. It effectively reduces low-fre
       'Handle': 'Telescopic Aluminum (4 Heights)',
       'TSA Lock': 'Yes — Built-in',
       'Interior': 'Antibacterial Microfiber Lining',
-      'Dimensions': '22.3" x 14.7" x 9.8"',
+      'Dimensions': '23" x 15" x 9.5" (including wheels and fixed handles)',
     },
     pros: [
       'Sleek, minimalist design with premium feel',
@@ -1605,7 +1601,7 @@ The interior is where Monos differentiates itself. The interior includes a micro
       'Material': 'Aerospace-Grade Polycarbonate',
       'Wheels': 'Hinomoto Spinners',
       'Interior': 'Antibacterial Microfiber',
-      'Dimensions': '22.3" x 14.7" x 9.8"',
+      'Dimensions': '23" x 15" x 9.5" (including wheels and fixed handles)',
       'Weight': '6.90 lbs (3.13 kg)',
     },
     modelIdentifier: "Carry-On Plus",
