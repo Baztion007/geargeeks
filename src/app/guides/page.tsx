@@ -1,8 +1,8 @@
+import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import { GuidesPage } from '@/components/views/GuidesPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 
-const SITE_URL = 'https://geargeekz.ridgepix.workers.dev';
 
 export const metadata: Metadata = {
   title: { absolute: 'Buying Guides | GearGeekz' },
