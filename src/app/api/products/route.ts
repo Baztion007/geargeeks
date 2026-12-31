@@ -215,6 +215,8 @@ export async function POST(req: NextRequest) {
         whoShouldSkip: String(stringified.whoShouldSkip ?? ''),
         specifications: String(stringified.specifications || '{}'),
         relatedProducts: String(stringified.relatedProducts || '[]'),
+        researchSources: String(stringified.researchSources || '[]'),
+        ratingMethod: String(stringified.ratingMethod ?? ''),
         publishedAt: typeof body.publishedAt === 'string' ? new Date(body.publishedAt).toISOString() : undefined,
       },
     });
