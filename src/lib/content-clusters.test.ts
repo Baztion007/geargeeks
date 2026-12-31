@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import type { BlogPost, BuyingGuide, Category, Product } from '@/lib/types';
-import { auditContentClusterGraph, buildContentClusterSummaries, getRelatedBlogPostsForGuide, getRelatedBlogPostsForProduct, getRelatedGuidesForBlogPost } from './content-clusters';
+import { auditContentClusterGraph, buildContentClusterSummaries, getRelatedBlogPostsForCategory, getRelatedBlogPostsForGuide, getRelatedBlogPostsForProduct, getRelatedGuidesForBlogPost } from './content-clusters';
 
 const category: Category = { id: '1', slug: 'travel-gear', name: 'Travel Gear', description: 'Travel', image: '', productCount: 1 };
 const product: Product = {
@@ -34,6 +34,10 @@ describe('organic content cluster graph', () => {
   test('links products to category and tag-matched articles', () => {
     expect(getRelatedBlogPostsForProduct(product, [post()]).map((item) => item.slug)).toEqual(['packing-list']);
     expect(getRelatedBlogPostsForProduct(product, [post({ category: 'Audio', tags: ['microphone'] })])).toEqual([]);
+  });
+  test('category hubs surface articles with category or product-tag relevance', () => {
+    expect(getRelatedBlogPostsForCategory('travel-gear', 'Travel Gear', [post()], [product()]).map((item) => item.slug)).toEqual(['packing-list']);
+    expect(getRelatedBlogPostsForCategory('audio', 'Audio', [post({ category: 'Audio', tags: ['microphone'] })], [product()])).toHaveLength(1);
   });
   test('summarizes coverage and detects disconnected category references', () => {
     const summaries = buildContentClusterSummaries([category], [product], [guide], [post()]);
