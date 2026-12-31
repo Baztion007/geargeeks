@@ -23,6 +23,7 @@ import { categories } from '@/data/categories';
 import { brands } from '@/data/brands';
 import { products } from '@/data/products';
 import { blogPosts } from '@/data/blog-posts';
+import { applyDatabaseMigrations } from '@/lib/database-migrations';
 
 // Track whether auto-seed has been fully completed (all entity types present)
 let _autoSeedCompleted = false;
@@ -617,6 +618,12 @@ async function runAutoSeed(): Promise<void> {
     }
     console.log('[auto-seed] Tables created successfully');
 
+    // Upgrade older existing tables before inserting records that use newer columns.
+    const migrations = await applyDatabaseMigrations((sql) => db.$executeRawUnsafe(sql));
+    if (migrations.errors.length) throw new Error('Database migrations incomplete: ' + migrations.errors.join('; '));
+    if (migrations.applied.length) console.log('[auto-seed] Applied schema migrations:', migrations.applied);
+    if (migrations.skipped.length) console.log('[auto-seed] Existing schema columns verified:', migrations.skipped.length);
+
     // Step 2: Seed each entity type individually (only if missing rows)
     // This is the key fix: each type is checked separately, so if products
     // were partially seeded or blog posts failed, we'll seed the missing ones.
@@ -691,7 +698,14 @@ export async function ensureSeeded(): Promise<void> {
   }
 
   if (!counts.needsAnySeeding) {
-    // All entity types have data
+    // Existing populated databases still need additive schema upgrades after a new release.
+    const migrations = await applyDatabaseMigrations((sql) => db.$executeRawUnsafe(sql));
+    if (migrations.errors.length) {
+      _lastAutoSeedError = 'Database migrations incomplete: ' + migrations.errors.join('; ');
+      console.error('[auto-seed] Schema migration failed; will retry:', _lastAutoSeedError);
+      return;
+    }
+    if (migrations.applied.length) console.log('[auto-seed] Applied schema migrations:', migrations.applied);
     _autoSeedCompleted = true;
     _lastAutoSeedError = null;
     return;
