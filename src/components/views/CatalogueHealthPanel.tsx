@@ -28,6 +28,15 @@ const ISSUE_LABELS: Record<string, string> = {
   'missing-audience-guidance': 'Missing buyer suitability guidance',
   'missing-specifications': 'Missing product specifications',
   'missing-gallery': 'Missing product gallery image',
+  'missing-research-sources': 'No product research sources recorded',
+  'limited-research-sources': 'Research needs independent corroboration',
+  'research-source-missing-label': 'Research source needs a label',
+  'research-source-invalid-url': 'Research source URL is invalid',
+  'duplicate-research-source': 'Duplicate research source',
+  'research-source-no-claim-context': 'Research source needs claim context',
+  'research-source-invalid-access-date': 'Research source access date is invalid',
+  'rating-method-undocumented': 'Product rating has no documented method',
+  'unsupported-hands-on-testing-claim': 'Copy implies unsupported hands-on testing',
 };
 const labelForCode = (code: string) => ISSUE_LABELS[code] ?? code.replace(/-/g, ' ').replace(/^./, (letter) => letter.toUpperCase());
 const csvCell = (value: string) => `"${value.replace(/"/g, '""')}"`;
@@ -80,7 +89,7 @@ export function CatalogueHealthPanel() {
       <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
         <div>
           <CardTitle className="text-base text-white flex items-center gap-2"><ShieldCheck size={17} className="text-amber-400" /> Catalogue health & remediation</CardTitle>
-          <p className="text-xs text-gray-400 mt-1">Live checks for catalogue integrity, images, taxonomy and effective affiliate destinations.</p>
+          <p className="text-xs text-gray-400 mt-1">Live checks for catalogue integrity, research evidence, rating methodology, images, taxonomy and effective affiliate destinations.</p>
         </div>
         <Button variant="outline" size="sm" onClick={() => void refresh()} disabled={loading} className="border-gray-700 text-gray-300">
           <RefreshCw size={13} className={loading ? 'mr-1 animate-spin' : 'mr-1'} /> Refresh

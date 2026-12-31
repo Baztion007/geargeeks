@@ -1,4 +1,5 @@
 import { isAllowedAmazonAffiliateUrl, isUsableAmazonAsin, needsAmazonDestinationReview } from '@/lib/affiliate';
+import { auditProductResearch, type ProductResearchSource } from '@/lib/product-research-evidence';
 
 export interface CatalogueProductRecord {
   id?: string; slug: string; title: string; categorySlug: string; brandSlug: string; merchant: string;
@@ -7,7 +8,7 @@ export interface CatalogueProductRecord {
   pros?: string[]; cons?: string[]; tags?: string[];
   asin?: string; affiliateUrl?: string; priceUrl?: string; rating?: number;
   ratingBreakdown?: Record<string, number>; image?: string; gallery?: string[];
-  relatedProducts?: string[];
+  relatedProducts?: string[]; researchSources?: ProductResearchSource[]; ratingMethod?: string;
 }
 export interface CatalogueCategoryRecord { slug: string; name: string; productCount?: number; image?: string; }
 export interface CatalogueBrandRecord { slug: string; name: string; categories?: string[]; productCount?: number; logo?: string; }
@@ -90,6 +91,7 @@ export function buildCatalogueQualityReport(input: {
     brandCounts.set(product.brandSlug, (brandCounts.get(product.brandSlug) ?? 0) + 1);
 
     if (!['amazon', 'walmart', 'bestbuy', 'target', 'rei', 'bhphoto'].includes(product.merchant)) add('unknown-merchant', 'error', 'product', slug, `Merchant "${product.merchant || '(empty)'}" is not supported by the affiliate configuration.`);
+    for (const finding of auditProductResearch({ ...product, slug })) add(finding.code, finding.severity, 'product', slug, finding.message);
     if (product.merchant === 'amazon' && needsAmazonDestinationReview(product)) add('amazon-search-fallback', 'warning', 'product', slug, 'The effective Amazon CTA uses a title search; verify the exact product and variant before replacing it with a product link.');
     if (product.merchant === 'amazon' && [product.affiliateUrl, product.priceUrl].some((value) => !!value?.trim() && !isAllowedAmazonAffiliateUrl(value.trim()))) add('invalid-affiliate-url', 'error', 'product', slug, 'Saved Amazon destination is not an approved HTTPS Amazon or Amazon short-link URL.');
     if (product.merchant === 'amazon' && product.asin?.trim() && !isUsableAmazonAsin(product.asin)) add('invalid-asin', 'error', 'product', slug, 'Amazon identifier is malformed or contains a placeholder marker; remove it until the exact product identifier is verified.');

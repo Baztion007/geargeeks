@@ -5,9 +5,10 @@ import { requireAdminSession } from '@/lib/require-admin-session';
 import { enrichKnownProduct } from '@/lib/product-enrichments';
 import type { Product } from '@/lib/types';
 import { parsePaginationParams } from '@/lib/api-pagination';
+import { auditProductResearch, type ProductResearchSource } from '@/lib/product-research-evidence';
 
 // JSON string fields that need parsing when reading from DB
-const JSON_ARRAY_FIELDS = ['gallery', 'pros', 'cons', 'tags', 'bestFor', 'relatedProducts'] as const;
+const JSON_ARRAY_FIELDS = ['gallery', 'pros', 'cons', 'tags', 'bestFor', 'relatedProducts', 'researchSources'] as const;
 const JSON_OBJECT_FIELDS = ['features', 'ratingBreakdown', 'specifications'] as const;
 
 function parseProduct(raw: Record<string, unknown>) {
@@ -42,6 +43,28 @@ function parseProduct(raw: Record<string, unknown>) {
   }
 
   return parsed;
+}
+
+function researchIntegrityError(record: Record<string, unknown>): string | null {
+  const rawSources = record.researchSources;
+  if (rawSources !== undefined && (!Array.isArray(rawSources) || rawSources.some((source) =>
+    !source || typeof source !== 'object' || Array.isArray(source) ||
+    typeof (source as Record<string, unknown>).label !== 'string' ||
+    typeof (source as Record<string, unknown>).url !== 'string' ||
+    ((source as Record<string, unknown>).supports !== undefined && typeof (source as Record<string, unknown>).supports !== 'string') ||
+    ((source as Record<string, unknown>).accessedAt !== undefined && typeof (source as Record<string, unknown>).accessedAt !== 'string')
+  ))) return 'Research sources must be an array of labelled HTTPS source records.';
+  const findings = auditProductResearch({
+    slug: String(record.slug ?? ''),
+    title: String(record.title ?? ''),
+    excerpt: String(record.excerpt ?? ''),
+    summary: String(record.summary ?? ''),
+    fullReview: String(record.fullReview ?? ''),
+    researchSources: Array.isArray(rawSources) ? rawSources as ProductResearchSource[] : [],
+    rating: Number(record.rating ?? 0),
+    ratingMethod: String(record.ratingMethod ?? ''),
+  });
+  return findings.find((finding) => finding.severity === 'error')?.message ?? null;
 }
 
 function stringifyProduct(data: Record<string, unknown>) {
@@ -168,6 +191,8 @@ export async function POST(req: NextRequest) {
 
   try {
     const body = await req.json();
+    const researchError = researchIntegrityError(body as Record<string, unknown>);
+    if (researchError) return NextResponse.json({ error: researchError }, { status: 400 });
 
     // Validate required fields
     const requiredFields = ['slug', 'title', 'image', 'excerpt', 'category', 'categorySlug', 'brand', 'brandSlug'];
@@ -215,6 +240,8 @@ export async function POST(req: NextRequest) {
         whoShouldSkip: String(stringified.whoShouldSkip ?? ''),
         specifications: String(stringified.specifications || '{}'),
         relatedProducts: String(stringified.relatedProducts || '[]'),
+        researchSources: String(stringified.researchSources || '[]'),
+        ratingMethod: String(stringified.ratingMethod ?? ''),
         publishedAt: typeof body.publishedAt === 'string' ? new Date(body.publishedAt).toISOString() : undefined,
       },
     });
@@ -244,6 +271,8 @@ export async function PATCH(req: NextRequest) {
     if (!existing) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
+    const researchError = researchIntegrityError({ ...(existing as Record<string, unknown>), ...updates, slug });
+    if (researchError) return NextResponse.json({ error: researchError }, { status: 400 });
 
     const stringified = stringifyProduct(updates);
 
@@ -254,7 +283,7 @@ export async function PATCH(req: NextRequest) {
       'subcategory', 'brand', 'brandSlug', 'features', 'pros', 'cons',
       'rating', 'ratingBreakdown', 'asin', 'merchant', 'affiliateUrl', 'priceUrl',
       'tags', 'authorSlug', 'reviewStatus', 'bestFor', 'summary', 'fullReview',
-      'whoIsItFor', 'whoShouldSkip', 'specifications', 'relatedProducts',
+      'whoIsItFor', 'whoShouldSkip', 'specifications', 'relatedProducts', 'researchSources', 'ratingMethod',
     ];
 
     for (const field of allowedFields) {

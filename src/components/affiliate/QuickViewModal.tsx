@@ -89,7 +89,7 @@ export function QuickViewModal({ productSlug, isOpen, onClose }: QuickViewModalP
             </h2>
 
             {/* Star Rating + Rating Number */}
-            <StarRating rating={product.rating} size="sm" showValue />
+            {product.rating > 0 && product.ratingMethod?.trim() ? <StarRating rating={product.rating} size="sm" showValue /> : <p className="text-xs text-gray-500">{product.rating > 0 ? "Rating hidden — no documented methodology" : "No editorial rating"}</p>}
 
             {/* Best For Tags */}
             {product.bestFor && product.bestFor.length > 0 && (

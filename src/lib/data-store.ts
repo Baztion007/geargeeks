@@ -156,6 +156,8 @@ function parseProduct(raw: Record<string, unknown>): Product {
     whoShouldSkip: String(raw.whoShouldSkip ?? ''),
     specifications: parseJsonObj(raw.specifications),
     relatedProducts: parseJsonArray(raw.relatedProducts),
+    researchSources: parseResearchSources(raw.researchSources),
+    ratingMethod: String(raw.ratingMethod ?? ''),
   };
 }
 
@@ -183,6 +185,18 @@ function parseBrand(raw: Record<string, unknown>): Brand {
     categories: parseJsonArray(raw.categories),
     productCount: Number(raw.productCount ?? 0),
   };
+}
+
+function parseResearchSources(val: unknown): Product['researchSources'] {
+  let sources = val;
+  if (typeof sources === 'string') {
+    try { sources = JSON.parse(sources || '[]'); } catch { return []; }
+  }
+  if (!Array.isArray(sources)) return [];
+  return sources
+    .filter((source): source is Record<string, unknown> => !!source && typeof source === 'object')
+    .map((source) => ({ label: String(source.label ?? ''), url: String(source.url ?? ''), supports: String(source.supports ?? ''), accessedAt: String(source.accessedAt ?? '') }))
+    .filter((source) => source.label.trim().length > 0 && source.url.trim().length > 0);
 }
 
 function parseBlogSources(val: unknown): { label: string; url: string }[] {

@@ -75,6 +75,8 @@ interface ProductItem {
   whoShouldSkip: string;
   specifications: Record<string, string>;
   relatedProducts: string[];
+  researchSources?: { label: string; url: string; supports?: string; accessedAt?: string }[];
+  ratingMethod?: string;
 }
 
 function getAdminProductDestination(product: ProductItem): string {
@@ -737,7 +739,7 @@ function ProductsContent() {
                     <td className="py-2.5 px-4"><button onClick={() => navigate({ page: 'product', slug: product.slug })} className="text-white font-medium hover:text-amber-400 transition-colors text-left max-w-[200px] truncate block">{product.title}</button><span className="text-xs text-gray-400 font-mono">{product.asin}</span></td>
                     <td className="py-2.5 px-4 text-gray-400">{product.category}</td>
                     <td className="py-2.5 px-4 text-gray-400">{product.brand}</td>
-                    <td className="py-2.5 px-4"><div className="flex items-center gap-1"><Star size={12} className="text-amber-500 fill-amber-500" /><span className="text-white">{product.rating}</span></div></td>
+                    <td className="py-2.5 px-4">{product.rating > 0 && product.ratingMethod?.trim() ? <div className="flex items-center gap-1"><Star size={12} className="text-amber-500 fill-amber-500" /><span className="text-white">{product.rating}</span></div> : <span className="text-gray-500" title="No documented rating methodology">Not rated</span>}</td>
                     <td className="py-2.5 px-4"><Badge variant="outline" className="text-[10px] border-gray-600 text-gray-300 capitalize">{product.merchant}</Badge>{(product.affiliateUrl || product.priceUrl) && <div className="mt-0.5"><Badge variant="outline" className="text-[9px] border-amber-500/30 text-amber-400">Custom Link</Badge></div>}</td>
                     <td className="py-2.5 px-4">
                       {(() => {
@@ -1116,10 +1118,12 @@ function ProductFormModal({ product, categories, brands, onClose, saving, setSav
     affiliateUrl: product?.affiliateUrl ?? '', priceUrl: product?.priceUrl ?? '',
     excerpt: product?.excerpt ?? '', summary: product?.summary ?? '', fullReview: product?.fullReview ?? '',
     whoIsItFor: product?.whoIsItFor ?? '', whoShouldSkip: product?.whoShouldSkip ?? '',
-    rating: product?.rating ?? 4, bestFor: product?.bestFor?.join(', ') ?? '',
+    rating: product?.rating ?? 0, bestFor: product?.bestFor?.join(', ') ?? '',
     pros: product?.pros?.join('\n') ?? '', cons: product?.cons?.join('\n') ?? '',
     tags: product?.tags?.join(', ') ?? '', reviewStatus: product?.reviewStatus ?? 'new',
     authorSlug: product?.authorSlug ?? 'alex-rivera',
+    ratingMethod: product?.ratingMethod ?? '',
+    researchSources: product?.researchSources?.map((source) => [source.label, source.url, source.supports ?? '', source.accessedAt ?? ''].join(' | ')).join('\n') ?? '',
   });
   const [features, setFeatures] = useState<Record<string, string>>(product?.features ?? {});
   const [specifications, setSpecifications] = useState<Record<string, string>>(product?.specifications ?? {});
@@ -1217,6 +1221,15 @@ function ProductFormModal({ product, categories, brands, onClose, saving, setSav
     const prosArray = form.pros.split('\n').map((s) => s.trim()).filter(Boolean);
     const consArray = form.cons.split('\n').map((s) => s.trim()).filter(Boolean);
     const tagsArray = form.tags.split(',').map((s) => s.trim()).filter(Boolean);
+    const researchLines = form.researchSources.split('\n').map((line) => line.trim()).filter(Boolean);
+    if (researchLines.some((line) => {
+      const parts = line.split('|').map((part) => part.trim());
+      return parts.length < 2 || !parts[0] || !parts[1];
+    })) {
+      setSaveError('Each research source line must include a descriptive label and an HTTPS URL, separated by |.');
+      setSaving(false);
+      return;
+    }
 
     // Find the category and brand names from slugs
     const categoryObj = categories.find((c) => c.slug === form.categorySlug);
@@ -1252,6 +1265,8 @@ function ProductFormModal({ product, categories, brands, onClose, saving, setSav
       whoShouldSkip: form.whoShouldSkip,
       specifications: specifications,
       relatedProducts: product?.relatedProducts || [],
+      ratingMethod: form.ratingMethod.trim(),
+      researchSources: form.researchSources.split('\n').map((line) => line.split('|').map((part) => part.trim())).filter((parts) => parts.length >= 2 && parts[0] && parts[1]).map((parts) => ({ label: parts[0], url: parts[1], supports: parts[2] || '', accessedAt: parts[3] || '' })),
     };
 
     try {
@@ -1300,7 +1315,7 @@ function ProductFormModal({ product, categories, brands, onClose, saving, setSav
               <div><label className="text-xs text-gray-300 mb-1 block">Category</label><select value={form.categorySlug} onChange={(e) => setForm((f) => ({ ...f, categorySlug: e.target.value }))} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"><option value="">Select category</option>{categories.map((c) => (<option key={c.slug} value={c.slug}>{c.name}</option>))}</select></div>
               <div><label className="text-xs text-gray-300 mb-1 block">Brand</label><select value={form.brandSlug} onChange={(e) => setForm((f) => ({ ...f, brandSlug: e.target.value }))} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"><option value="">Select brand</option>{brands.map((b) => (<option key={b.slug} value={b.slug}>{b.name}</option>))}</select></div>
               <div><label className="text-xs text-gray-300 mb-1 block">Merchant</label><select value={form.merchant} onChange={(e) => setForm((f) => ({ ...f, merchant: e.target.value }))} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"><option value="amazon">Amazon</option><option value="walmart">Walmart</option><option value="bestbuy">Best Buy</option><option value="target">Target</option><option value="rei">REI</option><option value="bhphoto">B&H Photo</option></select></div>
-              <div><label className="text-xs text-gray-300 mb-1 block">Rating (1-5)</label><input type="number" min={1} max={5} step={0.1} value={form.rating} onChange={(e) => setForm((f) => ({ ...f, rating: parseFloat(e.target.value) || 1 }))} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" /></div>
+              <div><label className="text-xs text-gray-300 mb-1 block">Rating (0-5; requires documented methodology)</label><input type="number" min={0} max={5} step={0.1} value={form.rating} onChange={(e) => setForm((f) => ({ ...f, rating: parseFloat(e.target.value) || 0 }))} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" /></div>
             </div>
           </section>
           <section>
@@ -1396,11 +1411,19 @@ function ProductFormModal({ product, categories, brands, onClose, saving, setSav
             <div className="space-y-3">
               <div><label className="text-xs text-gray-300 mb-1 block">Excerpt</label><textarea value={form.excerpt} onChange={(e) => setForm((f) => ({ ...f, excerpt: e.target.value }))} rows={2} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
               <div><label className="text-xs text-gray-300 mb-1 block">Summary</label><textarea value={form.summary} onChange={(e) => setForm((f) => ({ ...f, summary: e.target.value }))} rows={3} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
-              <div><label className="text-xs text-gray-300 mb-1 block">Full Review</label><textarea value={form.fullReview} onChange={(e) => setForm((f) => ({ ...f, fullReview: e.target.value }))} rows={6} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
+              <div><label className="text-xs text-gray-300 mb-1 block">Research Overview</label><textarea value={form.fullReview} onChange={(e) => setForm((f) => ({ ...f, fullReview: e.target.value }))} rows={6} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
               <div className="grid sm:grid-cols-2 gap-3">
                 <div><label className="text-xs text-gray-300 mb-1 block">Who Is It For</label><textarea value={form.whoIsItFor} onChange={(e) => setForm((f) => ({ ...f, whoIsItFor: e.target.value }))} rows={3} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
                 <div><label className="text-xs text-gray-300 mb-1 block">Who Should Skip</label><textarea value={form.whoShouldSkip} onChange={(e) => setForm((f) => ({ ...f, whoShouldSkip: e.target.value }))} rows={3} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-none" /></div>
               </div>
+            </div>
+          </section>
+          <section>
+            <h4 className="text-sm font-semibold text-amber-400 uppercase tracking-wider mb-3">Research Evidence & Rating Method</h4>
+            <p className="text-xs text-gray-400 mb-3">Record the sources actually consulted. One source per line: Label | HTTPS URL | claim or specification supported | access date (YYYY-MM-DD). Do not add sources that were not reviewed or imply hands-on testing.</p>
+            <div className="space-y-3">
+              <div><label className="text-xs text-gray-300 mb-1 block">Research sources</label><textarea value={form.researchSources} onChange={(e) => setForm((current) => ({ ...current, researchSources: e.target.value }))} rows={4} placeholder={'Manufacturer specifications | https://example.com/specs | Dimensions and supported features | 2026-12-30'} className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500 resize-y" /></div>
+              <div><label className="text-xs text-gray-300 mb-1 block">Rating methodology (required to substantiate a non-zero rating)</label><textarea value={form.ratingMethod} onChange={(e) => setForm((current) => ({ ...current, ratingMethod: e.target.value }))} rows={2} placeholder="Describe the reproducible criteria and evidence behind this score, or leave blank and hide the rating." className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 resize-y" /></div>
             </div>
           </section>
           <section>

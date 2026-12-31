@@ -788,6 +788,28 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
                     This product overview is based on desk research, including published manufacturer specifications, product documentation, independent coverage, and customer feedback where available. GearGeekz has not physically tested this product unless explicitly stated in the article.
                   </p>
                 </div>
+                {product.researchSources?.length ? (
+                  <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+                    <h4 className="text-xs font-semibold text-gray-700 dark:text-gray-300 mb-2">Research sources</h4>
+                    <ul className="space-y-2">
+                      {product.researchSources.map((source, index) => (
+                        <li key={source.url + index} className="text-xs">
+                          <a href={source.url} target="_blank" rel="noopener noreferrer nofollow" className="font-medium text-sky-700 dark:text-sky-400 hover:underline">
+                            {source.label}
+                          </a>
+                          {source.supports?.trim() && <p className="text-gray-500 dark:text-gray-400 mt-0.5">{source.supports}</p>}
+                          {source.accessedAt && <p className="text-gray-400 dark:text-gray-500 mt-0.5">Accessed {source.accessedAt}</p>}
+                        </li>
+                      ))}
+                    </ul>
+                    
+                  </div>
+                ) : (
+                  <p className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700 text-xs text-amber-700 dark:text-amber-400">
+                    Source references have not yet been added to this product page. Verify model-specific details with the manufacturer before purchasing.
+                  </p>
+                )}
+                {product.rating > 0 && product.ratingMethod?.trim() && <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">Rating methodology: {product.ratingMethod}</p>}
                 <div className="mt-3">
                   <EditorialIndependence />
                 </div>
@@ -861,7 +883,7 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
           <div>
             <p className="text-sm font-bold text-gray-900 dark:text-white line-clamp-1">{product.title}</p>
-            <StarRating rating={product.rating} size="sm" showValue />
+            {product.rating > 0 && product.ratingMethod?.trim() ? <StarRating rating={product.rating} size="sm" showValue /> : <p className="text-[10px] text-gray-500">{product.rating > 0 ? "Rating hidden — no documented methodology" : "No editorial rating"}</p>}
           </div>
           <CheckPriceButton
             merchant={product.merchant}
