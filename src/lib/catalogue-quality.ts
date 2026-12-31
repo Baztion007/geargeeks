@@ -34,7 +34,8 @@ export function buildCatalogueQualityReport(input: {
   const brandSlugs = new Set(brands.map((item) => item.slug));
   const productSlugs = new Set(products.map((item) => item.slug).filter(Boolean));
   const titleOwners = new Map<string, string>();
-  const idOwners = new Map<string, string>();\n  const brandCounts = new Map<string, number>();
+  const idOwners = new Map<string, string>();
+  const brandCounts = new Map<string, number>();
   const slugOwners = new Map<string, string>();
   const asinOwners = new Map<string, string>();
   const categoryCounts = new Map<string, number>();
