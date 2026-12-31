@@ -1,3 +1,5 @@
+import { absoluteSiteUrl, SITE_URL } from './site-config';
+
 export interface RssFeedPost {
   slug: string;
   title: string;
@@ -5,8 +7,6 @@ export interface RssFeedPost {
   publishedAt: string;
   category?: string;
 }
-
-import { absoluteSiteUrl, SITE_URL } from './site-config';
 
 export function escapeXml(value: string): string {
   return value
