@@ -14,7 +14,7 @@ A code review found that the sitemap previously included every database product,
 - Categories and brands enter the sitemap only when they have eligible product inventory.
 - Buying guides enter the sitemap only when their editorial introduction is substantive and at least one recommended product is eligible.
 - Database and static records are merged by canonical slug; live records enrich static fallback records without producing duplicate URL entries.
-- Thin or incomplete product pages and empty category/brand pages receive noindex,follow metadata until their content is ready. This does not delete catalogue records or break visitor access.
+- Thin or incomplete product pages and empty category/brand pages receive noindex,follow metadata until their content is ready. Thin articles and guides without eligible product references are treated the same way. This does not delete catalogue records or break visitor access.
 - Added an authenticated admin endpoint and panel that show the records included and excluded by the current sitemap policy, with reasons.
 - Added regression tests and PR-only CI coverage.
 
