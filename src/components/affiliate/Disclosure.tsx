@@ -2,8 +2,7 @@
 
 import React from 'react';
 import { Info } from 'lucide-react';
-
-export const AMAZON_ASSOCIATE_DISCLOSURE = 'As an Amazon Associate I earn from qualifying purchases.';
+import { AMAZON_ASSOCIATE_DISCLOSURE } from '@/lib/affiliate-policy';
 
 export function Disclosure({ compact = false }: { compact?: boolean }) {
   if (compact) {
