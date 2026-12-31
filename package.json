@@ -7,7 +7,7 @@
     "dev": "next dev -p 3000",
     "start": "next start",
     "lint": "eslint .",
-    "validate:content": "bun scripts/validate-content.ts",
+    "validate:content": "bun scripts/validate-content.ts",\n    "audit:catalogue-assets": "bun scripts/audit-catalogue-assets.ts",
     "static:build": "bash scripts/build-static.sh",
     "static:preview": "bash scripts/build-static.sh && npx serve out",
     "cf:build": "opennextjs-cloudflare build",
