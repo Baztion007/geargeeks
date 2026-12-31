@@ -32,7 +32,12 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
 
   const featureRows = buildProductComparisonRows(products, 'features');
   const specificationRows = buildProductComparisonRows(products, 'specifications');
-  const renderRows = (rows: ReturnType<typeof buildProductComparisonRows>) => rows.map((row, index) => (
+  const renderRows = (rows: ReturnType<typeof buildProductComparisonRows>, heading: string) => rows.length > 0 ? (
+    <>
+      <tr className="bg-gray-100 dark:bg-gray-700/70">
+        <th colSpan={products.length + 1} className="p-3 text-left text-xs font-bold uppercase tracking-wide text-gray-600 dark:text-gray-300">{heading}</th>
+      </tr>
+      {rows.map((row, index) => (
     <tr key={row.key} className={index % 2 === 0 ? 'bg-white dark:bg-gray-800' : 'bg-gray-50/50 dark:bg-gray-800/30'}>
       <td className="p-3 text-sm font-medium text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 sticky left-0 z-[5] min-w-[140px]">
         {row.key}
@@ -44,8 +49,10 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
           {value || <span className="text-gray-400">Not recorded</span>}
         </td>
       ))}
-    </tr>
-  ));
+      </tr>
+      ))}
+    </>
+  ) : null;
 
   return (
     <Card className="overflow-hidden border border-gray-200 dark:border-gray-700 rounded-xl">
@@ -82,8 +89,8 @@ export function ComparisonTable({ productSlugs, onRemoveProduct }: ComparisonTab
                 </td>
               ))}
             </tr>
-            {renderRows(featureRows)}
-            {renderRows(specificationRows)}
+            {renderRows(featureRows, 'Key features')}
+            {renderRows(specificationRows, 'Technical specifications')}
             <tr className="border-b border-gray-100 dark:border-gray-700/50 bg-gray-50/30 dark:bg-gray-800/20">
               <td className="p-3 text-sm font-medium text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 sticky left-0 z-[5]">Pros</td>
               {products.map((product) => <td key={product.id} className="p-3"><ul className="space-y-1">{product.pros.slice(0,3).map((item) => <li key={item} className="text-xs text-emerald-700 dark:text-emerald-400 flex items-start gap-1"><CheckCircle className="w-3 h-3 mt-0.5 shrink-0" /><span>{item}</span></li>)}</ul></td>)}
