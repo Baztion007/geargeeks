@@ -1,4 +1,4 @@
-import { AMAZON_ASSOCIATE_DISCLOSURE, getCompliantAffiliateRel } from './affiliate-policy';
+import { AMAZON_ASSOCIATE_DISCLOSURE, getCompliantAffiliateRel, isValidAffiliateMerchantUpdate, isValidAffiliateSettingsUpdate } from './affiliate-policy';
 
 if (AMAZON_ASSOCIATE_DISCLOSURE !== 'As an Amazon Associate I earn from qualifying purchases.') {
   throw new Error('The Amazon Associates disclosure must retain the exact required wording.');
@@ -13,9 +13,6 @@ if (rel.split(/\s+/).filter((token) => token === 'sponsored').length !== 1) {
 }
 
 console.log('Affiliate disclosure and link policy tests passed.');
-
-
-import { isValidAffiliateMerchantUpdate, isValidAffiliateSettingsUpdate } from './affiliate-policy';
 
 const validAmazonUpdate = {
   name: 'Amazon',
