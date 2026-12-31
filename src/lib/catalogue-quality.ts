@@ -7,8 +7,8 @@ export interface CatalogueProductRecord {
   ratingBreakdown?: Record<string, number>; image?: string; gallery?: string[];
   relatedProducts?: string[];
 }
-export interface CatalogueCategoryRecord { slug: string; name: string; productCount?: number; }
-export interface CatalogueBrandRecord { slug: string; name: string; categories?: string[]; }
+export interface CatalogueCategoryRecord { slug: string; name: string; productCount?: number; image?: string; }
+export interface CatalogueBrandRecord { slug: string; name: string; categories?: string[]; productCount?: number; logo?: string; }
 export interface CatalogueQualityIssue { code: string; severity: 'error' | 'warning'; entity: string; slug: string; message: string; }
 export interface CatalogueQualityReport {
   generatedAt: string;
@@ -33,13 +33,13 @@ export function buildCatalogueQualityReport(input: {
   const categorySlugs = new Set(categories.map((item) => item.slug));
   const brandSlugs = new Set(brands.map((item) => item.slug));
   const productSlugs = new Set(products.map((item) => item.slug).filter(Boolean));
-  const titleOwners = new Map<string, string>();
+  const titleOwners = new Map<string, string>();\n  const idOwners = new Map<string, string>();\n  const brandCounts = new Map<string, number>();
   const slugOwners = new Map<string, string>();
   const asinOwners = new Map<string, string>();
   const categoryCounts = new Map<string, number>();
 
   for (const product of products) {
-    const slug = product.slug.trim();
+    const slug = product.slug.trim();\n    const productId = product.id?.trim();\n    if (productId) {\n      const previousId = idOwners.get(productId);\n      if (previousId) add('duplicate-product-id', 'error', 'product', slug || '(missing)', 'Product ID is also assigned to ' + previousId + '.');\n      else idOwners.set(productId, slug || productId);\n    }
     if (!slug) add('missing-slug', 'error', 'product', '(missing)', 'Product slug is required for stable URLs and internal links.');
     else if (!validSlug(slug)) add('invalid-slug-format', 'error', 'product', slug, 'Use lowercase letters, numbers and single hyphens; avoid spaces, uppercase characters and reserved URL punctuation.');
     const previousSlug = slugOwners.get(slug);
@@ -70,7 +70,7 @@ export function buildCatalogueQualityReport(input: {
 
     if (!categorySlugs.has(product.categorySlug)) add('missing-category', 'error', 'product', slug, `Category "${product.categorySlug}" does not exist.`);
     if (!brandSlugs.has(product.brandSlug)) add('missing-brand', 'warning', 'product', slug, `Brand "${product.brandSlug}" does not exist.`);
-    categoryCounts.set(product.categorySlug, (categoryCounts.get(product.categorySlug) ?? 0) + 1);
+    categoryCounts.set(product.categorySlug, (categoryCounts.get(product.categorySlug) ?? 0) + 1);\n    brandCounts.set(product.brandSlug, (brandCounts.get(product.brandSlug) ?? 0) + 1);
 
     if (!['amazon', 'walmart', 'bestbuy', 'target', 'rei', 'bhphoto'].includes(product.merchant)) add('unknown-merchant', 'error', 'product', slug, `Merchant "${product.merchant || '(empty)'}" is not supported by the affiliate configuration.`);
     if (product.merchant === 'amazon' && needsAmazonDestinationReview(product)) add('amazon-search-fallback', 'warning', 'product', slug, 'The effective Amazon CTA uses a title search; verify the exact product and variant before replacing it with a product link.');
@@ -97,7 +97,7 @@ export function buildCatalogueQualityReport(input: {
     categoryOwners.add(category.slug);
     if (!category.name.trim()) add('missing-category-name', 'error', 'category', category.slug || '(missing)', 'Category name is required.');
     const actual = categoryCounts.get(category.slug) ?? 0;
-    if (typeof category.productCount === 'number' && category.productCount !== actual) add('stale-category-count', 'warning', 'category', category.slug, `Stored count is ${category.productCount}; catalogue currently contains ${actual}.`);
+    if (typeof category.productCount === 'number' && category.productCount !== actual) add('stale-category-count', 'warning', 'category', category.slug, `Stored count is ${category.productCount}; catalogue currently contains ${actual}.`);\n    if (category.image && !validAsset(category.image)) add('invalid-category-image', 'error', 'category', category.slug, 'Category image must be a safe local path or HTTPS URL.');\n    if (!category.image?.trim()) add('missing-category-image', 'warning', 'category', category.slug, 'Category artwork is missing.');
   }
   const brandOwners = new Set<string>();
   for (const brand of brands) {
@@ -105,7 +105,7 @@ export function buildCatalogueQualityReport(input: {
     else if (!validSlug(brand.slug)) add('invalid-brand-slug', 'error', 'brand', brand.slug, 'Brand slug must use lowercase letters, numbers and single hyphens.');
     if (brandOwners.has(brand.slug)) add('duplicate-brand-slug', 'error', 'brand', brand.slug, 'Brand slug is duplicated.');
     brandOwners.add(brand.slug);
-    if (!brand.name.trim()) add('missing-brand-name', 'warning', 'brand', brand.slug || '(missing)', 'Brand name is missing.');
+    if (!brand.name.trim()) add('missing-brand-name', 'warning', 'brand', brand.slug || '(missing)', 'Brand name is missing.');\n    const actualProducts = brandCounts.get(brand.slug) ?? 0;\n    if (typeof brand.productCount === 'number' && brand.productCount !== actualProducts) add('stale-brand-count', 'warning', 'brand', brand.slug, `Stored count is ${brand.productCount}; catalogue currently contains ${actualProducts}.`);\n    if (brand.logo && !validAsset(brand.logo)) add('invalid-brand-image', 'error', 'brand', brand.slug, 'Brand image must be a safe local path or HTTPS URL.');\n    if (!brand.logo?.trim()) add('missing-brand-image', 'warning', 'brand', brand.slug, 'Brand artwork is missing.');
     for (const category of brand.categories ?? []) if (!categorySlugs.has(category)) add('missing-brand-category', 'warning', 'brand', brand.slug, `Brand references missing category "${category}".`);
   }
 
