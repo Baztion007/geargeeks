@@ -5,6 +5,7 @@ import { buyingGuides } from '../src/data/buying-guides';
 import { categories } from '../src/data/categories';
 import { products } from '../src/data/products';
 import { getProductAffiliateUrl, getProductCustomAffiliateUrl, isAllowedAmazonAffiliateUrl, isUsableAmazonAsin } from '../src/lib/affiliate';
+import { auditProductResearch } from '../src/lib/product-research-evidence';
 
 type SlugRecord = { slug: string; title?: string; name?: string };
 
@@ -69,6 +70,9 @@ const productSlugs = new Set(products.map((item) => item.slug));
 const categoryNames = new Set(categories.map((item) => item.name.toLowerCase()));
 
 for (const product of products) {
+  for (const finding of auditProductResearch(product)) {
+    if (finding.severity === 'error') warn(`Product "${product.slug}" research integrity: ${finding.message}`);
+  }
   if (!categorySlugs.has(product.categorySlug)) warn(`Product "${product.slug}" references missing category "${product.categorySlug}".`);
   for (const relatedSlug of product.relatedProducts) {
     if (!productSlugs.has(relatedSlug)) warn(`Product "${product.slug}" links to missing related product "${relatedSlug}".`);
