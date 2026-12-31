@@ -13,3 +13,53 @@ if (rel.split(/\s+/).filter((token) => token === 'sponsored').length !== 1) {
 }
 
 console.log('Affiliate disclosure and link policy tests passed.');
+
+
+import { isValidAffiliateMerchantUpdate, isValidAffiliateSettingsUpdate } from './affiliate-policy';
+
+const validAmazonUpdate = {
+  name: 'Amazon',
+  affiliateTag: 'gear-20',
+  baseUrl: 'https://www.amazon.com',
+  urlTemplate: 'https://www.amazon.com/dp/{productId}?tag={tag}',
+  enabled: true,
+  priority: 1,
+  color: '#FF9900',
+  icon: 'shopping-bag',
+};
+if (!isValidAffiliateMerchantUpdate('amazon', validAmazonUpdate)) {
+  throw new Error('A valid Amazon merchant configuration should be accepted.');
+}
+for (const invalid of [
+  { ...validAmazonUpdate, baseUrl: 'https://amazon.com.attacker.example' },
+  { ...validAmazonUpdate, baseUrl: 'http://www.amazon.com' },
+  { ...validAmazonUpdate, urlTemplate: 'https://attacker.example/{productId}?tag={tag}' },
+  { ...validAmazonUpdate, affiliateTag: 'tag with spaces' },
+  { ...validAmazonUpdate, priority: 0 },
+  { ...validAmazonUpdate, enabled: 'yes' },
+  { ...validAmazonUpdate, extraField: 'not-allowed' },
+]) {
+  if (isValidAffiliateMerchantUpdate('amazon', invalid)) {
+    throw new Error('Unsafe merchant configuration should be rejected: ' + JSON.stringify(invalid));
+  }
+}
+if (isValidAffiliateMerchantUpdate('unknown', validAmazonUpdate)) {
+  throw new Error('Unknown merchants must be rejected.');
+}
+
+if (!isValidAffiliateSettingsUpdate({ linkStrategy: 'direct', openInNewTab: true })) {
+  throw new Error('Valid affiliate settings should be accepted.');
+}
+for (const invalid of [
+  { linkStrategy: 'external' },
+  { redirectPrefix: 'https://attacker.example/' },
+  { redirectPrefix: '//attacker.example/' },
+  { redirectPrefix: '/go/../admin' },
+  { openInNewTab: 'true' },
+  { injected: true },
+  {},
+]) {
+  if (isValidAffiliateSettingsUpdate(invalid)) {
+    throw new Error('Unsafe affiliate settings should be rejected: ' + JSON.stringify(invalid));
+  }
+}
