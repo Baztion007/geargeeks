@@ -2,7 +2,7 @@ import type { Product } from '@/lib/types';
 
 export type GearFinderPriority = 'performance' | 'portability' | 'durability' | 'value' | 'design';
 export interface GearFinderAnswers { category: string; useCase: string; priority: GearFinderPriority; brandPreference?: string; }
-export interface GearFinderEvidence { modelIdentified: boolean; sourceCount: number; independentSource: boolean; specificationCount: number; }
+export interface GearFinderEvidence { modelIdentified: boolean; sourceCount: number; primarySource: boolean; independentSource: boolean; specificationCount: number; }
 export interface GearFinderMatch { product: Product; matchScore: number; explanation: string; label: 'Best Match' | 'Runner Up' | 'Also Consider'; reasons: string[]; evidence: GearFinderEvidence; }
 export interface ProductComparisonRow { key: string; values: string[]; differs: boolean; missingCount: number; }
 
@@ -26,7 +26,7 @@ function priorityAlignment(product: Product, priority: GearFinderPriority): { sc
 }
 function evidenceProfile(product: Product): GearFinderEvidence {
   const sources = product.researchSources ?? [];
-  return { modelIdentified: Boolean(product.modelIdentifier?.trim()), sourceCount: sources.length, independentSource: sources.some((source) => source.sourceType === 'independent'), specificationCount: Object.keys(product.specifications ?? {}).filter((key) => Boolean(product.specifications[key]?.trim())).length };
+  return { modelIdentified: Boolean(product.modelIdentifier?.trim()), sourceCount: sources.length, primarySource: sources.some((source) => source.sourceType === 'manufacturer' || source.sourceType === 'support'), independentSource: sources.some((source) => source.sourceType === 'independent'), specificationCount: Object.keys(product.specifications ?? {}).filter((key) => Boolean(product.specifications[key]?.trim())).length };
 }
 
 /** Preference alignment based only on recorded product data; never a quality or testing score. */
@@ -75,6 +75,6 @@ export function buildProductComparisonRows(products: Product[], kind: 'features'
 }
 export function getProductResearchReadiness(product: Product): GearFinderEvidence & { status: 'documented' | 'partial' | 'limited' } {
   const evidence = evidenceProfile(product);
-  const status = evidence.modelIdentified && evidence.sourceCount >= 2 && evidence.independentSource ? 'documented' : evidence.modelIdentified || evidence.sourceCount > 0 ? 'partial' : 'limited';
+  const status = evidence.modelIdentified && evidence.sourceCount >= 2 && evidence.primarySource && evidence.independentSource ? 'documented' : evidence.modelIdentified || evidence.sourceCount > 0 ? 'partial' : 'limited';
   return { ...evidence, status };
 }

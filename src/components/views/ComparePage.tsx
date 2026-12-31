@@ -18,7 +18,7 @@ import {
   TableCell,
   TableRow,
 } from '@/components/ui/table';
-import { X, Check, Package, ShoppingBag, BarChart3, Plus, ChevronLeft, ChevronRight, ArrowLeftRight, Search, Trophy, CheckCircle, XCircle, Crown, Sparkles } from 'lucide-react';
+import { X, Check, Package, ShoppingBag, BarChart3, Plus, ChevronLeft, ChevronRight, ArrowLeftRight, Search, Sparkles } from 'lucide-react';
 import { ComparisonTable } from '@/components/affiliate/ComparisonTable';
 import { buildProductComparisonRows, getProductResearchReadiness } from '@/lib/product-decision';
 
@@ -591,7 +591,7 @@ export function ComparePage() {
           {/* Research evidence profile: source coverage, not a star score. */}
           <div className="mb-6">
             <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">Research evidence and specification coverage</h2>
-            <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${products.length}, minmax(0, 1fr))` }}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
               {products.map((product) => {
                 const readiness = getProductResearchReadiness(product);
                 return (
