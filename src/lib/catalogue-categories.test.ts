@@ -8,7 +8,7 @@ const categories = [
 ] as Category[];
 const products = [
   { categorySlug: 'travel' }, { categorySlug: 'travel' }, { categorySlug: 'audio' },
-] as Product[];
+] as unknown as Product[];
 const result = buildCatalogueCategories(categories, products);
 assert.deepEqual(result.map((item) => item.productCount), [2, 1], 'Counts must reflect the actual product records.');
 assert.equal(buildCatalogueCategories(categories, [products[0]])[1].productCount, 0, 'Empty categories must show zero, not stale counts.');
