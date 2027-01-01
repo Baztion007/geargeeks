@@ -40,7 +40,7 @@ const validDate = (value: unknown): string | null => {
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value ? value : null;
 };
 const containsPotentialPersonalData = (query: string): boolean =>
-  /[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i.test(query) || /(?:\\+?\\d[\\d ().-]{6,}\\d)/.test(query) || /\\d{8,}/.test(query);
+  /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(query) || /(?:\+?\d[\d ().-]{6,}\d)/.test(query) || /\d{8,}/.test(query);
 const numberValue = (value: unknown): number | null => {
   const number = typeof value === 'number' ? value : typeof value === 'string' && value.trim() ? Number(value) : Number.NaN;
   return Number.isFinite(number) && number >= 0 ? number : null;
