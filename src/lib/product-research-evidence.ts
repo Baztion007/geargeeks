@@ -21,8 +21,9 @@ function isRealCalendarDate(value: string): boolean {
 }
 
 /** Audit evidence coverage and product identity without treating a link as proof of every claim. */
-export function auditProductResearch(product: ProductResearchRecord): ProductResearchFinding[] {
+export function auditProductResearch(product: ProductResearchRecord, generatedAt = new Date().toISOString()): ProductResearchFinding[] {
   const findings: ProductResearchFinding[] = [];
+  const now = new Date(generatedAt);
   const sources = product.researchSources ?? [];
   const seen = new Set<string>();
   if (!product.modelIdentifier?.trim()) findings.push({ code: 'missing-model-identifier', severity: 'warning', slug: product.slug, message: 'Record the exact manufacturer model, SKU or variant so specifications can be checked against the correct product.' });
@@ -47,7 +48,7 @@ export function auditProductResearch(product: ProductResearchRecord): ProductRes
     seen.add(normalizedUrl);
     if (!source.supports?.trim()) findings.push({ code: 'research-source-no-claim-context', severity: 'warning', slug: product.slug, message: 'Add a short note describing which product details this source supports.' });
     if (source.accessedAt && !isRealCalendarDate(source.accessedAt)) findings.push({ code: 'research-source-invalid-access-date', severity: 'warning', slug: product.slug, message: 'Research source access dates must be real calendar dates in YYYY-MM-DD format.' });
-    else if (source.accessedAt && Date.now() - new Date(source.accessedAt + 'T00:00:00.000Z').getTime() > 548 * 86400000) findings.push({ code: 'stale-research-source', severity: 'warning', slug: product.slug, message: 'This product research source has not been checked in over 18 months; verify the current model and specifications.' });
+    else if (source.accessedAt && Number.isFinite(now.getTime()) && now.getTime() - new Date(source.accessedAt + 'T00:00:00.000Z').getTime() > 548 * 86400000) findings.push({ code: 'stale-research-source', severity: 'warning', slug: product.slug, message: 'This product research source has not been checked in over 18 months; verify the current model and specifications.' });
   }
   if (sources.length > 0 && !hasPrimarySource) findings.push({ code: 'missing-manufacturer-source', severity: 'warning', slug: product.slug, message: 'Add manufacturer specifications or official support documentation for model-specific claims.' });
   if (sources.length > 1 && !hasIndependentSource) findings.push({ code: 'missing-independent-corroboration', severity: 'warning', slug: product.slug, message: 'Add at least one credible independent reference to corroborate important claims; retailer listings alone are not independent evidence.' });
