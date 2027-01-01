@@ -58,6 +58,7 @@ import { getProductAffiliateUrl, getAffiliateUrl, getAffiliateLinkProps, getMerc
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 import type { Merchant, Product } from '@/lib/types';
 import { buildProductComparisonRows } from '@/lib/product-decision';
+import { EditorialSources } from '@/components/affiliate/EditorialSources';
 
 // Guide type badge configuration
 const guideTypeConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
@@ -397,6 +398,8 @@ export function BuyingGuidePage({ guideSlug }: BuyingGuidePageProps) {
             </Accordion>
           </div>
         )}
+
+        <EditorialSources sources={guide.sources} />
 
         {/* Related editorial reading — contextual internal links */}
         {relatedArticles.length > 0 && (
