@@ -52,6 +52,7 @@ export default async function SiteMapPage() {
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <nav aria-label="Main sections" className="mb-8 flex flex-wrap gap-x-5 gap-y-2 rounded-xl border border-gray-200 bg-white p-5">
             <Link className={linkClass} href="/blog">All articles</Link>
+            <Link className={linkClass} href="/products">All products</Link>
             <Link className={linkClass} href="/guides">All buying guides</Link>
             <Link className={linkClass} href="/campaigns">All topic collections</Link>
             <Link className={linkClass} href="/categories">All categories</Link>
