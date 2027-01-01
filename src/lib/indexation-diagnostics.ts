@@ -140,7 +140,7 @@ export function buildIndexationHistorySummary(records: IndexationHistorySnapshot
     return { path, snapshots: rows.length, latestStatus: latest.status, previousStatus: previous?.status ?? '', changed, transition, latestInspectedAt: latest.inspectedAt };
   }).sort((a, b) => b.latestInspectedAt.localeCompare(a.latestInspectedAt) || a.path.localeCompare(b.path));
   return {
-    snapshots: records.length, urlsWithHistory: paths.length,
+    snapshots: paths.reduce((total, item) => total + item.snapshots, 0), urlsWithHistory: paths.length,
     recovered: paths.filter((item) => item.transition === 'recovered').length,
     deteriorated: paths.filter((item) => item.transition === 'deteriorated').length,
     changed: paths.filter((item) => item.changed).length,
