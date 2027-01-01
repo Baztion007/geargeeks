@@ -52,7 +52,7 @@ export function normalizeInspectionUrl(value: unknown, siteUrl: string): string 
     const base = normalizeSiteUrl(siteUrl);
     const url = new URL(raw, base);
     if (url.origin !== base || url.username || url.password || url.search || url.hash) return null;
-    if (!url.pathname.startsWith('/') || url.pathname.includes('\\\\')) return null;
+    if (!url.pathname.startsWith('/') || url.pathname.includes(String.fromCharCode(92))) return null;
     const decoded = decodeURIComponent(url.pathname);
     if (decoded.split('/').some((segment) => segment === '.' || segment === '..') || /[\\x00-\\x1f\\x7f]/.test(decoded)) return null;
     return url.pathname === '/' ? '/' : url.pathname.replace(/\\/+$/, '');
