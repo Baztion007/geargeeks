@@ -70,6 +70,9 @@ jobs:
       - name: Test search indexability policy and sitemap eligibility
         run: bun test src/lib/search-indexability.test.ts
 
+      - name: Test internal discovery graph and crawl depth
+        run: bun test src/lib/internal-discovery-graph.test.ts
+
       - name: Test structured data helpers
         run: bun test src/lib/structured-data.test.ts
 
