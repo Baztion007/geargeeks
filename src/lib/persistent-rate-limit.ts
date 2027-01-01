@@ -25,8 +25,11 @@ export function getClientIp(request: NextRequest): string {
   return normalized && normalized.length <= 128 && !/[\u0000-\u001f\u007f]/.test(normalized) ? normalized : 'unknown';
 }
 async function hashIdentity(namespace: string, identity: string): Promise<string> {
-  const input = new TextEncoder().encode(namespace + ':' + identity);
-  const digest = await crypto.subtle.digest('SHA-256', input);
+  const secret = process.env.RATE_LIMIT_SECRET || process.env.ADMIN_SESSION_SECRET || process.env.DATABASE_AUTH_TOKEN || (process.env.NODE_ENV === 'production' ? '' : 'geargeekz-local-development-rate-limit-key');
+  if (!secret) throw new Error('A secret is required to derive private rate-limit identities');
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const digest = await crypto.subtle.sign('HMAC', key, encoder.encode(namespace + ':' + identity));
   const hex = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
   return namespace + ':' + hex;
 }
