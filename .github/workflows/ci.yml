@@ -94,6 +94,9 @@ jobs:
       - name: Test evidence-aware content lifecycle refresh intelligence
         run: bun test src/lib/content-lifecycle.test.ts
 
+      - name: Test safe database and repository content synchronization
+        run: bun test src/lib/content-source-sync.test.ts
+
       - name: Test organic search opportunity imports and prioritization
         run: bun test src/lib/organic-search-opportunities.test.ts
 

@@ -383,6 +383,7 @@ export async function POST(req: NextRequest) {
         try {
           const productData: Record<string, unknown> = {
             slug: product.slug,
+            contentOrigin: 'static',
             title: product.title,
             image: product.image,
             gallery: JSON.stringify(product.gallery || []),
@@ -449,6 +450,7 @@ export async function POST(req: NextRequest) {
         try {
           const postData = {
             id: post.id || generateId(),
+            contentOrigin: 'static',
             slug: post.slug,
             title: post.title,
             excerpt: post.excerpt,

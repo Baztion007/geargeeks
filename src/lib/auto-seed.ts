@@ -52,7 +52,7 @@ async function refreshLegacyAnkerProduct(): Promise<void> {
     const legacyTitle = existing.title === 'Anker 737 Power Bank 24,000 mAh';
     const legacyImage = typeof existing.image === 'string'
       && existing.image.includes('/images/anker-737-power-bank.jpg');
-    if (!legacyTitle && !legacyImage) return;
+    if (existing.contentOrigin === 'admin' || (!legacyTitle && !legacyImage)) return;
 
     await db.product.update({
       where: { slug: current.slug },
@@ -457,6 +457,7 @@ async function seedProducts(): Promise<number> {
   function buildProductData(product: typeof products[number]): Record<string, unknown> {
     return {
       slug: product.slug,
+      contentOrigin: 'static',
       title: product.title,
       image: product.image,
       gallery: JSON.stringify(product.gallery || []),
@@ -489,6 +490,22 @@ async function seedProducts(): Promise<number> {
       researchSources: JSON.stringify(product.researchSources || []),
       publishedAt: product.publishedAt || new Date().toISOString(),
     };
+  }
+
+  // Reconcile only rows explicitly owned by the static catalogue. Legacy and admin-owned
+  // records are deliberately left untouched until an administrator reviews their drift.
+  try {
+    const existingRows = await db.product.findMany();
+    const sourceBySlug = new Map(products.map((product) => [product.slug, product]));
+    for (const row of existingRows) {
+      const source = sourceBySlug.get(String(row.slug));
+      if (!source || row.contentOrigin !== 'static') continue;
+      const patch = buildProductData(source);
+      delete patch.slug;
+      await db.product.update({ where: { slug: source.slug }, data: patch });
+    }
+  } catch (error) {
+    console.warn('[auto-seed] Static product reconciliation will retry:', error instanceof Error ? error.message?.substring(0, 120) : String(error));
   }
 
   // Keep the existing Anker product record in sync with the corrected static catalogue.
@@ -572,6 +589,27 @@ export async function backfillBlogPostSources(): Promise<number> {
 async function seedBlogPosts(): Promise<number> {
   await backfillBlogPostSources();
   const count = await db.blogPost.count().catch(() => 0);
+  // Refresh source-managed posts on every seed pass; never overwrite legacy/admin-owned rows.
+  try {
+    const existingRows = await db.blogPost.findMany();
+    const sourceBySlug = new Map(blogPosts.map((post) => [post.slug, post]));
+    for (const row of existingRows) {
+      const source = sourceBySlug.get(String(row.slug));
+      if (!source || row.contentOrigin !== 'static') continue;
+      await db.blogPost.update({ where: { slug: source.slug }, data: {
+        title: source.title, excerpt: source.excerpt, image: source.image || '',
+        category: source.category, content: source.content,
+        publishedAt: source.publishedAt || new Date().toISOString(),
+        updatedAt: source.updatedAt || new Date().toISOString(),
+        authorSlug: source.authorSlug, tags: JSON.stringify(source.tags || []),
+        sources: JSON.stringify(source.sources || []), readingTime: source.readingTime || 5,
+        contentOrigin: 'static',
+      } });
+    }
+  } catch (error) {
+    console.warn('[auto-seed] Static blog reconciliation will retry:', error instanceof Error ? error.message?.substring(0, 120) : String(error));
+  }
+
   if (count >= blogPosts.length) return count; // Fully seeded
 
   // If partially seeded, find and seed missing blog posts
@@ -588,6 +626,7 @@ async function seedBlogPosts(): Promise<number> {
         await db.blogPost.create({
           data: {
             id: post.id || generateId(),
+            contentOrigin: 'static',
             slug: post.slug,
             title: post.title,
             excerpt: post.excerpt,
@@ -754,6 +793,8 @@ export async function ensureSeeded(): Promise<void> {
       if (migrations.applied.length) console.log('[auto-seed] Applied schema migrations:', migrations.applied);
       await backfillProductResearchEvidence();
       await backfillBlogPostSources();
+      await seedProducts();
+      await seedBlogPosts();
       _autoSeedCompleted = true;
       _lastAutoSeedError = null;
     } catch (error) {

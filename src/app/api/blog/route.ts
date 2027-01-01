@@ -61,13 +61,19 @@ async function ensureBlogTable() {
         authorSlug TEXT DEFAULT '',
         tags TEXT DEFAULT '[]',
         sources TEXT DEFAULT '[]',
-        readingTime INTEGER DEFAULT 5
+        readingTime INTEGER DEFAULT 5,
+        contentOrigin TEXT DEFAULT 'legacy'
       )
     `);
     try {
       await db.$executeRawUnsafe(`ALTER TABLE BlogPost ADD COLUMN sources TEXT DEFAULT '[]'`);
     } catch {
       // Existing databases already have the column; ignore duplicate-column errors.
+    }
+    try {
+      await db.$executeRawUnsafe(`ALTER TABLE BlogPost ADD COLUMN contentOrigin TEXT DEFAULT 'legacy'`);
+    } catch {
+      // Existing databases already have the ownership marker.
     }
     // Backfill references for existing rows without overwriting editorial content.
     for (const post of blogPosts) {
@@ -181,6 +187,7 @@ export async function POST(req: NextRequest) {
       tags: body.tags || [],
       sources: normalizedSources.sources,
       readingTime: body.readingTime || estimateReadingTime(body.content),
+      contentOrigin: 'admin',
     });
 
     const post = await db.blogPost.create({ data });
@@ -220,6 +227,7 @@ export async function PATCH(req: NextRequest) {
 
     const data = stringifyBlogData({
       ...updates,
+      contentOrigin: 'admin',
       updatedAt: new Date().toISOString(),
     });
 
@@ -227,7 +235,7 @@ export async function PATCH(req: NextRequest) {
       data.readingTime = estimateReadingTime(updates.content);
     }
 
-    const allowedFields = ['title', 'excerpt', 'image', 'category', 'content', 'publishedAt', 'authorSlug', 'tags', 'sources', 'readingTime', 'updatedAt'];
+    const allowedFields = ['title', 'excerpt', 'image', 'category', 'content', 'publishedAt', 'authorSlug', 'tags', 'sources', 'readingTime', 'updatedAt', 'contentOrigin'];
     const updateData: Record<string, unknown> = {};
     for (const field of allowedFields) {
       if (data[field] !== undefined) {
