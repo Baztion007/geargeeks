@@ -74,4 +74,23 @@ describe('growth operations plan', () => {
     const report = buildGrowthOperationsPlan({ graph: orphanGraph, excluded: [], search: [], analytics: [], inspections: [] });
     expect(report.queue.some((item) => item.path === '/blog/orphan' && item.type === 'internal-discovery')).toBe(true);
   });
+
+  test('adds product-level conversion findings to the persistent growth queue', () => {
+    const report = buildGrowthOperationsPlan({
+      graph, excluded: [], search: [], analytics: [], inspections: [],
+      productConversion: [{
+        path: '/products/anker-power-bank', slug: 'anker-power-bank', title: 'Anker Power Bank',
+        priority: 84, pageViews: 95, outboundClicks: 0, clicksPer100Views: 0,
+        destinationNeedsReview: true, destinationKind: 'search-fallback',
+        evidence: ['Product page views (last 90 days): 95', 'Resolved destination type: search-fallback'],
+        recommendedAction: 'Verify the exact model and ASIN before changing the destination.',
+      }],
+      states: [{ actionId: 'product-conversion:/products/anker-power-bank', status: 'in-progress', updatedAt: '2027-01-01T12:00:00.000Z' }],
+    });
+    const action = report.queue.find((item) => item.type === 'product-conversion');
+    expect(report.totals.productConversion).toBe(1);
+    expect(action?.status).toBe('in-progress');
+    expect(action?.metrics.pageViews).toBe(95);
+    expect(action?.evidence).toContain('Resolved destination type: search-fallback');
+  });
 });

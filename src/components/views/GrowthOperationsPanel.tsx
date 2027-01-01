@@ -13,13 +13,13 @@ interface Action {
 }
 interface Report {
   generatedAt: string;
-  totals: { actions: number; open: number; inProgress: number; done: number; deferred: number; pages: number; searchDemand: number; indexation: number; conversion: number; discovery: number; contentReadiness: number; contentRefresh: number };
+  totals: { actions: number; open: number; inProgress: number; done: number; deferred: number; pages: number; searchDemand: number; indexation: number; conversion: number; discovery: number; contentReadiness: number; contentRefresh: number; productConversion: number };
   queue: Action[];
   data: { searchAvailable: boolean; searchPeriod: { periodStart: string; periodEnd: string } | null; analyticsAvailable: boolean; analyticsWindowDays: number; inspectedUrls: number };
 }
 const labels: Record<string, string> = {
   indexation: 'Indexation recovery', 'search-demand': 'Search demand', 'conversion-path': 'Affiliate journey',
-  'internal-discovery': 'Internal discovery', 'content-readiness': 'Content readiness', 'content-refresh': 'Editorial refresh',
+  'internal-discovery': 'Internal discovery', 'content-readiness': 'Content readiness', 'content-refresh': 'Editorial refresh', 'product-conversion': 'Product conversion',
 };
 const statusLabels: Record<Status, string> = { open: 'Open', 'in-progress': 'In progress', done: 'Done', deferred: 'Deferred' };
 
@@ -69,7 +69,7 @@ export function GrowthOperationsPanel() {
         <div className="flex items-center justify-between gap-3">
           <div>
             <CardTitle className="text-base text-white flex items-center gap-2"><Activity size={16} className="text-amber-500" /> Growth Operations Workspace</CardTitle>
-            <p className="text-xs text-gray-400 mt-1">One prioritized work queue joining Search Console demand, Google indexation, internal discovery, first-party traffic, affiliate activity and evidence-led editorial refresh.</p>
+            <p className="text-xs text-gray-400 mt-1">One prioritized work queue joining Search Console demand, Google indexation, internal discovery, first-party traffic, affiliate activity, editorial refresh and product-level conversion diagnostics.</p>
           </div>
           <Button size="sm" variant="ghost" onClick={() => void refresh()} disabled={loading} className="text-gray-300"><RefreshCw size={14} className={loading ? 'animate-spin' : ''} /></Button>
         </div>
@@ -83,11 +83,11 @@ export function GrowthOperationsPanel() {
               ['Done', report.totals.done], ['Deferred', report.totals.deferred], ['Pages affected', report.totals.pages],
             ].map(([label, value]) => <div key={String(label)} className="rounded-lg bg-gray-800 p-3"><p className="text-xl font-bold text-white">{Number(value).toLocaleString()}</p><p className="text-[11px] text-gray-400">{label}</p></div>)}
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-[11px]">
             {[
               ['Indexation', report.totals.indexation], ['Search demand', report.totals.searchDemand],
               ['Affiliate journey', report.totals.conversion], ['Discovery', report.totals.discovery],
-              ['Content readiness', report.totals.contentReadiness], ['Editorial refresh', report.totals.contentRefresh],
+              ['Content readiness', report.totals.contentReadiness], ['Editorial refresh', report.totals.contentRefresh], ['Product conversion', report.totals.productConversion],
             ].map(([label, value]) => <div key={String(label)} className="rounded-md border border-gray-800 p-2 text-gray-300">{label}: <span className="font-semibold text-white">{value}</span></div>)}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
