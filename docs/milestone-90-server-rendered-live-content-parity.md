@@ -10,8 +10,8 @@ This caused the server-fetched version of a blog post/archive or live product/ca
 
 - Add a shared, deterministic server-first hydration resolver.
 - Keep server-fetched records authoritative during SSR and while client API hydration is pending.
-- Switch to live client-store records only after a successful fetch.
-- Preserve server-fetched records if the browser refresh fails.
+- Treat the current route's server snapshot as authoritative even if the shared client store was populated on an earlier route.
+- Use bundled/client-store records only when the route did not supply a server snapshot.
 - Fix the blog archive's non-empty static-store precedence bug.
 - Apply the same precedence to article details and product details so current database content is not replaced by stale bundled records.
 - Load a shared live catalogue snapshot for category, brand and product detail routes.
@@ -32,6 +32,6 @@ This is a correctness and crawl-quality improvement, not a guarantee that Google
 
 - No product facts, prices, ratings, reviews, affiliate destinations, or editorial claims are invented or changed.
 - Existing database-failure fallbacks to bundled content remain.
-- A successful browser API refresh remains the source of subsequent live client updates.
+- The shared client store remains the fallback for routes without server-provided records.
 - No automatic Search Console indexing requests or sitemap mutations.
 - PR CI remains validation-only and does not deploy.
