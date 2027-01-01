@@ -6,6 +6,7 @@ export interface RuntimeDiscoveryAuditInput {
   graph: DiscoveryGraphReport;
   siteUrl: string;
   generatedAt?: string;
+  knownStaticPaths?: string[];
 }
 
 export function buildRuntimeDiscoveryAudit(input: RuntimeDiscoveryAuditInput) {
@@ -26,13 +27,14 @@ export function buildRuntimeDiscoveryAudit(input: RuntimeDiscoveryAuditInput) {
     valid.push(url.href);
   }
   const graphPaths = new Set(input.graph.nodes.map(node => node.path));
+  const knownStaticPaths = new Set(input.knownStaticPaths ?? []);
   const sitemapPaths = new Set(valid.map(url => new URL(url).pathname));
   const missingFromSitemap = input.graph.nodes
     .filter(node => node.entity !== 'home' && node.entity !== 'hub' && !sitemapPaths.has(node.path))
     .map(node => ({ path: node.path, entity: node.entity, title: node.title, depth: node.depth, inbound: node.inbound }));
   const sitemapWithoutGraph = valid
     .map(url => new URL(url).pathname)
-    .filter(path => !graphPaths.has(path))
+    .filter(path => !graphPaths.has(path) && !knownStaticPaths.has(path))
     .map(path => ({ path, reason: 'Sitemap URL has no matching node in the modeled internal discovery graph.' }));
   const graphIssues = input.graph.issues.map(issue => ({
     code: issue.code, path: issue.path, message: issue.message,
