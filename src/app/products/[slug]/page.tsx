@@ -10,6 +10,7 @@ import ProductDetailPage from '@/components/views/ProductDetailPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { serializeJsonLd } from '@/lib/structured-data';
 import { generateProductPageJsonLd } from '@/lib/seo';
+import { getCatalogHubData } from '@/lib/catalog-pages';
 
 export const dynamicParams = true;
 
@@ -58,8 +59,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProductRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = await findProduct(slug);
+  const [product, catalogue] = await Promise.all([findProduct(slug), getCatalogHubData()]);
   if (!product) notFound();
   const structuredData = generateProductPageJsonLd(product);
-  return <ContentPageShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} /><ProductDetailPage productSlug={slug} initialProduct={product as Product} /></ContentPageShell>;
+  return <ContentPageShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} /><ProductDetailPage productSlug={slug} initialProduct={product as Product} initialCategories={catalogue.categories} initialBrands={catalogue.brands} /></ContentPageShell>;
 }
