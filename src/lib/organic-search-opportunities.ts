@@ -70,7 +70,7 @@ export function normalizeSearchPerformanceImport(
     if (!raw || typeof raw !== 'object') { rejected++; continue; }
     const item = raw as Record<string, unknown>;
     const keys = Array.isArray(item.keys) ? item.keys : [];
-    const query = cleanText(item.query ?? keys[0]);
+    const query = cleanText(item.query ?? keys[0]).toLocaleLowerCase();
     const path = normalizeInspectionUrl(item.page ?? item.url ?? keys[1], siteUrl);
     const clicks = numberValue(item.clicks);
     const impressions = numberValue(item.impressions);
