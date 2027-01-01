@@ -256,6 +256,7 @@ export async function POST(req: NextRequest) {
         researchSources: String(stringified.researchSources || '[]'),
         ratingMethod: String(stringified.ratingMethod ?? ''),
         publishedAt: typeof body.publishedAt === 'string' ? new Date(body.publishedAt).toISOString() : undefined,
+        contentOrigin: 'admin',
       },
     });
 
@@ -292,7 +293,7 @@ export async function PATCH(req: NextRequest) {
     const stringified = stringifyProduct(updates);
 
     // Build update data only with provided fields
-    const updateData: Record<string, unknown> = {};
+    const updateData: Record<string, unknown> = { contentOrigin: 'admin' };
     const allowedFields = [
       'title', 'image', 'gallery', 'excerpt', 'category', 'categorySlug',
       'subcategory', 'brand', 'brandSlug', 'features', 'pros', 'cons',
