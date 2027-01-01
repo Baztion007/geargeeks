@@ -3,6 +3,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { campaignPages } from '@/data/campaign-pages';
+import { blogPosts } from '@/data/blog-posts';
+import { buyingGuides } from '@/data/buying-guides';
+import { categories } from '@/data/categories';
+import { getSearchIndexableCampaigns } from '@/lib/campaign-indexability';
 
 
 export const metadata: Metadata = {
@@ -19,6 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default function CampaignsIndexRoute() {
+  const visibleCampaigns = getSearchIndexableCampaigns(campaignPages, blogPosts, buyingGuides, categories);
   return (
     <ContentPageShell>
       <main className="min-h-screen bg-[#eaeded]">
@@ -30,7 +35,7 @@ export default function CampaignsIndexRoute() {
           </div>
         </section>
         <section className="mx-auto grid max-w-6xl gap-4 px-4 py-10 md:grid-cols-3">
-          {campaignPages.map((page) => (
+          {visibleCampaigns.map((page) => (
             <article key={page.slug} className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
               <h2 className="text-xl font-bold text-[#131921]"><Link href={`/campaigns/${page.slug}`} className="hover:text-[#1769aa] hover:underline">{page.title}</Link></h2>
               <p className="mt-3 text-sm leading-6 text-gray-600">{page.description}</p>
