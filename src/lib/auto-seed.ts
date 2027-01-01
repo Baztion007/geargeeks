@@ -793,6 +793,8 @@ export async function ensureSeeded(): Promise<void> {
       if (migrations.applied.length) console.log('[auto-seed] Applied schema migrations:', migrations.applied);
       await backfillProductResearchEvidence();
       await backfillBlogPostSources();
+      await seedProducts();
+      await seedBlogPosts();
       _autoSeedCompleted = true;
       _lastAutoSeedError = null;
     } catch (error) {
