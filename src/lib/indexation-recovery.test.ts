@@ -21,6 +21,7 @@ describe('indexation recovery operations', () => {
     expect(classifyIndexationStatus({ coverageState: 'Crawled - currently not indexed', indexingState: '', robotsTxtState: '', verdict: 'NEUTRAL' })).toBe('crawled-not-indexed');
     expect(classifyIndexationStatus({ coverageState: 'Duplicate, Google chose different canonical than user', indexingState: '', robotsTxtState: '', verdict: 'NEUTRAL' })).toBe('duplicate-canonical');
     expect(classifyIndexationStatus({ coverageState: 'URL is unknown to Google', indexingState: '', robotsTxtState: '', verdict: 'NEUTRAL' })).toBe('unknown');
+    expect(classifyIndexationStatus({ coverageState: 'Submitted and indexed', indexingState: '', robotsTxtState: '', verdict: 'PASS', googleCanonical: 'https://geargeekz.ridgepix.workers.dev/other', userCanonical: 'https://geargeekz.ridgepix.workers.dev/example' })).toBe('duplicate-canonical');
   });
 
   test('rejects off-origin, query-bearing and traversal URLs while normalizing safe URLs', () => {
