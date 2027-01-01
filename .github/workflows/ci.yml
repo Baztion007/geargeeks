@@ -127,6 +127,9 @@ jobs:
       - name: Test durable request rate-limit policy
         run: bun test src/lib/persistent-rate-limit.test.ts
 
+      - name: Test API request boundary and pagination guards
+        run: bun test src/lib/api-request-guard.test.ts
+
       - name: Test RSS feed discovery metadata
         run: bun test src/lib/site-feeds.test.ts
 

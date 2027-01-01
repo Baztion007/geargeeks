@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { enforcePersistentRateLimit } from '@/lib/persistent-rate-limit';
+import { readBoundedJson } from '@/lib/api-request-guard';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -8,11 +9,12 @@ export async function POST(request: NextRequest) {
   try {
     const limited = await enforcePersistentRateLimit(request, { namespace: 'newsletter', limit: 5, windowMs: 60 * 60 * 1000 });
     if (limited) return limited;
-    const body = await request.json();
-    const { email } = body;
+    const parsed = await readBoundedJson(request, 2048);
+    if (!parsed.ok) return parsed.response;
+    const { email } = parsed.data;
 
     // Validate email
-    if (!email || typeof email !== 'string') {
+    if (!email || typeof email !== 'string' || email.length > 254) {
       return NextResponse.json(
         { error: 'Email is required' },
         { status: 400 }
