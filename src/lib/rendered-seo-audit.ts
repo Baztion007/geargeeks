@@ -5,6 +5,7 @@ export interface RenderedSeoAuditInput {
   html: string;
   xRobotsTag?: string;
   expectedIndexable?: boolean;
+  canonicalOrigin?: string;
 }
 export interface RenderedSeoAuditResult {
   url: string; title: string; description: string; canonical: string; noindex: boolean;
@@ -42,7 +43,9 @@ function normalizedPath(value: string, origin: string): string | null {
 export function auditRenderedSeoPage(input: RenderedSeoAuditInput): RenderedSeoAuditResult {
   const issues: string[] = [];
   let origin = '';
+  let canonicalOrigin = '';
   try { origin = new URL(input.url).origin; } catch { issues.push('Requested URL is invalid.'); }
+  try { canonicalOrigin = new URL(input.canonicalOrigin || input.url).origin; } catch { issues.push('Canonical origin is invalid.'); }
   if (input.status !== 200) issues.push('Expected HTTP 200 but received ' + input.status + '.');
   if (!input.contentType.toLowerCase().includes('text/html')) issues.push('Response is not served as HTML.');
   const titleMatch = input.html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
