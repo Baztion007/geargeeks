@@ -52,7 +52,7 @@ async function refreshLegacyAnkerProduct(): Promise<void> {
     const legacyTitle = existing.title === 'Anker 737 Power Bank 24,000 mAh';
     const legacyImage = typeof existing.image === 'string'
       && existing.image.includes('/images/anker-737-power-bank.jpg');
-    if (!legacyTitle && !legacyImage) return;
+    if (existing.contentOrigin === 'admin' || (!legacyTitle && !legacyImage)) return;
 
     await db.product.update({
       where: { slug: current.slug },
