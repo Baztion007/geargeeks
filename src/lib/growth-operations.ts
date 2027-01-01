@@ -5,7 +5,7 @@ export type GrowthActionType = 'indexation' | 'search-demand' | 'conversion-path
 export type GrowthActionStatus = 'open' | 'in-progress' | 'done' | 'deferred';
 
 export interface GrowthSearchMetric {
-  path: string; clicks: number; impressions: number; ctr: number; position: number;
+  path: string; query?: string; clicks: number; impressions: number; ctr: number; position: number;
 }
 export interface GrowthAnalyticsMetric {
   pagePath: string; pageViews: number; outboundClicks: number;
@@ -57,11 +57,13 @@ export function buildGrowthOperationsPlan(input: {
     rows.push(row); searchByPath.set(row.path, rows);
   }
   const searchSummary = new Map<string, GrowthSearchMetric>();
+  const topQueriesByPath = new Map<string, GrowthSearchMetric[]>();
   for (const [path, rows] of searchByPath) {
     const impressions = rows.reduce((sum, row) => sum + numeric(row.impressions), 0);
     const clicks = rows.reduce((sum, row) => sum + numeric(row.clicks), 0);
     const position = impressions ? rows.reduce((sum, row) => sum + numeric(row.position) * numeric(row.impressions), 0) / impressions : 0;
     searchSummary.set(path, { path, clicks, impressions, ctr: impressions ? clicks / impressions : 0, position });
+    topQueriesByPath.set(path, [...rows].sort((a, b) => numeric(b.impressions) - numeric(a.impressions)).slice(0, 5));
   }
   const analytics = new Map(input.analytics.map((row) => [row.pagePath, row]));
   const inspections = new Map(input.inspections.map((row) => [row.path, row]));
@@ -107,7 +109,8 @@ export function buildGrowthOperationsPlan(input: {
         metrics,
       }, states, generatedAt);
     }
-    if (search && search.impressions >= 20 && search.position >= 4 && search.position <= 20) {
+    const lowCtr = !!search && search.impressions >= 25 && search.position <= 10 && search.ctr < (search.position <= 1 ? 0.28 : search.position <= 2 ? 0.15 : search.position <= 3 ? 0.10 : search.position <= 4 ? 0.07 : search.position <= 5 ? 0.055 : search.position <= 6 ? 0.045 : search.position <= 7 ? 0.035 : search.position <= 8 ? 0.03 : 0.025) * 0.55;
+    if (search && ((search.impressions >= 20 && search.position >= 4 && search.position <= 20) || lowCtr)) {
       const demandScore = Math.min(22, Math.round(Math.log10(search.impressions + 1) * 7));
       const positionScore = search.position <= 10 ? 18 : 12;
       addAction(actions, {
@@ -115,7 +118,7 @@ export function buildGrowthOperationsPlan(input: {
         priority: Math.min(88, 48 + demandScore + positionScore),
         reason: 'The page has ' + Math.round(search.impressions).toLocaleString() + ' Search Console impressions at an average position of ' + search.position.toFixed(1) + '.',
         recommendedAction: 'Review the queries and page intent together. Improve the page's useful answer, evidence and contextual internal links; do not add keywords without improving the content.',
-        evidence: ['Search clicks: ' + Math.round(search.clicks), 'Search impressions: ' + Math.round(search.impressions), 'Average position: ' + search.position.toFixed(1), 'CTR: ' + (search.ctr * 100).toFixed(2) + '%'],
+        evidence: ['Search clicks: ' + Math.round(search.clicks), 'Search impressions: ' + Math.round(search.impressions), 'Average position: ' + search.position.toFixed(1), 'CTR: ' + (search.ctr * 100).toFixed(2) + '%', ...((topQueriesByPath.get(node.path) ?? []).filter((row) => row.query).slice(0, 3).map((row) => 'Query: ' + row.query + ' (' + Math.round(row.impressions) + ' impressions)'))],
         metrics,
       }, states, generatedAt);
     }
