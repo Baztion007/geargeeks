@@ -146,7 +146,7 @@ export function buildEditorialEvidenceReport(input: {
       pages, sourcedPages,
       missingSources: count(['missing-research-sources', 'missing-editorial-sources']),
       invalidSources: count(['research-source-invalid-url', 'editorial-source-invalid-url', 'editorial-source-invalid-access-date', 'research-source-invalid-access-date']),
-      staleSources: count(['stale-editorial-source']),
+      staleSources: count(['stale-editorial-source', 'stale-research-source']),
       unsupportedTestingClaims: count(['unsupported-editorial-testing-claim', 'unsupported-hands-on-testing-claim']),
     },
     issues,
