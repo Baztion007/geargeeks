@@ -196,6 +196,7 @@ export async function POST(req: NextRequest) {
   if (unauthorized) return unauthorized;
 
   try {
+    await ensureSeeded();
     const parsed = await readBoundedJson(req, 512 * 1024);
     if (!parsed.ok) return parsed.response;
     const body = parsed.data;
@@ -274,6 +275,7 @@ export async function PATCH(req: NextRequest) {
   if (unauthorized) return unauthorized;
 
   try {
+    await ensureSeeded();
     const parsed = await readBoundedJson(req, 512 * 1024);
     if (!parsed.ok) return parsed.response;
     const body = parsed.data;
