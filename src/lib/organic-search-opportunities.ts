@@ -230,7 +230,10 @@ export function compareOrganicSearchWindows(
   };
   const currentDays = days(currentRows[0].periodStart, currentRows[0].periodEnd);
   const previousDays = days(previousRows[0].periodStart, previousRows[0].periodEnd);
-  if (!currentDays || !previousDays || currentDays !== previousDays || previousRows[0].periodEnd >= currentRows[0].periodStart) {
+  const previousEnd = Date.parse(previousRows[0].periodEnd + 'T00:00:00.000Z');
+  const currentStart = Date.parse(currentRows[0].periodStart + 'T00:00:00.000Z');
+  const consecutive = Number.isFinite(previousEnd) && Number.isFinite(currentStart) && previousEnd + 86400000 === currentStart;
+  if (!currentDays || !previousDays || currentDays !== previousDays || !consecutive) {
     return { available: false, reason: 'Trend comparison requires two consecutive, non-overlapping reporting windows of equal length.', currentDays, previousDays, items: [] };
   }
   const mapRows = (items: SearchPerformanceRow[]) => new Map(items.map((row) => [row.query.toLowerCase() + '|' + row.path, row]));
