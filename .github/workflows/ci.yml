@@ -94,6 +94,9 @@ jobs:
       - name: Test product research evidence and editorial integrity
         run: bun test src/lib/product-research-evidence.test.ts
 
+      - name: Test editorial evidence governance and source validation
+        run: bun test src/lib/editorial-evidence.test.ts
+
       - name: Test buyer decision and comparison integrity
         run: bun test src/lib/product-decision.test.ts
 
