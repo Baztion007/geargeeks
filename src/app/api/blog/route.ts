@@ -258,8 +258,8 @@ export async function DELETE(req: NextRequest) {
     const body = parsedBody.data;
     const { slug } = body;
 
-    if (!slug) {
-      return NextResponse.json({ error: 'Missing required field: slug' }, { status: 400 });
+    if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 160) {
+      return NextResponse.json({ error: 'A valid post slug is required.' }, { status: 400 });
     }
 
     const existing = await db.blogPost.findUnique({ where: { slug } });
