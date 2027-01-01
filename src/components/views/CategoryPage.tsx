@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
+import { resolveHydratedRecords } from '@/lib/server-content';
 import { useRouterStore } from '@/lib/router';
 import { buyingGuides } from '@/data/buying-guides';
 import { getGuidesForCategory } from '@/lib/guide-discovery';
@@ -42,6 +43,9 @@ import { assetUrl } from '@/lib/utils';
 interface CategoryPageProps {
   categorySlug: string;
   initialCategory?: Category;
+  initialCategories?: Category[];
+  initialBrands?: import('@/lib/types').Brand[];
+  initialProducts?: import('@/lib/types').Product[];
 }
 
 type SortOption = 'featured' | 'newest';
@@ -80,12 +84,21 @@ function getGuideTypeBadge(type: GuideType) {
   }
 }
 
-export function CategoryPage({ categorySlug, initialCategory }: CategoryPageProps) {
+export function CategoryPage({ categorySlug, initialCategory, initialCategories, initialBrands, initialProducts }: CategoryPageProps) {
   useEnsureData();
-  const products = useDataStore((s) => s.products);
-  const categories = useDataStore((s) => s.categories);
-  const brands = useDataStore((s) => s.brands);
+  const storeProducts = useDataStore((s) => s.products);
+  const storeCategories = useDataStore((s) => s.categories);
+  const storeBrands = useDataStore((s) => s.brands);
   const blogPosts = useDataStore((s) => s.blogPosts);
+  const productsFetchedOnce = useDataStore((s) => s.productsFetchedOnce);
+  const productsError = useDataStore((s) => s.productsError);
+  const categoriesFetchedOnce = useDataStore((s) => s.categoriesFetchedOnce);
+  const categoriesError = useDataStore((s) => s.categoriesError);
+  const brandsFetchedOnce = useDataStore((s) => s.brandsFetchedOnce);
+  const brandsError = useDataStore((s) => s.brandsError);
+  const products = resolveHydratedRecords(storeProducts, initialProducts, productsFetchedOnce, productsError);
+  const categories = resolveHydratedRecords(storeCategories, initialCategories, categoriesFetchedOnce, categoriesError);
+  const brands = resolveHydratedRecords(storeBrands, initialBrands, brandsFetchedOnce, brandsError);
   const goToCategory = useRouterStore((s) => s.goToCategory);
   const category = categories.find((c) => c.slug === categorySlug) ?? initialCategory;
 
