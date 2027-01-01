@@ -61,7 +61,6 @@ export function normalizeInspectionUrl(value: unknown, siteUrl: string): string 
     return null;
   }
 }
-}
 
 export function classifyIndexationStatus(input: Pick<IndexationInspection, 'coverageState' | 'indexingState' | 'robotsTxtState' | 'verdict'>): IndexationStatus {
   const text = [input.coverageState, input.indexingState, input.robotsTxtState, input.verdict].join(' ').toLowerCase();
