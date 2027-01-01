@@ -9,6 +9,7 @@ Turn sitemap eligibility and the modeled internal discovery graph into a priorit
 - Additive SearchIndexInspection persistence with one latest snapshot per canonical path.
 - Admin-only inspection import endpoint with origin, content-type and payload-size checks.
 - Admin recovery queue combining Google inspection status with modeled internal link depth and inbound links.
+- Canonical mismatch detection and stale-inspection indicators.
 - Direct per-URL Google Search Console inspection links.
 - Regression coverage for status distinctions, URL safety, import envelopes, deduplication and priority ordering.
 
