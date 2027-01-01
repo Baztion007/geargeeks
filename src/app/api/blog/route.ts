@@ -154,6 +154,7 @@ export async function POST(req: NextRequest) {
     const parsedBody = await readBoundedJson<Record<string, unknown>>(req, 262144);
     if (!parsedBody.ok) return parsedBody.response;
     const body = parsedBody.data;
+    if (typeof body.slug !== 'string' || typeof body.title !== 'string' || typeof body.content !== 'string' || typeof body.category !== 'string') return NextResponse.json({ error: 'Slug, title, content and category must be strings.' }, { status: 400 });
     const normalizedSources = normalizeEditorialSources(body.sources);
     if (!normalizedSources.valid) return NextResponse.json({ error: normalizedSources.error }, { status: 400 });
 
@@ -202,7 +203,7 @@ export async function PATCH(req: NextRequest) {
     const body = parsedBody.data;
     const { slug, ...updates } = body;
 
-    if (!slug) {
+    if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 160) {
       return NextResponse.json({ error: 'Missing required field: slug' }, { status: 400 });
     }
 
