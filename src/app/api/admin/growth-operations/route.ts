@@ -15,6 +15,7 @@ import { ensureAnalyticsSchema } from '@/lib/analytics-schema';
 import { ensureGrowthOperationsSchema } from '@/lib/growth-operations-schema';
 import { buildGrowthOperationsPlan, type GrowthActionStatus, type GrowthInspectionMetric, type GrowthSearchMetric } from '@/lib/growth-operations';
 import { buildContentRefreshQueue } from '@/lib/content-lifecycle';
+import { buildProductConversionFindings } from '@/lib/product-conversion-intelligence';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { readBoundedJson } from '@/lib/api-request-guard';
 import { SITE_URL } from '@/lib/site-config';
@@ -22,7 +23,7 @@ import type { BlogPost, Brand, Category, Product } from '@/lib/types';
 
 const headers = { 'Cache-Control': 'private, no-store, max-age=0' };
 const statuses = new Set<GrowthActionStatus>(['open', 'in-progress', 'done', 'deferred']);
-const actionTypes = new Set(['indexation', 'search-demand', 'conversion-path', 'internal-discovery', 'content-readiness', 'content-refresh']);
+const actionTypes = new Set(['indexation', 'search-demand', 'conversion-path', 'internal-discovery', 'content-readiness', 'content-refresh', 'product-conversion']);
 function merge<T extends { slug: string }>(a: T[], b: T[]): T[] { return mergeCatalogueRecordsBySlug(a, b); }
 
 async function buildCatalogue() {
@@ -44,7 +45,7 @@ export async function GET(request: NextRequest) {
   if (unauthorized) return unauthorized;
   try {
     await Promise.all([ensureGrowthOperationsSchema(), ensureIndexationSchema(), ensureOrganicSearchSchema(), ensureAnalyticsSchema()]);
-    const [catalogue, periods, inspectionRows, analyticsRows, states] = await Promise.all([
+    const [catalogue, periods, inspectionRows, analyticsRows, productPageViewRows, productClickRows, states] = await Promise.all([
       buildCatalogue(),
       db.$queryRaw<Array<{ periodStart: string; periodEnd: string }>>('SELECT periodStart, periodEnd FROM OrganicSearchPerformance GROUP BY periodStart, periodEnd ORDER BY periodEnd DESC LIMIT 1'),
       db.$queryRaw<Array<Record<string, unknown>>>('SELECT path, coverageState, verdict, indexingState, robotsTxtState, pageFetchState, inspectedAt FROM SearchIndexInspection ORDER BY inspectedAt DESC'),
@@ -55,6 +56,20 @@ export async function GET(request: NextRequest) {
            FROM SitePageViewEvent v
            LEFT JOIN (SELECT pagePath, COUNT(*) AS outboundClicks FROM AffiliateClickEvent WHERE createdAt >= ? GROUP BY pagePath) c ON c.pagePath = v.pagePath
            WHERE v.createdAt >= ? GROUP BY v.pagePath ORDER BY pageViews DESC LIMIT 500`, since, since,
+        );
+      })(),
+      (async () => {
+        const since = new Date(Date.now() - 90 * 86400000).toISOString();
+        return db.$queryRaw<Array<{ pagePath: string; pageViews: number | string }>>(
+          "SELECT pagePath, COUNT(*) AS pageViews FROM SitePageViewEvent WHERE createdAt >= ? AND pagePath LIKE '/products/%' GROUP BY pagePath",
+          since,
+        );
+      })(),
+      (async () => {
+        const since = new Date(Date.now() - 90 * 86400000).toISOString();
+        return db.$queryRaw<Array<{ merchant: string; productId: string; clicks: number | string }>>(
+          'SELECT merchant, productId, COUNT(*) AS clicks FROM AffiliateClickEvent WHERE createdAt >= ? GROUP BY merchant, productId',
+          since,
         );
       })(),
       db.$queryRaw<Array<{ actionId: string; status: string; updatedAt: string }>>('SELECT actionId, status, updatedAt FROM GrowthActionState ORDER BY updatedAt DESC LIMIT 2000'),
@@ -81,6 +96,7 @@ export async function GET(request: NextRequest) {
       graph: catalogue.graph, excluded: catalogue.indexability.excluded,
       search: searchRows, analytics: analyticsRows.map((row) => ({ ...row, pageViews: Number(row.pageViews), outboundClicks: Number(row.outboundClicks) })),
       inspections, contentRefresh: buildContentRefreshQueue({ products: catalogue.products, guides: catalogue.guides, posts: catalogue.posts }),
+      productConversion: buildProductConversionFindings({ products: catalogue.products, pageViews: productPageViewRows, clicks: productClickRows }),
       states: states.filter((row) => statuses.has(row.status as GrowthActionStatus)) as Array<{ actionId: string; status: GrowthActionStatus; updatedAt: string }>,
     });
     return NextResponse.json({
