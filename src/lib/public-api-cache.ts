@@ -64,7 +64,9 @@ export async function withPublicApiCache(
   }
 
   const response = await handler();
-  if (response.ok) {
+  const cacheControl = response.headers.get('cache-control')?.toLowerCase() ?? '';
+  const explicitlyPrivate = cacheControl.includes('no-store') || cacheControl.includes('private');
+  if (response.ok && !explicitlyPrivate) {
     try {
       await edgeCache.put(key, response.clone());
     } catch {
