@@ -6,6 +6,7 @@ import { brands } from '@/data/brands';
 import { buyingGuides } from '@/data/buying-guides';
 import { blogPosts } from '@/data/blog-posts';
 import { campaignPages } from '@/data/campaign-pages';
+import { getSearchIndexableCampaigns } from '@/lib/campaign-indexability';
 import type { BlogPost, Brand, Category, Product } from '@/lib/types';
 import { buildCatalogueBrands } from '@/lib/catalog-pages';
 import {
@@ -41,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/categories`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/brands`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/site-map`, changeFrequency: 'weekly', priority: 0.6 },
-    ...createCampaignSitemapEntries(campaignPages.map((page) => page.slug), SITE_URL),
+    ...createCampaignSitemapEntries(getSearchIndexableCampaigns(campaignPages, blogPosts, buyingGuides, categories).map((page) => page.slug), SITE_URL),
   ];
 
   const liveResults = await Promise.allSettled([
