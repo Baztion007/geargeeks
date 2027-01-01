@@ -5,7 +5,8 @@ Reduce repeated database reads for public catalogue traffic while preserving imm
 
 ## Public API edge caching
 - Public GET responses from products, categories, brands and blog endpoints use the Cloudflare Workers Cache API.
-- Cache keys include the complete request URL, so search, category, pagination and slug variants remain isolated.
+- Cache keys include the complete request URL, so category, pagination and slug variants remain isolated.
+- Free-text product-search requests bypass shared caching so user-entered search terms are not retained as cache keys.
 - Successful anonymous responses use a 60-second TTL with stale-while-revalidate metadata.
 - Failed responses are never stored.
 - Requests carrying the `gs_admin_token` session cookie bypass cache reads and writes, and receive private/no-store headers.
