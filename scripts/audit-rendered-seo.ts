@@ -7,6 +7,7 @@ import { products } from '../src/data/products';
 import { buildCatalogueBrands } from '../src/lib/catalog-pages';
 import { getSearchIndexableBlogPosts, getSearchIndexableBrands, getSearchIndexableCategories, getSearchIndexableGuides, getSearchIndexableProducts } from '../src/lib/search-indexability';
 import { auditRenderedSeoPage, findUnreachableSitemapPaths } from '../src/lib/rendered-seo-audit';
+import { getCampaignIndexabilityReasons } from '../src/lib/campaign-indexability';
 
 const baseUrl = (process.env.RENDERED_SEO_BASE_URL || 'http://127.0.0.1:8787').replace(/\/+$/, '');
 const origin = new URL(baseUrl).origin;
@@ -25,7 +26,7 @@ const catalogueBrands = buildCatalogueBrands(brands, products);
 for (const item of catalogueBrands) add('/brands/' + item.slug, getSearchIndexableBrands([item], eligibleProducts).length > 0);
 for (const item of buyingGuides) add('/guides/' + item.slug, getSearchIndexableGuides([item], eligibleProducts).length > 0);
 for (const item of blogPosts) add('/blog/' + item.slug, getSearchIndexableBlogPosts([item]).length > 0);
-for (const item of campaignPages) add('/campaigns/' + item.slug, true);
+for (const item of campaignPages) add('/campaigns/' + item.slug, getCampaignIndexabilityReasons(item, blogPosts, buyingGuides, categories).length === 0);
 
 async function fetchPage(path: string) {
   const url = new URL(path, origin).toString();
