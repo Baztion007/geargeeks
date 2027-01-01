@@ -132,19 +132,6 @@ export function normalizeInspectionImport(payload: unknown, siteUrl: string, ins
   return { records: [...records.values()], rejected };
 }
 
-function statusAction(status: IndexationStatus | 'not-inspected'): string {
-  switch (status) {
-    case 'blocked': return 'Check robots.txt, meta robots and response headers before requesting another crawl.';
-    case 'duplicate-canonical': return 'Compare Google-selected and declared canonicals; consolidate duplicates or correct canonical signals.';
-    case 'crawled-not-indexed': return 'Review page uniqueness, usefulness, canonical signals and internal links; improve the page before reinspection.';
-    case 'discovered-not-indexed': return 'Strengthen contextual internal links, confirm sitemap inclusion and review crawl demand.';
-    case 'unknown': return 'Confirm the exact canonical URL, sitemap inclusion and inbound links, then inspect again.';
-    case 'indexed': return 'Keep the page stable and monitor impressions, clicks and canonical consistency.';
-    case 'not-inspected': return "Run URL Inspection in Search Console and import the result to record Google's current status.";
-    default: return 'Review the full Search Console coverage reason and choose a corrective action before reinspection.';
-  }
-}
-
 export function buildIndexationRecoveryQueue(
   graph: DiscoveryGraphReport,
   inspections: IndexationInspection[],
