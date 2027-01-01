@@ -41,6 +41,7 @@ import { SeoHealthPanel } from '@/components/views/SeoHealthPanel';
 import { SiteAnalyticsPanel } from '@/components/views/SiteAnalyticsPanel';
 import { SearchIndexabilityPanel } from '@/components/views/SearchIndexabilityPanel';
 import { InternalDiscoveryPanel } from '@/components/views/InternalDiscoveryPanel';
+import { IndexationRecoveryPanel } from '@/components/views/IndexationRecoveryPanel';
 
 type AdminTab = 'dashboard' | 'products' | 'categories' | 'brands' | 'blog' | 'affiliate' | 'messages';
 
@@ -716,6 +717,7 @@ function AdminDashboard() {
         <div className="px-4 sm:px-6 lg:px-8 pt-4"><SeoHealthPanel /></div>
         <div className="px-4 sm:px-6 lg:px-8 pt-4"><SearchIndexabilityPanel /></div>
         <div className="px-4 sm:px-6 lg:px-8 pt-4"><InternalDiscoveryPanel /></div>
+        <div className="px-4 sm:px-6 lg:px-8 pt-4"><IndexationRecoveryPanel /></div>
         <div className="px-4 sm:px-6 lg:px-8 pt-4"><SiteAnalyticsPanel /></div>
         <div className="p-4 sm:p-6 lg:p-8">
           {loading ? (

@@ -73,6 +73,9 @@ jobs:
       - name: Test internal discovery graph and crawl depth
         run: bun test src/lib/internal-discovery-graph.test.ts
 
+      - name: Test Search Console indexation recovery and import safety
+        run: bun test src/lib/indexation-recovery.test.ts
+
       - name: Test structured data helpers
         run: bun test src/lib/structured-data.test.ts
 
