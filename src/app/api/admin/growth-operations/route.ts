@@ -109,15 +109,16 @@ export async function PATCH(request: NextRequest) {
   if (!actionTypes.has(type) || !path || path !== rawPath || actionId.length > 600 || !statuses.has(status as GrowthActionStatus)) {
     return NextResponse.json({ error: 'Invalid growth action update.' }, { status: 400, headers });
   }
+  const normalizedStatus = status as GrowthActionStatus;
   try {
     await ensureGrowthOperationsSchema();
     const updatedAt = new Date().toISOString();
     await db.$executeRawUnsafe(
       'INSERT INTO GrowthActionState (actionId, status, updatedAt) VALUES (?, ?, ?) ON CONFLICT(actionId) DO UPDATE SET status=excluded.status, updatedAt=excluded.updatedAt',
-      actionId, status, updatedAt,
+      actionId, normalizedStatus, updatedAt,
     );
     await db.$executeRawUnsafe("DELETE FROM GrowthActionState WHERE updatedAt < ?", new Date(Date.now() - 365 * 86400000).toISOString());
-    return NextResponse.json({ actionId, status, updatedAt }, { headers });
+    return NextResponse.json({ actionId, status: normalizedStatus, updatedAt }, { headers });
   } catch {
     return NextResponse.json({ error: 'Growth action status could not be saved.' }, { status: 503, headers });
   }
