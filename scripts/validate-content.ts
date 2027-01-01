@@ -9,6 +9,8 @@ import { auditProductResearch } from '../src/lib/product-research-evidence';
 import { auditContentClusterGraph, buildContentClusterSummaries } from '../src/lib/content-clusters';
 import { buildSeoQualityReport } from '../src/lib/seo-quality';
 import { buildInternalDiscoveryGraph } from '../src/lib/internal-discovery-graph';
+import { campaignPages } from '../src/data/campaign-pages';
+import { getCampaignIndexabilityReasons } from '../src/lib/campaign-indexability';
 
 type SlugRecord = { slug: string; title?: string; name?: string };
 
@@ -61,6 +63,7 @@ checkUniqueSlugs('Categories', categories);
 checkUniqueSlugs('Brands', brands);
 checkUniqueSlugs('Buying guides', buyingGuides);
 checkUniqueSlugs('Blog posts', blogPosts);
+checkUniqueSlugs('Campaign pages', campaignPages);
 
 checkRequired('Product', products as unknown as Array<Record<string, unknown>>, ['title', 'excerpt', 'summary', 'image', 'fullReview', 'whoIsItFor', 'whoShouldSkip']);
 checkRequired('Category', categories as unknown as Array<Record<string, unknown>>, ['name', 'description', 'image']);
@@ -76,6 +79,9 @@ const contentClusterFindings = auditContentClusterGraph(categories, products, bu
 for (const finding of contentClusterFindings) warn(`Content cluster integrity: ${finding}`);
 const contentClusterSummaries = buildContentClusterSummaries(categories, products, buyingGuides, blogPosts);
 const seoQualityReport = buildSeoQualityReport({ products, categories, guides: buyingGuides, posts: blogPosts });
+for (const campaign of campaignPages) {
+  for (const finding of getCampaignIndexabilityReasons(campaign, blogPosts, buyingGuides, categories)) warn(`Campaign "${campaign.slug}" indexability: ${finding}`);
+}
 const discoveryGraph = buildInternalDiscoveryGraph({ products, categories, brands, guides: buyingGuides, posts: blogPosts });
 for (const issue of discoveryGraph.issues) console.warn(`Internal discovery ${issue.severity}: ${issue.path}: ${issue.message}`);
 for (const issue of seoQualityReport.issues) if (issue.severity === 'error') warn(`SEO quality: ${issue.entity} "${issue.slug}": ${issue.message}`);
