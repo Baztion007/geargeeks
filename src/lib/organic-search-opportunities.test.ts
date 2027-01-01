@@ -24,11 +24,13 @@ describe('organic search opportunity intelligence', () => {
         { keys: ['travel charging kit', 'https://evil.example/blog/travel-charging'], clicks: 1, impressions: 20, position: 5 },
         { keys: ['', '/blog/travel-charging'], clicks: 0, impressions: 10, position: 8 },
         { keys: ['bad metrics', '/blog/travel-charging'], clicks: 20, impressions: 10, position: 3 },
+        { keys: ['reader@example.com', '/blog/travel-charging'], clicks: 0, impressions: 10, position: 4 },
+        { keys: ['call 5551234567', '/blog/travel-charging'], clicks: 0, impressions: 10, position: 4 },
       ],
     }, 'https://geargeekz.ridgepix.workers.dev', '2027-01-01T00:00:00.000Z');
     expect(result.records).toHaveLength(1);
     expect(result.records[0]).toMatchObject({ query: 'travel charging kit', path: '/blog/travel-charging', clicks: 3, impressions: 120, position: 7.2, periodStart: '2026-10-01' });
-    expect(result.rejected).toBe(3);
+    expect(result.rejected).toBe(5);
     expect(normalizeSearchPerformanceImport({ startDate: '2026-12-31', endDate: '2026-10-01', rows: [] }, 'https://geargeekz.ridgepix.workers.dev').records).toHaveLength(0);
   });
 
