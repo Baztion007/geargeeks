@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { enforcePersistentRateLimit } from '@/lib/persistent-rate-limit';
 
 // GET /api/reviews?productSlug=xxx
 export async function GET(request: NextRequest) {
@@ -32,6 +33,8 @@ export async function GET(request: NextRequest) {
 // POST /api/reviews - Create a new review
 export async function POST(request: NextRequest) {
   try {
+    const limited = await enforcePersistentRateLimit(request, { namespace: 'review-submit', limit: 3, windowMs: 24 * 60 * 60 * 1000 });
+    if (limited) return limited;
     const body = await request.json();
     const { productSlug, author, rating, title, content, pros, cons } = body;
 
@@ -96,6 +99,8 @@ export async function POST(request: NextRequest) {
 // PATCH /api/reviews/helpful - Mark a review as helpful
 export async function PATCH(request: NextRequest) {
   try {
+    const limited = await enforcePersistentRateLimit(request, { namespace: 'review-helpful', limit: 20, windowMs: 60 * 60 * 1000 });
+    if (limited) return limited;
     const body = await request.json();
     const { reviewId } = body;
 

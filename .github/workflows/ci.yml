@@ -124,6 +124,9 @@ jobs:
       - name: Test contact form email notifications
         run: bun test src/lib/contact-notification.test.ts
 
+      - name: Test durable request rate-limit policy
+        run: bun test src/lib/persistent-rate-limit.test.ts
+
       - name: Test RSS feed discovery metadata
         run: bun test src/lib/site-feeds.test.ts
 
