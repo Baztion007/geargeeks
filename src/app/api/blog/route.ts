@@ -181,6 +181,7 @@ export async function POST(req: NextRequest) {
       tags: body.tags || [],
       sources: normalizedSources.sources,
       readingTime: body.readingTime || estimateReadingTime(body.content),
+      contentOrigin: 'admin',
     });
 
     const post = await db.blogPost.create({ data });
@@ -220,6 +221,7 @@ export async function PATCH(req: NextRequest) {
 
     const data = stringifyBlogData({
       ...updates,
+      contentOrigin: 'admin',
       updatedAt: new Date().toISOString(),
     });
 
@@ -227,7 +229,7 @@ export async function PATCH(req: NextRequest) {
       data.readingTime = estimateReadingTime(updates.content);
     }
 
-    const allowedFields = ['title', 'excerpt', 'image', 'category', 'content', 'publishedAt', 'authorSlug', 'tags', 'sources', 'readingTime', 'updatedAt'];
+    const allowedFields = ['title', 'excerpt', 'image', 'category', 'content', 'publishedAt', 'authorSlug', 'tags', 'sources', 'readingTime', 'updatedAt', 'contentOrigin'];
     const updateData: Record<string, unknown> = {};
     for (const field of allowedFields) {
       if (data[field] !== undefined) {
