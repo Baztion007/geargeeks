@@ -4,6 +4,9 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { blogPosts } from '@/data/blog-posts';
+import { db } from '@/lib/db';
+import type { BlogPost } from '@/lib/types';
+import { getSearchIndexableBlogPosts, mergeCatalogueRecordsBySlug } from '@/lib/search-indexability';
 import { brands } from '@/data/brands';
 import { buyingGuides } from '@/data/buying-guides';
 import { campaignPages } from '@/data/campaign-pages';
@@ -35,7 +38,11 @@ function DirectorySection({ title, children }: { title: string; children: ReactN
 }
 
 export default async function SiteMapPage() {
-  const { products, categories, brands } = await getCatalogHubData();
+  const [{ products, categories, brands }, databasePosts] = await Promise.all([
+    getCatalogHubData(),
+    db.blogPost.findMany().catch(() => []),
+  ]);
+  const articles = getSearchIndexableBlogPosts(mergeCatalogueRecordsBySlug(blogPosts, databasePosts as unknown as BlogPost[]) as BlogPost[]);
   return (
     <ContentPageShell>
       <main className="min-h-screen bg-[#eaeded]">
@@ -60,8 +67,8 @@ export default async function SiteMapPage() {
           </nav>
 
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            <DirectorySection title={`Articles (${blogPosts.length})`}>
-              {blogPosts.map((post) => <li key={post.slug}><Link className={linkClass} href={`/blog/${post.slug}`}>{post.title}</Link></li>)}
+            <DirectorySection title={`Articles (${articles.length})`}>
+              {articles.map((post) => <li key={post.slug}><Link className={linkClass} href={`/blog/${post.slug}`}>{post.title}</Link></li>)}
               <li><Link className={linkClass} href="/blog">Browse the article archive</Link></li>
             </DirectorySection>
 
