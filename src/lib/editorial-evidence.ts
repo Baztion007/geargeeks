@@ -121,11 +121,11 @@ export function auditEditorialSources(input: {
 
 export function getGuideEvidenceSources(guide: BuyingGuide, products: Product[]): EditorialSource[] {
   const byUrl = new Map<string, EditorialSource>();
-  for (const source of guide.sources ?? []) byUrl.set(source.url.replace(/#.*$/, '').replace(/\\/$/, '').toLowerCase(), source);
+  for (const source of guide.sources ?? []) byUrl.set(source.url.replace(/#.*$/, '').replace(/\/$/, '').toLowerCase(), source);
   const productBySlug = new Map(products.map((product) => [product.slug, product]));
   for (const slug of guide.recommendedProducts) {
     for (const source of productBySlug.get(slug)?.researchSources ?? []) {
-      const key = source.url.replace(/#.*$/, '').replace(/\\/$/, '').toLowerCase();
+      const key = source.url.replace(/#.*$/, '').replace(/\/$/, '').toLowerCase();
       if (!byUrl.has(key)) byUrl.set(key, source);
     }
   }
