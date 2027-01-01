@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import type { Product } from '@/lib/types';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
-import { resolveHydratedRecords } from '@/lib/server-content';
+import { preferServerRecords } from '@/lib/server-content';
 import { useRouterStore } from '@/lib/router';
 import { rankRelatedProducts } from '@/lib/discovery';
 import { buyingGuides } from '@/data/buying-guides';
@@ -372,17 +372,11 @@ export default function ProductDetailPage({ productSlug, initialProduct, initial
 
   useEnsureData();
   const products = useDataStore((s) => s.products);
-  const productsFetchedOnce = useDataStore((s) => s.productsFetchedOnce);
-  const productsError = useDataStore((s) => s.productsError);
   const storeBrands = useDataStore((s) => s.brands);
   const storeCategories = useDataStore((s) => s.categories);
-  const brandsFetchedOnce = useDataStore((s) => s.brandsFetchedOnce);
-  const brandsError = useDataStore((s) => s.brandsError);
-  const categoriesFetchedOnce = useDataStore((s) => s.categoriesFetchedOnce);
-  const categoriesError = useDataStore((s) => s.categoriesError);
-  const brands = resolveHydratedRecords(storeBrands, initialBrands, brandsFetchedOnce, brandsError);
-  const categories = resolveHydratedRecords(storeCategories, initialCategories, categoriesFetchedOnce, categoriesError);
-  const resolvedProducts = resolveHydratedRecords(products, initialProduct ? [initialProduct] : undefined, productsFetchedOnce, productsError);
+  const brands = preferServerRecords(initialBrands, storeBrands);
+  const categories = preferServerRecords(initialCategories, storeCategories);
+  const resolvedProducts = preferServerRecords(initialProduct ? [initialProduct] : undefined, products);
   const storedProduct = resolvedProducts.find((p) => p.slug === productSlug);
   const product = storedProduct ? enrichKnownProduct(storedProduct) : undefined;
 
