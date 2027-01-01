@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import type { Product } from '@/lib/types';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
+import { resolveHydratedRecords } from '@/lib/server-content';
 import { useRouterStore } from '@/lib/router';
 import { rankRelatedProducts } from '@/lib/discovery';
 import { buyingGuides } from '@/data/buying-guides';
@@ -369,12 +370,13 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
 
   useEnsureData();
   const products = useDataStore((s) => s.products);
+  const productsFetchedOnce = useDataStore((s) => s.productsFetchedOnce);
+  const productsError = useDataStore((s) => s.productsError);
   const brands = useDataStore((s) => s.brands);
   const categories = useDataStore((s) => s.categories);
-  const storedProduct = products.find((p) => p.slug === productSlug);
-  const product = storedProduct
-    ? enrichKnownProduct(storedProduct)
-    : initialProduct ? enrichKnownProduct(initialProduct) : undefined;
+  const resolvedProducts = resolveHydratedRecords(products, initialProduct ? [initialProduct] : undefined, productsFetchedOnce, productsError);
+  const storedProduct = resolvedProducts.find((p) => p.slug === productSlug);
+  const product = storedProduct ? enrichKnownProduct(storedProduct) : undefined;
 
   // Update SEO meta tags for this product
   useSeoMeta(product ? generateProductMeta(product) : undefined);
