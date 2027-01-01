@@ -20,9 +20,9 @@ describe('internal discovery graph',()=>{
   expect(report.issues.some(i=>i.code==='broken-reference' && i.message.includes('missing-product'))).toBe(true);
  });
  test('flags unreachable pages and reports depth buckets',()=>{
-  const isolated={...article,slug:'isolated-article',category:'Unmapped Topic'};
-  const report=buildInternalDiscoveryGraph({products:[product],categories:[category],brands:[brand],guides:[guide],posts:[isolated]});
-  expect(report.issues.some(i=>i.code==='orphan-page' && i.path==='/blog/isolated-article')).toBe(true);
+  const isolatedProduct={...product,slug:'isolated-product',categorySlug:'unmapped-category',relatedProducts:[]};
+  const report=buildInternalDiscoveryGraph({products:[isolatedProduct],categories:[category],brands:[],guides:[],posts:[]});
+  expect(report.issues.some(i=>i.code==='orphan-page' && i.path==='/products/isolated-product')).toBe(true);
   expect(report.depthBuckets['0']).toBe(1);
  });
 });
