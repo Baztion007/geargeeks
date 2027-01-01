@@ -96,17 +96,36 @@ export function IndexationRecoveryPanel() {
             </div>
           </div>
           <div className="space-y-2">
-            <h3 className="text-sm font-semibold text-white">Highest-priority recovery queue</h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold text-white">Prioritized remediation queue</h3>
+              {report.history && <span className="text-[10px] text-gray-500">History: {report.history.snapshots} snapshots · {report.history.recovered} recovered · {report.history.deteriorated} deteriorated · {report.history.changed} changed</span>}
+            </div>
             {report.queue.slice(0, 20).map((item) => (
               <div key={item.path} className="rounded-lg border border-gray-800 p-3 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0"><p className="text-xs font-medium text-white truncate">{item.title}</p><p className="text-[10px] text-gray-500">{item.path} · {item.entity} · priority {item.priority}/100</p></div>
                   <span className="rounded-md border border-gray-700 px-2 py-1 text-[10px] text-amber-300">{statusLabel(item.status)}</span>
                 </div>
+                <div className="rounded-md border border-gray-800 bg-gray-950/60 p-2 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-semibold text-white">{item.diagnosis.title}</span>
+                    <span className={item.diagnosis.severity === 'critical' ? 'text-[10px] text-rose-300' : item.diagnosis.severity === 'high' ? 'text-[10px] text-amber-300' : 'text-[10px] text-gray-400'}>{item.diagnosis.severity}</span>
+                    <span className={item.sitemapEligible ? 'text-[10px] text-emerald-300' : 'text-[10px] text-gray-400'}>{item.sitemapEligible ? 'Sitemap eligible' : 'Excluded by site policy'}</span>
+                  </div>
+                  <p className="text-[11px] text-gray-400">{item.diagnosis.explanation}</p>
+                  <p className="text-xs text-gray-200">{item.diagnosis.action}</p>
+                  {item.eligibilityReasons.length > 0 && <ul className="list-disc pl-4 text-[10px] text-gray-500">{item.eligibilityReasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>}
+                </div>
                 {item.coverageState && <p className="text-[11px] text-gray-400">Google coverage: {item.coverageState}</p>}
-                <p className="text-xs text-gray-300">{item.action}</p>
                 {canonicalMismatch(item.googleCanonical, item.userCanonical) && <p className="text-[11px] text-amber-300 break-all">Canonical mismatch · Google: {item.googleCanonical} · Declared: {item.userCanonical}</p>}
-                <div className="flex flex-wrap gap-3 text-[11px] text-gray-500"><span>Click depth: {item.depth ?? 'unreachable'}</span><span>Inbound links: {item.inbound}</span>{item.lastCrawlTime && <span>Last crawl: {new Date(item.lastCrawlTime).toLocaleDateString()}</span>}{item.inspectedAt && <span className={item.stale ? 'text-amber-300' : ''}>Inspected: {new Date(item.inspectedAt).toLocaleDateString()}{item.stale ? ' · stale' : ''}</span>}<a href={item.inspectionUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300">Inspect in Google <ExternalLink size={11} /></a></div>
+                <div className="flex flex-wrap gap-3 text-[11px] text-gray-500">
+                  <span>Click depth: {item.depth ?? 'unreachable'}</span><span>Inbound links: {item.inbound}</span>
+                  {item.lastCrawlTime && <span>Last crawl: {new Date(item.lastCrawlTime).toLocaleDateString()}</span>}
+                  {item.inspectedAt && <span className={item.stale ? 'text-amber-300' : ''}>Inspected: {new Date(item.inspectedAt).toLocaleDateString()}{item.stale ? ' · stale' : ''}</span>}
+                  {item.historyCount > 0 && <span>{item.historyCount} snapshots</span>}
+                  {item.statusChanged && <span className={item.transition === 'recovered' ? 'text-emerald-300' : item.transition === 'deteriorated' ? 'text-rose-300' : 'text-amber-300'}>{item.transition}: {item.previousStatus} → {item.status}</span>}
+                  <a href={item.inspectionUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300">Inspect in Google <ExternalLink size={11} /></a>
+                </div>
               </div>
             ))}
             {!report.queue.length && <p className="text-sm text-gray-400">No eligible URLs are currently in the modeled discovery graph.</p>}
