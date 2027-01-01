@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
-import { resolveHydratedRecords } from '@/lib/server-content';
+import { preferServerRecords } from '@/lib/server-content';
 import type { Brand } from '@/lib/types';
 import { buyingGuides } from '@/data/buying-guides';
 import { useRouterStore } from '@/lib/router';
@@ -122,12 +122,8 @@ export function BrandPage({ brandSlug, initialBrand, initialBrands, initialProdu
   useEnsureData();
   const storeBrands = useDataStore((s) => s.brands);
   const storeProducts = useDataStore((s) => s.products);
-  const brandsFetchedOnce = useDataStore((s) => s.brandsFetchedOnce);
-  const brandsError = useDataStore((s) => s.brandsError);
-  const productsFetchedOnce = useDataStore((s) => s.productsFetchedOnce);
-  const productsError = useDataStore((s) => s.productsError);
-  const brands = resolveHydratedRecords(storeBrands, initialBrands, brandsFetchedOnce, brandsError);
-  const products = resolveHydratedRecords(storeProducts, initialProducts, productsFetchedOnce, productsError);
+  const brands = preferServerRecords(initialBrands, storeBrands);
+  const products = preferServerRecords(initialProducts, storeProducts);
   const brand = brands.find((b) => b.slug === brandSlug) ?? initialBrand;
   const goHome = useRouterStore((s) => s.goHome);
 
