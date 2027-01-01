@@ -134,11 +134,13 @@ for (const guide of buyingGuides) {
 
 for (const guide of buyingGuides) {
   for (const finding of auditEditorialSources({ entity: 'guide', slug: guide.slug, body: [guide.introduction, ...guide.faq.map((item) => item.question + ' ' + item.answer), ...guide.decisionGuide.map((item) => item.recommendation + ' ' + item.reason)].join(' '), sources: guide.sources })) {
+    if (finding.severity !== 'error') continue;
     warn(`Guide "${guide.slug}" evidence: ${finding.message}`);
   }
 }
 for (const post of blogPosts) {
   for (const finding of auditEditorialSources({ entity: 'article', slug: post.slug, body: post.content, sources: post.sources })) {
+    if (finding.severity !== 'error') continue;
     warn(`Article "${post.slug}" evidence: ${finding.message}`);
   }
   if (!categoryNames.has(post.category.toLowerCase())) warn(`Blog post "${post.slug}" uses category "${post.category}" without a matching category hub.`);
