@@ -5,7 +5,7 @@ export type SearchIntent='informational'|'commercial-investigation'|'transaction
 export type SeoEntityType='product'|'category'|'guide'|'article';
 export interface SeoQualityIssue{code:string;severity:'error'|'warning';entity:SeoEntityType;slug:string;message:string}
 export interface SeoPageSummary{entity:SeoEntityType;slug:string;path:string;intent:SearchIntent;score:number;wordCount:number;titleLength:number;descriptionLength:number}
-export interface SeoQualityReport{generatedAt:string;totals:{pages:number;errors:number;warnings:number;averageScore:number;byIntent:Record<SearchIntent,number>};evidence:{pages:number;sourcedPages:number;missingSources:number;invalidSources:number;staleSources:number;unsupportedTestingClaims:number};pages:SeoPageSummary[];issues:SeoQualityIssue[];byCode:Record<string,number>}
+export interface SeoQualityReport{generatedAt:string;totals:{pages:number;errors:number;warnings:number;averageScore:number;byIntent:Record<SearchIntent,number>};evidence:{pages:number;sourcedPages:number;missingSources:number;missingModelIdentifiers:number;missingIndependentCorroboration:number;invalidSources:number;staleSources:number;unsupportedTestingClaims:number};pages:SeoPageSummary[];issues:SeoQualityIssue[];byCode:Record<string,number>}
 interface PageInput{entity:SeoEntityType;slug:string;path:string;title:string;description:string;body:string;intent:SearchIntent;updatedAt?:string;minimumWords:number;hasConversionPath?:boolean}
 const words=(v:string)=>v.trim().split(/\s+/).filter(Boolean).length;
 const clean=(v:string)=>v.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
