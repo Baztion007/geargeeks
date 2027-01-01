@@ -7,7 +7,7 @@ describe('persistent request rate-limit decisions', () => {
     expect(getRateLimitDecision(4, 3, 1000, 1000, 60000).allowed).toBe(false);
   });
   test('reports at least one second of retry time and rounds upward', () => {
-    expect(getRateLimitDecision(4, 3, 1000, 59999, 60000).retryAfterSeconds).toBe(1);
+    expect(getRateLimitDecision(4, 3, 1000, 60000, 60000).retryAfterSeconds).toBe(1);
     expect(getRateLimitDecision(4, 3, 1000, 59001, 60000).retryAfterSeconds).toBe(2);
   });
   test('clamps invalid policy values to safe defaults', () => {
