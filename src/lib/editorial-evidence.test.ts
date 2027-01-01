@@ -25,6 +25,10 @@ describe('editorial evidence governance', () => {
     const guide = { slug: 'charging-guide', recommendedProducts: ['charger'], sources: [] } as unknown as BuyingGuide;
     expect(getGuideEvidenceSources(guide, [product])).toHaveLength(1);
   });
+  test('does not mistake explicit no-testing disclaimers for unsupported testing claims', () => {
+    const findings = auditEditorialSources({ entity: 'guide', slug: 'research-guide', body: 'This guide is not a report of hands-on testing and does not represent personal use or testing by GearGeekz.', sources: [] });
+    expect(findings.some((item) => item.code === 'unsupported-editorial-testing-claim')).toBe(false);
+  });
   test('builds an evidence coverage report across product, guide and article content', () => {
     const product = { slug: 'product', title: 'Example product', rating: 0, researchSources: [{ label: 'Manufacturer', url: 'https://example.com', supports: 'Specifications', accessedAt: '2026-12-31', sourceType: 'manufacturer' }] } as unknown as Product;
     const guide = { slug: 'guide', introduction: 'A guide.', faq: [], decisionGuide: [], recommendedProducts: [], sources: [] } as unknown as BuyingGuide;
