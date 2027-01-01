@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db, testConnection } from '@/lib/db';
+import { getPublicApiCacheHeaders } from '@/lib/public-api-cache';
 import { ensureSeeded } from '@/lib/auto-seed';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { enrichKnownProduct } from '@/lib/product-enrichments';
@@ -168,7 +169,7 @@ export async function GET(req: NextRequest) {
     // for safety in case any fields weren't parsed
     const parsed = products.map((p) => enrichKnownProduct(parseProduct(p as Record<string, unknown>) as unknown as Product));
 
-    return NextResponse.json({ products: parsed, total, limit, offset, hasMore: offset + parsed.length < total }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+    return NextResponse.json({ products: parsed, total, limit, offset, hasMore: offset + parsed.length < total }, { headers: getPublicApiCacheHeaders(req.headers.get('cookie')) });
   } catch (error) {
     const errMsg = error instanceof Error ? error.message : String(error);
     console.error('Error fetching products:', errMsg);
