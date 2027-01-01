@@ -7,7 +7,7 @@ import { buyingGuides } from '@/data/buying-guides';
 import { blogPosts as staticPosts } from '@/data/blog-posts';
 import { buildCatalogueBrands } from '@/lib/catalogue-brands';
 import { buildInternalDiscoveryGraph } from '@/lib/internal-discovery-graph';
-import { normalizeSearchPerformanceImport, buildOrganicSearchOpportunities, type SearchPerformanceRow } from '@/lib/organic-search-opportunities';
+import { normalizeSearchPerformanceImport, buildOrganicSearchOpportunities, compareOrganicSearchWindows, type SearchPerformanceRow } from '@/lib/organic-search-opportunities';
 import { ensureOrganicSearchSchema } from '@/lib/organic-search-schema';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { SITE_URL } from '@/lib/site-config';
@@ -42,21 +42,23 @@ export async function GET(request: NextRequest) {
   if (unauthorized) return unauthorized;
   try {
     await ensureOrganicSearchSchema();
-    const [graph, latestPeriod] = await Promise.all([
+    const [graph, periods] = await Promise.all([
       buildGraph(),
       db.$queryRaw<Array<{ periodStart: string; periodEnd: string }>>(
-        'SELECT periodStart, periodEnd FROM OrganicSearchPerformance ORDER BY periodEnd DESC, importedAt DESC LIMIT 1',
+        'SELECT periodStart, periodEnd FROM OrganicSearchPerformance GROUP BY periodStart, periodEnd ORDER BY periodEnd DESC LIMIT 2',
       ),
     ]);
-    let rows: SearchPerformanceRow[] = [];
-    if (latestPeriod[0]) {
-      rows = await db.$queryRaw<SearchPerformanceRow[]>(
+    const fetchWindow = (period?: { periodStart: string; periodEnd: string }) => period
+      ? db.$queryRaw<SearchPerformanceRow[]>(
         'SELECT query, path, clicks, impressions, ctr, position, periodStart, periodEnd, importedAt FROM OrganicSearchPerformance WHERE periodStart = ? AND periodEnd = ? ORDER BY impressions DESC LIMIT 5000',
-        latestPeriod[0].periodStart, latestPeriod[0].periodEnd,
-      );
-    }
+        period.periodStart, period.periodEnd,
+      )
+      : Promise.resolve([] as SearchPerformanceRow[]);
+    const [rows, previousRows] = await Promise.all([fetchWindow(periods[0]), fetchWindow(periods[1])]);
+    const comparison = compareOrganicSearchWindows(rows, previousRows);
     return NextResponse.json({
       ...buildOrganicSearchOpportunities(rows, graph),
+      comparison,
       dataAvailable: rows.length > 0,
       dataNote: rows.length
         ? 'Based on the most recently imported Search Console query + page date window.'
