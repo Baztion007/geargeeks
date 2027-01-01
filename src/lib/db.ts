@@ -732,7 +732,7 @@ const newsletterSubscriberTable = {
 // ─── Table: UserReview ─────────────────────────────────────────────────────────
 
 const userReviewTable = {
-  async findMany(opts: { where: Record<string, unknown>; orderBy?: Record<string, string>[] | Record<string, string> }): Promise<DbRow[]> {
+  async findMany(opts: { where: Record<string, unknown>; orderBy?: Record<string, string>[] | Record<string, string>; take?: number }): Promise<DbRow[]> {
     const client = await getClientAsync()
     const conditions: string[] = []
     const params: InValue[] = []
@@ -758,6 +758,11 @@ const userReviewTable = {
         )
         sql += ` ORDER BY ${orderClauses.join(', ')}`
       }
+    }
+
+    if (opts.take !== undefined) {
+      const take = Number.isSafeInteger(opts.take) ? Math.max(1, Math.min(100, opts.take)) : 100;
+      sql += ` LIMIT ${take}`;
     }
 
     const result = await client.execute({ sql, args: params })
