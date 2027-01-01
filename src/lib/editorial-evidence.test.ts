@@ -21,9 +21,9 @@ describe('editorial evidence governance', () => {
     for (const code of ['limited-editorial-sources', 'stale-editorial-source', 'editorial-source-missing-primary', 'unsupported-editorial-testing-claim']) expect(codes.has(code)).toBe(true);
   });
   test('builds an evidence coverage report across product, guide and article content', () => {
-    const product = { slug: 'product', title: 'Example product', rating: 0, researchSources: [{ label: 'Manufacturer', url: 'https://example.com', supports: 'Specifications', accessedAt: '2026-12-31', sourceType: 'manufacturer' }] } as Product;
+    const product = { slug: 'product', title: 'Example product', rating: 0, researchSources: [{ label: 'Manufacturer', url: 'https://example.com', supports: 'Specifications', accessedAt: '2026-12-31', sourceType: 'manufacturer' }] } as unknown as Product;
     const guide = { slug: 'guide', introduction: 'A guide.', faq: [], decisionGuide: [], sources: [] } as unknown as BuyingGuide;
-    const post = { slug: 'article', content: 'A helpful article.', sources: [] } as BlogPost;
+    const post = { slug: 'article', content: 'A helpful article.', sources: [] } as unknown as BlogPost;
     const report = buildEditorialEvidenceReport({ products: [product], guides: [guide], posts: [post], generatedAt: '2027-01-01T00:00:00.000Z' });
     expect(report.totals.pages).toBe(3);
     expect(report.totals.missingSources).toBe(2);
