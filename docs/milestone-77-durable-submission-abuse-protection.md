@@ -7,7 +7,7 @@ Several public submission endpoints had no rate limit, while the contact form us
 ## Delivered
 
 - Added a shared Turso/SQLite fixed-window rate limiter using atomic upsert and `RETURNING`.
-- Hashes client identities with SHA-256 before storing bucket keys; the limiter table does not retain raw IP addresses.
+- Hashes client identities with HMAC-SHA-256 before storing bucket keys; the limiter table does not retain raw IP addresses.
 - Uses Cloudflare's `cf-connecting-ip` header first and avoids trusting arbitrary `X-Forwarded-For` chains.
 - Applies durable limits to admin login, contact submissions, newsletter subscriptions, public review submissions, review helpful votes, and price-alert creation.
 - Returns `429` with `Retry-After` for exhausted limits and `503` when durable request protection cannot be reached (fail closed).
@@ -29,7 +29,7 @@ Several public submission endpoints had no rate limit, while the contact form us
 ## Safeguards
 
 - The new table is created additively at runtime; existing records and tables are untouched.
-- Only a namespace and one-way hashed identity are stored in rate-limit keys.
+- Only a namespace and keyed HMAC-SHA-256 identity are stored in rate-limit keys; the HMAC uses RATE_LIMIT_SECRET, ADMIN_SESSION_SECRET or DATABASE_AUTH_TOKEN.
 - This application-level protection complements rather than replaces Cloudflare WAF / platform DDoS controls.
 - No email verification, review moderation, or subscription-confirmation flow is claimed.
 - No product content, ratings, affiliate URLs, disclosure, canonical URLs, analytics semantics, or branding are changed.
