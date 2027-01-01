@@ -1,14 +1,9 @@
 /**
- * Keep authoritative server-fetched records visible during SSR and while the
- * browser store is still hydrating. Switch to the live store only after a
- * successful client refresh; a failed refresh must not replace good server data.
+ * Route-level server snapshots are authoritative for the current request.
+ * The shared browser store may contain records fetched on an earlier route,
+ * so its "fetched once" flag cannot prove that its data is newer. Use the
+ * client store only when the server did not provide a snapshot.
  */
-export function resolveHydratedRecords<T>(
-  liveRecords: T[],
-  initialRecords: T[] | undefined,
-  fetchedOnce: boolean,
-  fetchError: string | null,
-): T[] {
-  if (fetchedOnce && !fetchError) return liveRecords;
-  return initialRecords ?? liveRecords;
+export function preferServerRecords<T>(serverRecords: T[] | undefined, clientRecords: T[]): T[] {
+  return serverRecords ?? clientRecords;
 }
