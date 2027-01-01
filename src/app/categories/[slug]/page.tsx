@@ -65,5 +65,5 @@ export default async function CategoryRoute({ params }: { params: Promise<{ slug
   if (!category) notFound();
   const name = textValue(category.name, 'Category');
   const breadcrumbs = createBreadcrumbStructuredData([{ name: 'Home', item: SITE_URL }, { name: 'Categories', item: `${SITE_URL}/categories` }, { name, item: `${SITE_URL}/categories/${slug}` }]);
-  return <ContentPageShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} /><CategoryPage categorySlug={slug} initialCategory={category as Category} initialCategories={catalogue.categories} initialBrands={catalogue.brands} initialProducts={catalogue.products} /></ContentPageShell>;
+  return <ContentPageShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} /><CategoryPage categorySlug={slug} initialCategory={category as Category} initialCategories={catalogue.categories} initialBrands={catalogue.brands} initialProducts={catalogue.products} initialBlogPosts={catalogue.blogPosts} /></ContentPageShell>;
 }
