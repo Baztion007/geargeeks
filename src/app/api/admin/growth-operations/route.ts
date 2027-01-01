@@ -14,6 +14,7 @@ import { ensureOrganicSearchSchema } from '@/lib/organic-search-schema';
 import { ensureAnalyticsSchema } from '@/lib/analytics-schema';
 import { ensureGrowthOperationsSchema } from '@/lib/growth-operations-schema';
 import { buildGrowthOperationsPlan, type GrowthActionStatus, type GrowthInspectionMetric, type GrowthSearchMetric } from '@/lib/growth-operations';
+import { buildContentRefreshQueue } from '@/lib/content-lifecycle';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { readBoundedJson } from '@/lib/api-request-guard';
 import { SITE_URL } from '@/lib/site-config';
@@ -21,7 +22,7 @@ import type { BlogPost, Brand, Category, Product } from '@/lib/types';
 
 const headers = { 'Cache-Control': 'private, no-store, max-age=0' };
 const statuses = new Set<GrowthActionStatus>(['open', 'in-progress', 'done', 'deferred']);
-const actionTypes = new Set(['indexation', 'search-demand', 'conversion-path', 'internal-discovery', 'content-readiness']);
+const actionTypes = new Set(['indexation', 'search-demand', 'conversion-path', 'internal-discovery', 'content-readiness', 'content-refresh']);
 function merge<T extends { slug: string }>(a: T[], b: T[]): T[] { return mergeCatalogueRecordsBySlug(a, b); }
 
 async function buildCatalogue() {
@@ -34,6 +35,7 @@ async function buildCatalogue() {
   return {
     graph: buildInternalDiscoveryGraph({ products, categories, brands: catalogueBrands, guides: buyingGuides, posts }),
     indexability: buildSearchIndexabilityReport({ products, categories, brands: catalogueBrands, guides: buyingGuides, posts }),
+    products, guides: buyingGuides, posts,
   };
 }
 
@@ -78,7 +80,8 @@ export async function GET(request: NextRequest) {
     const report = buildGrowthOperationsPlan({
       graph: catalogue.graph, excluded: catalogue.indexability.excluded,
       search: searchRows, analytics: analyticsRows.map((row) => ({ ...row, pageViews: Number(row.pageViews), outboundClicks: Number(row.outboundClicks) })),
-      inspections, states: states.filter((row) => statuses.has(row.status as GrowthActionStatus)) as Array<{ actionId: string; status: GrowthActionStatus; updatedAt: string }>,
+      inspections, contentRefresh: buildContentRefreshQueue({ products: catalogue.products, guides: catalogue.guides, posts: catalogue.posts }),
+      states: states.filter((row) => statuses.has(row.status as GrowthActionStatus)) as Array<{ actionId: string; status: GrowthActionStatus; updatedAt: string }>,
     });
     return NextResponse.json({
       ...report,
