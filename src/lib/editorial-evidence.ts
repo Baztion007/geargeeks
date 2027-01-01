@@ -35,6 +35,16 @@ const HANDS_ON_PATTERNS = [
   /\bhands[- ]on\s+(?:review|testing|test)\b/i,
 ];
 const clean = (value: unknown): string => typeof value === 'string' ? value.trim() : '';
+function hasPositiveHandsOnClaim(value: string): boolean {
+  for (const pattern of HANDS_ON_PATTERNS) {
+    for (const match of value.matchAll(new RegExp(pattern.source, pattern.flags.includes('g') ? pattern.flags : pattern.flags + 'g'))) {
+      const prefix = value.slice(Math.max(0, (match.index ?? 0) - 65), match.index ?? 0);
+      if (/\\b(?:not|never|without|no|doesn't|does not|isn't|is not|wasn't|was not|aren't|are not)\\b(?:[\\w\\s'-]{0,45})$/i.test(prefix)) continue;
+      return true;
+    }
+  }
+  return false;
+}
 function validDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const parsed = new Date(value + 'T00:00:00.000Z');
@@ -117,7 +127,7 @@ export function auditEditorialSources(input: {
   }
   if (sources.length && !hasPrimary) add('editorial-source-missing-primary', 'warning', 'Add an official manufacturer, standards-body or primary documentation source where relevant.');
   if (sources.length > 1 && !hasIndependent) add('editorial-source-missing-independent', 'warning', 'Add independent corroboration where practical; multiple retailer listings are not independent evidence.');
-  if (HANDS_ON_PATTERNS.some((pattern) => pattern.test(input.body))) add('unsupported-editorial-testing-claim', 'error', 'Copy implies hands-on testing. Describe desk research accurately unless documented physical testing took place.');
+  if (hasPositiveHandsOnClaim(input.body)) add('unsupported-editorial-testing-claim', 'error', 'Copy implies hands-on testing. Describe desk research accurately unless documented physical testing took place.');
   return issues;
 }
 
