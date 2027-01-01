@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { buildOrganicSearchOpportunities, normalizeSearchPerformanceImport } from './organic-search-opportunities';
+import { buildOrganicSearchOpportunities, compareOrganicSearchWindows, normalizeSearchPerformanceImport } from './organic-search-opportunities';
 import type { DiscoveryGraphReport } from './internal-discovery-graph';
 
 const graph: DiscoveryGraphReport = {
@@ -60,6 +60,42 @@ describe('organic search opportunity intelligence', () => {
     const report = buildOrganicSearchOpportunities(rows, graph);
     expect(report.queue[0]).toMatchObject({ type: 'low-ctr', benchmarkClickGap: 50 });
     expect(report.queue[0].priority).toBeGreaterThan(50);
+  });
+
+  test('compares equal-length non-overlapping windows and flags gains, declines and new queries', () => {
+    const previous = normalizeSearchPerformanceImport({
+      startDate: '2026-07-01', endDate: '2026-09-30',
+      rows: [
+        { keys: ['travel power', '/blog/travel-charging'], clicks: 5, impressions: 100, position: 12 },
+        { keys: ['travel headphones', '/products/power-bank'], clicks: 3, impressions: 100, position: 6 },
+      ],
+    }, 'https://geargeekz.ridgepix.workers.dev').records;
+    const current = normalizeSearchPerformanceImport({
+      startDate: '2026-10-01', endDate: '2026-12-31',
+      rows: [
+        { keys: ['travel power', '/blog/travel-charging'], clicks: 10, impressions: 150, position: 10 },
+        { keys: ['travel headphones', '/products/power-bank'], clicks: 0, impressions: 60, position: 9 },
+        { keys: ['new travel query', '/guides/travel-power'], clicks: 0, impressions: 30, position: 18 },
+      ],
+    }, 'https://geargeekz.ridgepix.workers.dev').records;
+    const comparison = compareOrganicSearchWindows(current, previous);
+    expect(comparison.available).toBe(true);
+    expect(comparison.currentDays).toBe(92);
+    expect(comparison.items.find((item) => item.query === 'travel power')?.trend).toBe('gaining');
+    expect(comparison.items.find((item) => item.query === 'travel headphones')?.trend).toBe('declining');
+    expect(comparison.items.find((item) => item.query === 'new travel query')?.trend).toBe('new-query');
+  });
+
+  test('refuses misleading comparisons across overlapping or unequal reporting windows', () => {
+    const previous = normalizeSearchPerformanceImport({
+      startDate: '2026-08-01', endDate: '2026-09-30',
+      rows: [{ keys: ['travel power', '/blog/travel-charging'], clicks: 1, impressions: 20, position: 12 }],
+    }, 'https://geargeekz.ridgepix.workers.dev').records;
+    const current = normalizeSearchPerformanceImport({
+      startDate: '2026-10-01', endDate: '2026-12-31',
+      rows: [{ keys: ['travel power', '/blog/travel-charging'], clicks: 2, impressions: 40, position: 10 }],
+    }, 'https://geargeekz.ridgepix.workers.dev').records;
+    expect(compareOrganicSearchWindows(current, previous).available).toBe(false);
   });
 
   test('does not invent opportunities for zero-impression or below-threshold rows', () => {
