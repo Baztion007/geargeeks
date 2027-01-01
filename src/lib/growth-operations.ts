@@ -2,7 +2,7 @@ import type { DiscoveryGraphReport } from '@/lib/internal-discovery-graph';
 import type { SearchIndexabilityItem } from '@/lib/search-indexability';
 import type { ContentRefreshItem } from '@/lib/content-lifecycle';
 
-export type GrowthActionType = 'indexation' | 'search-demand' | 'conversion-path' | 'internal-discovery' | 'content-readiness' | 'content-refresh';
+export type GrowthActionType = 'indexation' | 'search-demand' | 'conversion-path' | 'internal-discovery' | 'content-readiness' | 'content-refresh' | 'product-conversion';
 export type GrowthActionStatus = 'open' | 'in-progress' | 'done' | 'deferred';
 
 export interface GrowthSearchMetric {
@@ -48,6 +48,7 @@ export function buildGrowthOperationsPlan(input: {
   analytics: GrowthAnalyticsMetric[];
   inspections: GrowthInspectionMetric[];
   contentRefresh?: ContentRefreshItem[];
+  productConversion?: import('@/lib/product-conversion-intelligence').ProductConversionFinding[];
   states?: GrowthActionStateRecord[];
   generatedAt?: string;
 }) {
@@ -71,6 +72,22 @@ export function buildGrowthOperationsPlan(input: {
   const inspections = new Map(input.inspections.map((row) => [row.path, row]));
   const states = new Map((input.states ?? []).map((row) => [row.actionId, row]));
   const actions: GrowthAction[] = [];
+
+  for (const item of input.productConversion ?? []) {
+    const actionId = 'product-conversion:' + item.path;
+    addAction(actions, {
+      actionId, type: 'product-conversion', path: item.path, title: item.title, entity: 'product',
+      priority: item.priority,
+      reason: item.destinationNeedsReview
+        ? 'The product currently uses an Amazon title-search fallback instead of a product-specific destination.'
+        : item.pageViews >= 20 && item.outboundClicks === 0
+          ? 'This product page has traffic but no tracked outbound affiliate clicks.'
+          : 'This product has a low directional outbound-click ratio.',
+      recommendedAction: item.recommendedAction,
+      evidence: item.evidence,
+      metrics: { searchClicks: 0, searchImpressions: 0, averagePosition: null, pageViews: item.pageViews, outboundClicks: item.outboundClicks, clicksPer100Views: item.clicksPer100Views, indexationStatus: 'not-inspected', depth: null, inboundLinks: 0 },
+    }, states, generatedAt);
+  }
 
   for (const item of input.contentRefresh ?? []) {
     const actionId = 'content-refresh:' + item.path;
@@ -177,6 +194,7 @@ export function buildGrowthOperationsPlan(input: {
       discovery: sorted.filter((item) => item.type === 'internal-discovery').length,
       contentReadiness: sorted.filter((item) => item.type === 'content-readiness').length,
       contentRefresh: sorted.filter((item) => item.type === 'content-refresh').length,
+      productConversion: sorted.filter((item) => item.type === 'product-conversion').length,
     },
     queue: sorted.slice(0, 200),
   };
