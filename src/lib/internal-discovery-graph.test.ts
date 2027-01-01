@@ -10,10 +10,12 @@ const article: BlogPost={id:'a',slug:'travel-charging-basics',title:'Travel Char
 describe('internal discovery graph',()=>{
  test('connects eligible pages from the homepage through hubs and contextual links',()=>{
   const report=buildInternalDiscoveryGraph({products:[product],categories:[category],brands:[brand],guides:[guide],posts:[article],generatedAt:'2026-12-31T00:00:00Z'});
-  expect(report.totals.pages).toBe(10);
-  expect(report.totals.reachable).toBe(10);
+  expect(report.totals.pages).toBe(12);
+  expect(report.totals.reachable).toBe(12);
   expect(report.totals.orphaned).toBe(0);
   expect(report.nodes.find(n=>n.path==='/products/travel-power-bank')?.depth).toBeGreaterThan(0);
+  expect(report.nodes.find(n=>n.path==='/products')?.entity).toBe('hub');
+  expect(report.nodes.find(n=>n.path==='/site-map')?.entity).toBe('hub');
  });
  test('reports unresolved related product references rather than silently dropping them',()=>{
   const report=buildInternalDiscoveryGraph({products:[{...product,relatedProducts:['missing-product']}],categories:[category],brands:[brand],guides:[guide],posts:[article]});
