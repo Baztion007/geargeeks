@@ -70,6 +70,12 @@ jobs:
       - name: Test search indexability policy and sitemap eligibility
         run: bun test src/lib/search-indexability.test.ts
 
+      - name: Test rendered SEO audit and crawl reachability
+        run: bun test src/lib/rendered-seo-audit.test.ts
+
+      - name: Test campaign publication and sitemap eligibility
+        run: bun test src/lib/campaign-indexability.test.ts
+
       - name: Test internal discovery graph and crawl depth
         run: bun test src/lib/internal-discovery-graph.test.ts
 
@@ -162,3 +168,32 @@ jobs:
 
       - name: Build for Cloudflare Workers (no deployment)
         run: bun run cf:build
+
+      - name: Start built Worker for rendered SEO audit
+        run: |
+          bunx wrangler dev --ip 127.0.0.1 --port 8787 > /tmp/geargeekz-wrangler.log 2>&1 &
+          echo $! > /tmp/geargeekz-wrangler.pid
+          for attempt in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:8787/sitemap.xml > /dev/null; then
+              exit 0
+            fi
+            if ! kill -0 "$(cat /tmp/geargeekz-wrangler.pid)" 2>/dev/null; then
+              cat /tmp/geargeekz-wrangler.log
+              exit 1
+            fi
+            sleep 2
+          done
+          cat /tmp/geargeekz-wrangler.log
+          exit 1
+
+      - name: Audit rendered SEO, sitemap coverage and internal crawl paths
+        env:
+          RENDERED_SEO_BASE_URL: http://127.0.0.1:8787
+        run: bun run audit:rendered-seo
+
+      - name: Stop local Worker preview
+        if: always()
+        run: |
+          if [ -f /tmp/geargeekz-wrangler.pid ]; then
+            kill "$(cat /tmp/geargeekz-wrangler.pid)" 2>/dev/null || true
+          fi
