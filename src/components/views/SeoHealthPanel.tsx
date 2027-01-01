@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 interface SeoReport {
   generatedAt: string;
   totals: { pages: number; errors: number; warnings: number; averageScore: number; byIntent: Record<string, number> };
+  evidence: { pages: number; sourcedPages: number; missingSources: number; invalidSources: number; staleSources: number; unsupportedTestingClaims: number };
   issues: Array<{ code: string; severity: 'error' | 'warning'; entity: string; slug: string; message: string }>;
 }
 
@@ -50,6 +51,15 @@ export function SeoHealthPanel() {
             <div className="rounded-lg bg-gray-800 p-3"><p className="text-xl font-bold text-white">{report.totals.averageScore}</p><p className="text-[11px] text-gray-400">Average readiness / 100</p></div>
             <div className="rounded-lg bg-gray-800 p-3"><p className="text-xl font-bold text-rose-300">{report.totals.errors}</p><p className="text-[11px] text-gray-400">Errors</p></div>
             <div className="rounded-lg bg-gray-800 p-3"><p className="text-xl font-bold text-amber-300">{report.totals.warnings}</p><p className="text-[11px] text-gray-400">Review warnings</p></div>
+          </div>
+          <div className="rounded-lg border border-gray-700 bg-gray-800/60 p-3 space-y-2">
+            <div className="flex items-center justify-between gap-2"><h3 className="text-sm font-semibold text-white">Editorial evidence coverage</h3><span className="text-xs text-gray-400">{report.evidence.sourcedPages} / {report.evidence.pages} pages with recorded sources</span></div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div><p className="font-semibold text-amber-300">{report.evidence.missingSources}</p><p className="text-gray-400">Missing sources</p></div>
+              <div><p className="font-semibold text-rose-300">{report.evidence.invalidSources}</p><p className="text-gray-400">Invalid references</p></div>
+              <div><p className="font-semibold text-amber-300">{report.evidence.staleSources}</p><p className="text-gray-400">Stale references</p></div>
+              <div><p className="font-semibold text-rose-300">{report.evidence.unsupportedTestingClaims}</p><p className="text-gray-400">Testing-claim flags</p></div>
+            </div>
           </div>
           <div className="flex flex-wrap gap-2 text-[11px]">
             {Object.entries(report.totals.byIntent).map(([intent, count]) => <span key={intent} className="rounded-md border border-gray-700 px-2 py-1 text-gray-300">{intent.replace('-', ' ')}: {count}</span>)}
