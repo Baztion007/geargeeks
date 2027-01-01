@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { enforcePersistentRateLimit } from '@/lib/persistent-rate-limit';
+import { readBoundedJson } from '@/lib/api-request-guard';
 
 // GET /api/reviews?productSlug=xxx
 export async function GET(request: NextRequest) {
@@ -15,12 +16,9 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const reviews = await db.userReview.findMany({
-      where: { productSlug },
-      orderBy: [{ helpful: 'desc' }, { createdAt: 'desc' }],
-    });
-
-    return NextResponse.json({ reviews });
+    if (productSlug.length > 160 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(productSlug)) return NextResponse.json({ error: 'Invalid product slug.' }, { status: 400 });
+    const reviews = await db.userReview.findMany({ where: { productSlug }, orderBy: [{ helpful: 'desc' }, { createdAt: 'desc' }], take: 100 });
+    return NextResponse.json({ reviews }, { headers: { 'Cache-Control': 'public, max-age=30, stale-while-revalidate=60' } });
   } catch (error) {
     console.error('Error fetching reviews:', error);
     return NextResponse.json(
@@ -35,10 +33,11 @@ export async function POST(request: NextRequest) {
   try {
     const limited = await enforcePersistentRateLimit(request, { namespace: 'review-submit', limit: 3, windowMs: 24 * 60 * 60 * 1000 });
     if (limited) return limited;
-    const body = await request.json();
-    const { productSlug, author, rating, title, content, pros, cons } = body;
+    const parsed = await readBoundedJson(request, 12000);
+    if (!parsed.ok) return parsed.response;
+    const { productSlug, author, rating, title, content, pros, cons } = parsed.data;
 
-    if (!productSlug || !author || !rating || !title || !content) {
+    if (typeof productSlug !== 'string' || typeof author !== 'string' || rating === undefined || typeof title !== 'string' || typeof content !== 'string') {
       return NextResponse.json(
         { error: 'Missing required fields: productSlug, author, rating, title, content' },
         { status: 400 }
@@ -53,6 +52,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (productSlug.length > 160 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(productSlug)) return NextResponse.json({ error: 'Choose a valid product.' }, { status: 400 });
     if (author.trim().length < 2 || author.trim().length > 100) {
       return NextResponse.json(
         { error: 'Author name must be between 2 and 100 characters' },
@@ -74,6 +74,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if ((pros !== undefined && typeof pros !== 'string') || (cons !== undefined && typeof cons !== 'string') || (typeof pros === 'string' && pros.length > 2000) || (typeof cons === 'string' && cons.length > 2000)) return NextResponse.json({ error: 'Pros and cons must be text up to 2,000 characters.' }, { status: 400 });
     const review = await db.userReview.create({
       data: {
         productSlug,
@@ -81,8 +82,8 @@ export async function POST(request: NextRequest) {
         rating: ratingNum,
         title: title.trim(),
         content: content.trim(),
-        pros: pros?.trim() || null,
-        cons: cons?.trim() || null,
+        pros: typeof pros === 'string' ? pros.trim() || null : null,
+        cons: typeof cons === 'string' ? cons.trim() || null : null,
       },
     });
 
@@ -101,10 +102,11 @@ export async function PATCH(request: NextRequest) {
   try {
     const limited = await enforcePersistentRateLimit(request, { namespace: 'review-helpful', limit: 20, windowMs: 60 * 60 * 1000 });
     if (limited) return limited;
-    const body = await request.json();
-    const { reviewId } = body;
+    const parsed = await readBoundedJson(request, 2048);
+    if (!parsed.ok) return parsed.response;
+    const { reviewId } = parsed.data;
 
-    if (!reviewId) {
+    if (typeof reviewId !== 'string' || !reviewId.trim() || reviewId.length > 160) {
       return NextResponse.json(
         { error: 'reviewId is required' },
         { status: 400 }
@@ -112,7 +114,7 @@ export async function PATCH(request: NextRequest) {
     }
 
     const review = await db.userReview.update({
-      where: { id: reviewId },
+      where: { id: reviewId.trim() },
       data: { helpful: { increment: 1 } },
     });
 

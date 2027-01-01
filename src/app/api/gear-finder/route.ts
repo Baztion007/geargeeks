@@ -3,12 +3,15 @@ import { products } from '@/data/products';
 import { getCategoryBySlug } from '@/data/categories';
 import { brands } from '@/data/brands';
 import { rankGearFinderProducts, type GearFinderPriority } from '@/lib/product-decision';
+import { readBoundedJson } from '@/lib/api-request-guard';
 
 const PRIORITIES = new Set<GearFinderPriority>(['performance', 'portability', 'durability', 'value', 'design']);
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json() as Record<string, unknown>;
+    const parsed = await readBoundedJson(request, 4096);
+    if (!parsed.ok) return parsed.response;
+    const body = parsed.data;
     const category = typeof body.category === 'string' ? body.category.trim() : '';
     const useCase = typeof body.useCase === 'string' ? body.useCase.trim() : '';
     const priority = body.priority;

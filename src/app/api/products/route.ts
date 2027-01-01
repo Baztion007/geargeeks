@@ -7,6 +7,7 @@ import { enrichKnownProduct } from '@/lib/product-enrichments';
 import type { Product } from '@/lib/types';
 import { parsePaginationParams } from '@/lib/api-pagination';
 import { auditProductResearch, type ProductResearchSource } from '@/lib/product-research-evidence';
+import { readBoundedJson } from '@/lib/api-request-guard';
 
 // JSON string fields that need parsing when reading from DB
 const JSON_ARRAY_FIELDS = ['gallery', 'pros', 'cons', 'tags', 'bestFor', 'relatedProducts', 'researchSources'] as const;
@@ -195,7 +196,9 @@ export async function POST(req: NextRequest) {
   if (unauthorized) return unauthorized;
 
   try {
-    const body = await req.json();
+    const parsed = await readBoundedJson(req, 512 * 1024);
+    if (!parsed.ok) return parsed.response;
+    const body = parsed.data;
     const researchError = researchIntegrityError(body as Record<string, unknown>);
     if (researchError) return NextResponse.json({ error: researchError }, { status: 400 });
 
@@ -204,6 +207,10 @@ export async function POST(req: NextRequest) {
     const missing = requiredFields.filter((f) => !body[f]);
     if (missing.length > 0) {
       return NextResponse.json({ error: `Missing required fields: ${missing.join(', ')}` }, { status: 400 });
+    }
+
+    if (typeof body.slug !== 'string' || typeof body.modelIdentifier !== 'undefined' && typeof body.modelIdentifier !== 'string') {
+      return NextResponse.json({ error: 'Product slug and model identifier must be text.' }, { status: 400 });
     }
 
     // Check if slug already exists
@@ -266,11 +273,13 @@ export async function PATCH(req: NextRequest) {
   if (unauthorized) return unauthorized;
 
   try {
-    const body = await req.json();
+    const parsed = await readBoundedJson(req, 512 * 1024);
+    if (!parsed.ok) return parsed.response;
+    const body = parsed.data;
     const { slug, ...updates } = body;
 
-    if (!slug) {
-      return NextResponse.json({ error: 'Missing required field: slug' }, { status: 400 });
+    if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 160) {
+      return NextResponse.json({ error: 'A valid product slug is required.' }, { status: 400 });
     }
 
     const existing = await db.product.findUnique({ where: { slug } });
@@ -317,11 +326,12 @@ export async function DELETE(req: NextRequest) {
   if (unauthorized) return unauthorized;
 
   try {
-    const body = await req.json();
-    const { slug } = body;
+    const parsed = await readBoundedJson(req, 4096);
+    if (!parsed.ok) return parsed.response;
+    const { slug } = parsed.data;
 
-    if (!slug) {
-      return NextResponse.json({ error: 'Missing required field: slug' }, { status: 400 });
+    if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 160) {
+      return NextResponse.json({ error: 'A valid product slug is required.' }, { status: 400 });
     }
 
     const existing = await db.product.findUnique({ where: { slug } });

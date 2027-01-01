@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { enforcePersistentRateLimit } from '@/lib/persistent-rate-limit';
+import { readBoundedJson } from '@/lib/api-request-guard';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -9,25 +10,26 @@ export async function POST(request: NextRequest) {
   try {
     const limited = await enforcePersistentRateLimit(request, { namespace: 'price-alert', limit: 5, windowMs: 60 * 60 * 1000 });
     if (limited) return limited;
-    const body = await request.json();
-    const { email, productSlug, targetPrice } = body;
+    const parsed = await readBoundedJson(request, 4096);
+    if (!parsed.ok) return parsed.response;
+    const { email, productSlug, targetPrice } = parsed.data;
 
     // Validate required fields
-    if (!email || typeof email !== 'string') {
+    if (!email || typeof email !== 'string' || email.length > 254) {
       return NextResponse.json(
         { error: 'Email is required' },
         { status: 400 }
       );
     }
 
-    if (!productSlug || typeof productSlug !== 'string') {
+    if (!productSlug || typeof productSlug !== 'string' || productSlug.length > 160 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(productSlug)) {
       return NextResponse.json(
         { error: 'Product slug is required' },
         { status: 400 }
       );
     }
 
-    if (!targetPrice || typeof targetPrice !== 'string') {
+    if (!targetPrice || typeof targetPrice !== 'string' || targetPrice.length > 32) {
       return NextResponse.json(
         { error: 'Target price is required' },
         { status: 400 }
@@ -46,7 +48,9 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate target price is a number
-    const priceValue = parseFloat(targetPrice.replace(/[^0-9.]/g, ''));
+    const normalizedPrice = targetPrice.trim();
+    if (!/^(?:\$|USD\s*)?\d{1,8}(?:\.\d{1,2})?$/.test(normalizedPrice)) return NextResponse.json({ error: 'Please provide a valid target price.' }, { status: 400 });
+    const priceValue = Number(normalizedPrice.replace(/^\$|^USD\s*/i, ''));
     if (isNaN(priceValue) || priceValue <= 0) {
       return NextResponse.json(
         { error: 'Please provide a valid target price' },

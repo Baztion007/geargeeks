@@ -2,14 +2,16 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { sendContactNotification } from '@/lib/contact-notification';
-import { enforcePersistentRateLimit, getClientIp } from '@/lib/persistent-rate-limit';
+import { enforcePersistentRateLimit } from '@/lib/persistent-rate-limit';
+import { parseBoundedLimit, readBoundedJson } from '@/lib/api-request-guard';
 
 export async function POST(request: NextRequest) {
   try {
     const limited = await enforcePersistentRateLimit(request, { namespace: 'contact', limit: 3, windowMs: 60 * 60 * 1000 });
     if (limited) return limited;
-    const body = await request.json();
-    const { name, email, subject, message } = body;
+    const parsed = await readBoundedJson(request, 12000);
+    if (!parsed.ok) return parsed.response;
+    const { name, email, subject, message } = parsed.data;
 
     // Validation
     if (!name || typeof name !== 'string' || name.trim().length < 2) {
@@ -40,8 +42,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const ip = getClientIp(request);
-
     // Store message in the database
     const contactMessage = {
       name: name.trim(),
@@ -53,7 +53,6 @@ export async function POST(request: NextRequest) {
     await db.contactMessage.create({
       data: {
         ...contactMessage,
-        ipAddress: ip,
       },
     });
 
@@ -92,7 +91,7 @@ export async function GET(request: NextRequest) {
     if (unauthorized) return unauthorized;
     const url = new URL(request.url);
 
-    const limit = parseInt(url.searchParams.get('limit') || '50');
+    const limit = parseBoundedLimit(url.searchParams.get('limit'), 50, 100);
 
     // Fetch messages from database, newest first
     const messages = await db.contactMessage.findMany({
@@ -120,15 +119,16 @@ export async function PATCH(request: NextRequest) {
     const unauthorized = await requireAdminSession(request);
     if (unauthorized) return unauthorized;
 
-    const body = await request.json();
-    const { id, isRead } = body;
+    const parsed = await readBoundedJson(request, 4096);
+    if (!parsed.ok) return parsed.response;
+    const { id, isRead } = parsed.data;
 
-    if (!id) {
+    if (typeof id !== 'string' || !id.trim()) {
       return NextResponse.json({ error: 'Message ID is required' }, { status: 400 });
     }
 
     const updated = await db.contactMessage.update({
-      where: { id },
+      where: { id: id.trim() },
       data: { isRead: isRead === undefined ? 1 : (isRead ? 1 : 0) },
     });
 
