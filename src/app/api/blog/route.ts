@@ -5,6 +5,8 @@ import { ensureSeeded } from '@/lib/auto-seed';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { blogPosts } from '@/data/blog-posts';
 import { parsePaginationParams } from '@/lib/api-pagination';
+import { readBoundedJson } from '@/lib/api-request-guard';
+import { normalizeEditorialSources } from '@/lib/editorial-evidence';
 
 // JSON array fields that need parsing for blog posts
 const BLOG_JSON_ARRAY_FIELDS = ['tags', 'sources'] as const;
@@ -149,7 +151,11 @@ export async function POST(req: NextRequest) {
   if (unauthorized) return unauthorized;
   try {
     await ensureBlogTable();
-    const body = await req.json();
+    const parsedBody = await readBoundedJson<Record<string, unknown>>(req, 262144);
+    if (!parsedBody.ok) return parsedBody.response;
+    const body = parsedBody.data;
+    const normalizedSources = normalizeEditorialSources(body.sources);
+    if (!normalizedSources.valid) return NextResponse.json({ error: normalizedSources.error }, { status: 400 });
 
     const requiredFields = ['slug', 'title', 'content', 'category'];
     const missing = requiredFields.filter((f) => !body[f]);
@@ -172,7 +178,7 @@ export async function POST(req: NextRequest) {
       content: body.content,
       authorSlug: body.authorSlug || 'alex-rivera',
       tags: body.tags || [],
-      sources: body.sources || [],
+      sources: normalizedSources.sources,
       readingTime: body.readingTime || estimateReadingTime(body.content),
     });
 
@@ -191,11 +197,19 @@ export async function PATCH(req: NextRequest) {
   if (unauthorized) return unauthorized;
   try {
     await ensureBlogTable();
-    const body = await req.json();
+    const parsedBody = await readBoundedJson<Record<string, unknown>>(req, 262144);
+    if (!parsedBody.ok) return parsedBody.response;
+    const body = parsedBody.data;
     const { slug, ...updates } = body;
 
     if (!slug) {
       return NextResponse.json({ error: 'Missing required field: slug' }, { status: 400 });
+    }
+
+    if (updates.sources !== undefined) {
+      const normalizedSources = normalizeEditorialSources(updates.sources);
+      if (!normalizedSources.valid) return NextResponse.json({ error: normalizedSources.error }, { status: 400 });
+      updates.sources = normalizedSources.sources;
     }
 
     const existing = await db.blogPost.findUnique({ where: { slug } });
@@ -238,7 +252,9 @@ export async function DELETE(req: NextRequest) {
   if (unauthorized) return unauthorized;
   try {
     await ensureBlogTable();
-    const body = await req.json();
+    const parsedBody = await readBoundedJson<Record<string, unknown>>(req, 8192);
+    if (!parsedBody.ok) return parsedBody.response;
+    const body = parsedBody.data;
     const { slug } = body;
 
     if (!slug) {
