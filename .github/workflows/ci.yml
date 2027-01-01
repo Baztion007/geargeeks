@@ -76,6 +76,9 @@ jobs:
       - name: Test Search Console indexation recovery and import safety
         run: bun test src/lib/indexation-recovery.test.ts
 
+      - name: Test organic search opportunity imports and prioritization
+        run: bun test src/lib/organic-search-opportunities.test.ts
+
       - name: Test structured data helpers
         run: bun test src/lib/structured-data.test.ts
 
