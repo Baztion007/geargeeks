@@ -60,6 +60,10 @@ export async function GET(request: NextRequest) {
       siteUrl: SITE_URL,
       graph,
       sitemapUrls: entries.map(entry => typeof entry.url === 'string' ? entry.url : String(entry.url)),
+      knownStaticPaths: [
+        '/blog', '/products', '/guides', '/campaigns', '/categories', '/brands', '/site-map',
+        ...campaignPages.map(page => '/campaigns/' + page.slug),
+      ],
     });
     return NextResponse.json({
       ...report,
