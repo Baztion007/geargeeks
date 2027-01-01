@@ -32,6 +32,8 @@ describe('editorial evidence governance', () => {
     const report = buildEditorialEvidenceReport({ products: [product], guides: [guide], posts: [post], generatedAt: '2027-01-01T00:00:00.000Z' });
     expect(report.totals.pages).toBe(3);
     expect(report.totals.missingSources).toBe(2);
+    expect(report.totals.sourcedPages).toBe(1);
+    expect(report.totals.missingModelIdentifiers).toBe(1);
     expect(report.byCode['missing-editorial-sources']).toBe(2);
   });
 });
