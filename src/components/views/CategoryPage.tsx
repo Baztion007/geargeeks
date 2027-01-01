@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
-import { resolveHydratedRecords } from '@/lib/server-content';
+import { preferServerRecords } from '@/lib/server-content';
 import { useRouterStore } from '@/lib/router';
 import { buyingGuides } from '@/data/buying-guides';
 import { getGuidesForCategory } from '@/lib/guide-discovery';
@@ -91,18 +91,10 @@ export function CategoryPage({ categorySlug, initialCategory, initialCategories,
   const storeCategories = useDataStore((s) => s.categories);
   const storeBrands = useDataStore((s) => s.brands);
   const storeBlogPosts = useDataStore((s) => s.blogPosts);
-  const blogPostsFetchedOnce = useDataStore((s) => s.blogPostsFetchedOnce);
-  const blogPostsError = useDataStore((s) => s.blogPostsError);
-  const productsFetchedOnce = useDataStore((s) => s.productsFetchedOnce);
-  const productsError = useDataStore((s) => s.productsError);
-  const categoriesFetchedOnce = useDataStore((s) => s.categoriesFetchedOnce);
-  const categoriesError = useDataStore((s) => s.categoriesError);
-  const brandsFetchedOnce = useDataStore((s) => s.brandsFetchedOnce);
-  const brandsError = useDataStore((s) => s.brandsError);
-  const products = resolveHydratedRecords(storeProducts, initialProducts, productsFetchedOnce, productsError);
-  const categories = resolveHydratedRecords(storeCategories, initialCategories, categoriesFetchedOnce, categoriesError);
-  const brands = resolveHydratedRecords(storeBrands, initialBrands, brandsFetchedOnce, brandsError);
-  const blogPosts = resolveHydratedRecords(storeBlogPosts, initialBlogPosts, blogPostsFetchedOnce, blogPostsError);
+  const products = preferServerRecords(initialProducts, storeProducts);
+  const categories = preferServerRecords(initialCategories, storeCategories);
+  const brands = preferServerRecords(initialBrands, storeBrands);
+  const blogPosts = preferServerRecords(initialBlogPosts, storeBlogPosts);
   const goToCategory = useRouterStore((s) => s.goToCategory);
   const category = categories.find((c) => c.slug === categorySlug) ?? initialCategory;
 
