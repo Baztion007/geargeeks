@@ -66,6 +66,16 @@ describe('public API edge cache policy', () => {
     expect(calls).toBe(2);
   });
 
+  test('does not cache free-text search requests', async () => {
+    const cache = createMemoryCache();
+    let calls = 0;
+    const request = new Request('https://geargeekz.ridgepix.workers.dev/api/products?search=personal+query');
+    const handler = async () => new Response(String(++calls), { headers: getPublicApiCacheHeaders(null) });
+    await withPublicApiCache(request, handler, cache);
+    await withPublicApiCache(request, handler, cache);
+    expect(calls).toBe(2);
+  });
+
   test('never reads or writes the shared cache for an admin session', async () => {
     const cache = createMemoryCache();
     let calls = 0;
