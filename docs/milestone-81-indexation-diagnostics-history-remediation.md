@@ -13,6 +13,7 @@ Turn the existing Search Console inspection queue into an operational diagnosis 
 - Tracks indexed recovery, deterioration and other status changes across imports.
 - Extends the admin recovery dashboard with policy eligibility, diagnosis severity, reasons for intentional exclusion, snapshot counts and status transitions.
 - Adds deterministic regression coverage and PR-only CI validation.
+- Stabilizes the rendered SEO crawl used by CI: it warms the Worker before crawling and serializes requests to avoid SQLite write contention while the local test database is auto-seeded.
 
 ## Data and safety boundaries
 
