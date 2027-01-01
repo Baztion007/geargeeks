@@ -63,6 +63,17 @@ export function SeoHealthPanel() {
               <div><p className="font-semibold text-amber-300">{report.evidence.missingIndependentCorroboration}</p><p className="text-gray-400">Needs independent sources</p></div>
             </div>
           </div>
+          {report.issues.filter((issue) => issue.code.includes('source') || issue.code.includes('research') || issue.code.includes('model-identifier') || issue.code.includes('testing-claim')).length > 0 && (
+            <div className="space-y-2">
+              <h3 className="text-sm font-semibold text-white">Evidence review queue</h3>
+              {report.issues.filter((issue) => issue.code.includes('source') || issue.code.includes('research') || issue.code.includes('model-identifier') || issue.code.includes('testing-claim')).slice(0, 8).map((issue, index) => (
+                <div key={issue.entity + issue.slug + issue.code + index} className="border-b border-gray-800 pb-2 text-xs last:border-0">
+                  <p className={issue.severity === 'error' ? 'text-rose-300' : 'text-amber-300'}>{issue.message}</p>
+                  <p className="mt-1 text-gray-500">{issue.entity} · /{issue.slug}</p>
+                </div>
+              ))}
+            </div>
+          )}
           <div className="flex flex-wrap gap-2 text-[11px]">
             {Object.entries(report.totals.byIntent).map(([intent, count]) => <span key={intent} className="rounded-md border border-gray-700 px-2 py-1 text-gray-300">{intent.replace('-', ' ')}: {count}</span>)}
           </div>
