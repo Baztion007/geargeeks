@@ -23,7 +23,7 @@ const MANAGED_FIELDS: Record<ContentEntity, string[]> = {
 function stable(value: unknown): string {
   if (Array.isArray(value)) return '[' + value.map(stable).join(',') + ']';
   if (value && typeof value === 'object') return '{' + Object.keys(value as Record<string, unknown>).sort().map(k => JSON.stringify(k)+':'+stable((value as Record<string, unknown>)[k])).join(',') + '}';
-  return JSON.stringify(value ?? null);
+  return JSON.stringify(value ?? null) ?? 'null';
 }
 export function contentFingerprint(record: Record<string, unknown>, entity: ContentEntity): string {
   const payload = MANAGED_FIELDS[entity].map(field => field + ':' + stable(record[field])).join('|');
@@ -43,7 +43,7 @@ export function buildContentSyncFinding(input: {
   const sourceHash = contentFingerprint(source, entity);
   const databaseHash = database ? contentFingerprint(database, entity) : '';
   const changedFields = database ? MANAGED_FIELDS[entity].filter(field => stable(source[field]) !== stable(database[field])) : [...MANAGED_FIELDS[entity]];
-  const status: ContentSyncStatus = !database ? 'database-only' : !changedFields.length ? 'in-sync' : sourceManaged ? 'source-newer' : 'conflict';
+  const status: ContentSyncStatus = !database ? 'source-only' : !changedFields.length ? 'in-sync' : sourceManaged ? 'source-newer' : 'conflict';
   return {
     entity, slug, title: String(source.title ?? database?.title ?? slug),
     sourceUpdatedAt: typeof source.updatedAt === 'string' ? source.updatedAt : undefined,
@@ -67,7 +67,7 @@ export function buildContentSyncReport(input: {
   return [
     ...input.products.map(source => buildContentSyncFinding({ entity: 'product', slug: String(source.slug), source, database: products.get(String(source.slug)) ?? null, sourceManaged: managedProducts.has(String(source.slug)) })),
     ...input.articles.map(source => buildContentSyncFinding({ entity: 'article', slug: String(source.slug), source, database: articles.get(String(source.slug)) ?? null, sourceManaged: managedArticles.has(String(source.slug)) })),
-  ].sort((a,b) => ({conflict:0,'source-newer':1,'database-only':2,'in-sync':3}[a.status] - ({conflict:0,'source-newer':1,'database-only':2,'in-sync':3}[b.status]) || a.slug.localeCompare(b.slug));
+  ].sort((a,b) => ({conflict:0,'source-newer':1,'source-only':2,'in-sync':3}[a.status] - ({conflict:0,'source-newer':1,'database-only':2,'in-sync':3}[b.status]) || a.slug.localeCompare(b.slug));
 }
 export function getSafeContentSyncPatch(source: Record<string, unknown>, entity: ContentEntity, overriddenFields: string[] = []): Record<string, unknown> {
   const blocked = new Set(overriddenFields);
