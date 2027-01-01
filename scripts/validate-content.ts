@@ -8,6 +8,7 @@ import { getProductAffiliateUrl, getProductCustomAffiliateUrl, isAllowedAmazonAf
 import { auditProductResearch } from '../src/lib/product-research-evidence';
 import { auditContentClusterGraph, buildContentClusterSummaries } from '../src/lib/content-clusters';
 import { buildSeoQualityReport } from '../src/lib/seo-quality';
+import { buildInternalDiscoveryGraph } from '../src/lib/internal-discovery-graph';
 
 type SlugRecord = { slug: string; title?: string; name?: string };
 
@@ -75,6 +76,8 @@ const contentClusterFindings = auditContentClusterGraph(categories, products, bu
 for (const finding of contentClusterFindings) warn(`Content cluster integrity: ${finding}`);
 const contentClusterSummaries = buildContentClusterSummaries(categories, products, buyingGuides, blogPosts);
 const seoQualityReport = buildSeoQualityReport({ products, categories, guides: buyingGuides, posts: blogPosts });
+const discoveryGraph = buildInternalDiscoveryGraph({ products, categories, brands, guides: buyingGuides, posts: blogPosts });
+for (const issue of discoveryGraph.issues) if (issue.severity === 'error') warn(`Internal discovery: ${issue.path}: ${issue.message}`);
 for (const issue of seoQualityReport.issues) if (issue.severity === 'error') warn(`SEO quality: ${issue.entity} "${issue.slug}": ${issue.message}`);
 
 for (const product of products) {
@@ -149,5 +152,5 @@ if (errors.length > 0) {
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
-  console.log(`Content integrity validation passed: ${products.length} products, ${categories.length} categories, ${brands.length} brands, ${buyingGuides.length} buying guides, and ${blogPosts.length} blog posts. ${contentClusterSummaries.filter((cluster) => cluster.connected).length} category content clusters are connected. Canonical slugs, image URLs, effective Amazon destinations, and site-wide SEO quality were also checked.`);
+  console.log(`Content integrity validation passed: ${products.length} products, ${categories.length} categories, ${brands.length} brands, ${buyingGuides.length} buying guides, and ${blogPosts.length} blog posts. ${contentClusterSummaries.filter((cluster) => cluster.connected).length} category content clusters are connected; ${discoveryGraph.totals.reachable}/${discoveryGraph.totals.pages} modeled pages are reachable within the internal discovery graph. Canonical slugs, image URLs, effective Amazon destinations, and site-wide SEO quality were also checked.`);
 }
