@@ -42,6 +42,17 @@ describe('indexation recovery operations', () => {
     expect(imported.rejected).toBe(1);
   });
 
+  test('deprioritizes URLs intentionally excluded by sitemap policy', () => {
+    const report = buildIndexationRecoveryQueue(graph, [], 'https://geargeekz.ridgepix.workers.dev', [
+      { entity: 'product', slug: 'example', reasons: ['Research overview is missing.'] },
+    ]);
+    const item = report.queue.find((entry) => entry.path === '/products/example');
+    expect(item?.sitemapEligible).toBe(false);
+    expect(item?.diagnosis.code).toBe('not-sitemap-eligible');
+    expect(item?.priority).toBe(5);
+    expect(report.totals.excludedByPolicy).toBe(1);
+  });
+
   test('prioritizes blocked and not-indexed URLs above indexed pages and supplies recovery actions', () => {
     const records = normalizeInspectionImport([
       { url: 'https://geargeekz.ridgepix.workers.dev/', coverageState: 'Submitted and indexed' },
