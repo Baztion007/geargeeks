@@ -118,7 +118,7 @@ function BrandStory({ brand }: { brand: Brand }) {
   );
 }
 
-export function BrandPage({ brandSlug, initialBrand }: BrandPageProps) {
+export function BrandPage({ brandSlug, initialBrand, initialBrands, initialProducts }: BrandPageProps) {
   useEnsureData();
   const storeBrands = useDataStore((s) => s.brands);
   const storeProducts = useDataStore((s) => s.products);
