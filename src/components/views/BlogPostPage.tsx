@@ -7,6 +7,7 @@ import { ProductCard } from '@/components/affiliate/ProductCard';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
 import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useDataStore, useEnsureData, getRelatedPosts } from '@/lib/data-store';
+import { resolveHydratedRecords } from '@/lib/server-content';
 import { getAuthorBySlug } from '@/data/authors';
 import { buyingGuides } from '@/data/buying-guides';
 import { categories } from '@/data/categories';
