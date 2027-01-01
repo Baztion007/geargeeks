@@ -62,6 +62,8 @@ import { useSeoMeta } from '@/lib/use-seo-meta';
 interface ProductDetailPageProps {
   productSlug: string;
   initialProduct?: Product;
+  initialCategories?: import('@/lib/types').Category[];
+  initialBrands?: import('@/lib/types').Brand[];
 }
 
 function formatDate(dateStr: string): string {
@@ -356,7 +358,7 @@ function ImageGallery({ gallery, title }: { gallery: string[]; title: string }) 
 }
 
 // ─── Main Component ────────────────────────────────────────────────────────
-export default function ProductDetailPage({ productSlug, initialProduct }: ProductDetailPageProps) {
+export default function ProductDetailPage({ productSlug, initialProduct, initialCategories, initialBrands }: ProductDetailPageProps) {
   const goToProduct = useRouterStore((s) => s.goToProduct);
   const goToCategory = useRouterStore((s) => s.goToCategory);
   const goToBrand = useRouterStore((s) => s.goToBrand);
@@ -372,8 +374,14 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
   const products = useDataStore((s) => s.products);
   const productsFetchedOnce = useDataStore((s) => s.productsFetchedOnce);
   const productsError = useDataStore((s) => s.productsError);
-  const brands = useDataStore((s) => s.brands);
-  const categories = useDataStore((s) => s.categories);
+  const storeBrands = useDataStore((s) => s.brands);
+  const storeCategories = useDataStore((s) => s.categories);
+  const brandsFetchedOnce = useDataStore((s) => s.brandsFetchedOnce);
+  const brandsError = useDataStore((s) => s.brandsError);
+  const categoriesFetchedOnce = useDataStore((s) => s.categoriesFetchedOnce);
+  const categoriesError = useDataStore((s) => s.categoriesError);
+  const brands = resolveHydratedRecords(storeBrands, initialBrands, brandsFetchedOnce, brandsError);
+  const categories = resolveHydratedRecords(storeCategories, initialCategories, categoriesFetchedOnce, categoriesError);
   const resolvedProducts = resolveHydratedRecords(products, initialProduct ? [initialProduct] : undefined, productsFetchedOnce, productsError);
   const storedProduct = resolvedProducts.find((p) => p.slug === productSlug);
   const product = storedProduct ? enrichKnownProduct(storedProduct) : undefined;
