@@ -15,7 +15,7 @@ const DAY = 86400000;
 const clean = (value: unknown) => typeof value === 'string' ? value.trim() : '';
 function parseDate(value: unknown): number | null {
   const text = clean(value);
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(text)) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return null;
   const date = new Date(text + 'T00:00:00.000Z');
   return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== text ? null : date.getTime();
 }
