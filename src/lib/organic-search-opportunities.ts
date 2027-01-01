@@ -179,13 +179,12 @@ export function buildOrganicSearchOpportunities(
       action: actionFor('multi-page-query'),
     });
   }
-  const topQueries = [...byQuery.entries()].map(([key, items]) => ({
+  const topQueries = [...byQuery.values()].map((items) => ({
     query: items[0].query,
     clicks: items.reduce((sum, row) => sum + row.clicks, 0),
     impressions: items.reduce((sum, row) => sum + row.impressions, 0),
     pages: new Set(items.map((row) => row.path)).size,
-    key,
-  })).sort((a, b) => b.impressions - a.impressions).slice(0, 20).map(({ key: _key, ...item }) => item);
+  })).sort((a, b) => b.impressions - a.impressions).slice(0, 20);
   const periods = [...new Map(rows.map((row) => [row.periodStart + '|' + row.periodEnd, { startDate: row.periodStart, endDate: row.periodEnd }])).values()];
   return {
     generatedAt: new Date().toISOString(),
