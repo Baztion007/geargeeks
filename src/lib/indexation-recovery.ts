@@ -35,6 +35,10 @@ export interface IndexationQueueItem {
   inbound: number;
   coverageState: string;
   lastCrawlTime: string;
+  inspectedAt: string;
+  stale: boolean;
+  googleCanonical: string;
+  userCanonical: string;
   action: string;
   inspectionUrl: string;
 }
@@ -64,10 +68,13 @@ export function normalizeInspectionUrl(value: unknown, siteUrl: string): string 
   }
 }
 
-export function classifyIndexationStatus(input: Pick<IndexationInspection, 'coverageState' | 'indexingState' | 'robotsTxtState' | 'verdict'>): IndexationStatus {
+export function classifyIndexationStatus(input: Pick<IndexationInspection, 'coverageState' | 'indexingState' | 'robotsTxtState' | 'verdict'> & Partial<Pick<IndexationInspection, 'googleCanonical' | 'userCanonical'>>): IndexationStatus {
   const text = [input.coverageState, input.indexingState, input.robotsTxtState, input.verdict].join(' ').toLowerCase();
   if (/blocked|robots.*blocked|excluded by.*noindex|indexing.*disallowed/.test(text)) return 'blocked';
   if (/duplicate|google chose different canonical|alternate page with proper canonical/.test(text)) return 'duplicate-canonical';
+  const googleCanonical = clean(input.googleCanonical).replace(/\\/+$/, '');
+  const userCanonical = clean(input.userCanonical).replace(/\\/+$/, '');
+  if (googleCanonical && userCanonical && googleCanonical !== userCanonical) return 'duplicate-canonical';
   if (/crawled.*currently not indexed|crawled - currently not indexed/.test(text)) return 'crawled-not-indexed';
   if (/discovered.*currently not indexed|discovered - currently not indexed/.test(text)) return 'discovered-not-indexed';
   if (/submitted and indexed|indexed, though blocked|^indexed$/.test(text.trim()) || (/indexed/.test(text) && !/not indexed|unknown|duplicate/.test(text))) return 'indexed';
@@ -139,6 +146,8 @@ export function buildIndexationRecoveryQueue(graph: DiscoveryGraphReport, inspec
   const queue = graph.nodes.map((node): IndexationQueueItem => {
     const inspection = byPath.get(node.path);
     const status = inspection ? classifyIndexationStatus(inspection) : 'not-inspected';
+    const inspectedTime = inspection?.inspectedAt ? Date.parse(inspection.inspectedAt) : Number.NaN;
+    const stale = Number.isFinite(inspectedTime) && Date.now() - inspectedTime > 30 * 86400000;
     const basePriority: Record<IndexationQueueItem['status'], number> = {
       blocked: 100, 'duplicate-canonical': 98, 'crawled-not-indexed': 92,
       'discovered-not-indexed': 85, unknown: 78, 'other-not-indexed': 75,
@@ -153,6 +162,8 @@ export function buildIndexationRecoveryQueue(graph: DiscoveryGraphReport, inspec
       depth: node.depth, inbound: node.inbound,
       coverageState: inspection?.coverageState ?? '',
       lastCrawlTime: inspection?.lastCrawlTime ?? '',
+      inspectedAt: inspection?.inspectedAt ?? '', stale,
+      googleCanonical: inspection?.googleCanonical ?? '', userCanonical: inspection?.userCanonical ?? '',
       action: statusAction(status), inspectionUrl,
     };
   }).sort((a, b) => b.priority - a.priority || a.path.localeCompare(b.path));
