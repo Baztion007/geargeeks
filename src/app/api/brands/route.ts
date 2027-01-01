@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { getPublicApiCacheHeaders, withPublicApiCache } from '@/lib/public-api-cache';
 import { ensureSeeded } from '@/lib/auto-seed';
 import { requireAdminSession } from '@/lib/require-admin-session';
 
@@ -55,7 +56,8 @@ function stringifyBrand(data: Record<string, unknown>): Record<string, string | 
 }
 
 // GET /api/brands — List all brands
-export async function GET() {
+export async function GET(req: NextRequest) {
+  return withPublicApiCache(req, async () => {
   try {
     // Auto-seed: If database is empty (first deployment), seed it automatically
     await ensureSeeded();
@@ -74,11 +76,12 @@ export async function GET() {
     // db.brandDB already parses via parseBrandRow, but do an extra pass for safety
     const parsed = brands.map((b) => parseBrand(b as Record<string, unknown>));
 
-    return NextResponse.json({ brands: parsed }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+    return NextResponse.json({ brands: parsed }, { headers: getPublicApiCacheHeaders(req.headers.get('cookie')) });
   } catch (error) {
     console.error('Error fetching brands:', error);
     return NextResponse.json({ error: 'Failed to fetch brands' }, { status: 500 });
   }
+  });
 }
 
 // POST /api/brands — Create a brand
