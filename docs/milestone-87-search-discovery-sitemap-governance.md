@@ -22,6 +22,8 @@ The prior rendered CI crawl covered 82 routes. The newer Search Console count of
 - No legacy/admin content is deleted, overwritten, or automatically removed from the sitemap by this diagnostic.
 - Add the canonical `/products` catalogue hub to `sitemap.xml`.
 - Add a direct homepage link and site-directory navigation link to the product catalogue hub.
+- Merge static and database product/category/brand records in server-rendered catalogue hubs, instead of dropping static records whenever the database contains any rows.
+- Merge eligible database-only articles into the human-readable site directory so the directory and dynamic sitemap do not silently disagree.
 - Add the product catalogue and site directory as explicit hubs in the internal discovery graph.
 - Make Blog and Guides primary navigation entries real canonical HTML links on desktop and mobile.
 - Render the homepage-only discovery section only on the homepage, rather than carrying it through every client-side route state.
