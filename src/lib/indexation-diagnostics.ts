@@ -64,7 +64,7 @@ export function diagnoseIndexation(input: IndexationDiagnosisInput): IndexationD
   if (/blocked|disallowed/.test(robots) || /blocked_by_robots|robots_txt.*blocked/.test(indexing + ' ' + fetch)) {
     return { code: 'robots-blocked', severity: 'critical', title: 'Blocked by robots.txt', explanation: 'Google reports a robots.txt or crawl-access restriction.', action: 'Check the production robots.txt rule and confirm this exact URL is allowed before reinspection.', requestReinspection: true };
   }
-  if (/noindex|excluded_by_noindex/.test(indexing + ' ' + coverage)) {
+  if (/noindex|excluded_by_noindex|blocked_by_meta_tag|blocked_by_http_header/.test(indexing + ' ' + coverage)) {
     return { code: 'noindex-directive', severity: 'critical', title: 'Noindex directive detected', explanation: 'Google reports a noindex directive. This can be intentional for pages excluded by the site quality policy.', action: 'Compare the page with the current indexability report. If it should rank, improve the content and remove the unintended meta or X-Robots-Tag noindex; otherwise keep it excluded.', requestReinspection: true };
   }
   if (/soft.?404/.test(fetch + ' ' + coverage)) {
