@@ -128,7 +128,7 @@ export function buildEditorialEvidenceReport(input: {
   const generatedAt = input.generatedAt ?? new Date().toISOString();
   const issues: EditorialEvidenceIssue[] = [];
   for (const product of input.products) {
-    for (const finding of auditProductResearch(product)) {
+    for (const finding of auditProductResearch(product, generatedAt)) {
       issues.push({ code: finding.code, severity: finding.severity, entity: 'product', slug: product.slug, message: finding.message });
     }
   }
