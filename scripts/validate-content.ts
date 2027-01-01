@@ -6,7 +6,7 @@ import { categories } from '../src/data/categories';
 import { products } from '../src/data/products';
 import { getProductAffiliateUrl, getProductCustomAffiliateUrl, isAllowedAmazonAffiliateUrl, isUsableAmazonAsin } from '../src/lib/affiliate';
 import { auditProductResearch } from '../src/lib/product-research-evidence';
-import { auditEditorialSources } from '../src/lib/editorial-evidence';
+import { auditEditorialSources, getGuideEvidenceSources } from '../src/lib/editorial-evidence';
 import { auditContentClusterGraph, buildContentClusterSummaries } from '../src/lib/content-clusters';
 import { buildSeoQualityReport } from '../src/lib/seo-quality';
 import { buildInternalDiscoveryGraph } from '../src/lib/internal-discovery-graph';
@@ -133,7 +133,7 @@ for (const guide of buyingGuides) {
 }
 
 for (const guide of buyingGuides) {
-  for (const finding of auditEditorialSources({ entity: 'guide', slug: guide.slug, body: [guide.introduction, ...guide.faq.map((item) => item.question + ' ' + item.answer), ...guide.decisionGuide.map((item) => item.recommendation + ' ' + item.reason)].join(' '), sources: guide.sources })) {
+  for (const finding of auditEditorialSources({ entity: 'guide', slug: guide.slug, body: [guide.introduction, ...guide.faq.map((item) => item.question + ' ' + item.answer), ...guide.decisionGuide.map((item) => item.recommendation + ' ' + item.reason)].join(' '), sources: getGuideEvidenceSources(guide, products) })) {
     if (finding.severity !== 'error') continue;
     warn(`Guide "${guide.slug}" evidence: ${finding.message}`);
   }
