@@ -43,6 +43,7 @@ export function HomeDiscoveryLinks() {
             <ul className="space-y-2">
               {posts.map((post) => <li key={post.slug}><Link className={linkClass} href={`/blog/${post.slug}`}>{post.title}</Link></li>)}
               <li><Link className={linkClass} href="/blog">Browse all articles</Link></li>
+              <li><Link className={linkClass} href="/products">Browse all products</Link></li>
             </ul>
           </div>
           <div>
