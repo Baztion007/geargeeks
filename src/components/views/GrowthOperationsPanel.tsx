@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Activity, CheckCircle2, CircleDashed, ExternalLink, Loader2, RefreshCw, ShieldCheck } from 'lucide-react';
+import { Activity, CheckCircle2, ExternalLink, Loader2, RefreshCw } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
