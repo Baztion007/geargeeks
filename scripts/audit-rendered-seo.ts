@@ -28,11 +28,11 @@ for (const item of buyingGuides) add('/guides/' + item.slug, getSearchIndexableG
 for (const item of blogPosts) add('/blog/' + item.slug, getSearchIndexableBlogPosts([item]).length > 0);
 for (const item of campaignPages) add('/campaigns/' + item.slug, getCampaignIndexabilityReasons(item, blogPosts, buyingGuides, categories).length === 0);
 
-async function fetchPage(path: string) {
+async function fetchPage(path: string, sitemapPathSet: Set<string>) {
   const url = new URL(path, origin).toString();
   const response = await fetch(url, { headers: { 'User-Agent': 'GearGeekz-Rendered-SEO-Audit/1.0' }, redirect: 'follow' });
   const html = await response.text();
-  const result = auditRenderedSeoPage({ url, status: response.status, contentType: response.headers.get('content-type') ?? '', xRobotsTag: response.headers.get('x-robots-tag') ?? '', html, expectedIndexable: expected.get(path) });
+  const result = auditRenderedSeoPage({ url, status: response.status, contentType: response.headers.get('content-type') ?? '', xRobotsTag: response.headers.get('x-robots-tag') ?? '', html, expectedIndexable: expected.has(path) ? expected.get(path) : sitemapPathSet.has(path) });
   if (response.url && new URL(response.url).origin !== origin) result.issues.push('Request redirected off the configured site origin.');
   return { path, result };
 }
@@ -45,12 +45,13 @@ async function main() {
   if (new Set(sitemapPaths).size !== sitemapPaths.length) throw new Error('Sitemap contains duplicate canonical paths.');
   const missingExpected = [...expected.entries()].filter(([path, indexable]) => indexable && !sitemapPaths.includes(path)).map(([path]) => path);
   const wronglyPublished = [...expected.entries()].filter(([path, indexable]) => !indexable && sitemapPaths.includes(path)).map(([path]) => path);
+  const sitemapPathSet = new Set(sitemapPaths);
   const paths = [...new Set(['/', ...expected.keys(), ...sitemapPaths])];
   const results: Awaited<ReturnType<typeof fetchPage>>[] = [];
   const failures: string[] = [];
   for (let index = 0; index < paths.length; index += 6) {
     const batch = await Promise.all(paths.slice(index, index + 6).map(async (path) => {
-      try { return await fetchPage(path); }
+      try { return await fetchPage(path, sitemapPathSet); }
       catch (error) { return { path, result: null, error: String(error) }; }
     }));
     for (const item of batch) {
