@@ -45,17 +45,17 @@ export function buildInternalDiscoveryGraph(input: Input): DiscoveryGraphReport 
   const hubs = ['/products', '/categories', '/brands', '/guides', '/blog', '/site-map'];
   hubs.forEach((path) => addNode({ path, entity: 'hub', title: path.slice(1) }));
   hubs.forEach((path) => addEdge(home, path, 'Homepage navigation'));
+  products.forEach((p) => addNode({ path: pPath(p.slug), entity: 'product', title: p.title }));
+  categories.forEach((c) => addNode({ path: cPath(c.slug), entity: 'category', title: c.name }));
+  brands.forEach((b) => addNode({ path: bPath(b.slug), entity: 'brand', title: b.name }));
+  guides.forEach((g) => addNode({ path: gPath(g.slug), entity: 'guide', title: g.title }));
+  posts.forEach((p) => addNode({ path: aPath(p.slug), entity: 'article', title: p.title }));
   products.forEach((product) => addEdge('/products', pPath(product.slug), 'Product catalogue hub'));
   products.forEach((product) => addEdge('/site-map', pPath(product.slug), 'Site directory product listing'));
   categories.forEach((category) => addEdge('/site-map', cPath(category.slug), 'Site directory category listing'));
   brands.forEach((brand) => addEdge('/site-map', bPath(brand.slug), 'Site directory brand listing'));
   guides.forEach((guide) => addEdge('/site-map', gPath(guide.slug), 'Site directory guide listing'));
   posts.forEach((post) => addEdge('/site-map', aPath(post.slug), 'Site directory article listing'));
-  products.forEach((p) => addNode({ path: pPath(p.slug), entity: 'product', title: p.title }));
-  categories.forEach((c) => addNode({ path: cPath(c.slug), entity: 'category', title: c.name }));
-  brands.forEach((b) => addNode({ path: bPath(b.slug), entity: 'brand', title: b.name }));
-  guides.forEach((g) => addNode({ path: gPath(g.slug), entity: 'guide', title: g.title }));
-  posts.forEach((p) => addNode({ path: aPath(p.slug), entity: 'article', title: p.title }));
 
   categories.forEach((c) => {
     addEdge('/categories', cPath(c.slug), 'Category hub');
