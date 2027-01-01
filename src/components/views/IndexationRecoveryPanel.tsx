@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { ExternalLink, Loader2, RefreshCw, SearchCheck, Upload } from 'lucide-react';
+import { Copy, ExternalLink, Loader2, RefreshCw, SearchCheck, Upload } from 'lucide-react';
+import { inspectionBatchUrls } from '@/lib/indexation-workbench';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -28,6 +29,7 @@ export function IndexationRecoveryPanel() {
   const [importing, setImporting] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [copiedBatch, setCopiedBatch] = useState(false);
 
   const refresh = useCallback(async () => {
     setLoading(true); setError(null);
@@ -40,6 +42,21 @@ export function IndexationRecoveryPanel() {
     } finally { setLoading(false); }
   }, []);
   useEffect(() => { void refresh(); }, [refresh]);
+
+  const copyNextInspectionBatch = async () => {
+    const urls = inspectionBatchUrls(report?.queue ?? [], 10);
+    if (!urls.length) { setError('There are no eligible non-indexed URLs ready for an inspection batch.'); return; }
+    try {
+      await navigator.clipboard.writeText(urls.join('\\n'));
+      setCopiedBatch(true);
+      setMessage('Copied ' + urls.length + ' prioritized URLs. Inspect each in Search Console, then import the returned results below.');
+      setError(null);
+      window.setTimeout(() => setCopiedBatch(false), 2500);
+    } catch {
+      setCopiedBatch(false);
+      setError('Clipboard access was blocked. Open the individual Google inspection links in the queue instead.');
+    }
+  };
 
   const importInspections = async () => {
     setMessage(null); setError(null);
@@ -86,8 +103,14 @@ export function IndexationRecoveryPanel() {
             ].map(([label, value]) => <div key={String(label)} className="rounded-lg bg-gray-800 p-3"><p className="text-xl font-bold text-white">{value}</p><p className="text-[11px] text-gray-400">{label}</p></div>)}
           </div>
           <div className="rounded-lg border border-gray-700 p-3 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div><p className="text-xs font-semibold text-white">Next inspection batch</p><p className="text-[10px] text-gray-400">Selects up to 10 highest-priority, sitemap-eligible URLs that are not currently indexed. This does not submit URLs to Google.</p></div>
+              <Button size="sm" variant="outline" onClick={() => void copyNextInspectionBatch()} disabled={!report.queue.some(item => item.sitemapEligible && item.status !== 'indexed')} className="border-gray-700 text-gray-200"><Copy size={13} className="mr-1" />{copiedBatch ? 'Copied' : 'Copy next 10 URLs'}</Button>
+            </div>
+          </div>
+          <div className="rounded-lg border border-gray-700 p-3 space-y-2">
             <div className="flex items-center gap-2 text-sm font-semibold text-white"><Upload size={14} className="text-amber-400" /> Import genuine Search Console inspection results</div>
-            <p className="text-xs text-gray-400">Paste the JSON object returned by the URL Inspection workflow with a results array. Only same-site URLs are stored. Only same-site URLs are stored. Imports update the latest status and append to a bounded 12-snapshot history per URL.</p>
+            <p className="text-xs text-gray-400">Paste the JSON object returned by the URL Inspection workflow with a results array. Only same-site URLs are stored. Imports update the latest status and append to a bounded 12-snapshot history per URL.</p>
             <Textarea value={importText} onChange={(event) => setImportText(event.target.value)} rows={5} placeholder={'{\n  "results": [\n    { "url": "https://geargeekz.ridgepix.workers.dev/", "result": { "indexStatusResult": { "coverageState": "Submitted and indexed", "verdict": "PASS" } } }\n  ]\n}'} className="bg-gray-950 border-gray-700 text-gray-200 text-xs font-mono" />
             <div className="flex items-center gap-3">
               <Button size="sm" onClick={() => void importInspections()} disabled={importing || !importText.trim()} className="bg-amber-500 text-gray-950 hover:bg-amber-400">{importing ? <Loader2 size={14} className="mr-1 animate-spin" /> : <Upload size={14} className="mr-1" />} Import inspection JSON</Button>
