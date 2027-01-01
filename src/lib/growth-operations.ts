@@ -117,7 +117,7 @@ export function buildGrowthOperationsPlan(input: {
         actionId: 'search-demand:' + node.path, type: 'search-demand', path: node.path, title: node.title, entity: node.entity,
         priority: Math.min(88, 48 + demandScore + positionScore),
         reason: 'The page has ' + Math.round(search.impressions).toLocaleString() + ' Search Console impressions at an average position of ' + search.position.toFixed(1) + '.',
-        recommendedAction: 'Review the queries and page intent together. Improve the page's useful answer, evidence and contextual internal links; do not add keywords without improving the content.',
+        recommendedAction: "Review the queries and page intent together. Improve the page's useful answer, evidence and contextual internal links; do not add keywords without improving the content.",
         evidence: ['Search clicks: ' + Math.round(search.clicks), 'Search impressions: ' + Math.round(search.impressions), 'Average position: ' + search.position.toFixed(1), 'CTR: ' + (search.ctr * 100).toFixed(2) + '%', ...((topQueriesByPath.get(node.path) ?? []).filter((row) => row.query).slice(0, 3).map((row) => 'Query: ' + row.query + ' (' + Math.round(row.impressions) + ' impressions)'))],
         metrics,
       }, states, generatedAt);
