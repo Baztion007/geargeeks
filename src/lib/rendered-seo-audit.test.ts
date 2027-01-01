@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { auditRenderedSeoPage, findUnreachableSitemapPaths } from './rendered-seo-audit';
-const goodHtml = \`<!doctype html><html><head><title>Travel guide | GearGeekz</title><meta name="description" content="A practical guide for choosing useful travel gear and comparing important details."><link rel="canonical" href="https://example.com/guides/travel"></head><body><main><h1>Travel guide</h1><a href="/products/power-bank">Power bank</a><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Travel guide"}</script></main></body></html>\`;
+const goodHtml = `<!doctype html><html><head><title>Travel guide | GearGeekz</title><meta name="description" content="A practical guide for choosing useful travel gear and comparing important details."><link rel="canonical" href="https://example.com/guides/travel"></head><body><main><h1>Travel guide</h1><a href="/products/power-bank">Power bank</a><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Travel guide"}</script></main></body></html>`;
 describe('rendered SEO audit', () => {
   test('accepts a complete, self-canonical, indexable server-rendered page', () => {
     const result = auditRenderedSeoPage({ url: 'https://example.com/guides/travel', status: 200, contentType: 'text/html; charset=utf-8', html: goodHtml, expectedIndexable: true });
