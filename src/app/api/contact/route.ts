@@ -123,12 +123,12 @@ export async function PATCH(request: NextRequest) {
     if (!parsed.ok) return parsed.response;
     const { id, isRead } = parsed.data;
 
-    if (!id) {
+    if (typeof id !== 'string' || !id.trim()) {
       return NextResponse.json({ error: 'Message ID is required' }, { status: 400 });
     }
 
     const updated = await db.contactMessage.update({
-      where: { id },
+      where: { id: id.trim() },
       data: { isRead: isRead === undefined ? 1 : (isRead ? 1 : 0) },
     });
 
