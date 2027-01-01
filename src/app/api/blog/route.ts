@@ -223,7 +223,7 @@ export async function PATCH(req: NextRequest) {
       updatedAt: new Date().toISOString(),
     });
 
-    if (updates.content && !updates.readingTime) {
+    if (typeof updates.content === 'string' && updates.content && !updates.readingTime) {
       data.readingTime = estimateReadingTime(updates.content);
     }
 
