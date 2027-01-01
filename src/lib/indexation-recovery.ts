@@ -54,11 +54,13 @@ export function normalizeInspectionUrl(value: unknown, siteUrl: string): string 
     if (url.origin !== base || url.username || url.password || url.search || url.hash) return null;
     if (!url.pathname.startsWith('/') || url.pathname.includes(String.fromCharCode(92))) return null;
     const decoded = decodeURIComponent(url.pathname);
-    if (decoded.split('/').some((segment) => segment === '.' || segment === '..') || /[\\x00-\\x1f\\x7f]/.test(decoded)) return null;
-    return url.pathname === '/' ? '/' : url.pathname.replace(/\\/+$/, '');
+    if (decoded.split('/').some((segment) => segment === '.' || segment === '..') || [...decoded].some((character) => character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127 || character.charCodeAt(0) === 92)) return null;
+    const normalizedPath = url.pathname.split('/').filter(Boolean).join('/');
+    return normalizedPath ? '/' + normalizedPath : '/';
   } catch {
     return null;
   }
+}
 }
 
 export function classifyIndexationStatus(input: Pick<IndexationInspection, 'coverageState' | 'indexingState' | 'robotsTxtState' | 'verdict'>): IndexationStatus {
