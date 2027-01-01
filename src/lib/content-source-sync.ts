@@ -1,5 +1,5 @@
 export type ContentEntity = 'product' | 'article';
-export type ContentSyncStatus = 'in-sync' | 'source-newer' | 'source-only' | 'conflict';
+export type ContentSyncStatus = 'in-sync' | 'source-newer' | 'source-only' | 'database-only' | 'conflict';
 
 export interface ContentSyncRecord {
   slug: string;
@@ -9,12 +9,14 @@ export interface ContentSyncRecord {
   sourceHash: string;
   databaseHash: string;
   sourceManaged?: boolean;
+  contentOrigin?: string;
 }
 export interface ContentSyncFinding extends ContentSyncRecord {
   entity: ContentEntity;
   status: ContentSyncStatus;
   changedFields: string[];
   protectedFromAutomaticOverwrite: boolean;
+  contentOrigin?: string;
 }
 const MANAGED_FIELDS: Record<ContentEntity, string[]> = {
   product: ['title','image','gallery','excerpt','category','categorySlug','subcategory','brand','brandSlug','features','pros','cons','asin','merchant','tags','authorSlug','reviewStatus','bestFor','summary','fullReview','whoIsItFor','whoShouldSkip','specifications','relatedProducts','modelIdentifier','researchSources'],
@@ -64,12 +66,36 @@ export function buildContentSyncReport(input: {
   const articles = new Map(input.databaseArticles.map(row => [String(row.slug), row]));
   const managedProducts = new Set(input.managedProductSlugs ?? []);
   const managedArticles = new Set(input.managedArticleSlugs ?? []);
-  return [
-    ...input.products.map(source => buildContentSyncFinding({ entity: 'product', slug: String(source.slug), source, database: products.get(String(source.slug)) ?? null, sourceManaged: managedProducts.has(String(source.slug)) })),
-    ...input.articles.map(source => buildContentSyncFinding({ entity: 'article', slug: String(source.slug), source, database: articles.get(String(source.slug)) ?? null, sourceManaged: managedArticles.has(String(source.slug)) })),
-  ].sort((a, b) => {
-    const priority: Record<ContentSyncStatus, number> = { conflict: 0, 'source-newer': 1, 'source-only': 2, 'in-sync': 3 };
-    return priority[a.status] - priority[b.status] || a.slug.localeCompare(b.slug);
+  const sourceProductSlugs = new Set(input.products.map(row => String(row.slug)));
+  const sourceArticleSlugs = new Set(input.articles.map(row => String(row.slug)));
+  const databaseOnly = (entity: ContentEntity, row: Record<string, unknown>): ContentSyncFinding => ({
+    entity,
+    slug: String(row.slug ?? ''),
+    title: String(row.title ?? row.slug ?? 'Untitled database record'),
+    sourceHash: '',
+    databaseHash: contentFingerprint(row, entity),
+    status: 'database-only',
+    changedFields: MANAGED_FIELDS[entity].filter(field => row[field] !== undefined),
+    protectedFromAutomaticOverwrite: true,
+    contentOrigin: typeof row.contentOrigin === 'string' ? row.contentOrigin : 'legacy',
+  });
+  const findings = [
+    ...input.products.map(source => {
+      const database = products.get(String(source.slug)) ?? null;
+      const finding = buildContentSyncFinding({ entity: 'product', slug: String(source.slug), source, database, sourceManaged: managedProducts.has(String(source.slug)) });
+      return { ...finding, contentOrigin: typeof database?.contentOrigin === 'string' ? database.contentOrigin : database ? 'legacy' : undefined };
+    }),
+    ...input.articles.map(source => {
+      const database = articles.get(String(source.slug)) ?? null;
+      const finding = buildContentSyncFinding({ entity: 'article', slug: String(source.slug), source, database, sourceManaged: managedArticles.has(String(source.slug)) });
+      return { ...finding, contentOrigin: typeof database?.contentOrigin === 'string' ? database.contentOrigin : database ? 'legacy' : undefined };
+    }),
+    ...input.databaseProducts.filter(row => !sourceProductSlugs.has(String(row.slug))).map(row => databaseOnly('product', row)),
+    ...input.databaseArticles.filter(row => !sourceArticleSlugs.has(String(row.slug))).map(row => databaseOnly('article', row)),
+  ];
+  return findings.sort((a, b) => {
+    const priority: Record<ContentSyncStatus, number> = { conflict: 0, 'database-only': 1, 'source-newer': 2, 'source-only': 3, 'in-sync': 4 };
+    return priority[a.status] - priority[b.status] || a.entity.localeCompare(b.entity) || a.slug.localeCompare(b.slug);
   });
 }
 export function getSafeContentSyncPatch(source: Record<string, unknown>, entity: ContentEntity, overriddenFields: string[] = []): Record<string, unknown> {
