@@ -59,7 +59,7 @@ export function auditRenderedSeoPage(input: RenderedSeoAuditInput): RenderedSeoA
     if ((attr.rel ?? '').toLowerCase().split(/\s+/).includes('canonical')) { canonical = attr.href ?? ''; break; }
   }
   if (!canonical) issues.push('Rendered HTML has no canonical link.');
-  else if (!origin || normalizedPath(canonical, origin) !== normalizedPath(input.url, origin)) issues.push('Canonical URL is not a same-origin self-canonical.');
+  else if (!canonicalOrigin || normalizedPath(canonical, canonicalOrigin) !== normalizedPath(new URL(input.url).pathname, canonicalOrigin)) issues.push('Canonical URL is not a same-origin self-canonical.');
   const robots = [findMetaContent(input.html, 'robots'), findMetaContent(input.html, 'googlebot'), input.xRobotsTag ?? ''].join(',').toLowerCase();
   const noindex = /(^|[\s,])noindex([\s,]|$)/.test(robots);
   if (input.expectedIndexable === true && noindex) issues.push('Indexable page is blocked by a noindex directive.');
