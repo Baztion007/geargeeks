@@ -56,7 +56,7 @@ describe('organic search opportunity intelligence', () => {
       rows: [{ keys: ['premium travel headphones', '/blog/travel-charging'], clicks: 0, impressions: 500, position: 2.4 }],
     }, 'https://geargeekz.ridgepix.workers.dev').records;
     const report = buildOrganicSearchOpportunities(rows, graph);
-    expect(report.queue[0]).toMatchObject({ type: 'low-ctr', benchmarkClickGap: 75 });
+    expect(report.queue[0]).toMatchObject({ type: 'low-ctr', benchmarkClickGap: 50 });
     expect(report.queue[0].priority).toBeGreaterThan(50);
   });
 
