@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { ensureSeeded } from '@/lib/auto-seed';
 import { products } from '@/data/products';
 import { blogPosts } from '@/data/blog-posts';
 import { requireAdminSession } from '@/lib/require-admin-session';
@@ -12,6 +13,7 @@ export async function GET(req: NextRequest) {
   const unauthorized = await requireAdminSession(req);
   if (unauthorized) return unauthorized;
   try {
+    await ensureSeeded();
     const [databaseProducts, databaseArticles] = await Promise.all([
       db.product.findMany(),
       db.blogPost.findMany(),
@@ -58,6 +60,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Explicit confirmation is required before reconciling legacy/admin content.' }, { status: 409 });
   }
 
+  await ensureSeeded();
   const productBySlug = new Map(products.map(product => [product.slug, product]));
   const articleBySlug = new Map(blogPosts.map(post => [post.slug, post]));
   const result = { productsUpdated: 0, articlesUpdated: 0, skipped: [] as string[] };
