@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 interface QueueItem {
   path: string; title: string; entity: string; status: string; priority: number;
   depth: number | null; inbound: number; coverageState: string; lastCrawlTime: string;
-  action: string; inspectionUrl: string;
+  inspectedAt: string; stale: boolean; googleCanonical: string; userCanonical: string; action: string; inspectionUrl: string;
 }
 interface Report { generatedAt: string; totals: Record<string, number>; queue: QueueItem[]; }
 const statusLabel = (status: string) => status === 'not-inspected' ? 'Not inspected' : status.replaceAll('-', ' ');
@@ -97,7 +97,8 @@ export function IndexationRecoveryPanel() {
                 </div>
                 {item.coverageState && <p className="text-[11px] text-gray-400">Google coverage: {item.coverageState}</p>}
                 <p className="text-xs text-gray-300">{item.action}</p>
-                <div className="flex flex-wrap gap-3 text-[11px] text-gray-500"><span>Click depth: {item.depth ?? 'unreachable'}</span><span>Inbound links: {item.inbound}</span>{item.lastCrawlTime && <span>Last crawl: {new Date(item.lastCrawlTime).toLocaleDateString()}</span>}<a href={item.inspectionUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300">Inspect in Google <ExternalLink size={11} /></a></div>
+                {item.googleCanonical && item.userCanonical && item.googleCanonical.replace(/\\/$/, '') !== item.userCanonical.replace(/\\/$/, '') && <p className="text-[11px] text-amber-300 break-all">Canonical mismatch · Google: {item.googleCanonical} · Declared: {item.userCanonical}</p>}
+                <div className="flex flex-wrap gap-3 text-[11px] text-gray-500"><span>Click depth: {item.depth ?? 'unreachable'}</span><span>Inbound links: {item.inbound}</span>{item.lastCrawlTime && <span>Last crawl: {new Date(item.lastCrawlTime).toLocaleDateString()}</span>}{item.inspectedAt && <span className={item.stale ? 'text-amber-300' : ''}>Inspected: {new Date(item.inspectedAt).toLocaleDateString()}{item.stale ? ' · stale' : ''}</span>}<a href={item.inspectionUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300">Inspect in Google <ExternalLink size={11} /></a></div>
               </div>
             ))}
             {!report.queue.length && <p className="text-sm text-gray-400">No eligible URLs are currently in the modeled discovery graph.</p>}
