@@ -58,6 +58,8 @@ import { getProductAffiliateUrl, getAffiliateUrl, getAffiliateLinkProps, getMerc
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 import type { Merchant, Product } from '@/lib/types';
 import { buildProductComparisonRows } from '@/lib/product-decision';
+import { EditorialSources } from '@/components/affiliate/EditorialSources';
+import { getGuideEvidenceSources } from '@/lib/editorial-evidence';
 
 // Guide type badge configuration
 const guideTypeConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
@@ -203,6 +205,7 @@ export function BuyingGuidePage({ guideSlug }: BuyingGuidePageProps) {
   const recommendedProducts = guide.recommendedProducts
     .map((slug) => products.find((p) => p.slug === slug))
     .filter((product): product is Product => Boolean(product));
+  const guideSources = getGuideEvidenceSources(guide, products);
   const featureComparisonRows = buildProductComparisonRows(recommendedProducts, 'features');
   const specificationComparisonRows = buildProductComparisonRows(recommendedProducts, 'specifications');
   const comparisonGroups = [
@@ -397,6 +400,8 @@ export function BuyingGuidePage({ guideSlug }: BuyingGuidePageProps) {
             </Accordion>
           </div>
         )}
+
+        <EditorialSources sources={guideSources} heading="Product references used in this guide" />
 
         {/* Related editorial reading — contextual internal links */}
         {relatedArticles.length > 0 && (

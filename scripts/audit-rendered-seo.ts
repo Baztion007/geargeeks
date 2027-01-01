@@ -33,14 +33,14 @@ for (const item of campaignPages) add('/campaigns/' + item.slug, getCampaignInde
 
 async function fetchPage(path: string, sitemapPathSet: Set<string>) {
   const url = new URL(path, origin).toString();
-  const response = await fetch(url, { headers: { 'User-Agent': 'GearGeekz-Rendered-SEO-Audit/1.0' }, redirect: 'follow' });
+  const response = await fetch(url, { headers: { 'User-Agent': 'GearGeekz-Rendered-SEO-Audit/1.0' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
   const html = await response.text();
   const result = auditRenderedSeoPage({ url, status: response.status, contentType: response.headers.get('content-type') ?? '', xRobotsTag: response.headers.get('x-robots-tag') ?? '', html, expectedIndexable: expected.has(path) ? expected.get(path) : sitemapPathSet.has(path), canonicalOrigin });
   if (response.url && new URL(response.url).origin !== origin) result.issues.push('Request redirected off the configured site origin.');
   return { path, result };
 }
 async function main() {
-  const sitemapResponse = await fetch(new URL('/sitemap.xml', origin));
+  const sitemapResponse = await fetch(new URL('/sitemap.xml', origin), { signal: AbortSignal.timeout(20000) });
   if (!sitemapResponse.ok) throw new Error('Sitemap returned HTTP ' + sitemapResponse.status + '.');
   const sitemapXml = await sitemapResponse.text();
   const sitemapPaths = [...sitemapXml.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)].map((match) => pathOf(match[1].trim().replace(/&amp;/g, '&')));

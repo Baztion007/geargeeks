@@ -34,3 +34,15 @@ if (!noPrimary.some((item) => item.code === 'missing-manufacturer-source')) thro
 const invalidDate = auditProductResearch({ slug: 'bad-date', title: 'Bad date', modelIdentifier: 'MODEL-1', researchSources: [{ label: 'Manufacturer', url: 'https://example.com', supports: 'Specs', sourceType: 'manufacturer', accessedAt: '2026-02-30' }] });
 if (!invalidDate.some((item) => item.code === 'research-source-invalid-access-date')) throw new Error('Impossible calendar dates must be rejected.');
 console.log('Product research evidence tests passed.');
+
+const stale = auditProductResearch({
+  slug: 'stale-source', title: 'Stale source product', modelIdentifier: 'MODEL-STALE',
+  researchSources: [{ label: 'Manufacturer', url: 'https://example.com/specs', supports: 'Specifications', accessedAt: '2024-01-01', sourceType: 'manufacturer' }],
+}, '2027-01-01T00:00:00.000Z');
+if (!stale.some((item) => item.code === 'stale-research-source')) throw new Error('Old product references should be flagged for re-verification.');
+
+const disclaimer = auditProductResearch({
+  slug: 'research-disclaimer', title: 'Research disclaimer',
+  fullReview: 'This is not a report of hands-on testing and does not claim personal use by GearGeekz.',
+});
+if (disclaimer.some((item) => item.code === 'unsupported-hands-on-testing-claim')) throw new Error('Explicit no-testing disclaimers must not be flagged as hands-on claims.');

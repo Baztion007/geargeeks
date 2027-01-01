@@ -44,13 +44,15 @@ export interface Product {
 
 export type ProductResearchSourceType = 'manufacturer' | 'support' | 'independent' | 'retailer';
 
-export interface ProductResearchSource {
+export interface EditorialSource {
   label: string;
   url: string;
   supports?: string;
   accessedAt?: string;
   sourceType?: ProductResearchSourceType;
 }
+
+export type ProductResearchSource = EditorialSource;
 
 export type Merchant = 'amazon' | 'walmart' | 'bestbuy' | 'target' | 'rei' | 'bhphoto';
 
@@ -114,6 +116,8 @@ export interface BuyingGuide {
   comparisonData: ComparisonRow[];
   decisionGuide: DecisionItem[];
   faq: FAQItem[];
+  /** Sources consulted for factual and model-specific claims in this guide. */
+  sources?: EditorialSource[];
   updatedAt: string;
   authorSlug: string;
   readingTime: number;
@@ -148,7 +152,7 @@ export interface BlogPost {
   authorSlug: string;
   tags: string[];
   readingTime: number;
-  sources?: { label: string; url: string }[];
+  sources?: EditorialSource[];
 }
 
 // Router types
