@@ -24,5 +24,5 @@ OpenSEO's connected Search Console property is the source of the underlying firs
 ## Safety
 - No content, product claims, prices, ratings, reviews, affiliate links, canonical URLs or robots directives are modified.
 - No keyword research credits are spent and no external indexing actions are triggered.
-- Stored data contains aggregate query/page performance only; no visitor identifiers or personal data.
+- Stored data contains aggregate query/page performance only; email-like and phone-like queries are rejected before storage. No visitor identifiers are imported.
 - Additive schema only. PR CI is validation-only; deployment remains post-merge.
