@@ -119,6 +119,19 @@ export function auditEditorialSources(input: {
   return issues;
 }
 
+export function getGuideEvidenceSources(guide: BuyingGuide, products: Product[]): EditorialSource[] {
+  const byUrl = new Map<string, EditorialSource>();
+  for (const source of guide.sources ?? []) byUrl.set(source.url.replace(/#.*$/, '').replace(/\\/$/, '').toLowerCase(), source);
+  const productBySlug = new Map(products.map((product) => [product.slug, product]));
+  for (const slug of guide.recommendedProducts) {
+    for (const source of productBySlug.get(slug)?.researchSources ?? []) {
+      const key = source.url.replace(/#.*$/, '').replace(/\\/$/, '').toLowerCase();
+      if (!byUrl.has(key)) byUrl.set(key, source);
+    }
+  }
+  return [...byUrl.values()];
+}
+
 export function buildEditorialEvidenceReport(input: {
   products: Product[];
   guides: BuyingGuide[];
@@ -134,7 +147,7 @@ export function buildEditorialEvidenceReport(input: {
   }
   for (const guide of input.guides) issues.push(...auditEditorialSources({
     entity: 'guide', slug: guide.slug, body: [guide.introduction, ...guide.faq.map((item) => item.question + ' ' + item.answer), ...guide.decisionGuide.map((item) => item.recommendation + ' ' + item.reason)].join(' '),
-    sources: guide.sources, generatedAt,
+    sources: getGuideEvidenceSources(guide, input.products), generatedAt,
   }));
   for (const post of input.posts) issues.push(...auditEditorialSources({ entity: 'article', slug: post.slug, body: post.content, sources: post.sources, generatedAt }));
   const pages = input.products.length + input.guides.length + input.posts.length;
