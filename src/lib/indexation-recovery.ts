@@ -47,7 +47,9 @@ const dateOrEmpty = (value: unknown): string => {
 
 export function normalizeInspectionUrl(value: unknown, siteUrl: string): string | null {
   const raw = clean(value);
-  if (!raw || raw.length > 2083) return null;
+  if (!raw || raw.length > 2083 || /%2e|%2f|%5c/i.test(raw)) return null;
+  const rawPath = raw.split(/[?#]/, 1)[0];
+  if (rawPath.split('/').some((segment) => segment === '.' || segment === '..')) return null;
   try {
     const base = normalizeSiteUrl(siteUrl);
     const url = new URL(raw, base);
