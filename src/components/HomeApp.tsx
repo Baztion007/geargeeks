@@ -118,7 +118,7 @@ export default function HomeApp({ children }: HomeAppProps) {
             {renderView()}
           </motion.div>
         </AnimatePresence>
-        {children}
+        {route.page === 'home' ? children : null}
       </main>
       {!isAdminPage && <Footer />}
       {!isAdminPage && <BackToTopButton />}
