@@ -73,6 +73,9 @@ jobs:
       - name: Test rendered SEO audit and crawl reachability
         run: bun test src/lib/rendered-seo-audit.test.ts
 
+      - name: Test campaign publication and sitemap eligibility
+        run: bun test src/lib/campaign-indexability.test.ts
+
       - name: Test internal discovery graph and crawl depth
         run: bun test src/lib/internal-discovery-graph.test.ts
 
