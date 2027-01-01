@@ -30,6 +30,16 @@ describe('growth operations plan', () => {
     expect(report.queue.some((item) => item.type === 'conversion-path' && item.metrics.outboundClicks === 0)).toBe(true);
   });
 
+  test('identifies low-CTR pages even when average position is already in the top three', () => {
+    const report = buildGrowthOperationsPlan({
+      graph, excluded: [],
+      search: [{ path: '/products/anker-power-bank', query: 'anker power bank travel', clicks: 1, impressions: 100, ctr: 0.01, position: 2.4 }],
+      analytics: [], inspections: [],
+    });
+    expect(report.totals.searchDemand).toBe(1);
+    expect(report.queue[0].evidence.some((entry) => entry.includes('anker power bank travel'))).toBe(true);
+  });
+
   test('does not generate search or conversion tasks from missing or zero-volume data', () => {
     const report = buildGrowthOperationsPlan({ graph, excluded: [], search: [], analytics: [], inspections: [] });
     expect(report.totals.searchDemand).toBe(0);
