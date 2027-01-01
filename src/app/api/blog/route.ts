@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { getPublicApiCacheHeaders, withPublicApiCache } from '@/lib/public-api-cache';
 import { ensureSeeded } from '@/lib/auto-seed';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { blogPosts } from '@/data/blog-posts';
@@ -85,6 +86,7 @@ async function ensureBlogTable() {
 
 // GET /api/blog — List all blog posts
 export async function GET(req: NextRequest) {
+  return withPublicApiCache(req, async () => {
   try {
     // Auto-seed: If database is empty (first deployment), seed it automatically
     await ensureSeeded();
@@ -99,7 +101,7 @@ export async function GET(req: NextRequest) {
       if (!post) {
         return NextResponse.json({ error: 'Blog post not found' }, { status: 404 });
       }
-      return NextResponse.json({ post: parseBlogPost(post as Record<string, unknown>) }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+      return NextResponse.json({ post: parseBlogPost(post as Record<string, unknown>) }, { headers: getPublicApiCacheHeaders(req.headers.get('cookie')) });
     }
 
     const where: Record<string, unknown> = {};
@@ -128,7 +130,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json(
       { posts: parsed, total, limit, offset, hasMore: offset + parsed.length < total },
-      { headers: { 'Cache-Control': 'no-store, max-age=0' } },
+      { headers: getPublicApiCacheHeaders(req.headers.get('cookie')) },
     );
   } catch (error) {
     console.error('Error fetching blog posts:', error);
@@ -138,6 +140,7 @@ export async function GET(req: NextRequest) {
     }
     return NextResponse.json({ error: 'Failed to fetch blog posts' }, { status: 500 });
   }
+  });
 }
 
 // POST /api/blog — Create a blog post

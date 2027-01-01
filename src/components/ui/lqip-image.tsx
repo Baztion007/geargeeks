@@ -46,8 +46,12 @@ export function LqipImage({
 
   // If image is already cached, it may fire onload before we attach the listener
   useEffect(() => {
-    if (imgRef.current?.complete) {
-      setLoaded(true);
+    setLoaded(false);
+    setError(false);
+    const image = imgRef.current;
+    if (image?.complete) {
+      if (image.naturalWidth > 0) setLoaded(true);
+      else if (image.currentSrc) setError(true);
     }
   }, [src]);
 
@@ -99,6 +103,8 @@ export function LqipImage({
         src={src}
         alt={alt}
         loading={loading}
+        decoding="async"
+        fetchPriority={loading === 'eager' ? 'high' : 'low'}
         onLoad={() => setLoaded(true)}
         onError={() => setError(true)}
         className={`${imgClassName} transition-opacity`}
