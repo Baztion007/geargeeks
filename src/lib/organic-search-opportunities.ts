@@ -39,6 +39,8 @@ const validDate = (value: unknown): string | null => {
   const parsed = new Date(value + 'T00:00:00.000Z');
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value ? value : null;
 };
+const containsPotentialPersonalData = (query: string): boolean =>
+  /[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i.test(query) || /(?:\\+?\\d[\\d ().-]{6,}\\d)/.test(query) || /\\d{8,}/.test(query);
 const numberValue = (value: unknown): number | null => {
   const number = typeof value === 'number' ? value : typeof value === 'string' && value.trim() ? Number(value) : Number.NaN;
   return Number.isFinite(number) && number >= 0 ? number : null;
@@ -73,7 +75,7 @@ export function normalizeSearchPerformanceImport(
     const clicks = numberValue(item.clicks);
     const impressions = numberValue(item.impressions);
     const position = numberValue(item.position);
-    if (!query || !path || clicks === null || impressions === null || position === null || impressions < clicks || position < 1 || position > 1000) {
+    if (!query || containsPotentialPersonalData(query) || !path || clicks === null || impressions === null || position === null || impressions < clicks || position < 1 || position > 1000) {
       rejected++; continue;
     }
     const ctr = impressions > 0 ? clicks / impressions : 0;
