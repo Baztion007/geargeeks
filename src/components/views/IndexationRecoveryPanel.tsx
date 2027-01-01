@@ -87,7 +87,7 @@ export function IndexationRecoveryPanel() {
           </div>
           <div className="rounded-lg border border-gray-700 p-3 space-y-2">
             <div className="flex items-center gap-2 text-sm font-semibold text-white"><Upload size={14} className="text-amber-400" /> Import genuine Search Console inspection results</div>
-            <p className="text-xs text-gray-400">Paste the JSON response from URL Inspection (including the results array returned by OpenSEO), or a normalized array with url and coverageState fields. Only same-site URLs are stored. Imports update the latest status and append to a bounded 12-snapshot history per URL.</p>
+            <p className="text-xs text-gray-400">Paste the JSON object returned by the URL Inspection workflow with a results array. Only same-site URLs are stored. Only same-site URLs are stored. Imports update the latest status and append to a bounded 12-snapshot history per URL.</p>
             <Textarea value={importText} onChange={(event) => setImportText(event.target.value)} rows={5} placeholder={'{\n  "results": [\n    { "url": "https://geargeekz.ridgepix.workers.dev/", "result": { "indexStatusResult": { "coverageState": "Submitted and indexed", "verdict": "PASS" } } }\n  ]\n}'} className="bg-gray-950 border-gray-700 text-gray-200 text-xs font-mono" />
             <div className="flex items-center gap-3">
               <Button size="sm" onClick={() => void importInspections()} disabled={importing || !importText.trim()} className="bg-amber-500 text-gray-950 hover:bg-amber-400">{importing ? <Loader2 size={14} className="mr-1 animate-spin" /> : <Upload size={14} className="mr-1" />} Import inspection JSON</Button>
