@@ -77,7 +77,7 @@ for (const finding of contentClusterFindings) warn(`Content cluster integrity: $
 const contentClusterSummaries = buildContentClusterSummaries(categories, products, buyingGuides, blogPosts);
 const seoQualityReport = buildSeoQualityReport({ products, categories, guides: buyingGuides, posts: blogPosts });
 const discoveryGraph = buildInternalDiscoveryGraph({ products, categories, brands, guides: buyingGuides, posts: blogPosts });
-for (const issue of discoveryGraph.issues) if (issue.severity === 'error') warn(`Internal discovery: ${issue.path}: ${issue.message}`);
+for (const issue of discoveryGraph.issues) console.warn(`Internal discovery ${issue.severity}: ${issue.path}: ${issue.message}`);
 for (const issue of seoQualityReport.issues) if (issue.severity === 'error') warn(`SEO quality: ${issue.entity} "${issue.slug}": ${issue.message}`);
 
 for (const product of products) {
