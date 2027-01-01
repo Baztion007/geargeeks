@@ -37,6 +37,11 @@ export function buildInternalDiscoveryGraph(input: Input): DiscoveryGraphReport 
   };
   const home = '/';
   addNode({ path: home, entity: 'home', title: 'Home' });
+  const pPath = (slug: string) => '/products/' + slug;
+  const cPath = (slug: string) => '/categories/' + slug;
+  const bPath = (slug: string) => '/brands/' + slug;
+  const gPath = (slug: string) => '/guides/' + slug;
+  const aPath = (slug: string) => '/blog/' + slug;
   const hubs = ['/products', '/categories', '/brands', '/guides', '/blog', '/site-map'];
   hubs.forEach((path) => addNode({ path, entity: 'hub', title: path.slice(1) }));
   hubs.forEach((path) => addEdge(home, path, 'Homepage navigation'));
@@ -46,11 +51,6 @@ export function buildInternalDiscoveryGraph(input: Input): DiscoveryGraphReport 
   brands.forEach((brand) => addEdge('/site-map', bPath(brand.slug), 'Site directory brand listing'));
   guides.forEach((guide) => addEdge('/site-map', gPath(guide.slug), 'Site directory guide listing'));
   posts.forEach((post) => addEdge('/site-map', aPath(post.slug), 'Site directory article listing'));
-  const pPath = (slug: string) => '/products/' + slug;
-  const cPath = (slug: string) => '/categories/' + slug;
-  const bPath = (slug: string) => '/brands/' + slug;
-  const gPath = (slug: string) => '/guides/' + slug;
-  const aPath = (slug: string) => '/blog/' + slug;
   products.forEach((p) => addNode({ path: pPath(p.slug), entity: 'product', title: p.title }));
   categories.forEach((c) => addNode({ path: cPath(c.slug), entity: 'category', title: c.name }));
   brands.forEach((b) => addNode({ path: bPath(b.slug), entity: 'brand', title: b.name }));
