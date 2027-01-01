@@ -85,6 +85,9 @@ jobs:
       - name: Test indexation root-cause diagnostics and recovery history
         run: bun test src/lib/indexation-diagnostics.test.ts
 
+      - name: Test unified growth operations and task state
+        run: bun test src/lib/growth-operations.test.ts
+
       - name: Test organic search opportunity imports and prioritization
         run: bun test src/lib/organic-search-opportunities.test.ts
 
