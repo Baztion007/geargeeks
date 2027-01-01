@@ -1,10 +1,11 @@
 import type { BlogPost, BuyingGuide, Category, Product } from '@/lib/types';
 import { getProductAffiliateUrl, getProductCustomAffiliateUrl, isAllowedAmazonAffiliateUrl } from '@/lib/affiliate';
+import { buildEditorialEvidenceReport } from '@/lib/editorial-evidence';
 export type SearchIntent='informational'|'commercial-investigation'|'transactional';
 export type SeoEntityType='product'|'category'|'guide'|'article';
 export interface SeoQualityIssue{code:string;severity:'error'|'warning';entity:SeoEntityType;slug:string;message:string}
 export interface SeoPageSummary{entity:SeoEntityType;slug:string;path:string;intent:SearchIntent;score:number;wordCount:number;titleLength:number;descriptionLength:number}
-export interface SeoQualityReport{generatedAt:string;totals:{pages:number;errors:number;warnings:number;averageScore:number;byIntent:Record<SearchIntent,number>};pages:SeoPageSummary[];issues:SeoQualityIssue[];byCode:Record<string,number>}
+export interface SeoQualityReport{generatedAt:string;totals:{pages:number;errors:number;warnings:number;averageScore:number;byIntent:Record<SearchIntent,number>};evidence:{pages:number;sourcedPages:number;missingSources:number;invalidSources:number;staleSources:number;unsupportedTestingClaims:number};pages:SeoPageSummary[];issues:SeoQualityIssue[];byCode:Record<string,number>}
 interface PageInput{entity:SeoEntityType;slug:string;path:string;title:string;description:string;body:string;intent:SearchIntent;updatedAt?:string;minimumWords:number;hasConversionPath?:boolean}
 const words=(v:string)=>v.trim().split(/\s+/).filter(Boolean).length;
 const clean=(v:string)=>v.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
@@ -16,6 +17,8 @@ function pageInputs(x:{products:Product[];categories:Category[];guides:BuyingGui
 ...x.posts.map((p):PageInput=>({entity:'article',slug:p.slug,path:'/blog/'+p.slug,title:p.title+' | GearGeekz',description:p.excerpt,body:p.content,intent:'informational',updatedAt:p.updatedAt,minimumWords:150}))]}
 export function buildSeoQualityReport(x:{products:Product[];categories:Category[];guides:BuyingGuide[];posts:BlogPost[];generatedAt?:string}):SeoQualityReport{
 const generatedAt=x.generatedAt||new Date().toISOString(),now=new Date(generatedAt),pages=pageInputs(x),issues:SeoQualityIssue[]=[];
+const evidenceReport=buildEditorialEvidenceReport({products:x.products,guides:x.guides,posts:x.posts,generatedAt});
+for(const finding of evidenceReport.issues)issues.push({code:finding.code,severity:finding.severity,entity:finding.entity,slug:finding.slug,message:finding.message});
 const add=(code:string,severity:'error'|'warning',p:PageInput,message:string)=>issues.push({code,severity,entity:p.entity,slug:p.slug,message});
 const titles=new Map<string,string>(),descriptions=new Map<string,string>();
 for(const p of pages){const t=clean(p.title),d=clean(p.description),body=clean(p.body),tk=t.toLowerCase(),dk=d.toLowerCase();
@@ -32,4 +35,4 @@ if(p.entity==='guide'&&!x.guides.find(v=>v.slug===p.slug)?.recommendedProducts.s
 }
 const summaries=pages.map((p):SeoPageSummary=>{const found=issues.filter(i=>i.entity===p.entity&&i.slug===p.slug);return{entity:p.entity,slug:p.slug,path:p.path,intent:p.intent,score:Math.max(0,100-found.reduce((n,i)=>n+(i.severity==='error'?25:10),0)),wordCount:words(clean(p.body)),titleLength:clean(p.title).length,descriptionLength:clean(p.description).length}});
 const byIntent:Record<SearchIntent,number>={informational:summaries.filter(p=>p.intent==='informational').length,'commercial-investigation':summaries.filter(p=>p.intent==='commercial-investigation').length,transactional:summaries.filter(p=>p.intent==='transactional').length};
-return{generatedAt,totals:{pages:summaries.length,errors:issues.filter(i=>i.severity==='error').length,warnings:issues.filter(i=>i.severity==='warning').length,averageScore:summaries.length?Math.round(summaries.reduce((n,p)=>n+p.score,0)/summaries.length):100,byIntent},pages:summaries,issues,byCode:issues.reduce<Record<string,number>>((a,i)=>{a[i.code]=(a[i.code]||0)+1;return a},{})}}
+return{generatedAt,totals:{pages:summaries.length,errors:issues.filter(i=>i.severity==='error').length,warnings:issues.filter(i=>i.severity==='warning').length,averageScore:summaries.length?Math.round(summaries.reduce((n,p)=>n+p.score,0)/summaries.length):100,byIntent},evidence:evidenceReport.totals,pages:summaries,issues,byCode:issues.reduce<Record<string,number>>((a,i)=>{a[i.code]=(a[i.code]||0)+1;return a},{})}}
