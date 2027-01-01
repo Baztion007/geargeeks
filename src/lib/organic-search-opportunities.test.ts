@@ -98,6 +98,18 @@ describe('organic search opportunity intelligence', () => {
     expect(compareOrganicSearchWindows(current, previous).available).toBe(false);
   });
 
+  test('rejects equal-length but non-consecutive comparison windows', () => {
+    const previous = normalizeSearchPerformanceImport({
+      startDate: '2026-06-01', endDate: '2026-08-31',
+      rows: [{ keys: ['travel power', '/blog/travel-charging'], clicks: 1, impressions: 20, position: 12 }],
+    }, 'https://geargeekz.ridgepix.workers.dev').records;
+    const current = normalizeSearchPerformanceImport({
+      startDate: '2026-10-01', endDate: '2026-12-31',
+      rows: [{ keys: ['travel power', '/blog/travel-charging'], clicks: 2, impressions: 40, position: 10 }],
+    }, 'https://geargeekz.ridgepix.workers.dev').records;
+    expect(compareOrganicSearchWindows(current, previous).available).toBe(false);
+  });
+
   test('does not invent opportunities for zero-impression or below-threshold rows', () => {
     const rows = normalizeSearchPerformanceImport({
       startDate: '2026-10-01', endDate: '2026-12-31',
