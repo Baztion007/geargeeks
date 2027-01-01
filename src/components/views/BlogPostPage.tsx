@@ -143,8 +143,11 @@ function TableOfContents({ content }: { content: string }) {
 export function BlogPostPage({ postSlug, initialPost }: { postSlug: string; initialPost?: BlogPost }) {
   useEnsureData();
   const blogPosts = useDataStore((s) => s.blogPosts);
+  const postsFetchedOnce = useDataStore((s) => s.blogPostsFetchedOnce);
+  const postsError = useDataStore((s) => s.blogPostsError);
   const products = useDataStore((s) => s.products);
-  const post = blogPosts.find((p) => p.slug === postSlug) ?? initialPost;
+  const resolvedPosts = resolveHydratedRecords(blogPosts, initialPost ? [initialPost] : undefined, postsFetchedOnce, postsError);
+  const post = resolvedPosts.find((p) => p.slug === postSlug);
   const goToBlog = useRouterStore((s) => s.goToPage);
   const goToAuthor = useRouterStore((s) => s.goToAuthor);
   const goToBlogPost = useRouterStore((s) => s.goToBlogPost);
