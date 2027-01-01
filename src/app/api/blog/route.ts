@@ -70,6 +70,11 @@ async function ensureBlogTable() {
     } catch {
       // Existing databases already have the column; ignore duplicate-column errors.
     }
+    try {
+      await db.$executeRawUnsafe(`ALTER TABLE BlogPost ADD COLUMN contentOrigin TEXT DEFAULT 'legacy'`);
+    } catch {
+      // Existing databases already have the ownership marker.
+    }
     // Backfill references for existing rows without overwriting editorial content.
     for (const post of blogPosts) {
       if (post.sources?.length) {
