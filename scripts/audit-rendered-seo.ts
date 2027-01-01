@@ -33,7 +33,7 @@ for (const item of campaignPages) add('/campaigns/' + item.slug, getCampaignInde
 
 async function fetchPage(path: string, sitemapPathSet: Set<string>) {
   const url = new URL(path, origin).toString();
-  const response = await fetch(url, { headers: { 'User-Agent': 'GearGeekz-Rendered-SEO-Audit/1.0' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+  const response = await fetch(url, { headers: { 'User-Agent': 'GearGeekz-Rendered-SEO-Audit/1.0' }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
   const html = await response.text();
   const result = auditRenderedSeoPage({ url, status: response.status, contentType: response.headers.get('content-type') ?? '', xRobotsTag: response.headers.get('x-robots-tag') ?? '', html, expectedIndexable: expected.has(path) ? expected.get(path) : sitemapPathSet.has(path), canonicalOrigin });
   if (response.url && new URL(response.url).origin !== origin) result.issues.push('Request redirected off the configured site origin.');
@@ -49,20 +49,27 @@ async function main() {
   const missingExpected = [...expected.entries()].filter(([path, indexable]) => indexable && !sitemapPaths.includes(path)).map(([path]) => path);
   const wronglyPublished = [...expected.entries()].filter(([path, indexable]) => !indexable && sitemapPaths.includes(path)).map(([path]) => path);
   const sitemapPathSet = new Set(sitemapPaths);
-  const paths = [...new Set(['/', ...expected.keys(), ...sitemapPaths])];
+  const paths = [...new Set([...expected.keys(), ...sitemapPaths])];
   const results: Awaited<ReturnType<typeof fetchPage>>[] = [];
   const failures: string[] = [];
-  for (let index = 0; index < paths.length; index += 6) {
-    const batch = await Promise.all(paths.slice(index, index + 6).map(async (path) => {
-      try { return await fetchPage(path, sitemapPathSet); }
-      catch (error) { return { path, result: null, error: String(error) }; }
-    }));
-    for (const item of batch) {
-      if (item.result) {
-        results.push(item as Awaited<ReturnType<typeof fetchPage>>);
-        for (const issue of item.result.issues) failures.push(item.path + ': ' + issue);
-      } else failures.push(item.path + ': ' + (item as { error: string }).error);
-    }
+  const recordResult = (item: Awaited<ReturnType<typeof fetchPage>> | { path: string; result: null; error: string }) => {
+    if (item.result) {
+      results.push(item as Awaited<ReturnType<typeof fetchPage>>);
+      for (const issue of item.result.issues) failures.push(item.path + ': ' + issue);
+    } else failures.push(item.path + ': ' + (item as { error: string }).error);
+  };
+
+  // Warm the Worker before parallel crawling. The first request can trigger
+  // additive database seeding; serial warm-up avoids concurrent SQLite writes
+  // that otherwise make several cold routes time out in local CI.
+  try { recordResult(await fetchPage('/', sitemapPathSet)); }
+  catch (error) { failures.push('/: ' + String(error)); }
+
+  // Keep the remaining crawl serial: the test Worker uses a shared SQLite
+  // database and is not representative of a production multi-region runtime.
+  for (const path of paths.filter((entry) => entry !== '/')) {
+    try { recordResult(await fetchPage(path, sitemapPathSet)); }
+    catch (error) { failures.push(path + ': ' + String(error)); }
   }
   const titleOwners = new Map<string, string>();
   for (const { path, result } of results) {

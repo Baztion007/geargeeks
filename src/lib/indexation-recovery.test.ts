@@ -42,6 +42,27 @@ describe('indexation recovery operations', () => {
     expect(imported.rejected).toBe(1);
   });
 
+  test('deprioritizes URLs intentionally excluded by sitemap policy', () => {
+    const report = buildIndexationRecoveryQueue(graph, [], 'https://geargeekz.ridgepix.workers.dev', [
+      { entity: 'product', slug: 'example', reasons: ['Research overview is missing.'] },
+    ]);
+    const item = report.queue.find((entry) => entry.path === '/products/example');
+    expect(item?.sitemapEligible).toBe(false);
+    expect(item?.diagnosis.code).toBe('not-sitemap-eligible');
+    expect(item?.priority).toBe(5);
+    expect(report.totals.excludedByPolicy).toBe(1);
+  });
+
+  test('keeps the newest inspection when duplicate URL records arrive out of order', () => {
+    const imported = normalizeInspectionImport([
+      { url: 'https://geargeekz.ridgepix.workers.dev/products/example', inspectedAt: '2027-01-03T00:00:00Z', coverageState: 'Submitted and indexed' },
+      { url: 'https://geargeekz.ridgepix.workers.dev/products/example', inspectedAt: '2027-01-02T00:00:00Z', coverageState: 'Discovered - currently not indexed' },
+    ], 'https://geargeekz.ridgepix.workers.dev');
+    expect(imported.records).toHaveLength(1);
+    expect(imported.records[0].coverageState).toBe('Submitted and indexed');
+    expect(imported.records[0].inspectedAt).toBe('2027-01-03T00:00:00.000Z');
+  });
+
   test('prioritizes blocked and not-indexed URLs above indexed pages and supplies recovery actions', () => {
     const records = normalizeInspectionImport([
       { url: 'https://geargeekz.ridgepix.workers.dev/', coverageState: 'Submitted and indexed' },
