@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { adminSecurity } from '@/lib/admin-security';
+import { enforcePersistentRateLimit } from '@/lib/persistent-rate-limit';
 
 function getClientIP(request: NextRequest): string {
   return request.headers.get('cf-connecting-ip') || request.headers.get('x-real-ip') || 'unknown';
 }
 export async function POST(request: NextRequest) {
   try {
+    const limited = await enforcePersistentRateLimit(request, { namespace: 'admin-login', limit: 5, windowMs: 15 * 60 * 1000 });
+    if (limited) return limited;
     const body = await request.json();
     const { password } = body;
 

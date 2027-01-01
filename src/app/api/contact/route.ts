@@ -2,38 +2,12 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { sendContactNotification } from '@/lib/contact-notification';
-
-// Rate limiting: max 3 messages per IP per hour (kept in-memory for perf)
-const contactRateLimit = new Map<string, { count: number; resetAt: number }>();
-const MAX_MESSAGES_PER_HOUR = 3;
-
-function getClientIP(request: NextRequest): string {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  const realIP = request.headers.get('x-real-ip');
-  if (realIP) return realIP.trim();
-  return 'unknown';
-}
-
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const record = contactRateLimit.get(ip);
-
-  if (!record || record.resetAt < now) {
-    contactRateLimit.set(ip, { count: 1, resetAt: now + 60 * 60 * 1000 });
-    return true;
-  }
-
-  if (record.count >= MAX_MESSAGES_PER_HOUR) {
-    return false;
-  }
-
-  record.count += 1;
-  return true;
-}
+import { enforcePersistentRateLimit, getClientIp } from '@/lib/persistent-rate-limit';
 
 export async function POST(request: NextRequest) {
   try {
+    const limited = await enforcePersistentRateLimit(request, { namespace: 'contact', limit: 3, windowMs: 60 * 60 * 1000 });
+    if (limited) return limited;
     const body = await request.json();
     const { name, email, subject, message } = body;
 
@@ -66,14 +40,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Rate limiting
-    const ip = getClientIP(request);
-    if (!checkRateLimit(ip)) {
-      return NextResponse.json(
-        { success: false, error: 'Too many messages. Please try again later.' },
-        { status: 429 }
-      );
-    }
+    const ip = getClientIp(request);
 
     // Store message in the database
     const contactMessage = {

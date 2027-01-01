@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { requireAdminSession } from '@/lib/require-admin-session';
+import { enforcePersistentRateLimit } from '@/lib/persistent-rate-limit';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: NextRequest) {
   try {
+    const limited = await enforcePersistentRateLimit(request, { namespace: 'price-alert', limit: 5, windowMs: 60 * 60 * 1000 });
+    if (limited) return limited;
     const body = await request.json();
     const { email, productSlug, targetPrice } = body;
 
