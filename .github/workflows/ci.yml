@@ -88,6 +88,9 @@ jobs:
       - name: Test unified growth operations and task state
         run: bun test src/lib/growth-operations.test.ts
 
+      - name: Test product-level conversion and destination intelligence
+        run: bun test src/lib/product-conversion-intelligence.test.ts
+
       - name: Test evidence-aware content lifecycle refresh intelligence
         run: bun test src/lib/content-lifecycle.test.ts
 
