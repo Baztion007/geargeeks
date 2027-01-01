@@ -1,18 +1,14 @@
 import { describe, expect, test } from 'bun:test';
-import { resolveHydratedRecords } from './server-content';
+import { preferServerRecords } from './server-content';
 
-describe('resolveHydratedRecords', () => {
-  test('uses server-fetched records during SSR and while client data is pending', () => {
-    expect(resolveHydratedRecords(['stale'], ['fresh'], false, null)).toEqual(['fresh']);
+describe('preferServerRecords', () => {
+  test('uses the current route server snapshot even when the client store is already populated', () => {
+    expect(preferServerRecords(['fresh server'], ['stale client'])).toEqual(['fresh server']);
   });
-  test('uses live records after a successful client refresh, including an empty result', () => {
-    expect(resolveHydratedRecords(['live'], ['server'], true, null)).toEqual(['live']);
-    expect(resolveHydratedRecords([], ['server'], true, null)).toEqual([]);
+  test('preserves an intentionally empty server snapshot', () => {
+    expect(preferServerRecords([], ['stale client'])).toEqual([]);
   });
-  test('preserves server records when the client refresh fails', () => {
-    expect(resolveHydratedRecords(['stale'], ['server'], true, 'database unavailable')).toEqual(['server']);
-  });
-  test('falls back to store records when no server snapshot was supplied', () => {
-    expect(resolveHydratedRecords(['bundled'], undefined, false, null)).toEqual(['bundled']);
+  test('falls back to bundled or client records when no server snapshot exists', () => {
+    expect(preferServerRecords(undefined, ['fallback'])).toEqual(['fallback']);
   });
 });
