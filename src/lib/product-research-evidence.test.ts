@@ -40,3 +40,9 @@ const stale = auditProductResearch({
   researchSources: [{ label: 'Manufacturer', url: 'https://example.com/specs', supports: 'Specifications', accessedAt: '2024-01-01', sourceType: 'manufacturer' }],
 }, '2027-01-01T00:00:00.000Z');
 if (!stale.some((item) => item.code === 'stale-research-source')) throw new Error('Old product references should be flagged for re-verification.');
+
+const disclaimer = auditProductResearch({
+  slug: 'research-disclaimer', title: 'Research disclaimer',
+  fullReview: 'This is not a report of hands-on testing and does not claim personal use by GearGeekz.',
+});
+if (disclaimer.some((item) => item.code === 'unsupported-hands-on-testing-claim')) throw new Error('Explicit no-testing disclaimers must not be flagged as hands-on claims.');
