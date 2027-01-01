@@ -111,8 +111,8 @@ function classify(row: SearchPerformanceRow): SearchOpportunityType | null {
   if (row.impressions < 10) return null;
   const expected = referenceCtr(row.position);
   if (row.position >= 4 && row.position <= 10 && row.impressions >= 10) return 'striking-distance';
-  if (row.position <= 20 && row.ctr < expected * 0.55 && row.impressions >= 25) return 'low-ctr';
   if (row.position > 10 && row.position <= 20 && row.impressions >= 10) return 'page-one-opportunity';
+  if (row.position <= 10 && row.ctr < expected * 0.55 && row.impressions >= 25) return 'low-ctr';
   if (row.position > 20 && row.impressions >= 50) return 'content-relevance';
   return null;
 }
