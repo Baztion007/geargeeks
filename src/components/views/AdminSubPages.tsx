@@ -2091,6 +2091,7 @@ interface BlogPostItem {
   updatedAt: string;
   authorSlug: string;
   tags: string[];
+  sources?: { label: string; url: string; supports?: string; accessedAt?: string; sourceType?: 'manufacturer' | 'support' | 'independent' | 'retailer' }[];
   readingTime: number;
 }
 
@@ -2112,6 +2113,7 @@ function BlogContent() {
   const [formAuthorSlug, setFormAuthorSlug] = useState('alex-rivera');
   const [formImage, setFormImage] = useState('');
   const [formTags, setFormTags] = useState('');
+  const [formSources, setFormSources] = useState('');
 
   const loadData = useCallback(async () => {
     try {
@@ -2137,7 +2139,7 @@ function BlogContent() {
   const resetForm = () => {
     setFormTitle(''); setFormSlug(''); setFormExcerpt(''); setFormContent('');
     setFormCategory(''); setFormAuthorSlug('alex-rivera'); setFormImage('');
-    setFormTags(''); setShowForm(false); setEditingPost(null);
+    setFormTags(''); setFormSources(''); setShowForm(false); setEditingPost(null);
   };
 
   const openEdit = (post: BlogPostItem) => {
@@ -2145,6 +2147,7 @@ function BlogContent() {
     setFormTitle(post.title); setFormSlug(post.slug); setFormExcerpt(post.excerpt);
     setFormContent(post.content); setFormCategory(post.category); setFormAuthorSlug(post.authorSlug);
     setFormImage(post.image); setFormTags(Array.isArray(post.tags) ? post.tags.join(', ') : '');
+    setFormSources(Array.isArray(post.sources) ? post.sources.map((source) => [source.label, source.url, source.supports ?? '', source.accessedAt ?? '', source.sourceType ?? ''].join(' | ')).join('\n') : '');
     setShowForm(true);
   };
 
@@ -2153,18 +2156,22 @@ function BlogContent() {
     setSaving(true);
     try {
       const tags = formTags.split(',').map(t => t.trim()).filter(Boolean);
+      const sources = formSources.split('\n').map((line) => line.trim()).filter(Boolean).map((line) => {
+        const [label = '', url = '', supports = '', accessedAt = '', sourceType = ''] = line.split('|').map((part) => part.trim());
+        return { label, url, supports, accessedAt, sourceType };
+      });
       if (editingPost) {
         const res = await fetch('/api/blog', {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ slug: editingPost.slug, title: formTitle, excerpt: formExcerpt, content: formContent, category: formCategory, authorSlug: formAuthorSlug, image: formImage, tags }),
+          body: JSON.stringify({ slug: editingPost.slug, title: formTitle, excerpt: formExcerpt, content: formContent, category: formCategory, authorSlug: formAuthorSlug, image: formImage, tags, sources }),
         });
         if (!res.ok) throw new Error('Failed to update post');
       } else {
         const res = await fetch('/api/blog', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ slug: formSlug, title: formTitle, excerpt: formExcerpt, content: formContent, category: formCategory, authorSlug: formAuthorSlug, image: formImage, tags }),
+          body: JSON.stringify({ slug: formSlug, title: formTitle, excerpt: formExcerpt, content: formContent, category: formCategory, authorSlug: formAuthorSlug, image: formImage, tags, sources }),
         });
         if (!res.ok) throw new Error('Failed to create post');
       }
@@ -2285,6 +2292,11 @@ function BlogContent() {
               <div className="md:col-span-2">
                 <label className="block text-sm font-medium text-gray-300 mb-1">Tags (comma-separated)</label>
                 <input type="text" value={formTags} onChange={(e) => setFormTags(e.target.value)} placeholder="travel, tech, gadgets" className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium text-gray-300 mb-1">Research sources (one per line)</label>
+                <p className="text-xs text-gray-400 mb-2">Format: Label | HTTPS URL | claim supported | access date (YYYY-MM-DD) | manufacturer/support/independent/retailer. Add only references actually consulted.</p>
+                <textarea value={formSources} onChange={(e) => setFormSources(e.target.value)} rows={4} placeholder="Official product documentation | https://example.com/specs | Published dimensions and compatibility | 2026-12-31 | manufacturer" className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white placeholder-gray-500 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
               </div>
             </div>
             <div className="flex gap-3 pt-2">
