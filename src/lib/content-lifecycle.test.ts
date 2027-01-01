@@ -16,7 +16,8 @@ describe('content lifecycle refresh intelligence', () => {
   test('prioritizes old content and stale source references without changing content', () => {
     const result = buildContentRefreshQueue({
       products:[product({researchSources:[{label:'Maker',url:'https://example.com/specs',accessedAt:'2024-01-01'}]})],
-      guides:[guide()], posts:[post()],
+      guides:[guide({sources:[{label:'Guide source',url:'https://example.com/guide',accessedAt:'2026-12-01'}]})],
+      posts:[post({sources:[{label:'Article source',url:'https://example.com/article',accessedAt:'2026-12-01'}]})],
       generatedAt:'2027-01-01T00:00:00.000Z',
     });
     expect(result).toHaveLength(1);
