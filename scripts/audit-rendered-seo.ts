@@ -6,14 +6,16 @@ import { categories } from '../src/data/categories';
 import { products } from '../src/data/products';
 import { buildCatalogueBrands } from '../src/lib/catalog-pages';
 import { getSearchIndexableBlogPosts, getSearchIndexableBrands, getSearchIndexableCategories, getSearchIndexableGuides, getSearchIndexableProducts } from '../src/lib/search-indexability';
+import { SITE_URL } from '../src/lib/site-config';
 import { auditRenderedSeoPage, findUnreachableSitemapPaths } from '../src/lib/rendered-seo-audit';
 import { getCampaignIndexabilityReasons } from '../src/lib/campaign-indexability';
 
 const baseUrl = (process.env.RENDERED_SEO_BASE_URL || 'http://127.0.0.1:8787').replace(/\/+$/, '');
 const origin = new URL(baseUrl).origin;
+const canonicalOrigin = new URL(SITE_URL).origin;
 const pathOf = (value: string) => {
-  const url = new URL(value, origin);
-  if (url.origin !== origin || url.search || url.hash) throw new Error('Unsafe or off-origin URL: ' + value);
+  const url = new URL(value, canonicalOrigin);
+  if (url.origin !== canonicalOrigin || url.search || url.hash) throw new Error('Unsafe or off-origin URL: ' + value);
   return url.pathname === '/' ? '/' : url.pathname.replace(/\/+$/, '');
 };
 const expected = new Map<string, boolean>();
@@ -33,7 +35,7 @@ async function fetchPage(path: string, sitemapPathSet: Set<string>) {
   const url = new URL(path, origin).toString();
   const response = await fetch(url, { headers: { 'User-Agent': 'GearGeekz-Rendered-SEO-Audit/1.0' }, redirect: 'follow' });
   const html = await response.text();
-  const result = auditRenderedSeoPage({ url, status: response.status, contentType: response.headers.get('content-type') ?? '', xRobotsTag: response.headers.get('x-robots-tag') ?? '', html, expectedIndexable: expected.has(path) ? expected.get(path) : sitemapPathSet.has(path) });
+  const result = auditRenderedSeoPage({ url, status: response.status, contentType: response.headers.get('content-type') ?? '', xRobotsTag: response.headers.get('x-robots-tag') ?? '', html, expectedIndexable: expected.has(path) ? expected.get(path) : sitemapPathSet.has(path), canonicalOrigin });
   if (response.url && new URL(response.url).origin !== origin) result.issues.push('Request redirected off the configured site origin.');
   return { path, result };
 }
