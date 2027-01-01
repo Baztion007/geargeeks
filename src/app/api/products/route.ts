@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db, testConnection } from '@/lib/db';
-import { getPublicApiCacheHeaders } from '@/lib/public-api-cache';
+import { getPublicApiCacheHeaders, withPublicApiCache } from '@/lib/public-api-cache';
 import { ensureSeeded } from '@/lib/auto-seed';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { enrichKnownProduct } from '@/lib/product-enrichments';
@@ -101,6 +101,7 @@ function stringifyProduct(data: Record<string, unknown>) {
 // GET /api/products — List all products (with optional filters)
 // Query params: ?category=travel-gear&brand=anker&search=query&limit=20&offset=0
 export async function GET(req: NextRequest) {
+  return withPublicApiCache(req, async () => {
   try {
     // Auto-seed: If database is empty (first deployment), seed it automatically
     await ensureSeeded();
@@ -185,6 +186,7 @@ export async function GET(req: NextRequest) {
       errorType: isAuthError ? 'auth' : !connTest.ok ? 'network' : 'unknown',
       }, { status: 500, headers: { 'Cache-Control': 'no-store, max-age=0' } });
   }
+  });
 }
 
 // POST /api/products — Create a new product
