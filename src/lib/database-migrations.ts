@@ -11,6 +11,7 @@ export const DATABASE_MIGRATIONS = [
   'ALTER TABLE Product ADD COLUMN relatedProducts TEXT DEFAULT "[]"',
   'ALTER TABLE Product ADD COLUMN researchSources TEXT DEFAULT "[]"',
   'ALTER TABLE Product ADD COLUMN ratingMethod TEXT DEFAULT ""',
+  "ALTER TABLE Product ADD COLUMN contentOrigin TEXT DEFAULT 'legacy'",
   'ALTER TABLE Product ADD COLUMN modelIdentifier TEXT DEFAULT ""',
   'ALTER TABLE Product ADD COLUMN authorSlug TEXT DEFAULT "alex-rivera"',
   'ALTER TABLE Product ADD COLUMN reviewStatus TEXT DEFAULT "new"',
@@ -33,6 +34,7 @@ export const DATABASE_MIGRATIONS = [
   'ALTER TABLE BlogPost ADD COLUMN tags TEXT DEFAULT "[]"',
   'ALTER TABLE BlogPost ADD COLUMN readingTime INTEGER DEFAULT 5',
   'ALTER TABLE BlogPost ADD COLUMN sources TEXT DEFAULT "[]"',
+  "ALTER TABLE BlogPost ADD COLUMN contentOrigin TEXT DEFAULT 'legacy'",
   'ALTER TABLE contact_messages ADD COLUMN ip_address TEXT',
 ] as const;
 
