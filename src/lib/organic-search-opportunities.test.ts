@@ -50,6 +50,16 @@ describe('organic search opportunity intelligence', () => {
     expect(report.totals.impressions).toBe(478);
   });
 
+  test('flags unusually low CTR for high-ranking pages without promising traffic gains', () => {
+    const rows = normalizeSearchPerformanceImport({
+      startDate: '2026-10-01', endDate: '2026-12-31',
+      rows: [{ keys: ['premium travel headphones', '/blog/travel-charging'], clicks: 0, impressions: 500, position: 2.4 }],
+    }, 'https://geargeekz.ridgepix.workers.dev').records;
+    const report = buildOrganicSearchOpportunities(rows, graph);
+    expect(report.queue[0]).toMatchObject({ type: 'low-ctr', benchmarkClickGap: 75 });
+    expect(report.queue[0].priority).toBeGreaterThan(50);
+  });
+
   test('does not invent opportunities for zero-impression or below-threshold rows', () => {
     const rows = normalizeSearchPerformanceImport({
       startDate: '2026-10-01', endDate: '2026-12-31',
