@@ -63,8 +63,17 @@ export async function GET(request: NextRequest) {
       period.periodStart, period.periodEnd,
     ) : [];
     const inspections: GrowthInspectionMetric[] = inspectionRows.map((row) => {
-      const record = row as Record<string, string>;
-      return { path: record.path, status: classifyIndexationStatus(record as never), coverageState: record.coverageState ?? '', inspectedAt: record.inspectedAt ?? '' };
+      const record = row as Record<string, unknown>;
+      const text = (key: string) => typeof record[key] === 'string' ? record[key] as string : '';
+      return {
+        path: text('path'),
+        status: classifyIndexationStatus({
+          coverageState: text('coverageState'), verdict: text('verdict'),
+          indexingState: text('indexingState'), robotsTxtState: text('robotsTxtState'),
+        }),
+        coverageState: text('coverageState'),
+        inspectedAt: text('inspectedAt'),
+      };
     });
     const report = buildGrowthOperationsPlan({
       graph: catalogue.graph, excluded: catalogue.indexability.excluded,
