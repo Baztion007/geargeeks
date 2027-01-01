@@ -21,10 +21,11 @@ describe('internal discovery graph',()=>{
   const report=buildInternalDiscoveryGraph({products:[{...product,relatedProducts:['missing-product']}],categories:[category],brands:[brand],guides:[guide],posts:[article]});
   expect(report.issues.some(i=>i.code==='broken-reference' && i.message.includes('missing-product'))).toBe(true);
  });
- test('flags unreachable pages and reports depth buckets',()=>{
+ test('keeps product pages reachable through the dedicated catalogue and reports depth buckets',()=>{
   const isolatedProduct={...product,slug:'isolated-product',categorySlug:'unmapped-category',relatedProducts:[]};
   const report=buildInternalDiscoveryGraph({products:[isolatedProduct],categories:[category],brands:[],guides:[],posts:[]});
-  expect(report.issues.some(i=>i.code==='orphan-page' && i.path==='/products/isolated-product')).toBe(true);
+  expect(report.nodes.find(n=>n.path==='/products/isolated-product')?.depth).toBe(2);
+  expect(report.issues.some(i=>i.code==='orphan-page' && i.path==='/products/isolated-product')).toBe(false);
   expect(report.depthBuckets['0']).toBe(1);
  });
 });
