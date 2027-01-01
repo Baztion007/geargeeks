@@ -21,7 +21,9 @@ describe('product conversion intelligence', () => {
       pageViews:[{pagePath:'/products/anker-power-bank',pageViews:120}],
       clicks:[{merchant:'amazon',productId:'Anker Power Bank',clicks:8}],
     });
-    expect(result).toHaveLength(0);
+    expect(result).toHaveLength(1);
+    expect(result[0].outboundClicks).toBe(8);
+    expect(result[0].destinationNeedsReview).toBe(true);
   });
   test('flags high-traffic products with no outbound clicks', () => {
     const result = buildProductConversionFindings({
