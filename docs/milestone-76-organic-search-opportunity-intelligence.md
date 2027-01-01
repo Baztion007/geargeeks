@@ -10,6 +10,7 @@ Turn genuine Google Search Console query-to-page performance into a prioritized 
 - Opportunity types for striking-distance rankings, low CTR, page-one opportunities, content relevance reviews and queries appearing across multiple pages.
 - Priority scoring that combines observed impressions, average position and CTR signals with modeled page depth and inbound links.
 - Top-query reporting and an admin dashboard panel with import feedback and page-level recommended review actions.
+- Equal-length, non-overlapping period comparisons for gaining, declining, new and lost query + page pairs; mismatched date windows are not compared.
 - Regression tests and PR-only CI integration.
 
 ## Data-source boundary
@@ -17,6 +18,7 @@ OpenSEO's connected Search Console property is the source of the underlying firs
 
 ## Scoring and interpretation
 - The position/CTR reference curve is a broad heuristic used only to rank review candidates. It is not a GearGeekz-specific forecast or a promise of traffic gains.
+- Trend comparisons require two consecutive, non-overlapping windows of equal length; otherwise the dashboard explains why comparison is unavailable.
 - Multiple pages appearing for one query are labeled as a review signal, not automatically called keyword cannibalization.
 - Content relevance opportunities are prompts to review intent and usefulness, not instructions to create thin pages.
 - Low data volume is represented honestly; no opportunity is manufactured when evidence thresholds are not met.
