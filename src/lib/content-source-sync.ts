@@ -67,7 +67,7 @@ export function buildContentSyncReport(input: {
   return [
     ...input.products.map(source => buildContentSyncFinding({ entity: 'product', slug: String(source.slug), source, database: products.get(String(source.slug)) ?? null, sourceManaged: managedProducts.has(String(source.slug)) })),
     ...input.articles.map(source => buildContentSyncFinding({ entity: 'article', slug: String(source.slug), source, database: articles.get(String(source.slug)) ?? null, sourceManaged: managedArticles.has(String(source.slug)) })),
-  ].sort((a,b) => ({conflict:0,'source-newer':1,'source-only':2,'in-sync':3}[a.status] - ({conflict:0,'source-newer':1,'database-only':2,'in-sync':3}[b.status]) || a.slug.localeCompare(b.slug));
+  ].sort((a,b) => ({conflict:0,'source-newer':1,'source-only':2,'in-sync':3}[a.status] - ({conflict:0,'source-newer':1,'source-only':2,'in-sync':3}[b.status]) || a.slug.localeCompare(b.slug));
 }
 export function getSafeContentSyncPatch(source: Record<string, unknown>, entity: ContentEntity, overriddenFields: string[] = []): Record<string, unknown> {
   const blocked = new Set(overriddenFields);
