@@ -86,7 +86,9 @@ export async function POST(request: NextRequest) {
     if (new TextEncoder().encode(rawBody).byteLength > MAX_IMPORT_BYTES) {
       return NextResponse.json({ error: 'Import is too large. Limit is 1 MB.' }, { status: 413, headers: privateHeaders });
     }
-    const payload = JSON.parse(rawBody) as unknown;
+    let payload: unknown;
+    try { payload = JSON.parse(rawBody) as unknown; }
+    catch { return NextResponse.json({ error: 'Import must contain valid JSON.' }, { status: 400, headers: privateHeaders }); }
     const importedAt = new Date().toISOString();
     const { records, rejected } = normalizeSearchPerformanceImport(payload, SITE_URL, importedAt);
     if (!records.length) {
