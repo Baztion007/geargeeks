@@ -6,6 +6,7 @@ import { categories } from '../src/data/categories';
 import { products } from '../src/data/products';
 import { getProductAffiliateUrl, getProductCustomAffiliateUrl, isAllowedAmazonAffiliateUrl, isUsableAmazonAsin } from '../src/lib/affiliate';
 import { auditProductResearch } from '../src/lib/product-research-evidence';
+import { auditEditorialSources } from '../src/lib/editorial-evidence';
 import { auditContentClusterGraph, buildContentClusterSummaries } from '../src/lib/content-clusters';
 import { buildSeoQualityReport } from '../src/lib/seo-quality';
 import { buildInternalDiscoveryGraph } from '../src/lib/internal-discovery-graph';
@@ -131,7 +132,15 @@ for (const guide of buyingGuides) {
   checkImage('Buying guide', guide.slug, guide.image);
 }
 
+for (const guide of buyingGuides) {
+  for (const finding of auditEditorialSources({ entity: 'guide', slug: guide.slug, body: [guide.introduction, ...guide.faq.map((item) => item.question + ' ' + item.answer), ...guide.decisionGuide.map((item) => item.recommendation + ' ' + item.reason)].join(' '), sources: guide.sources })) {
+    warn(`Guide "${guide.slug}" evidence: ${finding.message}`);
+  }
+}
 for (const post of blogPosts) {
+  for (const finding of auditEditorialSources({ entity: 'article', slug: post.slug, body: post.content, sources: post.sources })) {
+    warn(`Article "${post.slug}" evidence: ${finding.message}`);
+  }
   if (!categoryNames.has(post.category.toLowerCase())) warn(`Blog post "${post.slug}" uses category "${post.category}" without a matching category hub.`);
   if (new Set(post.tags.map((tag) => tag.toLowerCase())).size !== post.tags.length) warn(`Blog post "${post.slug}" contains duplicate tags (case-insensitive).`);
   if (Date.parse(post.updatedAt) < Date.parse(post.publishedAt)) warn(`Blog post "${post.slug}" has updatedAt earlier than publishedAt.`);
