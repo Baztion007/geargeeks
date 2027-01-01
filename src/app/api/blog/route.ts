@@ -61,7 +61,8 @@ async function ensureBlogTable() {
         authorSlug TEXT DEFAULT '',
         tags TEXT DEFAULT '[]',
         sources TEXT DEFAULT '[]',
-        readingTime INTEGER DEFAULT 5
+        readingTime INTEGER DEFAULT 5,
+        contentOrigin TEXT DEFAULT 'legacy'
       )
     `);
     try {
