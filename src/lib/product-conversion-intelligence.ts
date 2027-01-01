@@ -1,5 +1,5 @@
 import type { Product } from '@/lib/types';
-import { getProductCustomAffiliateUrl, getProductAffiliateUrl, needsAmazonDestinationReview } from '@/lib/affiliate';
+import { getProductCustomAffiliateUrl, needsAmazonDestinationReview } from '@/lib/affiliate';
 
 export interface ProductTrafficMetric { pagePath: string; pageViews: number | string; }
 export interface ProductClickMetric { merchant: string; productId: string; clicks: number | string; }
