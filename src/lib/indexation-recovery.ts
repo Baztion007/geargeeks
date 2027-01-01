@@ -132,7 +132,7 @@ function statusAction(status: IndexationStatus | 'not-inspected'): string {
     case 'discovered-not-indexed': return 'Strengthen contextual internal links, confirm sitemap inclusion and review crawl demand.';
     case 'unknown': return 'Confirm the exact canonical URL, sitemap inclusion and inbound links, then inspect again.';
     case 'indexed': return 'Keep the page stable and monitor impressions, clicks and canonical consistency.';
-    case 'not-inspected': return 'Run URL Inspection in Search Console and import the result to record Google's current status.';
+    case 'not-inspected': return "Run URL Inspection in Search Console and import the result to record Google's current status.";
     default: return 'Review the full Search Console coverage reason and choose a corrective action before reinspection.';
   }
 }
