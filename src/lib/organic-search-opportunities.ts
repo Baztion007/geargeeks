@@ -200,3 +200,69 @@ export function buildOrganicSearchOpportunities(
     topQueries, periods,
   };
 }
+
+
+export interface SearchTrendItem {
+  query: string;
+  path: string;
+  trend: 'gaining' | 'declining' | 'stable' | 'new-query' | 'lost-query';
+  currentClicks: number;
+  previousClicks: number;
+  currentImpressions: number;
+  previousImpressions: number;
+  clickChangePercent: number | null;
+  impressionChangePercent: number | null;
+  positionChange: number | null;
+}
+
+export function compareOrganicSearchWindows(
+  currentRows: SearchPerformanceRow[],
+  previousRows: SearchPerformanceRow[],
+): { available: boolean; reason: string; currentDays: number; previousDays: number; items: SearchTrendItem[] } {
+  if (!currentRows.length || !previousRows.length) {
+    return { available: false, reason: 'Import two reporting windows before comparing search trends.', currentDays: 0, previousDays: 0, items: [] };
+  }
+  const days = (start: string, end: string) => {
+    const first = Date.parse(start + 'T00:00:00.000Z');
+    const last = Date.parse(end + 'T00:00:00.000Z');
+    return Number.isFinite(first) && Number.isFinite(last) && last >= first
+      ? Math.floor((last - first) / 86400000) + 1 : 0;
+  };
+  const currentDays = days(currentRows[0].periodStart, currentRows[0].periodEnd);
+  const previousDays = days(previousRows[0].periodStart, previousRows[0].periodEnd);
+  if (!currentDays || !previousDays || currentDays !== previousDays || previousRows[0].periodEnd >= currentRows[0].periodStart) {
+    return { available: false, reason: 'Trend comparison requires two consecutive, non-overlapping reporting windows of equal length.', currentDays, previousDays, items: [] };
+  }
+  const mapRows = (items: SearchPerformanceRow[]) => new Map(items.map((row) => [row.query.toLowerCase() + '|' + row.path, row]));
+  const current = mapRows(currentRows);
+  const previous = mapRows(previousRows);
+  const keys = new Set([...current.keys(), ...previous.keys()]);
+  const items: SearchTrendItem[] = [];
+  for (const key of keys) {
+    const now = current.get(key);
+    const before = previous.get(key);
+    const currentImpressions = now?.impressions ?? 0;
+    const previousImpressions = before?.impressions ?? 0;
+    const currentClicks = now?.clicks ?? 0;
+    const previousClicks = before?.clicks ?? 0;
+    const percent = (next: number, prior: number) => prior > 0 ? Math.round(((next - prior) / prior) * 100) : null;
+    const positionChange = now && before ? Number((now.position - before.position).toFixed(1)) : null;
+    const impressionChangePercent = percent(currentImpressions, previousImpressions);
+    const clickChangePercent = percent(currentClicks, previousClicks);
+    let trend: SearchTrendItem['trend'];
+    if (!before) trend = 'new-query';
+    else if (!now) trend = 'lost-query';
+    else if ((positionChange !== null && positionChange <= -1) || (impressionChangePercent !== null && impressionChangePercent >= 20 && currentClicks >= previousClicks)) trend = 'gaining';
+    else if ((positionChange !== null && positionChange >= 1) || (impressionChangePercent !== null && impressionChangePercent <= -20)) trend = 'declining';
+    else trend = 'stable';
+    items.push({
+      query: now?.query ?? before!.query, path: now?.path ?? before!.path, trend,
+      currentClicks, previousClicks, currentImpressions, previousImpressions,
+      clickChangePercent, impressionChangePercent, positionChange,
+    });
+  }
+  const trendOrder: Record<SearchTrendItem['trend'], number> = { declining: 0, 'new-query': 1, gaining: 2, 'lost-query': 3, stable: 4 };
+  items.sort((a, b) => trendOrder[a.trend] - trendOrder[b.trend]
+    || Math.abs(b.currentImpressions - b.previousImpressions) - Math.abs(a.currentImpressions - a.previousImpressions));
+  return { available: true, reason: 'Compared equal-length, non-overlapping reporting windows using query + page pairs.', currentDays, previousDays, items: items.slice(0, 50) };
+}
