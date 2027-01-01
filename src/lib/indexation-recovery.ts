@@ -72,8 +72,9 @@ export function classifyIndexationStatus(input: Pick<IndexationInspection, 'cove
   const text = [input.coverageState, input.indexingState, input.robotsTxtState, input.verdict].join(' ').toLowerCase();
   if (/blocked|robots.*blocked|excluded by.*noindex|indexing.*disallowed/.test(text)) return 'blocked';
   if (/duplicate|google chose different canonical|alternate page with proper canonical/.test(text)) return 'duplicate-canonical';
-  const googleCanonical = clean(input.googleCanonical).replace(/\\/+$/, '');
-  const userCanonical = clean(input.userCanonical).replace(/\\/+$/, '');
+  const trimTrailingSlash = (value: unknown) => { let normalized = clean(value); while (normalized.endsWith('/')) normalized = normalized.slice(0, -1); return normalized; };
+  const googleCanonical = trimTrailingSlash(input.googleCanonical);
+  const userCanonical = trimTrailingSlash(input.userCanonical);
   if (googleCanonical && userCanonical && googleCanonical !== userCanonical) return 'duplicate-canonical';
   if (/crawled.*currently not indexed|crawled - currently not indexed/.test(text)) return 'crawled-not-indexed';
   if (/discovered.*currently not indexed|discovered - currently not indexed/.test(text)) return 'discovered-not-indexed';
