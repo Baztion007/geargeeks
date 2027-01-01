@@ -1,7 +1,8 @@
 import type { DiscoveryGraphReport } from '@/lib/internal-discovery-graph';
 import type { SearchIndexabilityItem } from '@/lib/search-indexability';
+import type { ContentRefreshItem } from '@/lib/content-lifecycle';
 
-export type GrowthActionType = 'indexation' | 'search-demand' | 'conversion-path' | 'internal-discovery' | 'content-readiness';
+export type GrowthActionType = 'indexation' | 'search-demand' | 'conversion-path' | 'internal-discovery' | 'content-readiness' | 'content-refresh';
 export type GrowthActionStatus = 'open' | 'in-progress' | 'done' | 'deferred';
 
 export interface GrowthSearchMetric {
@@ -46,6 +47,7 @@ export function buildGrowthOperationsPlan(input: {
   search: GrowthSearchMetric[];
   analytics: GrowthAnalyticsMetric[];
   inspections: GrowthInspectionMetric[];
+  contentRefresh?: ContentRefreshItem[];
   states?: GrowthActionStateRecord[];
   generatedAt?: string;
 }) {
@@ -69,6 +71,16 @@ export function buildGrowthOperationsPlan(input: {
   const inspections = new Map(input.inspections.map((row) => [row.path, row]));
   const states = new Map((input.states ?? []).map((row) => [row.actionId, row]));
   const actions: GrowthAction[] = [];
+
+  for (const item of input.contentRefresh ?? []) {
+    const actionId = 'content-refresh:' + item.path;
+    addAction(actions, {
+      actionId, type: 'content-refresh', path: item.path, title: item.title, entity: item.entity,
+      priority: item.priority, reason: item.reason, recommendedAction: item.recommendedAction,
+      evidence: item.evidence,
+      metrics: { searchClicks: 0, searchImpressions: 0, averagePosition: null, pageViews: 0, outboundClicks: 0, clicksPer100Views: null, indexationStatus: 'not-inspected', depth: null, inboundLinks: 0 },
+    }, states, generatedAt);
+  }
 
   for (const item of input.excluded) {
     const path = pathFor(item);
@@ -164,6 +176,7 @@ export function buildGrowthOperationsPlan(input: {
       conversion: sorted.filter((item) => item.type === 'conversion-path').length,
       discovery: sorted.filter((item) => item.type === 'internal-discovery').length,
       contentReadiness: sorted.filter((item) => item.type === 'content-readiness').length,
+      contentRefresh: sorted.filter((item) => item.type === 'content-refresh').length,
     },
     queue: sorted.slice(0, 200),
   };
