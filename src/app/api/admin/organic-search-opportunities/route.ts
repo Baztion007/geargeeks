@@ -82,18 +82,27 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Import is too large. Limit is 1 MB.' }, { status: 413, headers: privateHeaders });
   }
   try {
-    const payload = await request.json();
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > MAX_IMPORT_BYTES) {
+      return NextResponse.json({ error: 'Import is too large. Limit is 1 MB.' }, { status: 413, headers: privateHeaders });
+    }
+    const payload = JSON.parse(rawBody) as unknown;
     const importedAt = new Date().toISOString();
     const { records, rejected } = normalizeSearchPerformanceImport(payload, SITE_URL, importedAt);
     if (!records.length) {
       return NextResponse.json({ error: 'No valid query + page Search Console rows were found. Include startDate, endDate and query/page keys.', rejected }, { status: 400, headers: privateHeaders });
     }
     await ensureOrganicSearchSchema();
-    for (const item of records) {
-      await db.$executeRawUnsafe(
-        'INSERT INTO OrganicSearchPerformance (periodStart, periodEnd, query, path, clicks, impressions, ctr, position, importedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(periodStart, periodEnd, query, path) DO UPDATE SET clicks=excluded.clicks, impressions=excluded.impressions, ctr=excluded.ctr, position=excluded.position, importedAt=excluded.importedAt',
-        item.periodStart, item.periodEnd, item.query, item.path, item.clicks, item.impressions, item.ctr, item.position, item.importedAt,
-      );
+    const insertSql = 'INSERT INTO OrganicSearchPerformance (periodStart, periodEnd, query, path, clicks, impressions, ctr, position, importedAt) VALUES ';
+    const upsertSql = ' ON CONFLICT(periodStart, periodEnd, query, path) DO UPDATE SET clicks=excluded.clicks, impressions=excluded.impressions, ctr=excluded.ctr, position=excluded.position, importedAt=excluded.importedAt';
+    for (let offset = 0; offset < records.length; offset += 100) {
+      const batch = records.slice(offset, offset + 100);
+      const valuesSql = batch.map(() => '(?, ?, ?, ?, ?, ?, ?, ?, ?)').join(', ');
+      const values = batch.flatMap((item) => [
+        item.periodStart, item.periodEnd, item.query, item.path, item.clicks,
+        item.impressions, item.ctr, item.position, item.importedAt,
+      ]);
+      await db.$executeRawUnsafe(insertSql + valuesSql + upsertSql, ...values);
     }
     return NextResponse.json({ imported: records.length, rejected, periodStart: records[0].periodStart, periodEnd: records[0].periodEnd }, { headers: privateHeaders });
   } catch {
