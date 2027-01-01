@@ -113,7 +113,7 @@ export function normalizeInspectionImport(payload: unknown, siteUrl: string, ins
     const path = normalizeInspectionUrl(item.url, siteUrl);
     if (!path) { rejected++; continue; }
     const sitemapValue = Array.isArray(item.sitemap) ? item.sitemap.filter((entry): entry is string => typeof entry === 'string').slice(0, 10).join(', ') : clean(item.sitemap);
-    records.set(path, {
+    const normalizedRecord: IndexationInspection = {
       path,
       coverageState: clean(item.coverageState),
       verdict: clean(item.verdict),
@@ -126,7 +126,11 @@ export function normalizeInspectionImport(payload: unknown, siteUrl: string, ins
       sitemap: sitemapValue,
       inspectedAt: dateOrEmpty(item.inspectedAt) || inspectedAt,
       source: 'search-console',
-    });
+    };
+    const existing = records.get(path);
+    if (!existing || Date.parse(normalizedRecord.inspectedAt) >= Date.parse(existing.inspectedAt)) {
+      records.set(path, normalizedRecord);
+    }
   }
   if (source.length > 250) rejected += source.length - 250;
   return { records: [...records.values()], rejected };
