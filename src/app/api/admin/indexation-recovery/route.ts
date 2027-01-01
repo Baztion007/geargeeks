@@ -12,6 +12,7 @@ import { buildSearchIndexabilityReport } from '@/lib/search-indexability';
 import { ensureIndexationSchema } from '@/lib/indexation-schema';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { SITE_URL } from '@/lib/site-config';
+import { readBoundedJson } from '@/lib/api-request-guard';
 import type { BlogPost, Brand, Category, Product } from '@/lib/types';
 
 const privateHeaders = { 'Cache-Control': 'private, no-store, max-age=0' };
@@ -64,19 +65,10 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const unauthorized = await requireAdminSession(request);
   if (unauthorized) return unauthorized;
-  const origin = request.headers.get('origin');
-  if (origin && origin !== request.nextUrl.origin) {
-    return NextResponse.json({ error: 'Cross-origin import is not allowed.' }, { status: 403, headers: privateHeaders });
-  }
-  if (!(request.headers.get('content-type') ?? '').toLowerCase().includes('application/json')) {
-    return NextResponse.json({ error: 'Import must use application/json.' }, { status: 415, headers: privateHeaders });
-  }
-  const contentLength = Number(request.headers.get('content-length') ?? 0);
-  if (contentLength > MAX_IMPORT_BYTES) {
-    return NextResponse.json({ error: 'Import is too large. Limit is 256 KB.' }, { status: 413, headers: privateHeaders });
-  }
+  const body = await readBoundedJson<Record<string, unknown>>(request, MAX_IMPORT_BYTES);
+  if (!body.ok) return body.response;
   try {
-    const payload = await request.json();
+    const payload = body.data;
     const { records, rejected } = normalizeInspectionImport(payload, SITE_URL);
     if (!records.length) return NextResponse.json({ error: 'No valid same-site Search Console inspection records were found.', rejected }, { status: 400, headers: privateHeaders });
     await ensureIndexationSchema();
