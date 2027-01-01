@@ -51,7 +51,9 @@ export async function withPublicApiCache(
   handler: () => Promise<Response>,
   edgeCache: PublicApiEdgeCache | undefined = getDefaultEdgeCache(),
 ): Promise<Response> {
-  if (hasAdminSession(request.headers.get('cookie')) || !edgeCache) {
+  const url = new URL(request.url);
+  const containsFreeTextSearch = url.searchParams.has('search');
+  if (hasAdminSession(request.headers.get('cookie')) || containsFreeTextSearch || !edgeCache) {
     return handler();
   }
 
