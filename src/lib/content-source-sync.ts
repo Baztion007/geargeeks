@@ -1,5 +1,5 @@
 export type ContentEntity = 'product' | 'article';
-export type ContentSyncStatus = 'in-sync' | 'source-newer' | 'database-only' | 'conflict';
+export type ContentSyncStatus = 'in-sync' | 'source-newer' | 'source-only' | 'conflict';
 
 export interface ContentSyncRecord {
   slug: string;
