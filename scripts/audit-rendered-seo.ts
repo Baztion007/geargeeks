@@ -20,7 +20,7 @@ const pathOf = (value: string) => {
 };
 const expected = new Map<string, boolean>();
 const add = (path: string, indexable: boolean) => expected.set(pathOf(path), indexable);
-for (const path of ['/', '/blog', '/guides', '/campaigns', '/categories', '/brands', '/site-map']) add(path, true);
+for (const path of ['/', '/blog', '/products', '/guides', '/campaigns', '/categories', '/brands', '/site-map']) add(path, true);
 const eligibleProducts = getSearchIndexableProducts(products);
 const eligibleProductSlugs = new Set(eligibleProducts.map((product) => product.slug));
 for (const item of products) add('/products/' + item.slug, eligibleProductSlugs.has(item.slug));
