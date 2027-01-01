@@ -19,9 +19,10 @@ const pathOf = (value: string) => {
 const expected = new Map<string, boolean>();
 const add = (path: string, indexable: boolean) => expected.set(pathOf(path), indexable);
 for (const path of ['/', '/blog', '/guides', '/campaigns', '/categories', '/brands', '/site-map']) add(path, true);
-for (const item of products) add('/products/' + item.slug, getSearchIndexableProducts([item]).length > 0);
-for (const item of categories) add('/categories/' + item.slug, getSearchIndexableCategories([item], products).length > 0);
 const eligibleProducts = getSearchIndexableProducts(products);
+const eligibleProductSlugs = new Set(eligibleProducts.map((product) => product.slug));
+for (const item of products) add('/products/' + item.slug, eligibleProductSlugs.has(item.slug));
+for (const item of categories) add('/categories/' + item.slug, getSearchIndexableCategories([item], products).length > 0);
 const catalogueBrands = buildCatalogueBrands(brands, products);
 for (const item of catalogueBrands) add('/brands/' + item.slug, getSearchIndexableBrands([item], eligibleProducts).length > 0);
 for (const item of buyingGuides) add('/guides/' + item.slug, getSearchIndexableGuides([item], eligibleProducts).length > 0);
