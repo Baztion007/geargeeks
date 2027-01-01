@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { getPublicApiCacheHeaders } from '@/lib/public-api-cache';
 import { ensureSeeded } from '@/lib/auto-seed';
 import { requireAdminSession } from '@/lib/require-admin-session';
 
 // GET /api/categories — List all categories
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
     // Auto-seed: If database is empty (first deployment), seed it automatically
     await ensureSeeded();
@@ -13,7 +14,7 @@ export async function GET() {
       orderBy: { name: 'asc' },
     });
 
-    return NextResponse.json({ categories }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+    return NextResponse.json({ categories }, { headers: getPublicApiCacheHeaders(req.headers.get('cookie')) });
   } catch (error) {
     console.error('Error fetching categories:', error);
     return NextResponse.json({ error: 'Failed to fetch categories' }, { status: 500 });
