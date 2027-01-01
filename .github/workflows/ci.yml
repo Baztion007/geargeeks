@@ -88,6 +88,9 @@ jobs:
       - name: Test unified growth operations and task state
         run: bun test src/lib/growth-operations.test.ts
 
+      - name: Test evidence-aware content lifecycle refresh intelligence
+        run: bun test src/lib/content-lifecycle.test.ts
+
       - name: Test organic search opportunity imports and prioritization
         run: bun test src/lib/organic-search-opportunities.test.ts
 
