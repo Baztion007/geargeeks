@@ -10,8 +10,11 @@ interface QueueItem {
   path: string; title: string; entity: string; status: string; priority: number;
   depth: number | null; inbound: number; coverageState: string; lastCrawlTime: string;
   inspectedAt: string; stale: boolean; googleCanonical: string; userCanonical: string; action: string; inspectionUrl: string;
+  sitemapEligible: boolean; eligibilityReasons: string[];
+  diagnosis: { code: string; severity: string; title: string; explanation: string; action: string; requestReinspection: boolean };
+  historyCount: number; previousStatus: string; statusChanged: boolean; transition: string;
 }
-interface Report { generatedAt: string; totals: Record<string, number>; queue: QueueItem[]; }
+interface Report { generatedAt: string; totals: Record<string, number>; queue: QueueItem[]; history?: { snapshots: number; urlsWithHistory: number; recovered: number; deteriorated: number; changed: number }; }
 const statusLabel = (status: string) => status === 'not-inspected' ? 'Not inspected' : status.replaceAll('-', ' ');
 const canonicalMismatch = (google: string, declared: string) => {
   const trim = (value: string) => { let result = value; while (result.endsWith('/')) result = result.slice(0, -1); return result; };
@@ -65,7 +68,7 @@ export function IndexationRecoveryPanel() {
         <div className="flex items-center justify-between gap-3">
           <div>
             <CardTitle className="text-base text-white flex items-center gap-2"><SearchCheck size={16} className="text-amber-500" /> Google Indexation Recovery Center</CardTitle>
-            <p className="text-xs text-gray-400 mt-1">Prioritized URL inspection queue combining Google-reported status, sitemap eligibility and modeled internal discovery.</p>
+            <p className="text-xs text-gray-400 mt-1">Root-cause diagnosis combining Google inspection, the site's noindex/sitemap policy, internal discovery and inspection history.</p>
           </div>
           <Button size="sm" variant="ghost" onClick={() => void refresh()} disabled={loading} className="text-gray-300"><RefreshCw size={14} className={loading ? 'animate-spin' : ''} /></Button>
         </div>
@@ -73,17 +76,18 @@ export function IndexationRecoveryPanel() {
       <CardContent className="space-y-4">
         {loading ? <div className="flex justify-center py-6"><Loader2 size={18} className="animate-spin text-amber-500" /></div> :
         error && !report ? <p className="text-sm text-rose-300">{error}</p> : report ? <>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {[
               ['Tracked URLs', report.totals.pages ?? 0],
               ['Google indexed', report.totals.indexed ?? 0],
               ['Not indexed / other', (report.totals['discovered-not-indexed'] ?? 0) + (report.totals['crawled-not-indexed'] ?? 0) + (report.totals.blocked ?? 0) + (report.totals['duplicate-canonical'] ?? 0) + (report.totals.unknown ?? 0) + (report.totals['other-not-indexed'] ?? 0)],
               ['Awaiting inspection', report.totals.uninspected ?? 0],
+              ['Intentionally excluded', report.totals.excludedByPolicy ?? 0],
             ].map(([label, value]) => <div key={String(label)} className="rounded-lg bg-gray-800 p-3"><p className="text-xl font-bold text-white">{value}</p><p className="text-[11px] text-gray-400">{label}</p></div>)}
           </div>
           <div className="rounded-lg border border-gray-700 p-3 space-y-2">
             <div className="flex items-center gap-2 text-sm font-semibold text-white"><Upload size={14} className="text-amber-400" /> Import genuine Search Console inspection results</div>
-            <p className="text-xs text-gray-400">Paste the JSON response from URL Inspection (including the results array returned by OpenSEO), or a normalized array with url and coverageState fields. Only same-site URLs are stored; newer imports replace the previous snapshot for that URL.</p>
+            <p className="text-xs text-gray-400">Paste the JSON response from URL Inspection (including the results array returned by OpenSEO), or a normalized array with url and coverageState fields. Only same-site URLs are stored. Imports update the latest status and append to a bounded 12-snapshot history per URL.</p>
             <Textarea value={importText} onChange={(event) => setImportText(event.target.value)} rows={5} placeholder={'{\n  "results": [\n    { "url": "https://geargeekz.ridgepix.workers.dev/", "result": { "indexStatusResult": { "coverageState": "Submitted and indexed", "verdict": "PASS" } } }\n  ]\n}'} className="bg-gray-950 border-gray-700 text-gray-200 text-xs font-mono" />
             <div className="flex items-center gap-3">
               <Button size="sm" onClick={() => void importInspections()} disabled={importing || !importText.trim()} className="bg-amber-500 text-gray-950 hover:bg-amber-400">{importing ? <Loader2 size={14} className="mr-1 animate-spin" /> : <Upload size={14} className="mr-1" />} Import inspection JSON</Button>
