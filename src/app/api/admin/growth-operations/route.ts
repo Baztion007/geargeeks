@@ -59,7 +59,7 @@ export async function GET(request: NextRequest) {
     ]);
     const period = periods[0];
     const searchRows = period ? await db.$queryRaw<GrowthSearchMetric[]>(
-      'SELECT path, SUM(clicks) AS clicks, SUM(impressions) AS impressions, CASE WHEN SUM(impressions) > 0 THEN SUM(clicks) * 1.0 / SUM(impressions) ELSE 0 END AS ctr, CASE WHEN SUM(impressions) > 0 THEN SUM(position * impressions) / SUM(impressions) ELSE 0 END AS position FROM OrganicSearchPerformance WHERE periodStart = ? AND periodEnd = ? GROUP BY path LIMIT 1000',
+      'SELECT query, path, clicks, impressions, ctr, position FROM OrganicSearchPerformance WHERE periodStart = ? AND periodEnd = ? ORDER BY impressions DESC LIMIT 5000',
       period.periodStart, period.periodEnd,
     ) : [];
     const inspections: GrowthInspectionMetric[] = inspectionRows.map((row) => {
