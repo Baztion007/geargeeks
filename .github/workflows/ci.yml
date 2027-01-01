@@ -145,6 +145,9 @@ jobs:
       - name: Test privacy-minimal sitewide page view measurement
         run: bun test src/lib/site-pageviews.test.ts
 
+      - name: Test public API edge cache and admin bypass policy
+        run: bun test src/lib/public-api-cache.test.ts
+
       - name: Run ESLint
         run: bun run lint
 
