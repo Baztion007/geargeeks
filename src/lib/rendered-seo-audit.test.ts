@@ -8,6 +8,10 @@ describe('rendered SEO audit', () => {
     expect(result.internalLinks).toContain('/products/power-bank');
     expect(result.validStructuredData).toBe(1);
   });
+  test('accepts the configured canonical origin while crawling a local preview URL', () => {
+    const result = auditRenderedSeoPage({ url: 'http://127.0.0.1:8787/guides/travel', canonicalOrigin: 'https://example.com', status: 200, contentType: 'text/html', html: goodHtml, expectedIndexable: true });
+    expect(result.issues).toEqual([]);
+  });
   test('detects noindex, wrong canonical, missing metadata and multiple H1 elements', () => {
     const html = '<html><head><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://other.example/wrong"></head><body><h1>One</h1><h1>Two</h1></body></html>';
     const result = auditRenderedSeoPage({ url: 'https://example.com/page', status: 200, contentType: 'text/html', html, expectedIndexable: true });
