@@ -26,6 +26,14 @@ describe('content source reconciliation', () => {
     expect(buildContentSyncFinding({ entity: 'article', slug: source.slug, source, database: null, sourceManaged: false }).status).toBe('source-only');
     expect(contentFingerprint(source, 'article')).toBe(contentFingerprint({ ...source }, 'article'));
   });
+  test('reports database-only records that have no repository source', () => {
+    const databaseOnlyProduct = { slug: 'legacy-usb-hub', title: 'Legacy USB Hub', image: '/usb-hub.jpg', excerpt: 'A product summary with enough useful details to pass a basic review.', summary: 'A product summary that has enough useful words for the catalogue.', fullReview: 'A researched product overview with a clear description of intended use and relevant product details that should be audited before publication.', brand: 'Example', brandSlug: 'example', categorySlug: 'electronics', features: { ports: 'Multiple USB ports' }, specifications: { ports: '7' } };
+    const report = buildContentSyncReport({ products: [ { slug: 'source-product', title: 'Source product' } ], databaseProducts: [databaseOnlyProduct], articles: [], databaseArticles: [] });
+    const finding = report.find(row => row.slug === 'legacy-usb-hub');
+    expect(finding?.status).toBe('database-only');
+    expect(finding?.contentOrigin).toBe('legacy');
+    expect(finding?.protectedFromAutomaticOverwrite).toBe(true);
+  });
   test('builds a deterministic report ordered by remediation status', () => {
     const report = buildContentSyncReport({ products: [], databaseProducts: [], articles: [source], databaseArticles: [{ ...source, title: 'Old title' }] });
     expect(report[0].status).toBe('conflict');

@@ -6,6 +6,7 @@ import { brands as staticBrands } from '@/data/brands';
 import type { Product, Category, Brand } from '@/lib/types';
 import { buildCatalogueBrands } from '@/lib/catalogue-brands';
 import { buildCatalogueCategories } from '@/lib/catalogue-categories';
+import { mergeCatalogueRecordsBySlug } from '@/lib/search-indexability';
 
 export { buildCatalogueBrands } from '@/lib/catalogue-brands';
 
@@ -18,14 +19,16 @@ export async function getCatalogHubData(): Promise<{ products: Product[]; catego
       db.categoryDB.findMany({ orderBy: { name: 'asc' } }),
       db.brandDB.findMany({ orderBy: { name: 'asc' } }),
     ]);
-    const catalogueProducts = (productRows.length ? productRows : staticProducts) as Product[];
+    const catalogueProducts = mergeCatalogueRecordsBySlug(staticProducts, productRows as unknown as Product[]) as Product[];
+    const catalogueCategories = mergeCatalogueRecordsBySlug(staticCategories, categoryRows as unknown as Category[]) as Category[];
+    const catalogueBrandRecords = mergeCatalogueRecordsBySlug(staticBrands, brandRows as unknown as Brand[]) as Brand[];
     const catalogueBrands = buildCatalogueBrands(
-      (brandRows.length ? brandRows : staticBrands) as Brand[],
+      catalogueBrandRecords,
       catalogueProducts,
     );
     return {
       products: catalogueProducts,
-      categories: buildCatalogueCategories((categoryRows.length ? categoryRows : staticCategories) as Category[], catalogueProducts),
+      categories: buildCatalogueCategories(catalogueCategories, catalogueProducts),
       brands: catalogueBrands,
     };
   } catch {

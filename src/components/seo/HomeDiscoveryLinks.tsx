@@ -56,6 +56,7 @@ export function HomeDiscoveryLinks() {
             <h3 className="mb-3 font-semibold text-gray-900 dark:text-white">Browse categories</h3>
             <ul className="space-y-2">
               {categories.map((category) => <li key={category.slug}><Link className={linkClass} href={`/categories/${category.slug}`}>{category.name}</Link></li>)}
+              <li><Link className={linkClass} href="/products">Browse all products</Link></li>
             </ul>
           </div>
           <div>

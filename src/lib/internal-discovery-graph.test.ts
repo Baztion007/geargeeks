@@ -10,19 +10,22 @@ const article: BlogPost={id:'a',slug:'travel-charging-basics',title:'Travel Char
 describe('internal discovery graph',()=>{
  test('connects eligible pages from the homepage through hubs and contextual links',()=>{
   const report=buildInternalDiscoveryGraph({products:[product],categories:[category],brands:[brand],guides:[guide],posts:[article],generatedAt:'2026-12-31T00:00:00Z'});
-  expect(report.totals.pages).toBe(10);
-  expect(report.totals.reachable).toBe(10);
+  expect(report.totals.pages).toBe(12);
+  expect(report.totals.reachable).toBe(12);
   expect(report.totals.orphaned).toBe(0);
   expect(report.nodes.find(n=>n.path==='/products/travel-power-bank')?.depth).toBeGreaterThan(0);
+  expect(report.nodes.find(n=>n.path==='/products')?.entity).toBe('hub');
+  expect(report.nodes.find(n=>n.path==='/site-map')?.entity).toBe('hub');
  });
  test('reports unresolved related product references rather than silently dropping them',()=>{
   const report=buildInternalDiscoveryGraph({products:[{...product,relatedProducts:['missing-product']}],categories:[category],brands:[brand],guides:[guide],posts:[article]});
   expect(report.issues.some(i=>i.code==='broken-reference' && i.message.includes('missing-product'))).toBe(true);
  });
- test('flags unreachable pages and reports depth buckets',()=>{
+ test('keeps product pages reachable through the dedicated catalogue and reports depth buckets',()=>{
   const isolatedProduct={...product,slug:'isolated-product',categorySlug:'unmapped-category',relatedProducts:[]};
   const report=buildInternalDiscoveryGraph({products:[isolatedProduct],categories:[category],brands:[],guides:[],posts:[]});
-  expect(report.issues.some(i=>i.code==='orphan-page' && i.path==='/products/isolated-product')).toBe(true);
+  expect(report.nodes.find(n=>n.path==='/products/isolated-product')?.depth).toBe(2);
+  expect(report.issues.some(i=>i.code==='orphan-page' && i.path==='/products/isolated-product')).toBe(false);
   expect(report.depthBuckets['0']).toBe(1);
  });
 });
