@@ -23,7 +23,7 @@ describe('content source reconciliation', () => {
     expect(patch.excerpt).toBe('A researched summary');
   });
   test('reports missing rows and stable fingerprints', () => {
-    expect(buildContentSyncFinding({ entity: 'article', slug: source.slug, source, database: null, sourceManaged: false }).status).toBe('database-only');
+    expect(buildContentSyncFinding({ entity: 'article', slug: source.slug, source, database: null, sourceManaged: false }).status).toBe('source-only');
     expect(contentFingerprint(source, 'article')).toBe(contentFingerprint({ ...source }, 'article'));
   });
   test('builds a deterministic report ordered by remediation status', () => {
