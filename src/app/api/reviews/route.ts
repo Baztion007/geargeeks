@@ -106,7 +106,7 @@ export async function PATCH(request: NextRequest) {
     if (!parsed.ok) return parsed.response;
     const { reviewId } = parsed.data;
 
-    if (!reviewId) {
+    if (typeof reviewId !== 'string' || !reviewId.trim() || reviewId.length > 160) {
       return NextResponse.json(
         { error: 'reviewId is required' },
         { status: 400 }
@@ -114,7 +114,7 @@ export async function PATCH(request: NextRequest) {
     }
 
     const review = await db.userReview.update({
-      where: { id: reviewId },
+      where: { id: reviewId.trim() },
       data: { helpful: { increment: 1 } },
     });
 
