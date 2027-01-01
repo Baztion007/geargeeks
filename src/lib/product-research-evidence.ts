@@ -18,7 +18,7 @@ function hasPositiveHandsOnClaim(value: string): boolean {
   for (const pattern of HANDS_ON_CLAIM_PATTERNS) {
     for (const match of value.matchAll(new RegExp(pattern.source, pattern.flags.includes('g') ? pattern.flags : pattern.flags + 'g'))) {
       const prefix = value.slice(Math.max(0, (match.index ?? 0) - 65), match.index ?? 0);
-      if (/\\b(?:not|never|without|no|doesn't|does not|isn't|is not|wasn't|was not|aren't|are not)\\b(?:[\\w\\s'-]{0,45})$/i.test(prefix)) continue;
+      if (/\b(?:not|never|without|no|doesn't|does not|isn't|is not|wasn't|was not|aren't|are not)\b(?:[\w\s'-]{0,45})$/i.test(prefix)) continue;
       return true;
     }
   }
