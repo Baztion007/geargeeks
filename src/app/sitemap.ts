@@ -37,7 +37,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: SitemapEntry[] = [
     { url: SITE_URL, changeFrequency: 'daily', priority: 1 },
     { url: `${SITE_URL}/blog`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${SITE_URL}/products`, changeFrequency: 'weekly', priority: 0.9 }
     { url: `${SITE_URL}/products`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/guides`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/campaigns`, changeFrequency: 'weekly', priority: 0.7 },
@@ -46,7 +45,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/site-map`, changeFrequency: 'weekly', priority: 0.6 },
     ...createCampaignSitemapEntries(getSearchIndexableCampaigns(campaignPages, blogPosts, buyingGuides, categories).map((page) => page.slug), SITE_URL),
   ];
-
   const liveResults = await Promise.allSettled([
     db.product.findMany(),
     db.categoryDB.findMany(),
