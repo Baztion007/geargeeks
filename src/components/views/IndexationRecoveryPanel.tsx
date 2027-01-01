@@ -13,6 +13,10 @@ interface QueueItem {
 }
 interface Report { generatedAt: string; totals: Record<string, number>; queue: QueueItem[]; }
 const statusLabel = (status: string) => status === 'not-inspected' ? 'Not inspected' : status.replaceAll('-', ' ');
+const canonicalMismatch = (google: string, declared: string) => {
+  const trim = (value: string) => { let result = value; while (result.endsWith('/')) result = result.slice(0, -1); return result; };
+  return !!google && !!declared && trim(google) !== trim(declared);
+};
 
 export function IndexationRecoveryPanel() {
   const [report, setReport] = useState<Report | null>(null);
