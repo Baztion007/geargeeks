@@ -75,7 +75,7 @@ export function buildContentSyncReport(input: {
     sourceHash: '',
     databaseHash: contentFingerprint(row, entity),
     status: 'database-only',
-    changedFields: MANAGED_FIELDS[entity].filter(field => row[field] !== undefined),
+    changedFields: [],
     protectedFromAutomaticOverwrite: true,
     contentOrigin: typeof row.contentOrigin === 'string' ? row.contentOrigin : 'legacy',
   });
