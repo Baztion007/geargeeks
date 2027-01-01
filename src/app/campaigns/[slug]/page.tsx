@@ -4,6 +4,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { campaignPages, getCampaignPage } from '@/data/campaign-pages';
+import { blogPosts } from '@/data/blog-posts';
+import { buyingGuides } from '@/data/buying-guides';
+import { categories } from '@/data/categories';
+import { getCampaignIndexabilityReasons } from '@/lib/campaign-indexability';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
 
@@ -25,6 +29,7 @@ export async function generateMetadata({ params }: CampaignRouteProps): Promise<
     title: page.title,
     description: page.description,
     alternates: { canonical: url },
+    robots: getCampaignIndexabilityReasons(page, blogPosts, buyingGuides, categories).length === 0 ? undefined : { index: false, follow: true },
     openGraph: {
       type: 'website',
       title: page.title,
