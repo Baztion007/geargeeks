@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { AlertTriangle, CheckCircle2, Database, ExternalLink, Loader2, RefreshCw, Route, Sitemap } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Database, ExternalLink, Loader2, RefreshCw, Route } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
@@ -55,7 +55,7 @@ export function RuntimeDiscoveryAuditPanel() {
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <CardTitle className="text-base text-white flex items-center gap-2"><Sitemap size={16} className="text-amber-500" /> Live Sitemap & Discovery Integrity</CardTitle>
+            <CardTitle className="text-base text-white flex items-center gap-2"><Route size={16} className="text-amber-500" /> Live Sitemap & Discovery Integrity</CardTitle>
             <p className="mt-1 text-xs text-gray-400">Compares the production sitemap with the application's modeled internal discovery graph and database read health.</p>
           </div>
           <Button size="sm" variant="ghost" onClick={() => void refresh()} disabled={loading} className="text-gray-300"><RefreshCw size={14} className={loading ? 'animate-spin' : ''} /></Button>
