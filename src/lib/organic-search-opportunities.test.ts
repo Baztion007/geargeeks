@@ -20,7 +20,7 @@ describe('organic search opportunity intelligence', () => {
     const result = normalizeSearchPerformanceImport({
       startDate: '2026-10-01', endDate: '2026-12-31',
       rows: [
-        { keys: ['travel charging kit', 'https://geargeekz.ridgepix.workers.dev/blog/travel-charging'], clicks: 3, impressions: 120, ctr: 0.025, position: 7.2 },
+        { keys: ['TRAVEL CHARGING KIT', 'https://geargeekz.ridgepix.workers.dev/blog/travel-charging'], clicks: 3, impressions: 120, ctr: 0.025, position: 7.2 },
         { keys: ['travel charging kit', 'https://evil.example/blog/travel-charging'], clicks: 1, impressions: 20, position: 5 },
         { keys: ['', '/blog/travel-charging'], clicks: 0, impressions: 10, position: 8 },
         { keys: ['bad metrics', '/blog/travel-charging'], clicks: 20, impressions: 10, position: 3 },
