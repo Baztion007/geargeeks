@@ -8,12 +8,12 @@ import { useThemeStore } from '@/lib/theme';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
-const navItems: { label: string; page: 'trending' | 'best-sellers' | 'deals' | 'guides' | 'blog' | 'about'; icon: typeof TrendingUp }[] = [
+const navItems: { label: string; page: 'trending' | 'best-sellers' | 'deals' | 'guides' | 'blog' | 'about'; href?: string; icon: typeof TrendingUp }[] = [
   { label: 'Recently Updated', page: 'trending', icon: TrendingUp },
   { label: 'Featured Gear', page: 'best-sellers', icon: Award },
   { label: 'Deals', page: 'deals', icon: Tag },
-  { label: 'Guides', page: 'guides', icon: Compass },
-  { label: 'Blog', page: 'blog', icon: BookOpen },
+  { label: 'Guides', page: 'guides', href: '/guides', icon: Compass },
+  { label: 'Blog', page: 'blog', href: '/blog', icon: BookOpen },
   { label: 'About', page: 'about', icon: Info },
 ];
 
@@ -208,16 +208,17 @@ export function Header() {
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
-                <button
-                  key={item.page}
-                  onClick={() => {
-                    goToPage(item.page);
-                  }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 hover:bg-[#37475a] rounded-md text-gray-200 hover:text-white transition-all duration-200 nav-underline"
-                >
-                  <Icon size={14} className="text-[#febd69] opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
-                  {item.label}
-                </button>
+                item.href ? (
+                  <a key={item.page} href={item.href} className="flex items-center gap-1.5 px-3 py-1.5 hover:bg-[#37475a] rounded-md text-gray-200 hover:text-white transition-all duration-200 nav-underline">
+                    <Icon size={14} className="text-[#febd69] opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+                    {item.label}
+                  </a>
+                ) : (
+                  <button key={item.page} onClick={() => goToPage(item.page)} className="flex items-center gap-1.5 px-3 py-1.5 hover:bg-[#37475a] rounded-md text-gray-200 hover:text-white transition-all duration-200 nav-underline">
+                    <Icon size={14} className="text-[#febd69] opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+                    {item.label}
+                  </button>
+                )
               );
             })}
           </nav>
@@ -268,18 +269,21 @@ export function Header() {
                 const Icon = item.icon;
                 return (
                   <React.Fragment key={item.page}>
-                    <button
-                      onClick={() => {
-                        goToPage(item.page);
-                        setMobileMenuOpen(false);
-                      }}
-                      className="flex items-center gap-3 w-full text-left px-5 py-3.5 hover:bg-[#37475a] text-gray-200 hover:text-white transition-colors duration-200 active:bg-[#4a5a6d]"
-                    >
-                      <div className="w-8 h-8 rounded-lg bg-[#37475a]/50 flex items-center justify-center">
-                        <Icon size={16} className="text-[#febd69]" />
-                      </div>
-                      <span className="font-medium">{item.label}</span>
-                    </button>
+                    item.href ? (
+                      <a href={item.href} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 w-full text-left px-5 py-3.5 hover:bg-[#37475a] text-gray-200 hover:text-white transition-colors duration-200 active:bg-[#4a5a6d]">
+                        <div className="w-8 h-8 rounded-lg bg-[#37475a]/50 flex items-center justify-center">
+                          <Icon size={16} className="text-[#febd69]" />
+                        </div>
+                        <span className="font-medium">{item.label}</span>
+                      </a>
+                    ) : (
+                      <button onClick={() => { goToPage(item.page); setMobileMenuOpen(false); }} className="flex items-center gap-3 w-full text-left px-5 py-3.5 hover:bg-[#37475a] text-gray-200 hover:text-white transition-colors duration-200 active:bg-[#4a5a6d]">
+                        <div className="w-8 h-8 rounded-lg bg-[#37475a]/50 flex items-center justify-center">
+                          <Icon size={16} className="text-[#febd69]" />
+                        </div>
+                        <span className="font-medium">{item.label}</span>
+                      </button>
+                    )
                     {index < navItems.length - 1 && (
                       <div className="border-b border-gray-600/20 mx-5" />
                     )}
