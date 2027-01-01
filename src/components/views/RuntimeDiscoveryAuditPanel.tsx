@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { AlertTriangle, CheckCircle2, Database, ExternalLink, Loader2, RefreshCw, Route, Sitemap, Unplug } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Database, ExternalLink, Loader2, RefreshCw, Route, Sitemap } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
