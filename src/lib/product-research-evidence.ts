@@ -14,6 +14,16 @@ function safeHttpsUrl(value: string): boolean {
   try { const url = new URL(value); return url.protocol === 'https:' && !!url.hostname && !url.username && !url.password; }
   catch { return false; }
 }
+function hasPositiveHandsOnClaim(value: string): boolean {
+  for (const pattern of HANDS_ON_CLAIM_PATTERNS) {
+    for (const match of value.matchAll(new RegExp(pattern.source, pattern.flags.includes('g') ? pattern.flags : pattern.flags + 'g'))) {
+      const prefix = value.slice(Math.max(0, (match.index ?? 0) - 65), match.index ?? 0);
+      if (/\\b(?:not|never|without|no|doesn't|does not|isn't|is not|wasn't|was not|aren't|are not)\\b(?:[\\w\\s'-]{0,45})$/i.test(prefix)) continue;
+      return true;
+    }
+  }
+  return false;
+}
 function isRealCalendarDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value + 'T00:00:00.000Z');
@@ -53,7 +63,7 @@ export function auditProductResearch(product: ProductResearchRecord, generatedAt
   if (sources.length > 0 && !hasPrimarySource) findings.push({ code: 'missing-manufacturer-source', severity: 'warning', slug: product.slug, message: 'Add manufacturer specifications or official support documentation for model-specific claims.' });
   if (sources.length > 1 && !hasIndependentSource) findings.push({ code: 'missing-independent-corroboration', severity: 'warning', slug: product.slug, message: 'Add at least one credible independent reference to corroborate important claims; retailer listings alone are not independent evidence.' });
   const editorialText = [product.excerpt, product.summary, product.fullReview].filter(Boolean).join(' ');
-  if (HANDS_ON_CLAIM_PATTERNS.some((pattern) => pattern.test(editorialText))) findings.push({ code: 'unsupported-hands-on-testing-claim', severity: 'error', slug: product.slug, message: 'Editorial copy implies hands-on testing. GearGeekz product assessments must be described as research unless genuine documented physical testing took place.' });
+  if (hasPositiveHandsOnClaim(editorialText)) findings.push({ code: 'unsupported-hands-on-testing-claim', severity: 'error', slug: product.slug, message: 'Editorial copy implies hands-on testing. GearGeekz product assessments must be described as research unless genuine documented physical testing took place.' });
   if (typeof product.rating === 'number' && product.rating > 0 && !product.ratingMethod?.trim()) findings.push({ code: 'rating-method-undocumented', severity: 'warning', slug: product.slug, message: 'A non-zero product rating has no documented scoring method. Hide the rating or document a reproducible evidence-based methodology.' });
   return findings;
 }
