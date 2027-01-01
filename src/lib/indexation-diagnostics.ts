@@ -134,7 +134,7 @@ export function buildIndexationHistorySummary(records: IndexationHistorySnapshot
     const latestIsIndexed = latest.status === 'indexed';
     const previousIsIndexed = previous?.status === 'indexed';
     const changed = !!previous && latest.status !== previous.status;
-    const transition = !previous ? 'new' : !changed ? 'unchanged'
+    const transition: IndexationHistoryPathSummary['transition'] = !previous ? 'new' : !changed ? 'unchanged'
       : latestIsIndexed && !previousIsIndexed ? 'recovered'
       : !latestIsIndexed && previousIsIndexed ? 'deteriorated' : 'changed';
     return { path, snapshots: rows.length, latestStatus: latest.status, previousStatus: previous?.status ?? '', changed, transition, latestInspectedAt: latest.inspectedAt };
