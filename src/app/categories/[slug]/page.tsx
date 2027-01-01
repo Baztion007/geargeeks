@@ -9,6 +9,7 @@ import { CategoryPage } from '@/components/views/CategoryPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
 import { getSearchIndexableProducts, mergeCatalogueRecordsBySlug } from '@/lib/search-indexability';
+import { getCatalogHubData } from '@/lib/catalog-pages';
 
 export const dynamicParams = true;
 
@@ -60,9 +61,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CategoryRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const category = await findCategory(slug);
+  const [category, catalogue] = await Promise.all([findCategory(slug), getCatalogHubData()]);
   if (!category) notFound();
   const name = textValue(category.name, 'Category');
   const breadcrumbs = createBreadcrumbStructuredData([{ name: 'Home', item: SITE_URL }, { name: 'Categories', item: `${SITE_URL}/categories` }, { name, item: `${SITE_URL}/categories/${slug}` }]);
-  return <ContentPageShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} /><CategoryPage categorySlug={slug} initialCategory={category as Category} /></ContentPageShell>;
+  return <ContentPageShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} /><CategoryPage categorySlug={slug} initialCategory={category as Category} initialCategories={catalogue.categories} initialBrands={catalogue.brands} initialProducts={catalogue.products} /></ContentPageShell>;
 }
