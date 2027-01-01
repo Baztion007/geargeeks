@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import type { BlogPost, BuyingGuide, Product } from '@/lib/types';
-import { auditEditorialSources, buildEditorialEvidenceReport, normalizeEditorialSources } from './editorial-evidence';
+import { auditEditorialSources, buildEditorialEvidenceReport, getGuideEvidenceSources, normalizeEditorialSources } from './editorial-evidence';
 
 describe('editorial evidence governance', () => {
   test('normalizes valid sources and rejects unsafe or duplicate references', () => {
@@ -20,9 +20,14 @@ describe('editorial evidence governance', () => {
     const codes = new Set(findings.map((item) => item.code));
     for (const code of ['limited-editorial-sources', 'stale-editorial-source', 'editorial-source-missing-primary', 'unsupported-editorial-testing-claim']) expect(codes.has(code)).toBe(true);
   });
+  test('uses documented product references to support a guide source list', () => {
+    const product = { slug: 'charger', researchSources: [{ label: 'Manufacturer specifications', url: 'https://example.com/charger', supports: 'Power output', accessedAt: '2026-12-31', sourceType: 'manufacturer' }] } as unknown as Product;
+    const guide = { slug: 'charging-guide', recommendedProducts: ['charger'], sources: [] } as unknown as BuyingGuide;
+    expect(getGuideEvidenceSources(guide, [product])).toHaveLength(1);
+  });
   test('builds an evidence coverage report across product, guide and article content', () => {
     const product = { slug: 'product', title: 'Example product', rating: 0, researchSources: [{ label: 'Manufacturer', url: 'https://example.com', supports: 'Specifications', accessedAt: '2026-12-31', sourceType: 'manufacturer' }] } as unknown as Product;
-    const guide = { slug: 'guide', introduction: 'A guide.', faq: [], decisionGuide: [], sources: [] } as unknown as BuyingGuide;
+    const guide = { slug: 'guide', introduction: 'A guide.', faq: [], decisionGuide: [], recommendedProducts: [], sources: [] } as unknown as BuyingGuide;
     const post = { slug: 'article', content: 'A helpful article.', sources: [] } as unknown as BlogPost;
     const report = buildEditorialEvidenceReport({ products: [product], guides: [guide], posts: [post], generatedAt: '2027-01-01T00:00:00.000Z' });
     expect(report.totals.pages).toBe(3);
