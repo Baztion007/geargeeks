@@ -12,12 +12,18 @@ interface Opportunity {
   benchmarkClickGap: number; depth: number | null; inbound: number;
   relatedPages: string[]; action: string;
 }
+interface TrendItem {
+  query: string; path: string; trend: string; currentClicks: number; previousClicks: number;
+  currentImpressions: number; previousImpressions: number; clickChangePercent: number | null;
+  impressionChangePercent: number | null; positionChange: number | null;
+}
 interface Report {
   generatedAt: string;
   dataAvailable: boolean;
   dataNote: string;
   totals: { rows: number; queries: number; pages: number; clicks: number; impressions: number; opportunities: number; multiPageQueries: number };
   queue: Opportunity[];
+  comparison: { available: boolean; reason: string; currentDays: number; previousDays: number; items: TrendItem[] };
   topQueries: Array<{ query: string; clicks: number; impressions: number; pages: number }>;
   periods: Array<{ startDate: string; endDate: string }>;
 }
@@ -121,6 +127,16 @@ export function OrganicSearchOpportunityPanel() {
                 </div>
               ))}
               {!report.queue.length && <p className="text-sm text-gray-400">No actionable query-page opportunities meet the current evidence thresholds. Keep collecting data rather than manufacturing content tasks.</p>}
+            </div>
+            <div className="rounded-lg border border-gray-800 p-3 space-y-2">
+              <h3 className="text-sm font-semibold text-white">Search trend comparison</h3>
+              {report.comparison.available ? <>
+                <p className="text-[10px] text-gray-500">Equal-length windows · {report.comparison.currentDays} days each · gains and declines are query + page level.</p>
+                {report.comparison.items.slice(0, 10).map((item) => <div key={item.query + ':' + item.path} className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800/70 pb-2 last:border-0">
+                  <div className="min-w-0"><p className="text-xs text-gray-200">{item.query}</p><p className="text-[10px] text-gray-500 truncate">{item.path}</p></div>
+                  <div className="text-right text-[10px] text-gray-400"><p className={item.trend === 'gaining' || item.trend === 'new-query' ? 'text-emerald-300' : item.trend === 'declining' || item.trend === 'lost-query' ? 'text-rose-300' : 'text-gray-300'}>{item.trend.replaceAll('-', ' ')}</p><p>Impressions {item.impressionChangePercent === null ? 'n/a' : (item.impressionChangePercent > 0 ? '+' : '') + item.impressionChangePercent + '%'}</p><p>Position {item.positionChange === null ? 'n/a' : (item.positionChange > 0 ? '+' : '') + item.positionChange.toFixed(1)}</p></div>
+                </div>)}
+              </> : <p className="text-xs text-gray-400">{report.comparison.reason}</p>}
             </div>
             <div className="rounded-lg border border-gray-800 p-3">
               <h3 className="text-sm font-semibold text-white mb-2">Top observed queries</h3>
