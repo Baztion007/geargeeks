@@ -19,14 +19,14 @@ describe('growth operations plan', () => {
     const report = buildGrowthOperationsPlan({
       graph,
       excluded: [],
-      search: [{ path: '/products/anker-power-bank', clicks: 2, impressions: 180, ctr: 2 / 180, position: 7.4 }],
+      search: [{ path: '/products/anker-power-bank', query: 'best travel power bank', clicks: 2, impressions: 180, ctr: 2 / 180, position: 7.4 }],
       analytics: [{ pagePath: '/products/anker-power-bank', pageViews: 85, outboundClicks: 0 }],
       inspections: [{ path: '/products/anker-power-bank', status: 'discovered-not-indexed', coverageState: 'Discovered - currently not indexed', inspectedAt: '2027-01-01T00:00:00.000Z' }],
     });
     expect(report.totals.searchDemand).toBe(1);
     expect(report.totals.indexation).toBe(1);
     expect(report.totals.conversion).toBe(1);
-    expect(report.queue.some((item) => item.type === 'search-demand' && item.metrics.searchImpressions === 180)).toBe(true);
+    expect(report.queue.some((item) => item.type === 'search-demand' && item.metrics.searchImpressions === 180 && item.evidence.some((entry) => entry.includes('best travel power bank')))).toBe(true);
     expect(report.queue.some((item) => item.type === 'conversion-path' && item.metrics.outboundClicks === 0)).toBe(true);
   });
 
