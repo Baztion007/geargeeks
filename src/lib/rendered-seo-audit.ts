@@ -53,6 +53,10 @@ export function auditRenderedSeoPage(input: RenderedSeoAuditInput): RenderedSeoA
   const description = findMetaContent(input.html, 'description');
   if (!title) issues.push('Rendered HTML has no title element.');
   if (!description) issues.push('Rendered HTML has no meta description.');
+  if (title.length > 60) issues.push('Rendered title exceeds 60 characters (' + title.length + ').');
+  if (/(?:\\s*[|—-]\\s*GearGeekz){2,}$/i.test(title)) issues.push('Rendered title repeats the GearGeekz site suffix.');
+  if (description && description.length < 70) issues.push('Meta description is shorter than 70 characters (' + description.length + ').');
+  if (description.length > 160) issues.push('Meta description exceeds 160 characters (' + description.length + ').');
   let canonical = '';
   for (const tag of findTag(input.html, 'link')) {
     const attr = attributes(tag);
