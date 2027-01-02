@@ -51,8 +51,10 @@ export const metadata: Metadata = {
   creator: "GearGeekz",
   publisher: "GearGeekz",
   metadataBase: new URL(siteData.url),
+  // Keep only the RSS alternate at the root layout. A root-level canonical is
+  // inherited by child routes that do not explicitly override alternates,
+  // incorrectly declaring the homepage as the canonical for those URLs.
   alternates: {
-    canonical: `${siteData.url}/`,
     types: {
       "application/rss+xml": RSS_FEED_URL,
     },
