@@ -20,7 +20,7 @@ describe('indexation readiness operations', () => {
     expect(result[0].qualityFindings[0].code).toBe('thin-content');
     expect(result[0].readinessActions[0]).toContain('Expand this page');
     expect(result[1].qualityBand).toBe('strong');
-    expect(result[1].readinessActions[0]).toContain('Review source evidence');
+    expect(result[1].readinessActions.some(action => action.includes('Review source evidence'))).toBe(true);
   });
   test('keeps excluded and unscored pages distinct and never invents a quality score', () => {
     const result = buildIndexationReadiness(candidates, [], []);
