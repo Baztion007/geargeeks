@@ -55,7 +55,7 @@ describe('organic content cluster graph', () => {
       image: '/images/travel-pack.png',
       excerpt: 'A researched travel backpack overview with useful selection context and practical limitations.',
       summary: 'A detailed research summary covering capacity, carry comfort, organization and travel suitability.',
-      fullReview: 'This research overview compares documented materials, dimensions, carry systems and practical trade-offs. It explains what the published specifications mean for different travel styles and highlights limitations buyers should consider before choosing.',
+      fullReview: 'This research overview compares documented materials, dimensions, carry systems and practical trade-offs. It explains what the published specifications mean for different travel styles and highlights limitations buyers should consider before choosing. It also examines packing organization, airline carry-on compatibility, access to essentials, weather protection, maintenance expectations and the differences between commuting, weekend travel and extended trips. The overview distinguishes manufacturer claims from independently documented information and explains which specifications are most useful when comparing products.',
       brand: 'Example Brand', brandSlug: 'example-brand',
       features: { capacity: '35 litres' }, specifications: { capacity: '35 litres' },
       asin: 'B012345678',
