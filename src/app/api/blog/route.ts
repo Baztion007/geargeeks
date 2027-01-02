@@ -6,6 +6,7 @@ import { blogPosts } from '@/data/blog-posts';
 import { parsePaginationParams } from '@/lib/api-pagination';
 import { readBoundedJson } from '@/lib/api-request-guard';
 import { normalizeEditorialSources } from '@/lib/editorial-evidence';
+import { isMissingOrderByColumnError } from '@/lib/database-error-policy';
 
 // JSON array fields that need parsing for blog posts
 const BLOG_JSON_ARRAY_FIELDS = ['tags', 'sources'] as const;
@@ -119,9 +120,9 @@ export async function GET(req: NextRequest) {
         take: limit,
         skip: offset,
       });
-    } catch {
-      // Fallback: orderBy may fail if column doesn't exist yet
-      console.warn('Blog query with orderBy failed, trying without');
+    } catch (queryError) {
+      if (!isMissingOrderByColumnError(queryError)) throw queryError;
+      console.warn('Blog sort-column schema drift detected; retrying without orderBy');
       posts = await db.blogPost.findMany({
         where: Object.keys(where).length > 0 ? where : undefined,
         take: limit,
