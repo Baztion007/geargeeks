@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getPublicApiCacheHeaders, withPublicApiCache } from '@/lib/public-api-cache';
 import { requireAdminSession } from '@/lib/require-admin-session';
+import { isMissingOrderByColumnError } from '@/lib/database-error-policy';
 
 // JSON array fields that need parsing for brands
 const BRAND_JSON_ARRAY_FIELDS = ['categories'] as const;
@@ -63,9 +64,9 @@ export async function GET(req: NextRequest) {
       brands = await db.brandDB.findMany({
         orderBy: { name: 'asc' },
       });
-    } catch {
-      // Fallback: orderBy may fail if column doesn't exist yet
-      console.warn('Brands query with orderBy failed, trying without');
+    } catch (queryError) {
+      if (!isMissingOrderByColumnError(queryError)) throw queryError;
+      console.warn('Brands sort-column schema drift detected; retrying without orderBy');
       brands = await db.brandDB.findMany();
     }
 
