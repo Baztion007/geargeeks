@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import type { BlogPost, BuyingGuide, Category, Product } from '@/lib/types';
-import { auditContentClusterGraph, buildContentClusterSummaries, getRelatedBlogPostsForCategory, getRelatedBlogPostsForGuide, getRelatedBlogPostsForProduct, getRelatedGuidesForBlogPost } from './content-clusters';
+import { auditContentClusterGraph, buildContentClusterOpportunities, buildContentClusterSummaries, getRelatedBlogPostsForCategory, getRelatedBlogPostsForGuide, getRelatedBlogPostsForProduct, getRelatedGuidesForBlogPost } from './content-clusters';
 
 const category: Category = { id: '1', slug: 'travel-gear', name: 'Travel Gear', description: 'Travel', image: '', productCount: 1 };
 const product: Product = {
@@ -46,3 +46,59 @@ describe('organic content cluster graph', () => {
     expect(auditContentClusterGraph([category], [product], [guide], [post({ category: 'Unknown' })])).toContain('Article packing-list has no category hub for Unknown.');
   });
 });
+
+  
+  test('creates evidence-based category opportunities only when eligible products lack a content layer', () => {
+    const eligible = {
+      ...product,
+      title: 'Travel Carry-On Backpack',
+      image: '/images/travel-pack.png',
+      excerpt: 'A researched travel backpack overview with useful selection context and practical limitations.',
+      summary: 'A detailed research summary covering capacity, carry comfort, organization and travel suitability.',
+      fullReview: 'This research overview compares documented materials, dimensions, carry systems and practical trade-offs. It explains what the published specifications mean for different travel styles and highlights limitations buyers should consider before choosing. It also examines packing organization, airline carry-on compatibility, access to essentials, weather protection, maintenance expectations and the differences between commuting, weekend travel and extended trips. The overview distinguishes manufacturer claims from independently documented information and explains which specifications are most useful when comparing products.',
+      brand: 'Example Brand', brandSlug: 'example-brand',
+      features: { capacity: '35 litres' }, specifications: { capacity: '35 litres' },
+      asin: 'B012345678',
+    } as Product;
+    const eligibleCategory = { ...category, description: 'Travel equipment and luggage selected for practical trips, everyday use and longer journeys.' };
+    const second = { ...eligible, id: 'p2', slug: 'travel-duffel', title: 'Travel Duffel Bag', asin: 'B012345679' };
+    const opportunities = buildContentClusterOpportunities({
+      categories: [eligibleCategory], products: [eligible, second], guides: [], posts: [],
+    });
+    expect(opportunities).toHaveLength(1);
+    expect(opportunities[0]).toMatchObject({
+      path: '/categories/travel-gear', kind: 'missing-both', productCount: 2, guideCount: 0, articleCount: 0,
+    });
+    expect(opportunities[0].recommendedAction).toContain('Do not publish thin or repetitive pages');
+  });
+
+  test('does not recommend new pages when a category already has relevant guide and article coverage', () => {
+    const eligible = {
+      ...product,
+      title: 'Travel Carry-On Backpack',
+      image: '/images/travel-pack.png',
+      excerpt: 'A researched travel backpack overview with useful selection context and practical limitations.',
+      summary: 'A detailed research summary covering capacity, carry comfort, organization and travel suitability.',
+      fullReview: 'This research overview compares documented materials, dimensions, carry systems and practical trade-offs. It explains what the published specifications mean for different travel styles and highlights limitations buyers should consider before choosing.',
+      brand: 'Example Brand', brandSlug: 'example-brand',
+      features: { capacity: '35 litres' }, specifications: { capacity: '35 litres' },
+      asin: 'B012345678',
+    } as Product;
+    const eligibleCategory = { ...category, description: 'Travel equipment and luggage selected for practical trips, everyday use and longer journeys.' };
+    const eligibleGuide = {
+      ...guide,
+      introduction: 'This detailed buying guide explains how to compare travel packs for weekend trips and longer journeys. It examines capacity, carry comfort, organization, materials, durability, fit and the practical trade-offs between different designs. Readers can use the criteria to narrow the selection to products that match their travel needs and budgets.',
+      excerpt: 'A researched guide to choosing travel backpacks, carry-on luggage and packing equipment for different travel styles.',
+      image: '/images/guide.png',
+    };
+    const eligiblePost = {
+      ...post(),
+      excerpt: 'A practical checklist covering the travel packing decisions that matter before a short trip or extended holiday.',
+      content: ('Travel packing choices depend on trip length, airline restrictions, organization and personal needs. ').repeat(30),
+      image: '/images/article.png',
+    };
+    const opportunities = buildContentClusterOpportunities({
+      categories: [eligibleCategory], products: [eligible], guides: [eligibleGuide], posts: [eligiblePost],
+    });
+    expect(opportunities).toHaveLength(0);
+  });

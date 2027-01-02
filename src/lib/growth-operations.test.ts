@@ -78,6 +78,7 @@ describe('growth operations plan', () => {
   test('adds product-level conversion findings to the persistent growth queue', () => {
     const report = buildGrowthOperationsPlan({
       graph, excluded: [], search: [], analytics: [], inspections: [],
+      contentCluster: [{ path: '/categories/travel-gear', title: 'Travel Gear', kind: 'missing-both', priority: 72, reason: 'Travel Gear lacks a guide and supporting article.', recommendedAction: 'Create genuinely useful content.', evidence: ['Eligible products: 3'], productCount: 3, guideCount: 0, articleCount: 0 }],
       productConversion: [{
         path: '/products/anker-power-bank', slug: 'anker-power-bank', title: 'Anker Power Bank',
         priority: 84, pageViews: 95, outboundClicks: 0, clicksPer100Views: 0,
@@ -89,6 +90,8 @@ describe('growth operations plan', () => {
     });
     const action = report.queue.find((item) => item.type === 'product-conversion');
     expect(report.totals.productConversion).toBe(1);
+    expect(report.totals.contentCluster).toBe(1);
+    expect(report.queue.some((item) => item.type === 'content-cluster' && item.path === '/categories/travel-gear')).toBe(true);
     expect(action?.status).toBe('in-progress');
     expect(action?.metrics.pageViews).toBe(95);
     expect(action?.evidence).toContain('Resolved destination type: search-fallback');

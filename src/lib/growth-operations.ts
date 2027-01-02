@@ -1,8 +1,9 @@
 import type { DiscoveryGraphReport } from '@/lib/internal-discovery-graph';
 import type { SearchIndexabilityItem } from '@/lib/search-indexability';
 import type { ContentRefreshItem } from '@/lib/content-lifecycle';
+import type { ContentClusterOpportunity } from '@/lib/content-clusters';
 
-export type GrowthActionType = 'indexation' | 'search-demand' | 'conversion-path' | 'internal-discovery' | 'content-readiness' | 'content-refresh' | 'product-conversion';
+export type GrowthActionType = 'indexation' | 'search-demand' | 'conversion-path' | 'internal-discovery' | 'content-readiness' | 'content-refresh' | 'product-conversion' | 'content-cluster';
 export type GrowthActionStatus = 'open' | 'in-progress' | 'done' | 'deferred';
 
 export interface GrowthSearchMetric {
@@ -49,6 +50,7 @@ export function buildGrowthOperationsPlan(input: {
   inspections: GrowthInspectionMetric[];
   contentRefresh?: ContentRefreshItem[];
   productConversion?: import('@/lib/product-conversion-intelligence').ProductConversionFinding[];
+  contentCluster?: ContentClusterOpportunity[];
   states?: GrowthActionStateRecord[];
   generatedAt?: string;
 }) {
@@ -72,6 +74,16 @@ export function buildGrowthOperationsPlan(input: {
   const inspections = new Map(input.inspections.map((row) => [row.path, row]));
   const states = new Map((input.states ?? []).map((row) => [row.actionId, row]));
   const actions: GrowthAction[] = [];
+
+  for (const item of input.contentCluster ?? []) {
+    const actionId = 'content-cluster:' + item.path;
+    addAction(actions, {
+      actionId, type: 'content-cluster', path: item.path, title: item.title, entity: 'category',
+      priority: item.priority, reason: item.reason, recommendedAction: item.recommendedAction,
+      evidence: item.evidence,
+      metrics: { searchClicks: 0, searchImpressions: 0, averagePosition: null, pageViews: 0, outboundClicks: 0, clicksPer100Views: null, indexationStatus: 'not-inspected', depth: null, inboundLinks: 0 },
+    }, states, generatedAt);
+  }
 
   for (const item of input.productConversion ?? []) {
     const actionId = 'product-conversion:' + item.path;
@@ -195,6 +207,7 @@ export function buildGrowthOperationsPlan(input: {
       contentReadiness: sorted.filter((item) => item.type === 'content-readiness').length,
       contentRefresh: sorted.filter((item) => item.type === 'content-refresh').length,
       productConversion: sorted.filter((item) => item.type === 'product-conversion').length,
+      contentCluster: sorted.filter((item) => item.type === 'content-cluster').length,
     },
     queue: sorted.slice(0, 200),
   };
