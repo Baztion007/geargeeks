@@ -1,5 +1,4 @@
 import { db } from '@/lib/db';
-import { ensureSeeded } from '@/lib/auto-seed';
 import { products as staticProducts } from '@/data/products';
 import { categories as staticCategories } from '@/data/categories';
 import { brands as staticBrands } from '@/data/brands';
@@ -14,7 +13,6 @@ export { buildCatalogueBrands } from '@/lib/catalogue-brands';
 /** Load live catalogue records for server-rendered catalogue hubs. */
 export async function getCatalogHubData(): Promise<{ products: Product[]; categories: Category[]; brands: Brand[]; blogPosts: BlogPost[] }> {
   try {
-    await ensureSeeded();
     const [productRows, categoryRows, brandRows, blogRows] = await Promise.all([
       db.product.findMany({ orderBy: { title: 'asc' } }),
       db.categoryDB.findMany({ orderBy: { name: 'asc' } }),
