@@ -189,6 +189,9 @@ jobs:
       - name: Test public API edge cache and admin bypass policy
         run: bun test src/lib/public-api-cache.test.ts
 
+      - name: Test public catalogue API read-only boundaries
+        run: bun test src/lib/public-api-read-path.test.ts
+
       - name: Run ESLint
         run: bun run lint
 
