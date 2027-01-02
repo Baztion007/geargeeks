@@ -4,6 +4,7 @@ import { products as staticProducts } from '@/data/products';
 import { categories as staticCategories } from '@/data/categories';
 import { brands as staticBrands } from '@/data/brands';
 import { requireAdminSession } from '@/lib/require-admin-session';
+import type { RatingBreakdown } from '@/lib/types';
 import {
   buildCatalogueQualityReport,
   type CatalogueBrandRecord,
@@ -42,10 +43,18 @@ function asResearchSources(value: unknown): CatalogueProductRecord['researchSour
     sourceType: asString(item.sourceType) as 'manufacturer' | 'support' | 'independent' | 'retailer' | undefined,
   }));
 }
-function asNumberRecord(value: unknown): Record<string, number> | undefined {
+function asRatingBreakdown(value: unknown): RatingBreakdown | undefined {
   const record = asRecord(value);
-  const entries = Object.entries(record).filter((entry): entry is [string, number] => typeof entry[1] === 'number' && Number.isFinite(entry[1]));
-  return entries.length ? Object.fromEntries(entries) : undefined;
+  const keys: (keyof RatingBreakdown)[] = ['overall', 'performance', 'easeOfUse', 'value', 'buildQuality', 'features'];
+  if (!keys.every((key) => typeof record[key] === 'number' && Number.isFinite(record[key]))) return undefined;
+  return {
+    overall: record.overall as number,
+    performance: record.performance as number,
+    easeOfUse: record.easeOfUse as number,
+    value: record.value as number,
+    buildQuality: record.buildQuality as number,
+    features: record.features as number,
+  };
 }
 function toProductRecord(value: unknown): CatalogueProductRecord {
   const row = asRecord(value);
@@ -58,7 +67,7 @@ function toProductRecord(value: unknown): CatalogueProductRecord {
     cons: asStringArray(row.cons), tags: asStringArray(row.tags),
     asin: asString(row.asin) || undefined, affiliateUrl: asString(row.affiliateUrl) || undefined,
     priceUrl: asString(row.priceUrl) || undefined, rating: asOptionalNumber(row.rating),
-    ratingBreakdown: asNumberRecord(row.ratingBreakdown), image: asString(row.image) || undefined,
+    ratingBreakdown: asRatingBreakdown(row.ratingBreakdown), image: asString(row.image) || undefined,
     gallery: asStringArray(row.gallery), relatedProducts: asStringArray(row.relatedProducts),
     modelIdentifier: asString(row.modelIdentifier), researchSources: asResearchSources(row.researchSources), ratingMethod: asString(row.ratingMethod),
   };

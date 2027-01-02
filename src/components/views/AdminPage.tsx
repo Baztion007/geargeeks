@@ -45,6 +45,7 @@ import { IndexationRecoveryPanel } from '@/components/views/IndexationRecoveryPa
 import { RuntimeDiscoveryAuditPanel } from '@/components/views/RuntimeDiscoveryAuditPanel';
 import { OrganicSearchOpportunityPanel } from '@/components/views/OrganicSearchOpportunityPanel';
 import { GrowthOperationsPanel } from '@/components/views/GrowthOperationsPanel';
+import { PublicationReadinessPanel } from '@/components/views/PublicationReadinessPanel';
 
 type AdminTab = 'dashboard' | 'products' | 'categories' | 'brands' | 'blog' | 'affiliate' | 'messages';
 
@@ -723,6 +724,7 @@ function AdminDashboard() {
         <div className="px-4 sm:px-6 lg:px-8 pt-4"><RuntimeDiscoveryAuditPanel /></div>
         <div className="px-4 sm:px-6 lg:px-8 pt-4"><IndexationRecoveryPanel /></div>
         <div className="px-4 sm:px-6 lg:px-8 pt-4"><OrganicSearchOpportunityPanel /></div>
+        <div className="px-4 sm:px-6 lg:px-8 pt-4"><PublicationReadinessPanel /></div>
         <div className="px-4 sm:px-6 lg:px-8 pt-4"><GrowthOperationsPanel /></div>
         <div className="px-4 sm:px-6 lg:px-8 pt-4"><SiteAnalyticsPanel /></div>
         <div className="p-4 sm:p-6 lg:p-8">

@@ -1,5 +1,6 @@
 import { isAllowedAmazonAffiliateUrl, isUsableAmazonAsin, needsAmazonDestinationReview } from '@/lib/affiliate';
 import { auditProductResearch, type ProductResearchSource } from '@/lib/product-research-evidence';
+import type { RatingBreakdown } from '@/lib/types';
 
 export interface CatalogueProductRecord {
   id?: string; slug: string; title: string; categorySlug: string; brandSlug: string; merchant: string;
@@ -7,7 +8,7 @@ export interface CatalogueProductRecord {
   features?: string[] | Record<string, string>; specifications?: Record<string, string>;
   pros?: string[]; cons?: string[]; tags?: string[];
   asin?: string; affiliateUrl?: string; priceUrl?: string; rating?: number;
-  ratingBreakdown?: Record<string, number>; image?: string; gallery?: string[];
+  ratingBreakdown?: RatingBreakdown; image?: string; gallery?: string[];
   relatedProducts?: string[]; modelIdentifier?: string; researchSources?: ProductResearchSource[]; ratingMethod?: string;
 }
 export interface CatalogueCategoryRecord { slug: string; name: string; productCount?: number; image?: string; }
