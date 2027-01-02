@@ -1,16 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getPublicApiCacheHeaders, withPublicApiCache } from '@/lib/public-api-cache';
-import { ensureSeeded } from '@/lib/auto-seed';
 import { requireAdminSession } from '@/lib/require-admin-session';
 
 // GET /api/categories — List all categories
 export async function GET(req: NextRequest) {
   return withPublicApiCache(req, async () => {
   try {
-    // Auto-seed: If database is empty (first deployment), seed it automatically
-    await ensureSeeded();
-
     const categories = await db.categoryDB.findMany({
       orderBy: { name: 'asc' },
     });
