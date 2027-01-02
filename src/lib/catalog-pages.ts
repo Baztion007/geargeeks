@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { db } from '@/lib/db';
 import { products as staticProducts } from '@/data/products';
 import { categories as staticCategories } from '@/data/categories';
@@ -10,8 +11,13 @@ import { mergeCatalogueRecordsBySlug } from '@/lib/search-indexability';
 
 export { buildCatalogueBrands } from '@/lib/catalogue-brands';
 
-/** Load live catalogue records for server-rendered catalogue hubs. */
-export async function getCatalogHubData(): Promise<{ products: Product[]; categories: Category[]; brands: Brand[]; blogPosts: BlogPost[] }> {
+/**
+ * Load the live catalogue once per server render. React request caching lets
+ * generateMetadata and the page body share the same four database reads.
+ * This is deliberately request-scoped: admin edits remain visible on the next
+ * request and no stale cross-request cache is introduced.
+ */
+export const getCatalogHubData = cache(async (): Promise<{ products: Product[]; categories: Category[]; brands: Brand[]; blogPosts: BlogPost[] }> => {
   try {
     const [productRows, categoryRows, brandRows, blogRows] = await Promise.all([
       db.product.findMany({ orderBy: { title: 'asc' } }),
@@ -23,14 +29,10 @@ export async function getCatalogHubData(): Promise<{ products: Product[]; catego
     const catalogueCategories = mergeCatalogueRecordsBySlug(staticCategories, categoryRows as unknown as Category[]) as Category[];
     const catalogueBrandRecords = mergeCatalogueRecordsBySlug(staticBrands, brandRows as unknown as Brand[]) as Brand[];
     const catalogueBlogPosts = mergeCatalogueRecordsBySlug(staticBlogPosts, blogRows as unknown as BlogPost[]) as BlogPost[];
-    const catalogueBrands = buildCatalogueBrands(
-      catalogueBrandRecords,
-      catalogueProducts,
-    );
     return {
       products: catalogueProducts,
       categories: buildCatalogueCategories(catalogueCategories, catalogueProducts),
-      brands: catalogueBrands,
+      brands: buildCatalogueBrands(catalogueBrandRecords, catalogueProducts),
       blogPosts: catalogueBlogPosts,
     };
   } catch {
@@ -41,4 +43,4 @@ export async function getCatalogHubData(): Promise<{ products: Product[]; catego
       blogPosts: staticBlogPosts,
     };
   }
-}
+});
