@@ -6,18 +6,14 @@ export type CampaignPageView = {
   utmTerm: string;
   utmContent: string;
 };
-
 function safeValue(value: string | null): string {
-  return (value || '').trim().slice(0, 120);
+  return (value || '').normalize('NFKC').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 120);
 }
-
 export function buildCampaignPageView(pathname: string, search: string): CampaignPageView | null {
-  if (!pathname.startsWith('/campaigns/') || pathname.length > 500 || pathname.includes('..')) return null;
-  const slug = pathname.slice('/campaigns/'.length).split('/')[0];
-  if (!/^[a-z0-9-]+$/.test(slug)) return null;
+  if (pathname.length > 500 || !/^\/campaigns\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pathname)) return null;
   const params = new URLSearchParams(search);
   return {
-    pagePath: `/campaigns/${slug}`,
+    pagePath: pathname,
     utmSource: safeValue(params.get('utm_source')),
     utmMedium: safeValue(params.get('utm_medium')),
     utmCampaign: safeValue(params.get('utm_campaign')),
