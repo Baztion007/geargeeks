@@ -104,9 +104,6 @@ function stringifyProduct(data: Record<string, unknown>) {
 export async function GET(req: NextRequest) {
   return withPublicApiCache(req, async () => {
   try {
-    // Auto-seed: If database is empty (first deployment), seed it automatically
-    await ensureSeeded();
-
     const { searchParams } = new URL(req.url);
     const category = searchParams.get('category')?.trim().slice(0, 80) || null;
     const brand = searchParams.get('brand')?.trim().slice(0, 80) || null;

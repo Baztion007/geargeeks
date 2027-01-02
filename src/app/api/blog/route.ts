@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getPublicApiCacheHeaders, withPublicApiCache } from '@/lib/public-api-cache';
-import { ensureSeeded } from '@/lib/auto-seed';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { blogPosts } from '@/data/blog-posts';
 import { parsePaginationParams } from '@/lib/api-pagination';
@@ -96,9 +95,6 @@ async function ensureBlogTable() {
 export async function GET(req: NextRequest) {
   return withPublicApiCache(req, async () => {
   try {
-    // Auto-seed: If database is empty (first deployment), seed it automatically
-    await ensureSeeded();
-    await ensureBlogTable();
     const { searchParams } = new URL(req.url);
     const category = searchParams.get('category')?.trim().slice(0, 80) || null;
     const slug = searchParams.get('slug')?.trim().slice(0, 160) || null;

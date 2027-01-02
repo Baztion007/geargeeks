@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getPublicApiCacheHeaders, withPublicApiCache } from '@/lib/public-api-cache';
-import { ensureSeeded } from '@/lib/auto-seed';
 import { requireAdminSession } from '@/lib/require-admin-session';
 
 // JSON array fields that need parsing for brands
@@ -59,9 +58,6 @@ function stringifyBrand(data: Record<string, unknown>): Record<string, string | 
 export async function GET(req: NextRequest) {
   return withPublicApiCache(req, async () => {
   try {
-    // Auto-seed: If database is empty (first deployment), seed it automatically
-    await ensureSeeded();
-
     let brands;
     try {
       brands = await db.brandDB.findMany({
