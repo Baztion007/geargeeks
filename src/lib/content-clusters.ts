@@ -1,4 +1,5 @@
 import type { BlogPost, BuyingGuide, Category, Product } from '@/lib/types';
+import { getSearchIndexableBlogPosts, getSearchIndexableCategories, getSearchIndexableGuides, getSearchIndexableProducts } from '@/lib/search-indexability';
 
 function normalized(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
@@ -140,4 +141,82 @@ export function auditContentClusterGraph(
     if (!categoryByName.has(normalized(post.category))) findings.push(`Article ${post.slug} has no category hub for ${post.category}.`);
   }
   return findings;
+}
+
+
+export interface ContentClusterOpportunity {
+  path: string;
+  title: string;
+  kind: 'missing-guide' | 'missing-article' | 'missing-both';
+  priority: number;
+  reason: string;
+  recommendedAction: string;
+  evidence: string[];
+  productCount: number;
+  guideCount: number;
+  articleCount: number;
+}
+
+/**
+ * Finds category clusters with enough eligible products to support useful editorial
+ * coverage, but a missing buying-guide or supporting-article layer. It never creates
+ * pages or treats thin/ineligible records as evidence of a healthy cluster.
+ */
+export function buildContentClusterOpportunities(input: {
+  categories: Category[];
+  products: Product[];
+  guides: BuyingGuide[];
+  posts: BlogPost[];
+}): ContentClusterOpportunity[] {
+  const products = getSearchIndexableProducts(input.products);
+  const categories = getSearchIndexableCategories(input.categories, products);
+  const guides = getSearchIndexableGuides(input.guides, products);
+  const posts = getSearchIndexableBlogPosts(input.posts);
+  const opportunities: ContentClusterOpportunity[] = [];
+
+  for (const category of categories) {
+    const categoryProducts = products.filter((product) => product.categorySlug === category.slug);
+    if (categoryProducts.length < 2) continue;
+    const productSlugs = new Set(categoryProducts.map((product) => product.slug));
+    const categoryGuides = guides.filter((guide) =>
+      guide.categorySlug === category.slug && guide.recommendedProducts.some((slug) => productSlugs.has(slug)),
+    );
+    const categoryArticles = getRelatedBlogPostsForCategory(
+      category.slug, category.name, posts, categoryProducts, 100,
+    );
+    const missingGuide = categoryGuides.length === 0;
+    const missingArticle = categoryArticles.length === 0;
+    if (!missingGuide && !missingArticle) continue;
+
+    const kind: ContentClusterOpportunity['kind'] = missingGuide && missingArticle
+      ? 'missing-both' : missingGuide ? 'missing-guide' : 'missing-article';
+    const priority = kind === 'missing-both' ? 72 : kind === 'missing-guide' ? 66 : 58;
+    const missing = [
+      ...(missingGuide ? ['buying guide'] : []),
+      ...(missingArticle ? ['supporting article'] : []),
+    ];
+    opportunities.push({
+      path: '/categories/' + category.slug,
+      title: category.name,
+      kind,
+      priority,
+      reason: category.name + ' has ' + categoryProducts.length + ' eligible products but lacks a relevant ' + missing.join(' and ') + ' layer in its content cluster.',
+      recommendedAction: kind === 'missing-both'
+        ? 'Review the category search intent. Create a genuinely useful buying guide grounded in the listed products, then add a distinct supporting article only if it answers a separate reader question. Do not publish thin or repetitive pages.'
+        : missingGuide
+          ? 'Create a decision-led buying guide using verified product specifications, meaningful trade-offs and clear audience fit. Link only products that genuinely belong in the guide.'
+          : 'Create a distinct supporting article that answers a real question related to this category and its products. Add contextual links to the relevant guide and products; avoid rewriting existing material.',
+      evidence: [
+        'Eligible products in category: ' + categoryProducts.length,
+        'Relevant indexable buying guides: ' + categoryGuides.length,
+        'Relevant indexable articles: ' + categoryArticles.length,
+        'Opportunity: ' + missing.join(' and '),
+      ],
+      productCount: categoryProducts.length,
+      guideCount: categoryGuides.length,
+      articleCount: categoryArticles.length,
+    });
+  }
+
+  return opportunities.sort((a, b) => b.priority - a.priority || b.productCount - a.productCount || a.path.localeCompare(b.path));
 }
