@@ -1,4 +1,5 @@
 import { SITE_URL } from '@/lib/site-config';
+import { cache } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
@@ -15,16 +16,17 @@ function textValue(value: unknown, fallback = ''): string {
   return typeof value === 'string' && value.trim() ? value : fallback;
 }
 
-async function findBlogPost(slug: string) {
+// React request cache deduplicates the metadata and page-body lookup.
+const findBlogPost = cache(async (slug: string) => {
   const fallback = getBlogPostBySlug(slug);
   try {
     const record = await db.blogPost.findUnique({ where: { slug } });
     if (record) return { ...(fallback ?? {}), ...record } as unknown as BlogPost;
   } catch {
-    // The API initializes the blog table; static editorial pages remain available on DB errors.
+    // Static editorial pages remain available on DB errors.
   }
   return fallback;
-}
+});
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));

@@ -138,6 +138,9 @@ jobs:
       - name: Test live catalogue category counts
         run: bun test src/lib/catalogue-categories.test.ts
 
+      - name: Test catalogue route indexability decisions
+        run: bun test src/lib/catalogue-route-indexability.test.ts
+
       - name: Test canonical site origin configuration
         run: bun test src/lib/site-config.test.ts
 

@@ -1,14 +1,14 @@
 import { SITE_URL } from '@/lib/site-config';
+import { cache } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { categories, getCategoryBySlug } from '@/data/categories';
-import { products as staticProducts } from '@/data/products';
-import type { Category, Product } from '@/lib/types';
+import type { Category } from '@/lib/types';
 import { CategoryPage } from '@/components/views/CategoryPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
-import { getSearchIndexableProducts, mergeCatalogueRecordsBySlug } from '@/lib/search-indexability';
+import { hasIndexableCategoryInventory } from '@/lib/catalogue-route-indexability';
 import { getCatalogHubData } from '@/lib/catalog-pages';
 
 export const dynamicParams = true;
@@ -17,7 +17,7 @@ function textValue(value: unknown, fallback = ''): string {
   return typeof value === 'string' && value.trim() ? value : fallback;
 }
 
-async function findCategory(slug: string) {
+const findCategory = cache(async (slug: string) => {
   const fallback = getCategoryBySlug(slug);
   try {
     const record = await db.categoryDB.findUnique({ where: { slug } });
@@ -26,17 +26,7 @@ async function findCategory(slug: string) {
     // Keep statically authored category pages available if the database is unavailable.
   }
   return fallback;
-}
-
-async function hasIndexableCategoryInventory(slug: string): Promise<boolean> {
-  try {
-    const rows = await db.product.findMany();
-    const products = mergeCatalogueRecordsBySlug(staticProducts, rows as unknown as Product[]) as Product[];
-    return getSearchIndexableProducts(products).some((product) => product.categorySlug === slug);
-  } catch {
-    return getSearchIndexableProducts(staticProducts).some((product) => product.categorySlug === slug);
-  }
-}
+});
 
 export function generateStaticParams() {
   return categories.map((category) => ({ slug: category.slug }));
@@ -44,8 +34,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const [category, hasInventory] = await Promise.all([findCategory(slug), hasIndexableCategoryInventory(slug)]);
+  const [category, catalogue] = await Promise.all([findCategory(slug), getCatalogHubData()]);
   if (!category) return { title: 'Category Not Found', robots: { index: false, follow: false } };
+  const hasInventory = hasIndexableCategoryInventory(catalogue.products, slug);
   const name = textValue(category.name, 'GearGeekz');
   const title = `${name} Buying Guides`;
   const description = textValue(category.description);
@@ -53,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const image = textValue(category.image);
   return {
     title, description, alternates: { canonical: url },
-    robots: hasInventory && textValue(category.description).length >= 40 ? undefined : { index: false, follow: true },
+    robots: hasInventory && description.length >= 40 ? undefined : { index: false, follow: true },
     openGraph: { type: 'website', title, description, url, images: image ? [image] : [] },
     twitter: { card: 'summary_large_image', title, description, images: image ? [image] : [] },
   };
