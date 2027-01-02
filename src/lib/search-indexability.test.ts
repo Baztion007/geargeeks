@@ -85,6 +85,10 @@ const merged = mergeCatalogueRecordsBySlug(
 if (merged.length !== 2 || merged.find((entry) => entry.slug === 'travel-gear')?.name !== 'Current Name') {
   throw new Error('Live records should enrich static records without duplicating canonical slugs.');
 }
+const staticFallback = mergeCatalogueRecordsBySlug([{ slug: 'fallback-category', name: 'Static fallback' }], []);
+if (staticFallback.length !== 1 || staticFallback[0].name !== 'Static fallback') {
+  throw new Error('Public catalogue reads must retain static fallback records when the database is empty or unavailable.');
+}
 
 const report = buildSearchIndexabilityReport({
   products: [product, thin, unknownBrand], categories, brands, guides: [guide, orphanGuide], posts: [article, thinArticle],
