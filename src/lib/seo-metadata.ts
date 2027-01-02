@@ -1,7 +1,7 @@
 const DEFAULT_SITE_NAME = 'GearGeekz';
 
 function cleanText(value: string): string {
-  return value.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim();
+  return value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function truncateAtWord(value: string, maxLength: number): string {
@@ -15,7 +15,7 @@ function truncateAtWord(value: string, maxLength: number): string {
 export function createSeoTitle(value: string, siteName = DEFAULT_SITE_NAME, maxLength = 60): string {
   let base = cleanText(value);
   while (base.toLowerCase().endsWith(siteName.toLowerCase())) {
-    base = base.slice(0, -siteName.length).trim().replace(/[|—-]\\s*$/, '').trim();
+    base = base.slice(0, -siteName.length).trim().replace(/[|—-]\s*$/, '').trim();
   }
   const available = Math.max(20, maxLength - siteName.length - 3);
   return truncateAtWord(base, available);
