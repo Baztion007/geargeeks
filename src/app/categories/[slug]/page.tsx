@@ -8,7 +8,7 @@ import type { Category } from '@/lib/types';
 import { CategoryPage } from '@/components/views/CategoryPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
-import { getSearchIndexableProducts } from '@/lib/search-indexability';
+import { hasIndexableCategoryInventory } from '@/lib/catalogue-route-indexability';
 import { getCatalogHubData } from '@/lib/catalog-pages';
 
 export const dynamicParams = true;
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const [category, catalogue] = await Promise.all([findCategory(slug), getCatalogHubData()]);
   if (!category) return { title: 'Category Not Found', robots: { index: false, follow: false } };
-  const hasInventory = getSearchIndexableProducts(catalogue.products).some((product) => product.categorySlug === slug);
+  const hasInventory = hasIndexableCategoryInventory(catalogue.products, slug);
   const name = textValue(category.name, 'GearGeekz');
   const title = `${name} Buying Guides`;
   const description = textValue(category.description);
