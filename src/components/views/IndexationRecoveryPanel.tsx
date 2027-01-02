@@ -14,8 +14,11 @@ interface QueueItem {
   sitemapEligible: boolean; eligibilityReasons: string[];
   diagnosis: { code: string; severity: string; title: string; explanation: string; action: string; requestReinspection: boolean };
   historyCount: number; previousStatus: string; statusChanged: boolean; transition: string;
+  qualityScore: number | null; qualityBand: 'strong' | 'review' | 'weak' | 'excluded' | 'unscored'; qualityWordCount: number | null;
+  qualityFindings: Array<{ code: string; severity: 'error' | 'warning'; message: string }>;
+  readinessActions: string[];
 }
-interface Report { generatedAt: string; totals: Record<string, number>; queue: QueueItem[]; history?: { snapshots: number; urlsWithHistory: number; recovered: number; deteriorated: number; changed: number }; }
+interface Report { generatedAt: string; totals: Record<string, number>; queue: QueueItem[]; qualitySummary?: { pages: number; errors: number; warnings: number; averageScore: number }; history?: { snapshots: number; urlsWithHistory: number; recovered: number; deteriorated: number; changed: number }; }
 const statusLabel = (status: string) => status === 'not-inspected' ? 'Not inspected' : status.replaceAll('-', ' ');
 const canonicalMismatch = (google: string, declared: string) => {
   const trim = (value: string) => { let result = value; while (result.endsWith('/')) result = result.slice(0, -1); return result; };
@@ -102,6 +105,7 @@ export function IndexationRecoveryPanel() {
               ['Intentionally excluded', report.totals.excludedByPolicy ?? 0],
             ].map(([label, value]) => <div key={String(label)} className="rounded-lg bg-gray-800 p-3"><p className="text-xl font-bold text-white">{value}</p><p className="text-[11px] text-gray-400">{label}</p></div>)}
           </div>
+          {report.qualitySummary && <p className="text-[11px] text-gray-400">On-site quality audit: {report.qualitySummary.pages} pages · average score {report.qualitySummary.averageScore}/100 · {report.qualitySummary.errors} errors · {report.qualitySummary.warnings} warnings. These are site-owned checks, not Google ranking scores.</p>}
           <div className="rounded-lg border border-gray-700 p-3 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div><p className="text-xs font-semibold text-white">Next inspection batch</p><p className="text-[10px] text-gray-400">Selects up to 10 highest-priority, sitemap-eligible URLs that are not currently indexed. This does not submit URLs to Google.</p></div>
@@ -138,6 +142,11 @@ export function IndexationRecoveryPanel() {
                   <p className="text-[11px] text-gray-400">{item.diagnosis.explanation}</p>
                   <p className="text-xs text-gray-200">{item.diagnosis.action}</p>
                   {item.eligibilityReasons.length > 0 && <ul className="list-disc pl-4 text-[10px] text-gray-500">{item.eligibilityReasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>}
+                </div>
+                <div className="rounded-md border border-gray-800 p-2 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2"><span className="text-xs font-semibold text-white">Page readiness</span><span className="text-[10px] text-gray-400">{item.qualityBand}</span>{item.qualityScore !== null && <span className="text-[10px] text-gray-400">Score {item.qualityScore}/100 · {item.qualityWordCount ?? 0} words</span>}</div>
+                  {item.qualityFindings.map((finding, index) => <p key={finding.code + index} className="text-[10px] text-gray-400">{finding.severity}: {finding.message}</p>)}
+                  {item.readinessActions.map((action, index) => <p key={index} className="text-[11px] text-gray-200">• {action}</p>)}
                 </div>
                 {item.coverageState && <p className="text-[11px] text-gray-400">Google coverage: {item.coverageState}</p>}
                 {canonicalMismatch(item.googleCanonical, item.userCanonical) && <p className="text-[11px] text-amber-300 break-all">Canonical mismatch · Google: {item.googleCanonical} · Declared: {item.userCanonical}</p>}
