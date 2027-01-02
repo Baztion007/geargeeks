@@ -102,6 +102,9 @@ jobs:
       - name: Test publication readiness across catalogue and editorial evidence
         run: bun test src/lib/publication-readiness.test.ts
 
+      - name: Test evidence-led content cluster opportunities
+        run: bun test src/lib/content-clusters.test.ts
+
       - name: Test unified growth operations and task state
         run: bun test src/lib/growth-operations.test.ts
 
