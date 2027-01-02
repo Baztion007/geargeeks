@@ -10,7 +10,7 @@ import { getSearchIndexableCampaigns } from '@/lib/campaign-indexability';
 
 
 export const metadata: Metadata = {
-  title: 'Topic Collections & Campaign Guides | GearGeekz',
+  title: 'Topic Collections & Campaign Guides',
   description: 'Explore focused GearGeekz collections for travel tech, home office setups and everyday audio, with practical articles and buying guides.',
   alternates: { canonical: `${SITE_URL}/campaigns` },
   openGraph: {
