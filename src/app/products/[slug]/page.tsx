@@ -1,4 +1,5 @@
 import { SITE_URL } from '@/lib/site-config';
+import { cache } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
@@ -18,13 +19,12 @@ function textValue(value: unknown, fallback = ''): string {
   return typeof value === 'string' && value.trim() ? value : fallback;
 }
 
-async function findProduct(slug: string) {
+// Metadata and the page body share one database lookup for the same slug.
+const findProduct = cache(async (slug: string) => {
   const fallback = getProductBySlug(slug);
   try {
     const record = await db.product.findUnique({ where: { slug } });
     if (record) {
-      // Never render the stale pre-migration Anker record on the server while
-      // the first request triggers the guarded database refresh.
       const isLegacyAnkerRecord = slug === 'anker-737-power-bank'
         && (record.title === 'Anker 737 Power Bank 24,000 mAh'
           || (typeof record.image === 'string' && record.image.includes('/images/anker-737-power-bank.jpg')));
@@ -35,7 +35,7 @@ async function findProduct(slug: string) {
     // Keep statically authored catalogue pages available if the database is unavailable.
   }
   return fallback ? enrichKnownProduct(fallback) : undefined;
-}
+});
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
