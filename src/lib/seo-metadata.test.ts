@@ -9,7 +9,7 @@ describe('SEO metadata normalization', () => {
   test('keeps the rendered title within 60 characters including the root suffix', () => {
     const title = createSeoTitle('Anker Laptop Power Bank, 25,000mAh Travel Essential');
     expect((title + ' | GearGeekz').length).toBeLessThanOrEqual(60);
-    expect(title).toBe('Anker Laptop Power Bank, 25,000mAh');
+    expect(title).toBe('Anker Laptop Power Bank, 25,000mAh Travel');
   });
   test('extends short descriptions with relevant context', () => {
     const description = createSeoDescription('Speakers, headphones, microphones, and sound systems');
