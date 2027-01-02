@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/affiliate/Breadcrumbs';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
+import { preferServerRecords } from '@/lib/server-content';
 import { authors, getAuthorBySlug } from '@/data/authors';
 import { categories } from '@/data/categories';
 import type { BlogPost } from '@/lib/types';
@@ -39,9 +40,9 @@ const categoryColors: Record<string, string> = {
 export function BlogPage({ initialPosts = [] }: { initialPosts?: BlogPost[] }) {
   useEnsureData();
   const storePosts = useDataStore((s) => s.blogPosts);
-  // Keep database-backed archive content visible during the first render while
-  // the client store hydrates; prefer live store data once it is available.
-  const blogPosts = storePosts.length > 0 ? storePosts : initialPosts;
+  // The store is pre-seeded with static posts, so length is not a hydration signal.
+  // Prefer the server's DB-merged snapshot until a successful client refresh.
+  const blogPosts = preferServerRecords(initialPosts.length ? initialPosts : undefined, storePosts);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const goToBlogPost = useRouterStore((s) => s.goToBlogPost);

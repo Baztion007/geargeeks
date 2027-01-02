@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
+import { preferServerRecords } from '@/lib/server-content';
 import { useRouterStore } from '@/lib/router';
 import { buyingGuides } from '@/data/buying-guides';
 import { getGuidesForCategory } from '@/lib/guide-discovery';
@@ -42,6 +43,10 @@ import { assetUrl } from '@/lib/utils';
 interface CategoryPageProps {
   categorySlug: string;
   initialCategory?: Category;
+  initialCategories?: Category[];
+  initialBrands?: import('@/lib/types').Brand[];
+  initialProducts?: import('@/lib/types').Product[];
+  initialBlogPosts?: import('@/lib/types').BlogPost[];
 }
 
 type SortOption = 'featured' | 'newest';
@@ -80,12 +85,16 @@ function getGuideTypeBadge(type: GuideType) {
   }
 }
 
-export function CategoryPage({ categorySlug, initialCategory }: CategoryPageProps) {
+export function CategoryPage({ categorySlug, initialCategory, initialCategories, initialBrands, initialProducts, initialBlogPosts }: CategoryPageProps) {
   useEnsureData();
-  const products = useDataStore((s) => s.products);
-  const categories = useDataStore((s) => s.categories);
-  const brands = useDataStore((s) => s.brands);
-  const blogPosts = useDataStore((s) => s.blogPosts);
+  const storeProducts = useDataStore((s) => s.products);
+  const storeCategories = useDataStore((s) => s.categories);
+  const storeBrands = useDataStore((s) => s.brands);
+  const storeBlogPosts = useDataStore((s) => s.blogPosts);
+  const products = preferServerRecords(initialProducts, storeProducts);
+  const categories = preferServerRecords(initialCategories, storeCategories);
+  const brands = preferServerRecords(initialBrands, storeBrands);
+  const blogPosts = preferServerRecords(initialBlogPosts, storeBlogPosts);
   const goToCategory = useRouterStore((s) => s.goToCategory);
   const category = categories.find((c) => c.slug === categorySlug) ?? initialCategory;
 

@@ -87,6 +87,8 @@ jobs:
 
       - name: Test prioritized indexation inspection batches
         run: bun test src/lib/indexation-workbench.test.ts
+      - name: Test server-first content hydration and database freshness
+        run: bun test src/lib/server-content.test.ts
 
       - name: Test indexation root-cause diagnostics and recovery history
         run: bun test src/lib/indexation-diagnostics.test.ts

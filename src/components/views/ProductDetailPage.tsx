@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import type { Product } from '@/lib/types';
 import { useDataStore, useEnsureData } from '@/lib/data-store';
+import { preferServerRecords } from '@/lib/server-content';
 import { useRouterStore } from '@/lib/router';
 import { rankRelatedProducts } from '@/lib/discovery';
 import { buyingGuides } from '@/data/buying-guides';
@@ -61,6 +62,8 @@ import { useSeoMeta } from '@/lib/use-seo-meta';
 interface ProductDetailPageProps {
   productSlug: string;
   initialProduct?: Product;
+  initialCategories?: import('@/lib/types').Category[];
+  initialBrands?: import('@/lib/types').Brand[];
 }
 
 function formatDate(dateStr: string): string {
@@ -355,7 +358,7 @@ function ImageGallery({ gallery, title }: { gallery: string[]; title: string }) 
 }
 
 // ─── Main Component ────────────────────────────────────────────────────────
-export default function ProductDetailPage({ productSlug, initialProduct }: ProductDetailPageProps) {
+export default function ProductDetailPage({ productSlug, initialProduct, initialCategories, initialBrands }: ProductDetailPageProps) {
   const goToProduct = useRouterStore((s) => s.goToProduct);
   const goToCategory = useRouterStore((s) => s.goToCategory);
   const goToBrand = useRouterStore((s) => s.goToBrand);
@@ -369,12 +372,13 @@ export default function ProductDetailPage({ productSlug, initialProduct }: Produ
 
   useEnsureData();
   const products = useDataStore((s) => s.products);
-  const brands = useDataStore((s) => s.brands);
-  const categories = useDataStore((s) => s.categories);
-  const storedProduct = products.find((p) => p.slug === productSlug);
-  const product = storedProduct
-    ? enrichKnownProduct(storedProduct)
-    : initialProduct ? enrichKnownProduct(initialProduct) : undefined;
+  const storeBrands = useDataStore((s) => s.brands);
+  const storeCategories = useDataStore((s) => s.categories);
+  const brands = preferServerRecords(initialBrands, storeBrands);
+  const categories = preferServerRecords(initialCategories, storeCategories);
+  const resolvedProducts = preferServerRecords(initialProduct ? [initialProduct] : undefined, products);
+  const storedProduct = resolvedProducts.find((p) => p.slug === productSlug);
+  const product = storedProduct ? enrichKnownProduct(storedProduct) : undefined;
 
   // Update SEO meta tags for this product
   useSeoMeta(product ? generateProductMeta(product) : undefined);

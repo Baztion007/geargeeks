@@ -7,6 +7,7 @@ import { ProductCard } from '@/components/affiliate/ProductCard';
 import { CheckPriceButton } from '@/components/affiliate/AffiliateLink';
 import { Disclosure } from '@/components/affiliate/Disclosure';
 import { useDataStore, useEnsureData, getRelatedPosts } from '@/lib/data-store';
+import { preferServerRecords } from '@/lib/server-content';
 import { getAuthorBySlug } from '@/data/authors';
 import { buyingGuides } from '@/data/buying-guides';
 import { categories } from '@/data/categories';
@@ -144,7 +145,8 @@ export function BlogPostPage({ postSlug, initialPost }: { postSlug: string; init
   useEnsureData();
   const blogPosts = useDataStore((s) => s.blogPosts);
   const products = useDataStore((s) => s.products);
-  const post = blogPosts.find((p) => p.slug === postSlug) ?? initialPost;
+  const resolvedPosts = preferServerRecords(initialPost ? [initialPost] : undefined, blogPosts);
+  const post = resolvedPosts.find((p) => p.slug === postSlug);
   const goToBlog = useRouterStore((s) => s.goToPage);
   const goToAuthor = useRouterStore((s) => s.goToAuthor);
   const goToBlogPost = useRouterStore((s) => s.goToBlogPost);
