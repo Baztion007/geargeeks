@@ -7,6 +7,7 @@ import { buyingGuides, getBuyingGuideBySlug } from '@/data/buying-guides';
 import { BuyingGuidePage } from '@/components/views/BuyingGuidePage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createArticleStructuredData, createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
+import { createSeoDescription, createSeoTitle } from '@/lib/seo-metadata';
 
 
 export function generateStaticParams() {
@@ -17,8 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const guide = getBuyingGuideBySlug(slug);
   if (!guide) return { title: 'Guide Not Found', robots: { index: false, follow: false } };
-  const title = guide.title.replace(/\s*\|\s*GearGeekz$/i, '');
-  const description = guide.excerpt;
+  const title = createSeoTitle(guide.title);
+  const description = createSeoDescription(guide.excerpt);
   const url = `${SITE_URL}/guides/${guide.slug}`;
   return {
     title, description, alternates: { canonical: url },

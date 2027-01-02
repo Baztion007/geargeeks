@@ -15,7 +15,7 @@ import { getCatalogHubData } from '@/lib/catalog-pages';
 
 
 export const metadata: Metadata = {
-  title: 'Site Directory | GearGeekz',
+  title: 'Site Directory',
   description: 'Browse the GearGeekz directory of product information, categories, brands, research-led buying guides, articles and topic collections.',
   alternates: { canonical: `${SITE_URL}/site-map` },
   openGraph: {

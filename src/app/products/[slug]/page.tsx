@@ -12,6 +12,7 @@ import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { serializeJsonLd } from '@/lib/structured-data';
 import { generateProductPageJsonLd } from '@/lib/seo';
 import { getCatalogHubData } from '@/lib/catalog-pages';
+import { createSeoDescription, createSeoTitle } from '@/lib/seo-metadata';
 
 export const dynamicParams = true;
 
@@ -45,8 +46,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const product = await findProduct(slug);
   if (!product) return { title: 'Product Not Found', robots: { index: false, follow: false } };
-  const title = textValue(product.title, 'GearGeekz Product Guide');
-  const description = textValue(product.excerpt);
+  const title = createSeoTitle(textValue(product.title, 'GearGeekz Product Guide'));
+  const description = createSeoDescription(textValue(product.excerpt));
   const url = `${SITE_URL}/products/${slug}`;
   const image = textValue(product.image);
   return {

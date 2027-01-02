@@ -10,6 +10,7 @@ import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
 import { hasIndexableCategoryInventory } from '@/lib/catalogue-route-indexability';
 import { getCatalogHubData } from '@/lib/catalog-pages';
+import { createSeoDescription, createSeoTitle } from '@/lib/seo-metadata';
 
 export const dynamicParams = true;
 
@@ -38,8 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!category) return { title: 'Category Not Found', robots: { index: false, follow: false } };
   const hasInventory = hasIndexableCategoryInventory(catalogue.products, slug);
   const name = textValue(category.name, 'GearGeekz');
-  const title = `${name} Buying Guides`;
-  const description = textValue(category.description);
+  const title = createSeoTitle(`${name} Buying Guides`);
+  const description = createSeoDescription(textValue(category.description));
   const url = `${SITE_URL}/categories/${slug}`;
   const image = textValue(category.image);
   return {

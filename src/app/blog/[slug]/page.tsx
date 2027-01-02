@@ -9,6 +9,7 @@ import { getSearchIndexableBlogPosts } from '@/lib/search-indexability';
 import { BlogPostPage } from '@/components/views/BlogPostPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createArticleStructuredData, createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
+import { createSeoDescription, createSeoTitle } from '@/lib/seo-metadata';
 
 export const dynamicParams = true;
 
@@ -36,8 +37,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = await findBlogPost(slug);
   if (!post) return { title: 'Article Not Found', robots: { index: false, follow: false } };
-  const title = textValue(post.title, 'GearGeekz Buying Guide');
-  const description = textValue(post.excerpt);
+  const title = createSeoTitle(textValue(post.title, 'GearGeekz Buying Guide'));
+  const description = createSeoDescription(textValue(post.excerpt));
   const url = `${SITE_URL}/blog/${slug}`;
   const image = textValue(post.image);
   return {
