@@ -8,6 +8,7 @@ import type { Product } from '@/lib/types';
 import { parsePaginationParams } from '@/lib/api-pagination';
 import { auditProductResearch, type ProductResearchSource } from '@/lib/product-research-evidence';
 import { readBoundedJson } from '@/lib/api-request-guard';
+import { isMissingOrderByColumnError } from '@/lib/database-error-policy';
 
 // JSON string fields that need parsing when reading from DB
 const JSON_ARRAY_FIELDS = ['gallery', 'pros', 'cons', 'tags', 'bestFor', 'relatedProducts', 'researchSources'] as const;
@@ -131,16 +132,14 @@ export async function GET(req: NextRequest) {
     let products;
     let total;
     try {
-      products = await db.product.findMany({
-        where,
-        orderBy: { publishedAt: 'desc' },
-        take: limit,
-        skip: offset,
-      });
-      total = await db.product.count({ where });
+      [products, total] = await Promise.all([
+        db.product.findMany({ where, orderBy: { publishedAt: 'desc' }, take: limit, skip: offset }),
+        db.product.count({ where }),
+      ]);
     } catch (dbError) {
       // Fallback: ORDER BY publishedAt may fail if column doesn't exist yet (migration pending)
-      console.warn('Products query with orderBy failed, trying without orderBy:', dbError instanceof Error ? dbError.message : String(dbError));
+      if (!isMissingOrderByColumnError(dbError)) throw dbError;
+      console.warn('Products sort-column schema drift detected; retrying without orderBy:', dbError instanceof Error ? dbError.message : String(dbError));
       try {
         products = await db.product.findMany({ where, take: limit, skip: offset });
         total = await db.product.count({ where });
