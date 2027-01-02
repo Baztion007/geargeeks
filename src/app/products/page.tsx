@@ -5,7 +5,7 @@ import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { getCatalogHubData } from '@/lib/catalog-pages';
 
 export const metadata: Metadata = {
-  title: 'Products & Gear | GearGeekz',
+  title: 'Products & Gear',
   description: 'Browse the GearGeekz product catalogue, compare practical gear options, and open detailed product information and buying guidance.',
   alternates: { canonical: `${SITE_URL}/products` },
   openGraph: { type: 'website', title: 'Products & Gear | GearGeekz', description: 'Browse product information and practical gear comparisons.', url: `${SITE_URL}/products` },
