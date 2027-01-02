@@ -10,7 +10,7 @@ import type { Brand, Product } from '@/lib/types';
 import { BrandPage } from '@/components/views/BrandPage';
 import { ContentPageShell } from '@/components/layout/ContentPageShell';
 import { createBreadcrumbStructuredData, serializeJsonLd } from '@/lib/structured-data';
-import { getSearchIndexableProducts } from '@/lib/search-indexability';
+import { hasIndexableBrandInventory } from '@/lib/catalogue-route-indexability';
 import { getCatalogHubData } from '@/lib/catalog-pages';
 
 export const dynamicParams = true;
@@ -34,10 +34,7 @@ const findBrand = cache(async (slug: string) => {
   } catch {
     // Keep statically authored and product-derived brand pages available if the database is unavailable.
   }
-  return buildCatalogueBrands(
-    fallback ? [fallback] : [],
-    staticProducts,
-  ).find((brand) => brand.slug === slug);
+  return buildCatalogueBrands(fallback ? [fallback] : [], staticProducts).find((brand) => brand.slug === slug);
 });
 
 export function generateStaticParams() {
@@ -48,7 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const [brand, catalogue] = await Promise.all([findBrand(slug), getCatalogHubData()]);
   if (!brand) return { title: 'Brand Not Found', robots: { index: false, follow: false } };
-  const hasInventory = slug !== 'unknown' && getSearchIndexableProducts(catalogue.products).some((product) => product.brandSlug === slug);
+  const hasInventory = hasIndexableBrandInventory(catalogue.products, slug);
   const name = textValue(brand.name, 'GearGeekz');
   const title = `${name} Products & Guides`;
   const description = textValue(brand.description);
