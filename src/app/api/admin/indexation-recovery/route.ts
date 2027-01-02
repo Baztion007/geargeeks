@@ -9,6 +9,8 @@ import { buildCatalogueBrands } from '@/lib/catalogue-brands';
 import { buildInternalDiscoveryGraph } from '@/lib/internal-discovery-graph';
 import { buildIndexationRecoveryQueue, classifyIndexationStatus, normalizeInspectionImport } from '@/lib/indexation-recovery';
 import { buildSearchIndexabilityReport } from '@/lib/search-indexability';
+import { buildSeoQualityReport } from '@/lib/seo-quality';
+import { buildIndexationReadiness } from '@/lib/indexation-readiness';
 import { ensureIndexationSchema } from '@/lib/indexation-schema';
 import { requireAdminSession } from '@/lib/require-admin-session';
 import { SITE_URL } from '@/lib/site-config';
@@ -43,6 +45,7 @@ async function buildGraph() {
       products: allProducts, categories: allCategories, brands: catalogueBrands,
       guides: buyingGuides, posts: allPosts,
     }),
+    seoQuality: buildSeoQualityReport({ products: allProducts, categories: allCategories, guides: buyingGuides, posts: allPosts }),
   };
 }
 
@@ -56,7 +59,8 @@ export async function GET(request: NextRequest) {
       db.$queryRaw<Array<Record<string, unknown>>>('SELECT path, coverageState, verdict, indexingState, robotsTxtState, pageFetchState, lastCrawlTime, googleCanonical, userCanonical, sitemap, inspectedAt, source FROM SearchIndexInspection ORDER BY inspectedAt DESC'),
       db.$queryRaw<Array<{ path: string; status: string; inspectedAt: string }>>('SELECT path, status, inspectedAt FROM SearchIndexInspectionHistory WHERE snapshotId IN (SELECT snapshotId FROM SearchIndexInspectionHistory ORDER BY inspectedAt DESC LIMIT 3000) ORDER BY inspectedAt DESC'),
     ]);
-    return NextResponse.json(buildIndexationRecoveryQueue(catalogue.graph, inspections as never, SITE_URL, catalogue.indexability.excluded, history), { headers: privateHeaders });
+    const report = buildIndexationRecoveryQueue(catalogue.graph, inspections as never, SITE_URL, catalogue.indexability.excluded, history);
+    return NextResponse.json({ ...report, queue: buildIndexationReadiness(report.queue, catalogue.seoQuality.pages, catalogue.seoQuality.issues), qualitySummary: catalogue.seoQuality.totals }, { headers: privateHeaders });
   } catch {
     return NextResponse.json({ error: 'Indexation recovery report is temporarily unavailable.' }, { status: 503, headers: privateHeaders });
   }
