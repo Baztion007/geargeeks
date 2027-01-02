@@ -6,7 +6,7 @@ const product = {
   id: 'p1', slug: 'sample-power-bank', title: 'Sample Power Bank', image: '/sample.png', gallery: ['/sample.png'],
   excerpt: 'A researched portable power option with published specifications and limitations.',
   category: 'Travel Gear', categorySlug: 'travel-gear', subcategory: '', brand: 'Sample', brandSlug: 'sample',
-  features: { capacity: '20,000 mAh' }, pros: ['Portable'], cons: ['Heavy'], rating: 0, ratingBreakdown: {},
+  features: { capacity: '20,000 mAh' }, pros: ['Portable'], cons: ['Heavy'], rating: 0, ratingBreakdown: { overall: 0, performance: 0, easeOfUse: 0, value: 0, buildQuality: 0, features: 0 },
   asin: 'B012345678', merchant: 'amazon', affiliateUrl: '', priceUrl: '', tags: ['travel'],
   updatedAt: '2027-01-01', publishedAt: '2027-01-01', authorSlug: 'alex-rivera', reviewStatus: 'new' as const,
   bestFor: ['Travel'], summary: 'A concise researched summary.', fullReview: 'A research overview with relevant context.',
