@@ -20,6 +20,13 @@ describe('rendered SEO audit', () => {
     expect(result.issues.some((issue) => issue.includes('meta description'))).toBe(true);
     expect(result.issues.some((issue) => issue.includes('H1'))).toBe(true);
   });
+  test('flags overlong titles, repeated site suffixes, and descriptions outside snippet limits', () => {
+    const html = '<html><head><title>' + 'A'.repeat(61) + ' | GearGeekz | GearGeekz</title><meta name="description" content="Short description"></head><body><h1>One</h1></body></html>';
+    const result = auditRenderedSeoPage({ url: 'https://example.com/page', status: 200, contentType: 'text/html', html });
+    expect(result.issues.some((issue) => issue.includes('exceeds 60 characters'))).toBe(true);
+    expect(result.issues.some((issue) => issue.includes('repeats the GearGeekz site suffix'))).toBe(true);
+    expect(result.issues.some((issue) => issue.includes('shorter than 70 characters'))).toBe(true);
+  });
   test('requires noindex on intentionally excluded catalogue pages', () => {
     const result = auditRenderedSeoPage({ url: 'https://example.com/products/thin', status: 200, contentType: 'text/html', html: goodHtml.replace('href="https://example.com/guides/travel"', 'href="https://example.com/products/thin"'), expectedIndexable: false });
     expect(result.issues).toContain('Page excluded by the indexability policy is missing noindex.');
