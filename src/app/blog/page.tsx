@@ -1,7 +1,6 @@
 import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import { db } from '@/lib/db';
-import { ensureSeeded } from '@/lib/auto-seed';
 import { blogPosts as staticBlogPosts } from '@/data/blog-posts';
 import type { BlogPost } from '@/lib/types';
 import { BlogPage } from '@/components/views/BlogPage';
@@ -22,7 +21,6 @@ export const metadata: Metadata = {
 
 async function getInitialBlogPosts(): Promise<BlogPost[]> {
   try {
-    await ensureSeeded();
     const posts = await db.blogPost.findMany({ orderBy: { publishedAt: 'desc' } });
     return (posts.length > 0 ? posts : staticBlogPosts) as BlogPost[];
   } catch {
