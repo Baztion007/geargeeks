@@ -47,7 +47,14 @@ function asRatingBreakdown(value: unknown): RatingBreakdown | undefined {
   const record = asRecord(value);
   const keys: (keyof RatingBreakdown)[] = ['overall', 'performance', 'easeOfUse', 'value', 'buildQuality', 'features'];
   if (!keys.every((key) => typeof record[key] === 'number' && Number.isFinite(record[key]))) return undefined;
-  return Object.fromEntries(keys.map((key) => [key, record[key]])) as RatingBreakdown;
+  return {
+    overall: record.overall as number,
+    performance: record.performance as number,
+    easeOfUse: record.easeOfUse as number,
+    value: record.value as number,
+    buildQuality: record.buildQuality as number,
+    features: record.features as number,
+  };
 }
 function toProductRecord(value: unknown): CatalogueProductRecord {
   const row = asRecord(value);
